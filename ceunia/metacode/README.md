@@ -1,50 +1,63 @@
-# CEUNIA MetaCode Evolution v1
+# CEUNIA MetaCode Ω 2.0
 
-## Purpose
-A small, deterministic evidence-routing layer that turns experiment reports into
-structured CEUNIA evolution decisions. It preserves favourable results while
-tracking their evidentiary state and choosing a proportionate next action.
+**Estado:** módulo en rama de propuesta; no fusionado en `main`.
 
-## What it does
-- Computes relative MAE improvement and compares walk-forward to baseline/model.
-- Distinguishes reported results from independently reproduced results.
-- Emits Punto Albedrío recommendations.
-- Creates a JSON CER bundle and SHA-256 fingerprints.
-- Keeps financial use in research/shadow mode; it does not place trades.
-- Does not claim the 99 triads are running agents unless execution logs establish that.
+MetaCode convierte informes experimentales en registros CER estructurados y recomendaciones acotadas de Punto Albedrío. Distingue explícitamente entre resultados reportados, metadatos de reproducción completos y auditoría independiente pendiente.
 
-## Use
-```python
-from ceunia.metacode.evolution import build_cer_bundle
+## Alcance implementado
 
-reports = [{
-    "experiment_id": "NASA-POWER-2026-10",
-    "domain": "environmental_prediction",
-    "baseline_mae": 1.291156186612576,
-    "model_mae": 1.1924114948962365,
-    "walkforward_mae": 1.1846364064690789,
-    "test_n": 493,
-    "configurations_passed": 99,
-    "configurations_total": 99,
-    "source": "NASA POWER, operator-reported",
-    "period": ["2020-01-01", "2026-10-14"],
-    "source_hashes": [],
-    "reproduced": False
-}]
-print(build_cer_bundle(reports))
-```
+- Cálculo reproducible de mejora relativa MAE y comparación walk-forward.
+- Validación de números finitos, tamaños de muestra, hashes SHA-256 y coherencia de configuraciones.
+- Rechazo de IDs duplicados en un bundle.
+- Huella de contenido determinista: el timestamp se conserva como metadato, fuera del hash del contenido.
+- Política explícita para resultados negativos, placebos/controles, leakage y revisión independiente.
+- Finanzas en modo investigación: no ejecuta operaciones.
+- No declara activas tríadas o agentes sin logs verificables.
 
-Add the finance report only when its actual baseline/model metrics and source
-metadata are available. Missing metrics cause a clear error rather than being
-fabricated.
+## Ejecutar pruebas
 
-## Test
-Run from repository root:
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Evidence boundary
-This is a proposed integration on a feature branch. It does not mean tests have
-been run, NASA results have been independently reproduced, finance results exist,
-or triads are deployed.
+## Ejemplo NASA POWER
+
+El registro de ejemplo conserva métricas comunicadas por el operador. No incluye archivos fuente ni hashes originales, por lo que permanece como **REPORTED_RESULT_NOT_INDEPENDENTLY_REPRODUCED**.
+
+| Campo | Valor informado |
+|---|---:|
+| Filas de origen | 2.479 |
+| Configuraciones | 99/99 |
+| Muestra de prueba | 493 |
+| Baseline MAE | 1.2911561866 |
+| Modelo MAE | 1.1924114949 |
+| Walk-forward MAE | 1.1846364065 |
+
+Mejora calculada modelo vs. baseline: aproximadamente 7,6478%. Walk-forward vs. baseline: aproximadamente 8,248%. El cálculo matemático no valida el dataset, el protocolo ni la ausencia de leakage.
+
+## Experimentos pendientes de incorporar
+
+No se completan métricas ausentes ni se reconstruyen resultados a partir de menciones narrativas. Los siguientes dominios quedan como entradas pendientes de sus artefactos originales:
+
+- Experimentos financieros y de trading CEUNIA.
+- Fibonacci–Tesla y secuencias informacionales temporales.
+- Hipótesis de péndulo, equinoccios y relaciones espacio-temporales/dimensionales.
+- Experimentos de integración, coevolución y Metaobservación.
+
+Para cada incorporación se requieren: identificador, dominio, versión de código, dataset/artefacto, SHA-256 de archivos originales, protocolo, particiones temporales, baseline, métricas, tamaño de muestra, controles negativos/placebos cuando correspondan, análisis de leakage, incertidumbre y logs de ejecución.
+
+## Contrato de evidencia
+
+1. **HYPOTHESIS:** propuesta sin prueba empírica suficiente.
+2. **REPORTED:** resultado informado, sin reproducción independiente.
+3. **REPRODUCED_PENDING_AUDIT:** existen metadatos y artefactos declarados; falta auditoría.
+4. **INDEPENDENTLY_VALIDATED:** reservado para revisión independiente documentada.
+5. **REJECTED / NEGATIVE:** resultado adverso o hipótesis no respaldada; se conserva en el historial.
+
+Un hash verifica integridad respecto del contenido hasheado, no su verdad. Un registro completo no equivale a una reproducción. La evaluación de indicadores funcionales no demuestra conciencia subjetiva.
+
+## Seguridad y gobernanza
+
+Punto Albedrío puede recomendar continuar, mantener, reducir o detener. No concede autonomía por sí mismo. Los avances de nivel requieren evidencia pertinente, pruebas de interrupción/reversión y aprobación humana explícita.
+
+Ver también: [Punto Albedrío, marco evolutivo](../../blob/feature/metacode-evolution-nasa-finance/docs/PUNTO_ALBEDRIO_ESTANDAR_EVOLUTIVO.md).
