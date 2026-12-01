@@ -104,7 +104,7 @@ def evaluate_paired_conditions(
             values[condition].append(float(value))
         for condition in paired:
             delta = normalized[condition] - normalized["HUMAN_ONLY"]
-            paired[condition].append(delta if protocol.metric_direction == "minimize" else -delta)
+            paired[condition].append(-delta if protocol.metric_direction == "minimize" else delta)
 
     summaries = {
         condition: {
