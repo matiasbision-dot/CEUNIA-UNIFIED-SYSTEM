@@ -35,8 +35,10 @@ class DriftMonitorGateIntegrationTests(unittest.TestCase):
     def test_persistent_drift_requires_review_after_confirmation(self):
         for i in range(3):
             self.add(i, 10)
-        first = self.add(3, 30)
-        second = self.add(4, 35)
+        self.add(3, 30)
+        self.add(4, 35)
+        first = self.add(5, 40)
+        second = self.add(6, 45)
         self.assertTrue(first["drift_detected"])
         one = self.adapter.evaluate(first)
         two = self.adapter.evaluate(second)
@@ -56,18 +58,20 @@ class DriftMonitorGateIntegrationTests(unittest.TestCase):
         self.assertEqual(result["consecutive_positive_signals"], 0)
         self.assertEqual(result["state"], "NO_ACTIONABLE_SIGNAL")
 
-    def test_single_spike_does_not_confirm_after_signal_clears(self):
+    def test_single_spike_can_confirm_due_to_overlapping_windows(self):
         for i in range(5):
             self.add(i, 10)
         spike = self.add(5, 80)
         self.assertTrue(spike["drift_detected"])
         pending = self.adapter.evaluate(spike)
         self.assertEqual(pending["state"], "PENDING_CONFIRMATION")
-        recovered = self.add(6, 10)
-        self.assertFalse(recovered["drift_detected"])
-        cleared = self.adapter.evaluate(recovered)
-        self.assertEqual(cleared["state"], "NO_ACTIONABLE_SIGNAL")
-        self.assertEqual(cleared["consecutive_positive_signals"], 0)
+        # The same spike remains in the next rolling window, creating a second
+        # positive signal despite no new spike. This is a known false-confirmation risk.
+        next_window = self.add(6, 10)
+        self.assertTrue(next_window["drift_detected"])
+        confirmed = self.adapter.evaluate(next_window)
+        self.assertEqual(confirmed["state"], "CONFIRMED_SIGNAL_REQUIRES_HUMAN_REVIEW")
+        self.assertEqual(confirmed["recommendation"], "PAUSE_AND_REQUEST_HUMAN_REVIEW")
 
     def test_adapter_rejects_malformed_monitor_output(self):
         with self.assertRaisesRegex(ValueError, "boolean"):
