@@ -62,5 +62,18 @@ class Omega11CalibrationTests(unittest.TestCase):
             make_synthetic_cases(noise_rate=1.1)
 
 
+    def test_duplicate_case_ids_rejected(self):
+        with self.assertRaisesRegex(ValueError, "duplicate_case_id"):
+            analyze_ratings([row("same", 2, 2), row("same", 3, 3)])
+
+    def test_malformed_record_rejected(self):
+        with self.assertRaisesRegex(ValueError, "two_rater_dimension_maps_required"):
+            analyze_ratings([{"case_id": "x", "ratings": {}}])
+
+    def test_unequal_rating_lengths_rejected(self):
+        with self.assertRaisesRegex(ValueError, "equal_length"):
+            weighted_cohens_kappa([1, 2], [1])
+
+
 if __name__ == "__main__":
     unittest.main()
