@@ -1,0 +1,40 @@
+import os, tempfile, unittest
+from ceunia.omega12_verifiable_memory import VerifiableMemory
+
+class Omega12Tests(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory()
+  self.path=os.path.join(self.tmp.name,"memory.sqlite3")
+  self.mem=VerifiableMemory(self.path)
+ def tearDown(self):
+  self.mem.close(); self.tmp.cleanup()
+ def test_append_and_verify(self):
+  self.mem.append("e1","DECISION",{"action":"WAIT","confidence":0.4})
+  self.assertTrue(self.mem.verify()["valid"])
+ def test_persistence_after_reopen(self):
+  self.mem.append("e1","DECISION",{"x":1}); self.mem.close()
+  self.mem=VerifiableMemory(self.path)
+  self.assertEqual(self.mem.read("e1")["payload"],{"x":1})
+ def test_duplicate_rejected(self):
+  self.mem.append("e1","DECISION",{})
+  with self.assertRaisesRegex(ValueError,"unique"): self.mem.append("e1","DECISION",{})
+ def test_payload_tampering_detected(self):
+  self.mem.append("e1","DECISION",{"x":1})
+  with self.mem.db: self.mem.db.execute("UPDATE payloads SET payload_json=? WHERE event_id='e1'",('{"x":2}',))
+  self.assertEqual(self.mem.verify()["reason"],"payload_hash_mismatch")
+ def test_redaction_retains_verifiable_hash_metadata(self):
+  self.mem.append("e1","DECISION",{"private":"value"})
+  self.mem.redact("e1","retention request")
+  self.assertIsNone(self.mem.read("e1")["payload"])
+  self.assertTrue(self.mem.verify()["valid"])
+ def test_unexplained_missing_payload_detected(self):
+  self.mem.append("e1","DECISION",{"x":1})
+  with self.mem.db: self.mem.db.execute("DELETE FROM payloads WHERE event_id='e1'")
+  self.assertEqual(self.mem.verify()["reason"],"payload_missing_without_redaction")
+ def test_chain_links_multiple_events(self):
+  self.mem.append("e1","DECISION",{"x":1}); self.mem.append("e2","REVIEW",{"y":2})
+  self.assertTrue(self.mem.verify()["valid"])
+  self.assertEqual(self.mem.verify()["events_checked"],2)
+ def test_invalid_payload_rejected(self):
+  with self.assertRaisesRegex(ValueError,"object"): self.mem.append("e1","DECISION",[])
+if __name__=="__main__": unittest.main()
