@@ -25,6 +25,23 @@ La tarea definitiva debe aprobarse antes del prerregistro. No usar conversacione
 
 Cada bloque utiliza el mismo material o materiales equivalentes previamente emparejados. Aleatorizar el orden cuando sea viable y registrar la asignación. Evitar que una persona vea la misma tarea varias veces si eso produce aprendizaje o contaminación; si se usa diseño intra-sujeto, documentar contrabalanceo y efectos de orden.
 
+## 3 bis. Reglas metodológicas para hacer comparables las condiciones
+
+Las cuatro condiciones no tienen necesariamente la misma unidad humana de observación: **AI_ONLY no incluye a un participante ejecutando la tarea**, mientras que HUMAN_ONLY, HUMAN_AI y HUMAN_AI_ENVIRONMENT sí. Por eso, no presentar una comparación global como si las cuatro condiciones fueran grupos humanos equivalentes.
+
+Antes del prerregistro, elegir y justificar una de estas estrategias:
+
+- **Comparación por tarea emparejada:** cada condición resuelve un conjunto de tareas equivalentes; la unidad primaria es la tarea/bloque, y la variabilidad entre participantes se modela por separado en las condiciones con personas.
+- **Diseño mixto:** comparar por separado (a) desempeño de AI_ONLY frente a resultados de tarea de los brazos humanos, y (b) efecto incremental de IA/entorno dentro de los brazos con participantes. Definir de antemano los contrastes primarios y secundarios.
+
+No mezclar sin ajuste tareas, participantes y sesiones como si fueran observaciones independientes. Si un participante realiza más de una tarea, contemplar la dependencia intra-participante en el análisis.
+
+Para evitar confundir el efecto del entorno con diferencias de interfaz, proporcionar la misma interfaz base, instrucciones, acceso a materiales y límites a todas las condiciones siempre que sea viable. En HUMAN_AI_ENVIRONMENT, especificar qué señales adicionales observa el sistema, qué decisiones puede afectar y qué permanece idéntico. Si la interfaz o las herramientas difieren, documentarlo como parte de la intervención.
+
+La evaluación de calidad debe realizarla una persona evaluadora que desconozca la condición, usando identificadores aleatorios y salidas sin metadatos que revelen el brazo. Si el cegamiento no es posible, declararlo y usar doble evaluación independiente o una comprobación de concordancia previamente definida.
+
+En AI_ONLY, el operador de seguridad no debe redactar, corregir ni mejorar la respuesta evaluada. Toda intervención por seguridad se registra y la tarea se marca según una regla de exclusión o análisis definida antes del estudio. La supervisión de seguridad no equivale a participación humana en la producción del resultado.
+
 ## 4. Puertas obligatorias antes de cualquier participante
 
 El piloto permanece en **NO INICIAR** hasta que todas las puertas aplicables estén documentadas:
