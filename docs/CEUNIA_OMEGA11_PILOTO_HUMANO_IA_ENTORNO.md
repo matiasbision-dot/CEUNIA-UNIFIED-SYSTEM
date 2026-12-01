@@ -152,3 +152,12 @@ La definición de responsables, accesos, conservación, eliminación, base jurí
 ## 13. Análisis estadístico previo
 
 El documento `docs/CEUNIA_OMEGA11_PLAN_ESTADISTICO.md` organiza las decisiones pendientes y propone alternativas para revisión independiente. Se detecta y mantiene explícita una discrepancia por resolver entre la puntuación global ordinal 1–5 de la propuesta de diseño y el compuesto D1–D5 de la rúbrica. No se fija tamaño de muestra ni potencia sin parámetros sustentados. El estado del piloto permanece **NO INICIAR**.
+
+
+## 14. Metaobservador Ambiental Adaptativo
+
+La definición técnica de la intervención ambiental v0.1 se encuentra en `docs/CEUNIA_OMEGA11_METAOBSERVADOR_AMBIENTAL_ADAPTATIVO.md`. El prototipo consume exclusivamente telemetría técnica declarada (latencia, disponibilidad, errores, pérdida de conexión y hora de observación), clasifica el estado del entorno y emite recomendaciones no ejecutables.
+
+El MAA no reinicia servicios, cambia modelos, modifica permisos, contacta participantes ni ejecuta acciones externas. Las condiciones HUMAN_AI y HUMAN_AI_ENVIRONMENT deberán diferir únicamente por la capa MAA preespecificada, manteniendo equivalentes los demás factores relevantes. Los umbrales actuales son valores iniciales de software, no parámetros validados; deben calibrarse en ensayo técnico y congelarse antes del prerregistro.
+
+La integración documental y el prototipo no cambian el estado **NO INICIAR** ni constituyen despliegue o validación humana.
