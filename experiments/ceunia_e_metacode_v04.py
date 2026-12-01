@@ -120,8 +120,9 @@ class OnlineLogistic:
         p = self.expert.predict(x)
         loss = log_loss(p, y)
         self.ledger.append("prediction_committed", {"t": t, "x": round(x, 10), "p": round(p, 10)})
-        self.ledger.append("label_revealed_and_updated", {"t": t, "label": y, "loss": round(loss, 10)})
+        self.ledger.append("label_revealed", {"t": t, "label": y, "loss": round(loss, 10)})
         self.expert.update(x, y)
+        self.ledger.append("learning_update", {"t": t, "model": "single_online_logistic"})
         return loss
 
 
@@ -149,6 +150,7 @@ class AdaptiveEnsemble:
         loss = log_loss(p, y)
         self.ledger.append("prediction_committed", {"t": t, "x": round(x, 10), "p": round(p, 10)})
 
+        self.ledger.append("label_revealed", {"t": t, "label": y, "loss": round(loss, 10)})
         trigger = False
         if self.drift_aware:
             if self.cooldown_remaining > 0:
@@ -167,15 +169,15 @@ class AdaptiveEnsemble:
                 })
 
         scale = BOOST_FACTOR if self.boost_learning and self.boost_remaining > 0 else 1.0
-        self.ledger.append("label_revealed_and_updated", {
-            "t": t, "label": y, "loss": round(loss, 10), "drift_trigger": trigger,
-        })
         for expert in self.experts:
             expert.update(x, y, scale)
         for i, q in enumerate(expert_predictions):
             self.log_weights[i] = max(-20.0, min(20.0, self.log_weights[i] - 0.12 * log_loss(q, y)))
         if self.boost_remaining > 0:
             self.boost_remaining -= 1
+        self.ledger.append("learning_update", {
+            "t": t, "drift_trigger": trigger, "boost_remaining": self.boost_remaining,
+        })
         return loss
 
 
@@ -268,7 +270,9 @@ def run_suite(seed_start: int = 20261018, seeds: int = 20, n: int = 3000) -> dic
             "Hash chains detect changes in recorded events but do not authenticate source data.",
         ],
     }
-    return {**content, "raw_seed_results": results, "report_sha256": canonical_hash(content)}
+    report = {**content, "raw_seed_results": results}
+    report["report_sha256"] = canonical_hash(report)
+    return report
 
 
 if __name__ == "__main__":
