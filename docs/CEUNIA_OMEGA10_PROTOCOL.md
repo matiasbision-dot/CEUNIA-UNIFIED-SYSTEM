@@ -51,3 +51,8 @@ Detener ante retiro del consentimiento, riesgo no previsto, incidente de segurid
 
 ## 10. Registro y trazabilidad
 Preservar protocolo versionado, código, configuración, asignación, datasets minimizados, hashes SHA-256, resultados completos, exclusiones, eventos, desviaciones, revisión independiente y decisiones de Punto Albedrío. Un hash identifica contenido, no acredita su verdad ni su procedencia por sí solo.
+
+
+## Apéndice A — ensayo sintético de instrumentación Ω10
+
+`experiments/ceunia_omega10_paired_protocol.py` añade una pista de simulación reproducible con cuatro proxies emparejados: humano simulado, IA simulada, combinación humano–IA simulada y combinación con señal ambiental simulada. En la configuración predeterminada usa 20 semillas × 500 tareas. Calcula log-loss, Brier, exactitud y diferencias emparejadas con intervalos aproximados. Su etiqueta obligatoria es `SYNTHETIC_ONLY_NOT_HUMAN_EVIDENCE`. La señal ambiental está incorporada al generador; el ensayo solo prueba la instrumentación y no valida el protocolo con personas, ni demuestra superioridad real, causalidad o conciencia. El informe se conserva como artefacto separado en CI.
