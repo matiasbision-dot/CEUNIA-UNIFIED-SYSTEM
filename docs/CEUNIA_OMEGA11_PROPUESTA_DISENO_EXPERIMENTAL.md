@@ -112,3 +112,8 @@ Antes del prerregistro final deben aprobarse:
 ## 10. Estado y límites
 
 **Estado: PROPUESTA NO APROBADA.** La recomendación de diseño no reemplaza decisiones del responsable del estudio, revisión estadística independiente ni revisión ética/legal/privacidad. No se han reclutado participantes, recogido datos ni ejecutado sesiones. No hay resultados humanos que reportar.
+
+
+## 11. Plan estadístico asociado
+
+La propuesta se desarrolla en `docs/CEUNIA_OMEGA11_PLAN_ESTADISTICO.md`. Allí se identifican decisiones que requieren resolución antes del prerregistro, incluida la discrepancia entre la calidad global ordinal 1–5 y la media simple D1–D5, la elección del contraste primario, el diseño, el modelo de dependencia, la concordancia y el cálculo de muestra. Ninguna de esas decisiones se considera aprobada por la mera incorporación del documento.
