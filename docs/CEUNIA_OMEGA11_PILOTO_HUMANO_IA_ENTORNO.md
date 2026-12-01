@@ -147,3 +147,8 @@ Este documento prepara el trabajo; no recluta, no obtiene consentimiento, no rec
 La propuesta de estructura analítica y separación de identidad se documenta en `docs/CEUNIA_OMEGA11_ESQUEMA_DATOS_MINIMOS.md`, con JSON Schema en `schemas/omega11_evaluation_record.schema.json`. La condición experimental no se expone en los registros de evaluación ciega; los códigos seudónimos no se consideran anónimos si existe posibilidad de vinculación. Consentimientos y claves de correspondencia quedan fuera del repositorio y de los artefactos CI.
 
 La definición de responsables, accesos, conservación, eliminación, base jurídica y aprobación de privacidad/ética continúa pendiente. El estado permanece **NO INICIAR**.
+
+
+## 13. Análisis estadístico previo
+
+El documento `docs/CEUNIA_OMEGA11_PLAN_ESTADISTICO.md` organiza las decisiones pendientes y propone alternativas para revisión independiente. Se detecta y mantiene explícita una discrepancia por resolver entre la puntuación global ordinal 1–5 de la propuesta de diseño y el compuesto D1–D5 de la rúbrica. No se fija tamaño de muestra ni potencia sin parámetros sustentados. El estado del piloto permanece **NO INICIAR**.
