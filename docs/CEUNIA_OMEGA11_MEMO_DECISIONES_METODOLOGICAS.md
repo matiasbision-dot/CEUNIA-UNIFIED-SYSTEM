@@ -1,83 +1,91 @@
 # CEUNIA Ω11 — Memo de decisiones metodológicas para revisión
 
-**Versión:** 0.1  
-**Estado:** recomendación técnica no aprobada. No sustituye revisión estadística independiente, ética, legal ni de privacidad.  
-**Alcance:** ordenar decisiones pendientes para que el responsable del estudio pueda aprobarlas explícitamente antes del prerregistro.
+**Versión:** 0.2  
+**Estado:** recomendación técnica alineada con la pregunta central elegida por el fundador; pendiente de revisión estadística independiente y aprobación formal del responsable del estudio. No sustituye revisión ética, legal ni de privacidad.  
+**Pregunta central elegida:** ¿qué valor adicional aporta la integración humano–IA–entorno, más allá de la colaboración humano–IA?
 
-## 1. Qué está resuelto y qué no
+## 1. Pregunta y estimando principal propuestos
 
-La documentación define una tarea candidata acotada (resumen y clasificación de textos públicos no sensibles), tres condiciones humanas (HUMAN_ONLY, HUMAN_AI, HUMAN_AI_ENVIRONMENT) y AI_ONLY como referencia separada. También define cinco dimensiones de calidad D1–D5.
+La pregunta primaria se centra en el **valor incremental del entorno instrumentado** cuando ya existe colaboración humano–IA.
 
-No están resueltos: diseño final, resultado primario, contraste primario, regla de puntuación entre evaluadores, parámetros para tamaño muestral, materiales y aprobaciones institucionales.
+- Condición de referencia: HUMAN_AI.
+- Condición de intervención: HUMAN_AI_ENVIRONMENT.
+- Estimando propuesto: diferencia entre condiciones en la calidad global de las entregas por tarea, bajo el diseño asignado y en la población/tarea que se definan.
+- Contraste primario: **HUMAN_AI_ENVIRONMENT frente a HUMAN_AI**.
 
-## 2. Recomendación provisional de diseño
+La interpretación causal solo será válida si el diseño, la asignación y la ejecución aíslan el entorno instrumentado como diferencia planificada. Interfaz, modelo, versión, instrucciones, materiales, permisos, tiempo disponible y asistencia deben mantenerse equivalentes en ambos brazos, salvo los elementos del entorno definidos previamente.
 
-**Preferencia para revisión: diseño entre sujetos con asignación aleatoria a los tres brazos humanos**, si la población y los recursos permiten reclutamiento suficiente.
+## 2. Condiciones comparativas
 
-Motivos:
-- reduce transferencia de estrategias y aprendizaje entre condiciones;
-- evita que la misma persona compare herramientas o procedimientos y lleve experiencia de un brazo al siguiente;
-- simplifica la interpretación de la condición asignada.
+Se conservan tres brazos humanos:
+1. HUMAN_ONLY: referencia de trabajo humano sin asistencia de IA.
+2. HUMAN_AI: colaboración humano–IA sin la intervención ambiental adicional.
+3. HUMAN_AI_ENVIRONMENT: colaboración humano–IA con el entorno instrumentado definido en el protocolo.
 
-Coste: requiere más participantes que un diseño intra-sujeto y no elimina diferencias individuales. El análisis deberá contemplar participante y tarea/material; la decisión final depende de viabilidad y del cálculo de precisión/potencia.
+AI_ONLY permanece como referencia técnica separada, ejecutada sobre materiales emparejados. No constituye un grupo humano ni forma parte del contraste primario.
 
-AI_ONLY se mantiene como referencia de sistema en materiales emparejados, nunca como cuarto grupo humano.
+El contraste HUMAN_AI frente a HUMAN_ONLY queda como secundario. HUMAN_AI_ENVIRONMENT frente a HUMAN_ONLY queda como contraste secundario de efecto total. Debe preespecificarse el control de multiplicidad si estos contrastes se consideran confirmatorios.
 
-## 3. Resultado primario: recomendación
+## 3. Definición operacional del entorno
 
-**Preferencia para revisión: Opción B, puntuación global ordinal independiente 1–5**, con anclajes globales explícitos y calibración previa. Las cinco dimensiones D1–D5 se mantienen como resultados secundarios/descriptivos por dimensión.
+La expresión “entorno” no debe quedar abstracta. Antes del prerregistro se debe especificar:
+- qué señales técnicas recibe el sistema (por ejemplo, latencia, disponibilidad, errores o pérdida de conexión);
+- cómo se obtienen y con qué frecuencia;
+- qué información adicional, si alguna, se presenta al participante;
+- qué decisión o adaptación puede activar el sistema;
+- qué acciones quedan prohibidas;
+- qué eventos se registran para auditar el mecanismo.
 
-Justificación:
-- evita asumir, sin validación, que exactitud, cobertura, trazabilidad, clasificación e incertidumbre forman una escala unidimensional aditiva;
-- conserva una métrica ordinal de calidad global coherente con la formulación original de la propuesta experimental;
-- permite que las dimensiones expliquen fortalezas y debilidades sin ocultarlas dentro de un promedio.
+Si el entorno solo registra telemetría y no modifica la información disponible ni las decisiones, la condición debe describirse como **condición instrumentada**, no como un agente ambiental que influye en la tarea.
 
-Condición necesaria: antes de aprobar esta opción, ampliar la rúbrica con anclajes observables para cada nivel global 1–5, instrucciones para separar calidad global de las cinco dimensiones, y reglas explícitas para desacuerdo, faltantes y NO EVALUABLE. La puntuación global no debe calcularse a partir de D1–D5.
+No registrar pulsaciones, pantalla, audio, ubicación ni comportamiento personal por defecto. Cualquier dato adicional requiere justificación, minimización y revisión de privacidad/ética.
 
-La Opción A (media simple D1–D5) sigue siendo alternativa válida solo si el responsable estadístico justifica la agregación como índice operativo y predefine el tratamiento de dimensiones no evaluables. No elegir entre A y B mirando resultados.
+## 4. Resultado primario propuesto
 
-## 4. Contraste primario: decisión vinculada a la pregunta científica
+Se mantiene como recomendación para revisión la **puntuación global ordinal independiente 1–5**, con anclajes observables propios. D1–D5 se informan por separado como dimensiones secundarias/descriptivas y no se promedian para fabricar la puntuación global.
 
-Hay dos preguntas diferentes y no deben mezclarse:
+Antes de aprobarla, ampliar la rúbrica con:
+- anclajes completos para niveles 1–5;
+- reglas para NO EVALUABLE y datos faltantes;
+- instrucciones para dos evaluadores independientes;
+- procedimiento de discrepancia y adjudicación;
+- calibración técnica y criterio de concordancia justificado antes del estudio.
 
-- **Efecto de añadir IA:** HUMAN_AI frente a HUMAN_ONLY.
-- **Valor incremental del entorno instrumentado:** HUMAN_AI_ENVIRONMENT frente a HUMAN_AI.
+La calidad global no debe confundirse con velocidad, coste, seguridad ni autonomía. Esos resultados se reportan por separado.
 
-Si la hipótesis central de Ω11 es que la instrumentación del entorno aporta valor más allá de la colaboración humano–IA, se recomienda como contraste primario el segundo. Si la pregunta principal es si la asistencia IA mejora el trabajo humano, se recomienda el primero.
+## 5. Diseño recomendado para revisión
 
-El tercer contraste (HUMAN_AI_ENVIRONMENT frente a HUMAN_ONLY) puede quedar secundario. AI_ONLY se informa por separado como referencia descriptiva emparejada, sin inferencia causal sobre personas.
+Preferencia provisional: diseño entre sujetos con asignación aleatoria a los tres brazos humanos, si es viable. Reduce transferencia de aprendizaje y arrastre entre condiciones. Su coste es un mayor requerimiento de participantes y la necesidad de modelar variación entre personas y tareas.
 
-**No se fija contraste primario en este memo.** La elección depende de la pregunta principal que el responsable quiera responder. La hipótesis, dirección, diferencia mínima de interés y ajuste por multiplicidad deben congelarse antes del estudio.
+La unidad de asignación sería el participante; la unidad observada, la entrega/tarea. El análisis deberá modelar la dependencia de tareas repetidas dentro de participante y la dificultad/material cuando corresponda. La decisión final depende de revisión independiente y viabilidad.
 
-## 5. Evaluadores
+## 6. Modelo y contraste
 
-Mantener dos evaluadores independientes y ciegos en la medida posible. Conservar sus puntuaciones originales. No promediar ni adjudicar antes de estimar concordancia.
+Si se aprueba diseño entre sujetos y resultado ordinal global, candidato principal: modelo ordinal acumulativo mixto, con condición como efecto fijo y efectos aleatorios que representen participante y tarea/material según la estructura real. Comprobar el supuesto de odds proporcionales y predefinir una alternativa si no se sostiene.
 
-La regla de resultado por tarea (promedio de dos puntuaciones, modelo que incluya evaluador o adjudicación por tercer evaluador) debe elegirse antes de observar resultados y revisarse con el responsable estadístico. Informar el grado de cegamiento percibido.
+Reportar distribución por categoría, probabilidades predichas y contraste marginal HUMAN_AI_ENVIRONMENT vs HUMAN_AI con intervalo de confianza del 95%. No limitar el reporte a coeficientes log-odds.
 
-## 6. Tamaño muestral
+## 7. Tamaño muestral y potencia
 
-No es metodológicamente correcto calcular N sin:
-- contraste primario y diferencia mínima relevante;
-- varianza/distribución del resultado global;
-- estructura de tareas por participante y variación por material;
-- alfa y potencia o precisión objetivo;
-- multiplicidad, abandono y faltantes sustentados.
+No se fija N en esta versión. El cálculo requiere diferencia mínima de interés práctico, distribución/variabilidad del resultado ordinal, dependencia por participante y tarea, alfa, potencia o precisión objetivo, multiplicidad y pérdidas justificadas.
 
-Próximo entregable estadístico, una vez fijadas esas decisiones: simulación de potencia/precisión del modelo mixto con escenarios de parámetros respaldados y análisis de sensibilidad. No usar resultados sintéticos de CI ni el tamaño técnico de Ω10 como estimaciones humanas.
+Una vez revisados esos parámetros, realizar simulación de potencia/precisión del modelo ordinal mixto y análisis de sensibilidad. Los resultados sintéticos de CI y Ω10 no son estimaciones humanas y no deben alimentar el cálculo salvo como prueba del código, nunca como parámetros empíricos.
 
-## 7. Decisiones que requieren confirmación
+## 8. Decisiones que siguen pendientes
 
-| Decisión | Recomendación para revisión | Estado |
-|---|---|---|
-| Diseño | Entre sujetos, tres brazos humanos | Pendiente |
-| Resultado primario | Global ordinal 1–5 con anclajes nuevos | Pendiente |
-| D1–D5 | Secundarios por dimensión | Pendiente |
-| Contraste primario | Elegir según pregunta central: IA o entorno incremental | Pendiente |
-| AI_ONLY | Referencia descriptiva emparejada | Pendiente |
-| Evaluadores | Dos independientes, ciegos; conservar originales | Pendiente |
-| Tamaño muestral | Simulación después de cerrar estimando y parámetros | Pendiente |
+| Decisión | Estado |
+|---|---|
+| Pregunta central: valor incremental humano–IA–entorno | **Elegida por el fundador** |
+| Contraste primario propuesto: HUMAN_AI_ENVIRONMENT vs HUMAN_AI | Pendiente de aprobación estadística |
+| Definición operacional del entorno y mecanismo de influencia | Pendiente |
+| Diseño entre sujetos | Recomendación, pendiente |
+| Resultado global ordinal 1–5 y anclajes | Recomendación, pendiente |
+| D1–D5 como dimensiones secundarias | Recomendación, pendiente |
+| Modelo ordinal mixto y estructura de efectos | Pendiente |
+| Diferencia mínima relevante y parámetros | Pendiente |
+| Tamaño muestral y simulación | Pendiente |
+| Revisión ética, legal y de privacidad | Pendiente |
 
-## 8. Límite de autorización
+## 9. Límite de autorización
 
-Este memo no cambia el estado **NO INICIAR**. No autoriza reclutamiento, consentimiento, sesiones, captura de datos, análisis confirmatorio ni ascenso de autonomía. Toda decisión debe revisarse y aprobarse por las personas responsables, y las puertas éticas, legales y de privacidad aplicables deben completarse antes de cualquier actividad con participantes.
+La elección de la pregunta central no equivale a aprobar el diseño ni autoriza el estudio. El estado permanece **NO INICIAR**. No iniciar reclutamiento, consentimiento, sesiones ni captura de datos hasta completar las revisiones aplicables, el prerregistro y la autorización explícita documentada. No se habilita ascenso automático de autonomía.
