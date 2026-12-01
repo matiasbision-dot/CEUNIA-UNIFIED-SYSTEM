@@ -78,3 +78,29 @@ Es una primera auditoría estática y de metadatos. No equivale a una revisión 
 - Pasaron compilación, 142 pruebas unitarias y las demostraciones ONECLICK/economía incluidas en el workflow.
 
 La aprobación CI se aplica al commit de esta rama y no significa que los PR #7/#8 ni el repositorio completo estén integrados o auditados de extremo a extremo.
+
+
+## 8. Addendum de estado y correcciones — 2026-12-01
+
+Esta sección actualiza los datos dinámicos del relevamiento inicial. Cuando existe una diferencia, prevalece esta verificación posterior; las cifras de las secciones anteriores se conservan como registro histórico de lo observado en ese momento.
+
+### Estado confirmado después de integrar la auditoría
+
+- `main` incorpora la auditoría y el endurecimiento CI mediante el commit `a386052d777c3dc15d31f10eabf716dad99cecf4`.
+- El workflow posterior al merge terminó con conclusión **SUCCESS**: 146 pruebas unitarias aprobadas y las ocho demostraciones del workflow completadas.
+- La consulta actual de incidencias abiertas devolvió **0**. Por lo tanto, la referencia inicial a ocho incidencias abiertas ya no describe el estado actual.
+- Continúan abiertos ocho PR (#1 a #8), incluidos #7 y #8. No se fusionaron como parte de esta actualización.
+
+### Revisión focalizada de PR #7 y #8
+
+- Ambos PR apuntan a `main`, pero sus ramas están divergidas y cada una figura con 127 commits detrás del `main` consultado en esta revisión. El PR #7 figura con `mergeable=false`; el PR #8 con `mergeable=true`, aunque esa condición no sustituye una revisión técnica ni la ejecución de CI sobre la base actual.
+- PR #7: 14 commits por delante en su rama, 7 archivos agregados. Sus workflows observados en el commit de la rama finalizaron correctamente, incluidos `CEUNIA MetaCode tests` y `CEUNIA core tests`. No hay revisiones ni hilos de revisión registrados en GitHub al momento de esta consulta.
+- PR #8: 13 commits por delante en su rama, 12 archivos agregados. Incluye código de aprendizaje online y experimentos sobre datos sintéticos, además de un ejercicio de priorización comercial con puntuaciones y bandas de precio expresamente asumidas. No se encontró en esta inspección un workflow específico de validación para ese contenido ni revisiones/hilos registrados.
+- Los resultados sintéticos de PR #8 no constituyen evidencia de rendimiento en datos reales. La priorización comercial es una hipótesis de trabajo, no una medición de demanda o conversión.
+- Decisión de mantenimiento: **no fusionar ninguno de los dos PR en su forma actual**. Preservar las ramas y sus artefactos; preparar una integración nueva y revisada sobre `main` actualizado, separando el registro de evidencia (PR #7) del paquete experimental/comercial (PR #8).
+
+### Límites de verificación
+
+- La API de protección de ramas devolvió 403 en esta sesión; la protección de `main` no pudo verificarse. No debe afirmarse que esté habilitada ni ausente.
+- El estado efectivo de GitHub Pages/despliegue tampoco quedó confirmado en esta revisión.
+- Esta revisión de PR es focalizada y no equivale a auditoría de seguridad completa, reproducción independiente de experimentos ni validación comercial.
