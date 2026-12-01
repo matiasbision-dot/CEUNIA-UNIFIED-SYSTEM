@@ -161,3 +161,17 @@ Los hashes acreditan correspondencia de contenido, no verdad, autoría, licitud,
 - Aprobación del esquema por responsable de privacidad/ética: PENDIENTE.
 
 El esquema excluye identificadores directos y texto libre de la tabla de evaluación. Los códigos seudónimos no garantizan anonimato: si existe una clave de reidentificación, los datos deben tratarse como potencialmente personales. No guardar consentimiento ni claves de correspondencia en el repositorio o en artefactos CI. La aprobación de este esquema no autoriza recolección.
+
+
+## G bis. Plan estadístico
+
+- Documento de trabajo: `docs/CEUNIA_OMEGA11_PLAN_ESTADISTICO.md`.
+- Diseño entre sujetos o intra-sujeto: PENDIENTE.
+- Resultado primario: PENDIENTE. Resolver la diferencia entre compuesto D1–D5 y calificación global ordinal.
+- Contraste primario único: PENDIENTE.
+- Modelo estadístico y estructura de dependencia: PENDIENTE.
+- Criterio de concordancia humana: PENDIENTE de justificación independiente.
+- Parámetros y tamaño de muestra: PENDIENTES; no inferir N a partir de Ω10.
+- Multiplicidad, faltantes, exclusiones y sensibilidad: PENDIENTES.
+
+El documento propone alternativas y requisitos, no decisiones aprobadas ni valores empíricos. No hay cálculo de potencia completado ni N justificado.
