@@ -56,6 +56,19 @@ class DriftMonitorGateIntegrationTests(unittest.TestCase):
         self.assertEqual(result["consecutive_positive_signals"], 0)
         self.assertEqual(result["state"], "NO_ACTIONABLE_SIGNAL")
 
+    def test_single_spike_does_not_confirm_after_signal_clears(self):
+        for i in range(5):
+            self.add(i, 10)
+        spike = self.add(5, 80)
+        self.assertTrue(spike["drift_detected"])
+        pending = self.adapter.evaluate(spike)
+        self.assertEqual(pending["state"], "PENDING_CONFIRMATION")
+        recovered = self.add(6, 10)
+        self.assertFalse(recovered["drift_detected"])
+        cleared = self.adapter.evaluate(recovered)
+        self.assertEqual(cleared["state"], "NO_ACTIONABLE_SIGNAL")
+        self.assertEqual(cleared["consecutive_positive_signals"], 0)
+
     def test_adapter_rejects_malformed_monitor_output(self):
         with self.assertRaisesRegex(ValueError, "boolean"):
             self.adapter.evaluate({"status": "NO_DATA"})
