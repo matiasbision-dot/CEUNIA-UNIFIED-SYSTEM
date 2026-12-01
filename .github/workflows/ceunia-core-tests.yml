@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile Python sources
-        run: python -m compileall -q core examples mvp tests
+        run: python -m compileall -q core ceunia examples experiments mvp tests commercial
       - name: Run platform core tests
         run: python -m unittest discover -s tests -v
       - name: Run ONECLICK sandbox demonstration
@@ -43,3 +43,11 @@ jobs:
         run: python -m examples.live_data_economy
       - name: Run economic trial contract demonstration
         run: python -m examples.economic_trial_contract
+      - name: Run full CEUNIA-E PACR v0.4 synthetic observatory benchmark
+        run: python experiments/ceunia_e_metacode_v04.py
+      - name: Upload CEUNIA-E PACR v0.4 report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceunia-e-pacr-v04-synthetic-report
+          path: /tmp/ceunia_e_pacr_v04_synthetic_report.json
+          if-no-files-found: error

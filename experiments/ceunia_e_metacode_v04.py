@@ -276,4 +276,20 @@ def run_suite(seed_start: int = 20261018, seeds: int = 20, n: int = 3000) -> dic
 
 
 if __name__ == "__main__":
-    print(json.dumps(run_suite(), indent=2, ensure_ascii=False))
+    from pathlib import Path
+
+    report = run_suite()
+    report_path = Path("/tmp/ceunia_e_pacr_v04_synthetic_report.json")
+    report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    summary = {
+        "version": report["version"],
+        "seeds": report["seeds"],
+        "observations_per_seed": report["observations_per_seed"],
+        "total_observations": report["total_observations"],
+        "models": report["models"],
+        "all_hash_chains_valid": report["all_hash_chains_valid"],
+        "real_world_predictive_claim": report["real_world_predictive_claim"],
+        "report_sha256": report["report_sha256"],
+        "artifact_path": str(report_path),
+    }
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
