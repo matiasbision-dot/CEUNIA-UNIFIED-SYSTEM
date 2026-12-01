@@ -75,6 +75,14 @@ jobs:
           name: ceunia-omega11-forecast-audit-synthetic-report
           path: /tmp/ceunia_omega11_forecast_audit_synthetic_report.json
           if-no-files-found: error
+      - name: Run CEUNIA Omega11 drift threshold sensitivity synthetic audit
+        run: PYTHONPATH=. python experiments/ceunia_omega11_drift_sensitivity.py
+      - name: Upload CEUNIA Omega11 drift sensitivity synthetic report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceunia-omega11-drift-sensitivity-synthetic-report
+          path: /tmp/ceunia_omega11_drift_sensitivity_synthetic_report.json
+          if-no-files-found: error
       - name: Upload CEUNIA Omega11 drift monitor report
         uses: actions/upload-artifact@v4
         with:
