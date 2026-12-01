@@ -15,7 +15,7 @@
 ```bash
 python -m unittest tests.test_ceunia_e_observatory tests.test_ceunia_commercial_rubric -v
 python experiments/ceunia_e_metacode_v04.py
-python commercial/ceunia_commercial_metacode_v04_1.py
+python -m ceunia.commercial_rubric
 ```
 
 ## Alcance y límites
