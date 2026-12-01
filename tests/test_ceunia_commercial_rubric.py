@@ -1,6 +1,6 @@
 import unittest
 
-from commercial.ceunia_commercial_metacode_v04_1 import (
+from ceunia.commercial_rubric import (
     HYPOTHESES, WEIGHT_TOTAL, WEIGHTS, run, weighted_score,
 )
 
