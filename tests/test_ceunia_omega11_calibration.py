@@ -75,5 +75,19 @@ class Omega11CalibrationTests(unittest.TestCase):
             weighted_cohens_kappa([1, 2], [1])
 
 
+    def test_minimal_evaluation_schema_is_parseable_and_blinded(self):
+        import json
+        from pathlib import Path
+
+        schema_path = Path(__file__).resolve().parents[1] / "schemas" / "omega11_evaluation_record.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        self.assertFalse(schema["additionalProperties"])
+        properties = schema["properties"]
+        for forbidden in ("name", "email", "phone", "address", "condition", "participant_name", "ip_address"):
+            self.assertNotIn(forbidden, properties)
+        self.assertEqual(set(properties["scores"]["required"]), {"D1", "D2", "D3", "D4", "D5"})
+        self.assertEqual(properties["evaluator_inferred_condition"]["enum"], ["yes", "no", "unsure"])
+
+
 if __name__ == "__main__":
     unittest.main()
