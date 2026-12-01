@@ -59,10 +59,10 @@ def analyze_ratings(
     """Analyze independent rater pairs; preserve missingness and case-level flags."""
     if not isinstance(records, (list, tuple)) or not records:
         raise ValueError("records_required")
-    seen = set()
     result = {}
     flagged = []
     for dimension in dimensions:
+        seen = set()
         a_values, b_values = [], []
         for record in records:
             if not isinstance(record, Mapping):
