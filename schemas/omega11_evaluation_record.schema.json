@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ceunia.ai/schemas/omega11-evaluation-record.schema.json",
+  "title": "CEUNIA Omega11 blinded evaluation record",
+  "description": "Minimal pseudonymous rating record. Excludes direct identifiers, condition assignment, consent records and free-text personal data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "study_id",
+    "rubric_version",
+    "blinded_output_id",
+    "evaluator_id",
+    "evaluation_day_utc",
+    "scores",
+    "no_evaluable_reasons",
+    "evaluator_inferred_condition"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "study_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "rubric_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "blinded_output_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "evaluator_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "evaluation_day_utc": {
+      "type": "string",
+      "format": "date"
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["D1", "D2", "D3", "D4", "D5"],
+      "properties": {
+        "D1": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+        "D2": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+        "D3": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+        "D4": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+        "D5": {"type": ["integer", "null"], "minimum": 1, "maximum": 5}
+      }
+    },
+    "no_evaluable_reasons": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "D1": {"$ref": "#/$defs/noEvaluableReason"},
+        "D2": {"$ref": "#/$defs/noEvaluableReason"},
+        "D3": {"$ref": "#/$defs/noEvaluableReason"},
+        "D4": {"$ref": "#/$defs/noEvaluableReason"},
+        "D5": {"$ref": "#/$defs/noEvaluableReason"}
+      }
+    },
+    "evidence_refs": {
+      "type": "object",
+      "description": "Optional opaque source-fragment references; never paste source text here.",
+      "additionalProperties": false,
+      "properties": {
+        "D1": {"$ref": "#/$defs/evidenceRefList"},
+        "D2": {"$ref": "#/$defs/evidenceRefList"},
+        "D3": {"$ref": "#/$defs/evidenceRefList"},
+        "D4": {"$ref": "#/$defs/evidenceRefList"},
+        "D5": {"$ref": "#/$defs/evidenceRefList"}
+      }
+    },
+    "evaluator_inferred_condition": {
+      "type": "string",
+      "enum": ["yes", "no", "unsure"]
+    },
+    "deviation_code": {
+      "type": "string",
+      "enum": ["none", "source_unavailable", "output_corrupt", "rubric_ambiguity", "other_review_required"]
+    }
+  },
+  "$defs": {
+    "noEvaluableReason": {
+      "type": "string",
+      "enum": ["insufficient_source", "output_missing", "output_unreadable", "dimension_not_applicable", "other_review_required"]
+    },
+    "evidenceRefList": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z0-9._:-]+$"
+      }
+    }
+  }
+}
