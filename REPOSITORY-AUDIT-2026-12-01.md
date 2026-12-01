@@ -67,3 +67,14 @@ No se modificó `main`, no se fusionaron PR existentes y no se habilitó ningún
 ## 6. Límites de esta auditoría
 
 Es una primera auditoría estática y de metadatos. No equivale a una revisión completa línea por línea, análisis dinámico de seguridad, escaneo de secretos, prueba de penetración, validación comercial ni certificación legal. No se declara que la suite haya pasado hasta observar una ejecución CI satisfactoria sobre el commit correspondiente.
+
+
+## 7. Verificación CI de esta rama
+
+- Primera ejecución: falló en la configuración de `setup-python` por una opción de caché no admitida. Se corrigió retirando esa opción.
+- Segunda ejecución: compilación Python correcta; la suite detectó un fallo real preexistente: `tests/test_continuous_improvement.py` importaba `TrialObservation` y `assess_improvement`, ausentes en `core/evolution.py`.
+- Se implementó una evaluación de mejora basada en evidencia que devuelve elegibilidad para revisión humana, nunca despliega automáticamente una política.
+- Tercera ejecución CI: **SUCCESS** en GitHub Actions, run `46592313804`, commit `8c1606c72f668cc2194065bad33bd0d31cb5984b`.
+- Pasaron compilación, 142 pruebas unitarias y las demostraciones ONECLICK/economía incluidas en el workflow.
+
+La aprobación CI se aplica al commit de esta rama y no significa que los PR #7/#8 ni el repositorio completo estén integrados o auditados de extremo a extremo.
