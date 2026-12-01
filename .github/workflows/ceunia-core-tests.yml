@@ -49,7 +49,7 @@ jobs:
         run: python experiments/ceunia_omega10_paired_protocol.py
       - name: Run CEUNIA Omega11 synthetic rubric calibration
         run: python experiments/ceunia_omega11_rubric_calibration.py
-      - name: Upload CEUNIA-E PACR v0.4 report
+      - name: Run CEUNIA Omega11 environmental observer synthetic rehearsal\n        run: python experiments/ceunia_omega11_environment_observer_demo.py\n      - name: Upload CEUNIA Omega11 environmental observer report\n        uses: actions/upload-artifact@v4\n        with:\n          name: ceunia-omega11-environment-observer-synthetic-report\n          path: /tmp/ceunia_omega11_environment_observer_synthetic_report.json\n          if-no-files-found: error\n      - name: Upload CEUNIA-E PACR v0.4 report
         uses: actions/upload-artifact@v4
         with:
           name: ceunia-e-pacr-v04-synthetic-report
