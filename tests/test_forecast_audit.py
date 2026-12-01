@@ -54,13 +54,13 @@ class ForecastAuditTests(unittest.TestCase):
             self.settle("f1", 3, 105)
 
     def test_rejects_out_of_order_issue_and_settlement(self):
-        self.issue("f1", 2, 100, 90)
+        self.issue("f1", 0, 100, 90)
+        self.issue("f2", 1, 100, 90)
         with self.assertRaisesRegex(ValueError, "issue_times"):
-            self.issue("f2", 1, 100, 90)
-        self.settle("f1", 3, 110)
-        self.issue("f2", 4, 100, 90)
+            self.issue("f3", 0, 100, 90)
+        self.settle("f2", 3, 110)
         with self.assertRaisesRegex(ValueError, "settlement_times"):
-            self.settle("f2", 2, 110)
+            self.settle("f1", 2, 110)
 
     def test_settled_history_is_bounded(self):
         for i in range(4):
