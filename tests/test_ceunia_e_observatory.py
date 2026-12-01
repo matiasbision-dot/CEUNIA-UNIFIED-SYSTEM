@@ -57,7 +57,7 @@ class ObservatoryTests(unittest.TestCase):
         model = AdaptiveEnsemble()
         model.step(0.25, 1, 0)
         self.assertEqual([e["type"] for e in model.ledger.events],
-                         ["prediction_committed", "label_revealed_and_updated"])
+                         ["prediction_committed", "label_revealed", "learning_update"])
         self.assertNotIn("label", model.ledger.events[0]["payload"])
 
     def test_ablation_suite_runs_and_preserves_hash_chains(self):
