@@ -18,13 +18,13 @@ weighted_score = RUBRIC.weighted_score
 class CommercialRubricTests(unittest.TestCase):
     def test_normalized_weights_sum_to_one(self):
         self.assertAlmostEqual(sum(WEIGHTS.values()), 1.0, places=12)
-        self.assertAlmostEqual(WEIGHT_TOTAL, 0.98, places=12)
+        self.assertAlmostEqual(WEIGHT_TOTAL, 1.0, places=12)
 
     def test_scores_are_on_a_true_one_to_five_scale(self):
         score = weighted_score(HYPOTHESES["AI evaluation + audit observatory"]["scores"])
         self.assertGreaterEqual(score, 1.0)
         self.assertLessEqual(score, 5.0)
-        self.assertAlmostEqual(score, 4.3316326531, places=8)
+        self.assertAlmostEqual(score, 4.245, places=8)
 
     def test_invalid_score_rejected(self):
         with self.assertRaises(ValueError):
