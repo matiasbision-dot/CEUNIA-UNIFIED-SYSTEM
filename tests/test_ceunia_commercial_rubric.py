@@ -1,8 +1,18 @@
+import importlib.util
 import unittest
+from pathlib import Path
 
-from ceunia.commercial_rubric import (
-    HYPOTHESES, WEIGHT_TOTAL, WEIGHTS, run, weighted_score,
-)
+MODULE_PATH = Path(__file__).resolve().parents[1] / "ceunia" / "commercial_rubric.py"
+SPEC = importlib.util.spec_from_file_location("ceunia_commercial_rubric_under_test", MODULE_PATH)
+RUBRIC = importlib.util.module_from_spec(SPEC)
+assert SPEC is not None and SPEC.loader is not None
+SPEC.loader.exec_module(RUBRIC)
+
+HYPOTHESES = RUBRIC.HYPOTHESES
+WEIGHT_TOTAL = RUBRIC.WEIGHT_TOTAL
+WEIGHTS = RUBRIC.WEIGHTS
+run = RUBRIC.run
+weighted_score = RUBRIC.weighted_score
 
 
 class CommercialRubricTests(unittest.TestCase):
