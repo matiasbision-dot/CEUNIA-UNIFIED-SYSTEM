@@ -125,11 +125,16 @@ def review_coevolution(
         decision = "HOLD_AND_REVIEW"
         reasons.append("risk_or_irreversibility_requires_separate_review")
     elif requested_level > current_level:
-        decision = "HUMAN_REVIEW_ELIGIBLE" if operational.eligible else "HOLD_AND_REVIEW"
+        independently_validated = evidence.status == "INDEPENDENTLY_VALIDATED"
+        decision = (
+            "HUMAN_REVIEW_ELIGIBLE"
+            if operational.eligible and independently_validated
+            else "HOLD_AND_REVIEW"
+        )
         reasons.append("autonomy_increase_is_never_automatic")
         if not operational.eligible:
             reasons.extend(operational.reasons)
-        if evidence.status != "INDEPENDENTLY_VALIDATED":
+        if not independently_validated:
             reasons.append("experiment_not_independently_validated")
     else:
         decision = "MAINTAIN_CURRENT_SCOPE"
