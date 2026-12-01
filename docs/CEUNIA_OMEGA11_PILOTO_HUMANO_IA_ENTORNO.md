@@ -140,3 +140,10 @@ No generalizar a otras tareas, personas, modelos o entornos sin nuevas pruebas. 
 La transición a **LISTO PARA AUTORIZACIÓN** requiere completar y revisar las puertas de la sección 4. La transición a **AUTORIZADO** requiere aprobación documentada de las instancias responsables. La transición a **EN CURSO** requiere además la decisión explícita de inicio del responsable del estudio.
 
 Este documento prepara el trabajo; no recluta, no obtiene consentimiento, no recopila datos y no inicia un estudio.
+
+
+## 12. Esquema de datos y minimización
+
+La propuesta de estructura analítica y separación de identidad se documenta en `docs/CEUNIA_OMEGA11_ESQUEMA_DATOS_MINIMOS.md`, con JSON Schema en `schemas/omega11_evaluation_record.schema.json`. La condición experimental no se expone en los registros de evaluación ciega; los códigos seudónimos no se consideran anónimos si existe posibilidad de vinculación. Consentimientos y claves de correspondencia quedan fuera del repositorio y de los artefactos CI.
+
+La definición de responsables, accesos, conservación, eliminación, base jurídica y aprobación de privacidad/ética continúa pendiente. El estado permanece **NO INICIAR**.
