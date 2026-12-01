@@ -53,6 +53,21 @@ Tarea candidata, aún no aprobada: resumir y clasificar textos públicos no sens
 
 No inferir que el umbral técnico de 30 bloques de Ω10 constituye una muestra suficiente para este estudio.
 
+### D bis. Comparabilidad y unidad de análisis
+
+- Estrategia elegida: PENDIENTE (comparación emparejada por tarea / diseño mixto / otra justificada).
+- Unidad primaria de análisis: PENDIENTE (no tratar tareas repetidas de una misma persona como independientes).
+- Cómo se modelará la dependencia por participante/sesión: PENDIENTE.
+- Contrastes primarios preespecificados entre condiciones: PENDIENTE.
+- Comparaciones separadas para AI_ONLY y condiciones con participantes, si corresponde: PENDIENTE.
+- Interfaz, materiales, instrucciones y herramientas comunes a los cuatro brazos: PENDIENTE.
+- Diferencias exclusivas de HUMAN_AI_ENVIRONMENT y mecanismo por el que podrían influir: PENDIENTE.
+- Evaluación ciega de resultados: PENDIENTE.
+- Si el cegamiento no es posible, doble evaluación/concordancia y justificación: PENDIENTE.
+- Rol exacto del operador de seguridad en AI_ONLY y registro de intervenciones: PENDIENTE.
+
+**Nota de diseño:** AI_ONLY no es un grupo de participantes humanos. No comparar los cuatro brazos como grupos humanos equivalentes ni mezclar tareas, participantes y sesiones como observaciones independientes. Definir si el estimando principal es por tarea, por participante o por sesión, y alinear el análisis con esa unidad.
+
 ## E. Cuatro condiciones
 
 - HUMAN_ONLY: herramientas permitidas, instrucciones y supervisión: PENDIENTE
