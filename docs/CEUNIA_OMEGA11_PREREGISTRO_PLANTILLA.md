@@ -148,3 +148,16 @@ Los hashes acreditan correspondencia de contenido, no verdad, autoría, licitud,
 
 **Estado actual: NO INICIAR.**  
 **No iniciar reclutamiento ni recolección hasta que todas las puertas aplicables estén completas y las autorizaciones correspondientes estén documentadas.**
+
+
+## H bis. Esquema mínimo y separación de datos
+
+- Esquema machine-readable: `schemas/omega11_evaluation_record.schema.json`.
+- Política propuesta de separación y minimización: `docs/CEUNIA_OMEGA11_ESQUEMA_DATOS_MINIMOS.md`.
+- Responsable de custodia y acceso por rol: PENDIENTE.
+- Necesidad o no de tabla de correspondencia de identidad: PENDIENTE; evitarla si no es estrictamente necesaria.
+- Base jurídica, evaluación de impacto y jurisdicción: PENDIENTE.
+- Plazo de conservación, eliminación y tratamiento de copias: PENDIENTE.
+- Aprobación del esquema por responsable de privacidad/ética: PENDIENTE.
+
+El esquema excluye identificadores directos y texto libre de la tabla de evaluación. Los códigos seudónimos no garantizan anonimato: si existe una clave de reidentificación, los datos deben tratarse como potencialmente personales. No guardar consentimiento ni claves de correspondencia en el repositorio o en artefactos CI. La aprobación de este esquema no autoriza recolección.
