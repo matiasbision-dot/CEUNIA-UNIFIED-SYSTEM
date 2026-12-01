@@ -50,9 +50,11 @@ jobs:
       - name: Run CEUNIA Omega11 synthetic rubric calibration
         run: python experiments/ceunia_omega11_rubric_calibration.py
       - name: Run CEUNIA Omega11 environmental observer synthetic rehearsal
-        run: python experiments/ceunia_omega11_environment_observer_demo.py
+        run: PYTHONPATH=. python experiments/ceunia_omega11_environment_observer_demo.py
       - name: Run CEUNIA Omega11 Meta-MAA synthetic rehearsal
-        run: python experiments/ceunia_omega11_meta_maa_demo.py
+        run: PYTHONPATH=. python experiments/ceunia_omega11_meta_maa_demo.py
+      - name: Run CEUNIA Omega11 forecast audit synthetic rehearsal
+        run: PYTHONPATH=. python experiments/ceunia_omega11_forecast_audit_demo.py
       - name: Upload CEUNIA Omega11 environmental observer report
         uses: actions/upload-artifact@v4
         with:
@@ -64,6 +66,12 @@ jobs:
         with:
           name: ceunia-omega11-meta-maa-synthetic-report
           path: /tmp/ceunia_omega11_meta_maa_synthetic_report.json
+          if-no-files-found: error
+      - name: Upload CEUNIA Omega11 forecast audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceunia-omega11-forecast-audit-synthetic-report
+          path: /tmp/ceunia_omega11_forecast_audit_synthetic_report.json
           if-no-files-found: error
       - name: Upload CEUNIA-E PACR v0.4 report
         uses: actions/upload-artifact@v4
