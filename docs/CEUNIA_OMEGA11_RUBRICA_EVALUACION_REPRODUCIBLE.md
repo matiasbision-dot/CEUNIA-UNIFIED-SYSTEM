@@ -180,3 +180,12 @@ Por dimensión informa:
 Si el desacuerdo esperado es cero, kappa se informa como `null` con motivo explícito, no como cero ni como uno. No se aplica un umbral automático: el criterio aceptable debe justificarse y quedar preregistrado. Las puntuaciones originales no se modifican ni se adjudican por el calibrador.
 
 La ejecución de CI genera el artefacto `ceunia-omega11-rubric-calibration-synthetic-report`. Su etiqueta es `SYNTHETIC_PIPELINE_CHECK_NOT_HUMAN_RATER_VALIDATION`. Este resultado solo prueba el funcionamiento del código y del flujo de reporte. **No constituye validación psicométrica, concordancia humana, evidencia del piloto, ni fundamento para cambiar autonomía.**
+
+
+## 13. Dataset de puntuaciones y protección de identidad
+
+El registro estructurado propuesto está definido en `schemas/omega11_evaluation_record.schema.json`; su separación de dominios y reglas de minimización se describen en `docs/CEUNIA_OMEGA11_ESQUEMA_DATOS_MINIMOS.md`.
+
+La evaluación ciega no debe contener condición experimental, nombre, correo, identificadores directos, datos sensibles ni comentarios libres. Las justificaciones narrativas se sustituyen inicialmente por códigos de motivo y referencias opacas a fragmentos. La condición y la asignación se conservan separadas hasta cerrar las puntuaciones independientes. Los identificadores son seudónimos, no garantía de anonimato.
+
+La aprobación legal/ética, los responsables, accesos, retención y eliminación siguen pendientes. No se ha autorizado la captura de datos humanos.
