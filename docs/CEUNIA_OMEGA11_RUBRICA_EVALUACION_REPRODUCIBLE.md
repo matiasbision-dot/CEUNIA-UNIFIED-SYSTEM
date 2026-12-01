@@ -164,3 +164,19 @@ Cualquier cambio posterior requiere nueva versión, motivo, fecha y evaluación 
 La rúbrica evalúa productos concretos en una tarea concreta. No mide inteligencia general, conciencia subjetiva, creatividad universal, valor de una persona, autonomía general ni beneficio social. Un resultado favorable en textos públicos no se extrapola a otros dominios.
 
 **Estado final:** PROPUESTA v0.1 PARA CALIBRACIÓN. No autorizada para estudio humano.
+
+
+## 12. Calibrador automático de concordancia Ω11
+
+Se incorpora `ceunia/omega11_calibration.py` como herramienta técnica para verificar el cálculo y el reporte antes de calibrar evaluadores reales. El generador crea casos y puntuaciones **sintéticos deterministas**; no simula ni valida la fiabilidad de personas.
+
+Por dimensión informa:
+- cantidad de casos y pares puntuados por ambos evaluadores;
+- faltantes de cada evaluador, incluyendo NO EVALUABLE como dato ausente y no como categoría ordinal;
+- acuerdo exacto y acuerdo dentro de un punto;
+- kappa de Cohen ponderado cuadráticamente, con matriz de confusión 1–5;
+- casos que requieren revisión por faltantes o diferencias superiores a un punto.
+
+Si el desacuerdo esperado es cero, kappa se informa como `null` con motivo explícito, no como cero ni como uno. No se aplica un umbral automático: el criterio aceptable debe justificarse y quedar preregistrado. Las puntuaciones originales no se modifican ni se adjudican por el calibrador.
+
+La ejecución de CI genera el artefacto `ceunia-omega11-rubric-calibration-synthetic-report`. Su etiqueta es `SYNTHETIC_PIPELINE_CHECK_NOT_HUMAN_RATER_VALIDATION`. Este resultado solo prueba el funcionamiento del código y del flujo de reporte. **No constituye validación psicométrica, concordancia humana, evidencia del piloto, ni fundamento para cambiar autonomía.**
