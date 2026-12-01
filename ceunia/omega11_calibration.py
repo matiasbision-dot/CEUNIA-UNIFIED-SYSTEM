@@ -70,8 +70,9 @@ def analyze_ratings(
             case_id = record.get("case_id")
             if not isinstance(case_id, str) or not case_id.strip():
                 raise ValueError("case_id_required")
-            if case_id not in seen:
-                seen.add(case_id)
+            if case_id in seen:
+                raise ValueError("duplicate_case_id")
+            seen.add(case_id)
             ratings = record.get("ratings")
             if not isinstance(ratings, Mapping) or not isinstance(ratings.get("rater_a"), Mapping) or not isinstance(ratings.get("rater_b"), Mapping):
                 raise ValueError("two_rater_dimension_maps_required")
