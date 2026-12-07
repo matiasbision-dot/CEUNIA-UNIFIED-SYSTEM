@@ -36,7 +36,7 @@ class Cycle:
     record_hash: str
 
 
-class Neoh enesisLab:
+class NeohenesisLab:
     """Pipeline CAPTURE → REPRESENT → GENERATE → SIMULATE → ALBEDRÍO → TRACE."""
 
     def __init__(self, journal_path: str | Path | None = None):
