@@ -128,6 +128,10 @@ class TestUntitled130CausalOrder(unittest.TestCase):
         self.assertEqual(first["protocol"]["oos_start"], 520)
         self.assertEqual(len(first["trajectory"]), 32)
         self.assertEqual(first["result_sha256"], second["result_sha256"])
+        Path("/tmp/untitled130_causal_benchmark_report.json").write_text(
+            json.dumps(first, indent=2, sort_keys=True),
+            encoding="utf-8"
+        )
         self.assertEqual(set(first["results"]), {
             "Baseline", "Core", "Core+Memory", "Core+Potercia",
             "Core+MetaPotercia", "CEUNIA_TOTAL"
