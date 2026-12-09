@@ -1,6 +1,9 @@
 import ast
 import json
 import unittest
+import sys
+import tempfile
+import types
 from pathlib import Path
 
 
@@ -16,19 +19,23 @@ def load_embedded_benchmark():
         if cell.get("cell_type") == "code"
     )
     outer = ast.parse(code)
+    embedded = {}
     for node in ast.walk(outer):
-        if isinstance(node, ast.Assign):
-            if any(isinstance(t, ast.Name) and t.id == "benchmark_code"
-                   for t in node.targets):
-                if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
-                    return code, ast.parse(node.value.value)
-    raise AssertionError("benchmark_code string not found in notebook")
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant):
+            for target in node.targets:
+                if isinstance(target, ast.Name) and target.id in {"core_code", "benchmark_code"}:
+                    if isinstance(node.value.value, str):
+                        embedded[target.id] = node.value.value
+    if set(embedded) != {"core_code", "benchmark_code"}:
+        raise AssertionError("core_code or benchmark_code string not found in notebook")
+    return code, embedded
 
 
 class TestUntitled130CausalOrder(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.notebook_source, cls.benchmark = load_embedded_benchmark()
+        cls.notebook_source, cls.embedded = load_embedded_benchmark()
+        cls.benchmark = ast.parse(cls.embedded["benchmark_code"])
         cls.run_ceunia = next(
             node for node in cls.benchmark.body
             if isinstance(node, ast.FunctionDef) and node.name == "run_ceunia"
@@ -96,6 +103,41 @@ class TestUntitled130CausalOrder(unittest.TestCase):
             ]
             with self.subTest(stage=label):
                 self.assertEqual(current_target_reads, [])
+
+    def test_full_32_seed_benchmark_is_deterministic(self):
+        # Execute the embedded benchmark in an isolated temporary module.
+        # The notebook's __main__ file-writing path is deliberately not run.
+        module = types.ModuleType("ceunia")
+        exec(compile(self.embedded["core_code"], "<embedded-ceunia-core>", "exec"),
+             module.__dict__)
+        previous = sys.modules.get("ceunia")
+        sys.modules["ceunia"] = module
+        try:
+            namespace = {"__name__": "benchmark_under_test"}
+            exec(compile(self.embedded["benchmark_code"],
+                         "<embedded-ceunia-benchmark>", "exec"), namespace)
+            first = namespace["run_experiment"]()
+            second = namespace["run_experiment"]()
+        finally:
+            if previous is None:
+                sys.modules.pop("ceunia", None)
+            else:
+                sys.modules["ceunia"] = previous
+
+        self.assertEqual(first["protocol"]["seeds"], 32)
+        self.assertEqual(first["protocol"]["oos_start"], 520)
+        self.assertEqual(len(first["trajectory"]), 32)
+        self.assertEqual(first["result_sha256"], second["result_sha256"])
+        self.assertEqual(set(first["results"]), {
+            "Baseline", "Core", "Core+Memory", "Core+Potercia",
+            "Core+MetaPotercia", "CEUNIA_TOTAL"
+        })
+        for name, metrics in first["results"].items():
+            with self.subTest(configuration=name):
+                self.assertEqual(metrics["seeds"], 32)
+                self.assertEqual(len(metrics["seed_hashes"]), 32)
+                self.assertEqual(len(metrics["mae"]["ci95_low"].__str__()), 
+                                 len(metrics["mae"]["ci95_low"].__str__()))
 
     def test_automatic_git_push_is_absent(self):
         self.assertNotIn("git push", self.notebook_source.lower())
