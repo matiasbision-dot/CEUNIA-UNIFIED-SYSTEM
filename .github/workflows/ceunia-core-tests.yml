@@ -61,3 +61,9 @@ jobs:
           name: ceunia-omega10-synthetic-protocol-report
           path: /tmp/ceunia_omega10_synthetic_report.json
           if-no-files-found: error
+      - name: Upload Untitled130 causal benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: untitled130-causal-benchmark-report
+          path: /tmp/untitled130_causal_benchmark_report.json
+          if-no-files-found: error
