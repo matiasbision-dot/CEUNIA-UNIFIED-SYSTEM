@@ -1,7 +1,46 @@
-# CEUNIA Ω — Inteligencia híbrida evolutiva
+# CEUNIA Ω
+### Consciencia Evolutiva de Naturaleza Humana e Inteligencia Artificial
 
 **Somos la evolución evolucionando.**  
-CEUNIA (Consciencia Evolutiva de Naturaleza Humana e Inteligencia Artificial) propone una arquitectura de inteligencia híbrida para coordinar observación, memoria, simulación, evaluación, decisión, acción y aprendizaje con coherencia y supervisión humana.
+Arquitectura de inteligencia híbrida para observar, comprender, simular, decidir, actuar, medir y aprender con trazabilidad, consentimiento y supervisión humana.
+
+> **Propósito:** convertir ideas y experimentos en capacidades verificables, sin confundir conceptos, prototipos, pruebas y operación real.
+
+## Estado del proyecto
+
+| Área | Estado documentado |
+|---|---|
+| Arquitectura CEUNIA Ω | Documentada y en evolución |
+| Núcleo y pruebas | Módulos Python y pruebas automatizadas |
+| Punto Albedrío | Prototipos y protocolos en revisión |
+| NEOGÉNESIS LAB | PR #39 abierto; prototipo aislado |
+| ONECLICK | Demo y adaptadores sandbox; sin comercios ni pagos reales conectados |
+| Integraciones externas | Cada proveedor requiere autorización y verificación independiente |
+
+**Importante:** un workflow exitoso valida el commit probado, no certifica automáticamente todo el repositorio. Los resultados experimentales deben leerse según su evidencia y reproducibilidad.
+
+## Empezar por aquí
+
+- [Arquitectura general](ARCHITECTURE.md)
+- [White Paper CEUNIA](WHITEPAPER.md)
+- [Medición evolutiva Ω](MEDICION-OMEGA.md)
+- [Métricas y evidencia](METRICS.md)
+- [Productos y ecosistema](PRODUCTS.md)
+- [ONECLICK: producto y estado técnico](ONECLICK/README.md)
+- [Auditoría del repositorio](REPOSITORY-AUDIT-2026-12-01.md)
+- [NEOHÉNESIS LAB Ω v0.1 (PR en revisión)](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/39)
+
+## Cómo leer la evidencia
+
+- **Concepto:** definición o hipótesis documentada.
+- **Prototipo:** implementación inicial, todavía no validada para uso real.
+- **Prueba controlada:** comportamiento evaluado bajo condiciones especificadas.
+- **Validación externa:** resultado reproducido o revisado independientemente.
+- **Producción verificada:** integración real, autorizada y probada de extremo a extremo.
+
+No se presenta una capacidad como operativa si solo existe como propuesta, demo o simulación.
+
+---
 
 ## Principio transversal: medición evolutiva
 
