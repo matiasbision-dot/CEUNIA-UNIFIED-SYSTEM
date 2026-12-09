@@ -2,7 +2,7 @@ import ast
 import json
 import unittest
 import sys
-import tempfile
+import math
 import types
 from pathlib import Path
 
@@ -136,8 +136,10 @@ class TestUntitled130CausalOrder(unittest.TestCase):
             with self.subTest(configuration=name):
                 self.assertEqual(metrics["seeds"], 32)
                 self.assertEqual(len(metrics["seed_hashes"]), 32)
-                self.assertEqual(len(metrics["mae"]["ci95_low"].__str__()), 
-                                 len(metrics["mae"]["ci95_low"].__str__()))
+                self.assertTrue(math.isfinite(metrics["mae"]["mean"]))
+                self.assertTrue(math.isfinite(metrics["mse"]["mean"]))
+                self.assertLessEqual(metrics["mae"]["ci95_low"],
+                                     metrics["mae"]["ci95_high"])
 
     def test_automatic_git_push_is_absent(self):
         self.assertNotIn("git push", self.notebook_source.lower())
