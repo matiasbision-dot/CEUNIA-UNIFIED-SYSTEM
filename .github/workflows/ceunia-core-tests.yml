@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install benchmark dependency
+        run: python -m pip install numpy
       - name: Compile Python sources
         run: python -m compileall -q core ceunia examples experiments mvp tests commercial
       - name: Run platform core tests
@@ -47,6 +49,18 @@ jobs:
         run: python experiments/ceunia_e_metacode_v04.py
       - name: Run CEUNIA Omega10 paired synthetic protocol rehearsal
         run: python experiments/ceunia_omega10_paired_protocol.py
+      - name: Run CEUNIA Potercia v2 experiment twice and verify determinism
+        run: |
+          python experiments/potercia_v2.py
+          cp /tmp/ceunia_potercia_v2_report.json /tmp/ceunia_potercia_v2_report.first.json
+          python experiments/potercia_v2.py
+          cmp /tmp/ceunia_potercia_v2_report.first.json /tmp/ceunia_potercia_v2_report.json
+      - name: Upload CEUNIA Potercia v2 report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceunia-potercia-v2-report
+          path: /tmp/ceunia_potercia_v2_report.json
+          if-no-files-found: error
       - name: Upload CEUNIA-E PACR v0.4 report
         uses: actions/upload-artifact@v4
         with:
