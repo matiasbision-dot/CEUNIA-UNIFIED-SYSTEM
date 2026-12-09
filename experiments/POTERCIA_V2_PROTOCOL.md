@@ -32,6 +32,36 @@ When candidate predictions are selected using only information available at deci
 
 No formula is asserted by this protocol. The implementation must be derived from the existing code and documented with equations before the confirmatory run.
 
+## 3A. Code audit of the current v1.3 implementation
+
+Audited source: `Untitled130.ipynb` on the causal-correction branch from PR #41 (not the moving `main` branch).
+
+**Current Potercia formula:**
+```python
+m = mean(abs(error) for error in recent_errors)
+performance = 1.0 / (1.0 + m)
+inertia = min(1.0, len(recent_errors) / 20.0)
+potercia = 0.65 * performance + 0.35 * inertia
+```
+This is a bounded scalar based on pooled recent absolute errors and sample-count saturation. The current implementation's "inertia" is therefore a history-length proxy, not a measured persistence or momentum of the signal. That distinction must be preserved in documentation and resolved deliberately in v2.
+
+**Current MetaPotercia formula:**
+```python
+meta_potercia = clip(current_potercia - previous_potercia, -1.0, 1.0)
+```
+It is a clipped first difference of Potercia.
+
+**Decision-path finding:** `decide()` computes both signals and writes them to `self.state`, but neither value is read afterward to alter candidate scores or the selected candidate. Therefore, in the current code, Potercia and MetaPotercia are state updates only. The benchmark's arm switches change whether those state values are computed, not the chosen candidate through those signals.
+
+**Additional findings:**
+- `Core` enables `meta_observer` but disables memory; its history lookup is consequently empty and the observer returns its neutral value.
+- `Core+Potercia` enables memory and Potercia, but Potercia itself does not affect selection.
+- `Core+MetaPotercia` and `CEUNIA_TOTAL` have identical flags; the old experiment does not contain a distinct MetaPotercia-only arm.
+- The existing warm-up/validation loop runs from index 24 through 519. `TRAIN_END=360` is not used to create a separate training stage.
+- The current Potercia pools the last eight errors from each candidate into one list, so it does not estimate candidate-specific Potercia.
+
+**Implication for v2:** do not silently relabel the current history-length proxy as inertia, and do not claim that the existing MetaPotercia formula is already a higher-order reliability estimator. Preserve these v1.3 definitions as the audited baseline. Any revised v2 definitions must be explicit, bounded, tested, and versioned as a new mechanism.
+
 ## 4. Hypotheses
 
 - **H0-P:** Core+Potercia does not reduce mean paired OOS absolute error relative to Core.
