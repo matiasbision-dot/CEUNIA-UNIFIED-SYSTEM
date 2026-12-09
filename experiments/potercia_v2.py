@@ -289,9 +289,22 @@ def run_experiment() -> dict[str, Any]:
     mechanism = {}
     for arm in arms[1:]:
         rows = [r for r in per_seed[arm] if r.get("trace")]
+        oos_events = [
+            event for row in rows for event in row["trace"]
+            if event["stage"] == "oos"
+        ]
         mechanism[arm] = {
             "has_oos_trace": bool(rows),
             "decision_trace_hashes": [r["trace_sha256"] for r in rows],
+            "oos_decisions_with_score_change_vs_core": sum(
+                any(abs(a - b) > 1e-12
+                    for a, b in zip(event["base_scores"], event["final_scores"]))
+                for event in oos_events
+            ),
+            "oos_decisions_with_candidate_change_vs_core_rule": sum(
+                event["choice"] != int(np.argmax(event["base_scores"]))
+                for event in oos_events
+            ),
         }
 
     report = {
