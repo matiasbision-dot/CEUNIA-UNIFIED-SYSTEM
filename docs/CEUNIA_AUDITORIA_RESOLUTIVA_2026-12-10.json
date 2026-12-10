@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "audit_date": "2026-12-10",
+  "repository": "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM",
+  "main_sha": "5238a399f2822ccea2820a430eeefbb87aedf9a0",
+  "scope": "Recent experimental pull requests #41 and #43-#50; status snapshot, not a live feed.",
+  "main_modified_by_audit": false,
+  "merge_authorized": false,
+  "principles": {
+    "directional_success": "Progress toward CEUNIA premises is recognized as meaningful direction without requiring an experimental proof of the value of those premises.",
+    "capability_success": "Claims that a specific capability has been acquired or improved require implementation scope, method, evidence, result and limitations.",
+    "evidence_rule": "CI success validates executed software checks only; it does not establish scientific validity, external efficacy, consciousness or production readiness."
+  },
+  "pull_requests": [
+    {
+      "number": 41,
+      "title": "Causal benchmark correction",
+      "head_sha": "72c28b33f22c96fed9f39f0c0bfd7348b1cfd533",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "ci": "success",
+      "run_id": 48432732769,
+      "evidence": "synthetic benchmark; small Core change, CEUNIA_TOTAL slightly worse; intervals overlap",
+      "decision": "retain as methodological correction; no superiority claim"
+    },
+    {
+      "number": 43,
+      "title": "Potercia v2 protocol",
+      "head_sha": "8899cbd04586313b60ad21ef86c164c01abd08fe",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "ci": "success",
+      "run_id": 48433846961,
+      "evidence": "protocol only",
+      "decision": "specification; resolve with implementation and replication"
+    },
+    {
+      "number": 44,
+      "title": "Potercia v2 implementation",
+      "head_sha": "45f38a8df7396b0f2073fc8e6be4037e086ccd95",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "ci": "success",
+      "run_id": 48434381161,
+      "evidence": "32-seed synthetic experiment; combined arm exploratory; multiplicity-adjusted result not confirmatory",
+      "decision": "research only; no production integration"
+    },
+    {
+      "number": 45,
+      "title": "Potercia v2 independent replication",
+      "head_sha": "cb6b8d56ce86ec968c88ae02146fe20798f2ef91",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "ci": "success",
+      "run_id": 48453126846,
+      "evidence": "seeds 32-63 and pooled 64-seed analysis; MetaPotercia-only most consistent; Potercia-only no clear gain; combined not confirmed",
+      "decision": "prioritize MetaPotercia for new preregistered research only"
+    },
+    {
+      "number": 46,
+      "title": "NEOHÉNESIS human-AI evaluation",
+      "head_sha": "00928879567a2b94da165a47ee0908442b197f7a",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "ci": "success",
+      "run_id": 48444603183,
+      "evidence": "synthetic analyzer fixtures; no participant data",
+      "decision": "equivalence pilot, power analysis and participant safeguards before human study"
+    },
+    {
+      "number": 47,
+      "title": "Metaaprendizaje Evolutivo",
+      "head_sha": "b6c2995a046415c9794599eeea2d1760247b8cc4",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "ci": "success",
+      "run_id": 48453200276,
+      "evidence": "deterministic synthetic protocol rehearsal",
+      "decision": "retain as protocol; no external transfer claim"
+    },
+    {
+      "number": 48,
+      "title": "MetaPotercia cross-generator transfer",
+      "head_sha": "be8ca6ad21be3a677771edfbce8bc21e88e07c39",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "ci": "pending_on_new_head",
+      "previous_run_id": 48545516420,
+      "previous_run_conclusion": "cancelled",
+      "previous_run_note": "core tests passed; full benchmark step cancelled at 15-minute job limit; later steps skipped",
+      "evidence": "no confirmatory result yet; bounded 24-observation prediction window optimization and exact-equivalence test committed",
+      "decision": "P0: obtain CI on new SHA, run benchmark twice, inspect per-family and transfer results"
+    },
+    {
+      "number": 49,
+      "title": "LIBÉLULA Ω11 Punto Albedrío",
+      "head_sha": "92468b4c8ad1cd46aed5aa1fadce5ea4582ec5af",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "ci": "success",
+      "run_ids": [
+        48491517426,
+        48491517435
+      ],
+      "artifact": "libelula-omega11-synthetic-report",
+      "artifact_sha256": "a4b1f18148b38b4df4d25cd6a8bdb7d1cb4dc899eb6fc44d338cb78f44d10ac6",
+      "evidence": "paired synthetic benchmark and tests; oracle labels are stipulated by generator",
+      "decision": "review category errors, confusion matrix, threshold sensitivity and wait cost before external validation"
+    },
+    {
+      "number": 50,
+      "title": "Continuous NEOGÉNESIS + Punto Albedrío",
+      "head_sha": "d046c68b76c6998f55d3d2fecf0ec5e2a845abab",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "ci": "success",
+      "run_id": 48595860995,
+      "artifacts": [
+        "neogenesis-punto-albedrio-replay-report",
+        "ceunia-e-pacr-v04-synthetic-report",
+        "ceunia-omega10-synthetic-protocol-report"
+      ],
+      "evidence": "core tests and deterministic synthetic replay; task bank v1.1 not independently validated; no participant data",
+      "decision": "validate task equivalence and study readiness; no claim of human benefit"
+    }
+  ],
+  "priorities": [
+    {
+      "priority": "P0",
+      "action": "Complete PR48 CI and deterministic benchmark on the optimized head; preserve protocol and sample size."
+    },
+    {
+      "priority": "P1",
+      "action": "Consolidate PR43-45 into one evidence decision; no production integration."
+    },
+    {
+      "priority": "P1",
+      "action": "Validate PR50 task equivalence and human-study readiness before participant recruitment."
+    },
+    {
+      "priority": "P1",
+      "action": "Review PR49 by scenario category and report safety/coverage/latency together."
+    },
+    {
+      "priority": "P2",
+      "action": "Prepare independent external-data replication only after synthetic decision gates are met."
+    }
+  ]
+}
