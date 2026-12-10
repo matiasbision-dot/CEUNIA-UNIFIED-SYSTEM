@@ -11,7 +11,7 @@ import json
 import random
 from pathlib import Path
 
-from experiments.meta_learning_engine import Episode, EpisodeMemory, compare_strategies, punto_albedrio_review
+from meta_learning_engine import Episode, EpisodeMemory, compare_strategies, punto_albedrio_review
 
 STRATEGIES = ("alpha", "beta")
 
