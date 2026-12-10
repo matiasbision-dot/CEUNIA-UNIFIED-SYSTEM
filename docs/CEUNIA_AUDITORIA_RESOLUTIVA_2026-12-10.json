@@ -267,16 +267,43 @@
     }
   ],
   "last_completed_ci": {
-    "run_id": 48657929006,
-    "head_sha": "079ebd6c737d7e84e78874ef8b72f75560cb13c4",
+    "run_id": 48659249928,
+    "head_sha": "4bfeefe85840a6382a0293b0fed217a226ec89bc",
     "conclusion": "success",
-    "scope": "core tests and synthetic-report artifact generation; not scientific validation or production readiness."
+    "scope": "CEUNIA core tests and audit documentation checks; no scientific validation or production readiness."
   },
   "documentation_ci_note": {
     "run_id": 48659103150,
     "head_sha": "cd7670e9e95379698212c5f587b53fa937bede9c",
     "conclusion": "cancelled",
-    "reason": "newer documentation commit superseded the run during rapid sequential updates.",
-    "required_action": "obtain a completed CI run for the final audit branch head before treating the integrated documentation update as CI-checked."
+    "reason": "superseded by newer audit documentation commits",
+    "resolution": "final audit branch head was subsequently verified by run 48659249928 with success."
+  },
+  "runtime_integration_pr": {
+    "number": 52,
+    "title": "Runtime: integrate CEUNIA local pipeline with Punto Albedrío",
+    "url": "https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/52",
+    "branch": "feature/ceunia-integrated-runtime-v1",
+    "head_sha": "ee811e4794015b31e9c1175d536239559c752090",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "ci_run_id": 48661719623,
+    "ci_conclusion": "success",
+    "unit_tests_passed": 207,
+    "capabilities": [
+      "SQLite metadata memory",
+      "atomic duplicate reservation",
+      "Punto Albedrío HOLD/CONSERVE/CONTINUE",
+      "meta-observation",
+      "health check",
+      "local handler boundary"
+    ],
+    "limitations": [
+      "no external model adapter",
+      "no public backend",
+      "no live merchant or payment integration",
+      "local single-node SQLite only"
+    ]
   }
 }
