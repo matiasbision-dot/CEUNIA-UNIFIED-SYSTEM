@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.11"
       - name: Compile Python sources
@@ -50,7 +50,7 @@ jobs:
       - name: Run CEUNIA Omega10 paired synthetic protocol rehearsal
         run: python experiments/ceunia_omega10_paired_protocol.py
       - name: Upload CEUNIA-E PACR v0.4 report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ceunia-e-pacr-v04-synthetic-report
           path: /tmp/ceunia_e_pacr_v04_synthetic_report.json
