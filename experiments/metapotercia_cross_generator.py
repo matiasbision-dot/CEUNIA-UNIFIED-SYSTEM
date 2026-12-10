@@ -332,7 +332,7 @@ if __name__ == "__main__":
     output.write_text(json.dumps(result, indent=2, sort_keys=True), encoding="utf-8")
     print(json.dumps({
         "report_sha256": result["report_sha256"],
-        "development_pooled_primary": result["development_pooled_primary"],
+        "confirmatory_pooled_primary": result["confirmatory_pooled_primary"],
         "transfer_primary": result["transfer_primary"],
         "output": str(output),
     }, indent=2, sort_keys=True))
