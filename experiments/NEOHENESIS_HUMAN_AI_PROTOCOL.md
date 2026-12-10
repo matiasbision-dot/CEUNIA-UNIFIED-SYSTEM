@@ -19,15 +19,15 @@ La hipótesis central es una mejora de la calidad de integración en la condici�
 | HC | Humano + IA convencional | Interacción libre con el mismo modelo y presupuesto. |
 | NEO | Humano + IA + NEOHÉNESIS | Mismo modelo y presupuesto; captura, representación explícita, alternativas, simulación, Punto Albedrío, decisión humana y registro. |
 
-Las cuatro condiciones reciben variantes paralelas del mismo conjunto, calibradas previamente en dificultad, longitud y restricciones. La asignación variante-condición y el orden se contrabalancean para que ninguna variante quede asociada sistemáticamente a una condición. La condición IA sola usa el mismo modelo y configuración que HC y NEO. Se registran versión del modelo, prompt, presupuesto, variante, orden y cualquier desviación.
+Las cuatro condiciones reciben variantes candidatas del mismo conjunto. Antes de la fase confirmatoria, un pretest independiente debe evaluar equivalencia en dificultad, longitud y restricciones; no se presumirá equivalencia por diseño. La asignación variante-condición y el orden se contrabalancean para que ninguna variante quede asociada sistemáticamente a una condición. La condición IA sola usa el mismo modelo y configuración que HC y NEO. Se registran versión del modelo, prompt, presupuesto, variante, orden y cualquier desviación.
 
 ## 3. Diseño por etapas
 
 ### Etapa A: piloto de factibilidad
-- Objetivo inicial: 12 participantes, 4 conjuntos de tareas por sesión y 3 sesiones (12 conjuntos por participante).
-- Cada conjunto contiene cuatro variantes paralelas preevaluadas; cada variante se asigna a una condición mediante cuadrado latino/aleatorización contrabalanceada. Así se evita que la misma persona resuelva exactamente la misma consigna cuatro veces y contamine las condiciones por aprendizaje inmediato.
+- Objetivo inicial: 12 participantes, 8 conjuntos de tareas por participante distribuidos en 3 sesiones (3 + 3 + 2 conjuntos).
+- Cada conjunto contiene cuatro variantes candidatas; cada variante se asigna a una condición mediante cuadrado latino/aleatorización contrabalanceada. Así se evita que la misma persona resuelva exactamente la misma consigna cuatro veces y contamine las condiciones por aprendizaje inmediato.
 - Unidad de emparejamiento: participante × conjunto de tareas × sesión. El campo `task_id` identifica el conjunto; `task_variant_id` identifica la variante concreta y se conserva en el registro.
-- Cada participante completa 16 respuestas por sesión (4 conjuntos × 4 condiciones). Total previsto del piloto: 144 bloques emparejados y 576 respuestas, si no hay pérdidas.
+- Cada participante completa 12 respuestas en las dos primeras sesiones y 8 en la tercera. Total previsto del piloto: 96 bloques emparejados y 384 respuestas, si no hay pérdidas.
 - Resultado: comprobar comprensión del protocolo, equivalencia de variantes, pérdidas de datos, fiabilidad entre evaluadores, variabilidad y carga operativa.
 - El piloto es exploratorio. No se presenta como confirmación de eficacia ni se declara un tamaño muestral definitivo.
 
