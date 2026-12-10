@@ -55,6 +55,18 @@ jobs:
           cp /tmp/ceunia_potercia_v2_report.json /tmp/ceunia_potercia_v2_report.first.json
           python experiments/potercia_v2.py
           cmp /tmp/ceunia_potercia_v2_report.first.json /tmp/ceunia_potercia_v2_report.json
+      - name: Run independent Potercia v2 replication (seeds 32-63) twice and verify determinism
+        run: |
+          python experiments/potercia_v2_independent_replication.py
+          cp /tmp/ceunia_potercia_v2_replication_32_63.json /tmp/ceunia_potercia_v2_replication_32_63.first.json
+          python experiments/potercia_v2_independent_replication.py
+          cmp /tmp/ceunia_potercia_v2_replication_32_63.first.json /tmp/ceunia_potercia_v2_replication_32_63.json
+      - name: Upload independent Potercia v2 replication report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceunia-potercia-v2-independent-replication-seeds-32-63
+          path: /tmp/ceunia_potercia_v2_replication_32_63.json
+          if-no-files-found: error
       - name: Upload CEUNIA Potercia v2 report
         uses: actions/upload-artifact@v4
         with:
