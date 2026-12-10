@@ -32,10 +32,11 @@ def make_split(seed, split, n, families):
     rng = random.Random(seed)
     rows = []
     for i in range(n):
-        family = families[i % len(families)]
-        regime = "shift" if (i // 3) % 2 else "stable"
+        family = rng.choice(families)
+        regime = rng.choice(("stable", "shift"))
         values = {s: outcome(rng, family, s, regime) for s in STRATEGIES}
         rows.append((f"{split}-{seed}-{i}", family, regime, values))
+    rng.shuffle(rows)
     return rows
 
 
@@ -52,10 +53,6 @@ def run_seed(seed):
                 memory.add(Episode(f"{task_id}-{strategy}", family, strategy,
                                    loss, cost=1.0, split=split, context=regime))
 
-    validation_winner = min(
-        validation,
-        key=lambda row: row[3]["alpha"] - row[3]["beta"]
-    )[3]
     last_task_winner = min(STRATEGIES, key=lambda s: validation[-1][3][s])
     comparison = compare_strategies(memory, min_episodes=3, split="validation")
     meta_winner = comparison["best"]
