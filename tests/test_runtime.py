@@ -2,6 +2,8 @@
 import os
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
+import time
 
 from core.runtime import CEUNIAEngine
 
@@ -69,6 +71,21 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(metrics["total_events"], 2)
         self.assertEqual(metrics["conserved"], 1)
         self.assertEqual(metrics["waiting_for_capability"], 1)
+
+    def test_concurrent_duplicate_is_reserved_once(self):
+        calls = []
+        def handler(task, kind):
+            calls.append(task)
+            time.sleep(0.05)
+            return {"ok": True}
+        self.engine.register_handler("general", handler)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(
+                lambda _: self.engine.run("solicitud concurrente", "general"),
+                range(2)
+            ))
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(sorted(r.status for r in results), ["COMPLETED", "CONSERVED"])
 
     def test_history_limit_is_validated(self):
         with self.assertRaises(ValueError):
