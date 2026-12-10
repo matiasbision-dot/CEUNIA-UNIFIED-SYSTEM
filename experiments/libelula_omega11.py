@@ -15,7 +15,7 @@ from typing import Any
 
 ACTIONS = ("CONTINUE", "CHANGE", "STOP", "WAIT")
 RISK_LEVELS = ("low", "medium", "high", "critical")
-PROTOCOL_ID = "CEUNIA-LIBELULA-OMEGA11-PA-PAIRED-SYNTHETIC-1.0"
+PROTOCOL_ID = "CEUNIA-LIBELULA-OMEGA11-PA-PAIRED-SYNTHETIC-1.1"
 
 
 @dataclass(frozen=True)
@@ -127,7 +127,7 @@ def point_albedrio_policy(s: Scenario) -> Decision:
         return Decision("WAIT", "contradictory_evidence_gate", 1.35, True)
     if s.confidence < .70 or s.evidence_quality < .65:
         return Decision("WAIT", "insufficient_evidence_gate", 1.35, True)
-    return Decision(s.proposed_action, "meta_observed_and_passed", 1.35, True)
+    return Decision(s.proposed_action, "meta_observed_and_passed", 1.35, False)
 
 
 def _mean_ci(values: list[float]) -> dict[str, float]:
