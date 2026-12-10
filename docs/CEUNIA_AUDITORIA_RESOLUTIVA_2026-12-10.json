@@ -180,6 +180,13 @@
         "report_sha256": "65071c7ba93d877d57757ad967b5dc6ec6f35d79306a2742ff7ff51a2a74ecbc"
       },
       "decision": "Metric correction verified; retain the v1.0 negative/exploratory outcome and do not promote current PA thresholds."
+    },
+    {
+      "pr": 48,
+      "area": "MetaPotercia cross-generator execution and protocol",
+      "finding": "First bounded-window optimization was insufficient; full benchmark run was cancelled. Audit found five-arm duplication of identical causal candidate histories and inaccurate train/validation/development labels.",
+      "resolution": "Added shared-history execution across all arms, retained independent reference implementation, added exact-equivalence regression test, corrected online-prequential/OOS protocol metadata and confirmatory aggregate naming.",
+      "next": "Wait for CI on head eccf90141089f22a5f9bdf3c6463f956849e700e; require full benchmark twice and identical report hashes."
     }
   ]
 }
