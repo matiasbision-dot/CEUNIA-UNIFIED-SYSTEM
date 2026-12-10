@@ -27,6 +27,13 @@ jobs:
         run: python -m compileall -q core ceunia examples experiments mvp tests commercial
       - name: Run platform core tests
         run: python -m unittest discover -s tests -v
+      - name: Run MetaPotercia cross-generator benchmark twice
+        run: |
+          python experiments/metapotercia_cross_generator.py
+          cp /tmp/metapotercia_cross_generator_report.json /tmp/metapotercia_cross_generator_report_first.json
+          python experiments/metapotercia_cross_generator.py
+          cmp /tmp/metapotercia_cross_generator_report_first.json /tmp/metapotercia_cross_generator_report.json
+          mv /tmp/metapotercia_cross_generator_report.json /tmp/metapotercia_cross_generator_report_verified.json
       - name: Run ONECLICK sandbox demonstration
         run: python -m examples.oneclick_sandbox
       - name: Run ONECLICK intent intake demonstration
@@ -47,6 +54,12 @@ jobs:
         run: python experiments/ceunia_e_metacode_v04.py
       - name: Run CEUNIA Omega10 paired synthetic protocol rehearsal
         run: python experiments/ceunia_omega10_paired_protocol.py
+      - name: Upload MetaPotercia cross-generator report
+        uses: actions/upload-artifact@v4
+        with:
+          name: metapotercia-cross-generator-transfer-report
+          path: /tmp/metapotercia_cross_generator_report_verified.json
+          if-no-files-found: error
       - name: Upload CEUNIA-E PACR v0.4 report
         uses: actions/upload-artifact@v4
         with:
