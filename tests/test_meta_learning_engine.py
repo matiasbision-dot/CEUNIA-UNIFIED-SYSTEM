@@ -45,6 +45,13 @@ class MetaLearningEngineTests(unittest.TestCase):
         self.assertEqual(holdout["status"], "descriptive_only")
         self.assertEqual(holdout["n"], 1)
 
+    def test_holdout_splits_cannot_select_strategies(self):
+        memory = self.make_memory()
+        for split in ("test", "transfer"):
+            with self.subTest(split=split):
+                with self.assertRaisesRegex(ValueError, "holdout-only"):
+                    compare_strategies(memory, split=split)
+
     def test_duplicate_ids_rejected(self):
         memory = EpisodeMemory()
         row = Episode("same", "f", "s", 0.2)
