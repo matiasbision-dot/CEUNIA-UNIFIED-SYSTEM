@@ -34,14 +34,14 @@ The coordinator must publish the allocation code, version, seed commitment, sele
 | rework_minutes | number | Time spent correcting after review |
 | decision_latency_seconds | number/null | Trigger-to-recorded-decision time, where defined |
 | reviewer_packet_id | string | Blind packet identifier |
-| reviewer_id | string | Pseudonymous reviewer code |
+| reviewer_code | string | Random pseudonymous code for an independent task-equivalence pilot reviewer or blinded output reviewer |
 | rubric_version | string | Frozen rubric identifier |
 | rubric_dimension | integer | 1–7 score for one rubric dimension |
 | reviewer_confidence | enum | low, medium, high |
 | protocol_deviation | string/null | Deviation description without direct identifiers |
 | missingness_reason | string/null | Reason a field is missing |
 
-## Data minimization and security
+## Task-equivalence pilot data\n\nFor each task pair, one pilot reviewer may assess only one of A or B. The same reviewer may assess other pairs, but must never assess both variants of the same pair. The analyzer requires a unique reviewer_code within each pair and rejects cross-variant duplication. Keep this code pseudonymous and separate from identity records.\n\nThe equivalence analyzer applies distribution-free order-statistic intervals to median completion time and difficulty, plus conservative Wilson score difference intervals to acceptance and ambiguity rates. It screens all four outcomes against the frozen engineering margins. A SCREEN_PASS is only a pilot screening result, not proof of universal equivalence.\n\n## Data minimization and security
 
 - Do not collect participant names in the analysis dataset.
 - Keep the re-identification key separately with restricted access.
