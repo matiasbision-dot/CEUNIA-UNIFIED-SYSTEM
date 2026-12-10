@@ -162,3 +162,70 @@ La corrección de `gate_rate` fue ejecutada en CI y el artefacto v1.1 se descarg
 The optimized run on the first bounded-window patch was cancelled before completing the full benchmark. A deeper audit found five-arm duplication: candidate histories are identical across arms because each arm receives the same candidate predictions and revealed target; only the score/choice differs. PR #48 now calculates one shared causal trajectory and evaluates all five arms from that state. The independent `run_seed` path remains as a reference, and a new test requires exact equality of every output field between shared and independent execution.
 
 The same audit corrected protocol metadata: declared train/validation boundaries were not separate static operations; actual behavior is online prequential adaptation followed by OOS indices [520,720). Unused development-seed metadata was removed, and the pooled first-three-family statistic was renamed from `development_pooled_primary` to `confirmatory_pooled_primary`. No seeds, families, arms, candidate rules, weights, or decision thresholds were reduced. CI for the new head is pending.
+
+
+## 13. Addendum de sinergias, estado ampliado e integraciones (2026-12-10)
+
+**Motivo:** actualizar la fotografía anterior sin borrar ni reescribir los resultados históricos. Esta sección registra una segunda lectura del grafo de PR, los SHA actuales y los workflows observados.
+
+### 13.1 Estado actual verificado de las líneas prioritarias
+
+| PR | Línea | Base → rama | SHA observado | CI observado | Dictamen |
+|---|---|---|---|---|---|
+| #43 | Protocolo Potercia v2 | main → `experiment/potercia-v2-protocol-clean-2026-12-09` | `8899cbd0` | Éxito previo documentado | Especificación; no integrar sola. |
+| #44 | Implementación Potercia v2 | main → `experiment/potercia-v2-implementation-clean-2026-12-09` | `45f38a8d` | Éxito previo documentado | Harness aislado; conservar como experimento. |
+| #45 | Replicación Potercia v2, semillas 32–63 | main → `replication/potercia-v2-seeds-32-63-2026-12-09` | `cb6b8d56` | Éxito previo documentado | Mantener la replicación y el análisis conjunto; no promover a producción. |
+| #46 | NEOHÉNESIS humano–IA | main → `experiment/neohenesis-human-ai-evaluation-main` | `00928879` | Éxito previo documentado | Preparación metodológica; no hay datos humanos ni autorización ética acreditada. |
+| #47 | Metaaprendizaje Evolutivo Ω | main → `research/meta-learning-evolution-protocol-v1` | `b6c2995a` | Éxito previo documentado | Investigación sintética aislada; no afirmar transferencia real. |
+| #48 | MetaPotercia cross-generator | main → `research/metapotercia-cross-generator-transfer-v1` | `5392f1f1` | Run `48615936725`: success | Se resolvió el bloqueo de CI señalado en el corte anterior para este SHA. El artefacto confirma una ejecución sintética; no es validación externa. |
+| #49 | LIBÉLULA Ω11 + Punto Albedrío | main → `feature/libelula-omega11-punto-albedrio` | `514445bc` | Runs `48614318511` y `48614318526`: success | La corrección de métrica quedó ejecutada; el resultado decisional sigue desfavorable para la política PA ensayada. No integrar umbrales como política general. |
+| #50 | NEOGÉNESIS continua + Punto Albedrío | main → `experiment/neogenesis-continuous-pa-v1` | `d046c68b` | Run `48595860995`: success | Runtime/replay sintético y trazable; piloto humano bloqueado por equivalencia, consentimiento, privacidad y revisión aplicable. |
+| #51 | Auditoría resolutiva | main → `audit/ceunia-resolutive-audit-2026-12-10` | `9b7d067d` | Run `48614760050`: success | Rama documental; este addendum amplía la auditoría y conserva las secciones previas. |
+
+Los SHA se muestran abreviados para lectura. Los estados de CI corresponden al SHA exacto indicado en la consulta. No se fusionó ningún PR y no se modificó `main`.
+
+### 13.2 Hallazgo estructural: el grafo de ramas está fragmentado
+
+La revisión de PR #20–#37 detectó cadenas de dependencia entre ramas, por ejemplo:
+- #21 se basa en la rama de #20.
+- #23 se basa en la rama de #22.
+- #24–#34 forman una secuencia encadenada desde Ω8 hasta Ω19.
+- #36 se basa en la rama documental #35 y #37 se basa en #36.
+
+Esto no es necesariamente incorrecto: permite desarrollar etapas sucesivas. Pero aumenta el coste de revisión, dificulta saber qué cambios llegan realmente a `main` y hace que una fusión aislada pueda romper la base de una rama descendiente.
+
+**Recomendación:** antes de fusionar una cadena, crear un mapa de dependencias y decidir si se conserva como stack de PR o se consolida en una única rama integradora. No retargetear PR descendientes automáticamente: primero comparar diffs y comprobar que no se pierden commits.
+
+### 13.3 Propuestas de integración por capas
+
+**Capa A — Integración de evidencia (prioridad alta, bajo riesgo).**
+Adoptar un contrato común de reporte para todos los experimentos: identificador y versión del protocolo, commit SHA, fecha, generador/dataset, semillas, familias, brazos, métrica primaria, intervalos, limitaciones, artefactos y SHA-256. Mantener los CSV/JSON propios de cada experimento; el contrato común solo normaliza metadatos y descubrimiento.
+
+**Capa B — Infraestructura de pruebas (prioridad alta).**
+Separar el workflow rápido de PR (lint, pruebas unitarias, invariantes, pruebas de fuga y determinismo) de los benchmarks extensos. Los benchmarks pesados deben ejecutarse en workflows explícitos, con artefactos y límites de tiempo declarados. No reducir semillas ni quitar holdouts para obtener un CI verde. El workflow rápido no debe certificar eficacia experimental.
+
+**Capa C — Componentes metodológicos compartidos (prioridad media).**
+Extraer, solo después de revisar duplicaciones reales, utilidades neutrales y probadas para: hash/manifiesto, comparación pareada, bootstrap/intervalos, registro prequential y validación de esquema. No unificar todavía las políticas de Potercia, MetaPotercia, LIBÉLULA y NEOGÉNESIS: sus decisiones, costes y variables de resultado no son intercambiables.
+
+**Capa D — Runtime/producto (bloqueada).**
+No conectar estos controladores al runtime principal, a OneClick ni a acciones externas. La evidencia actual es sintética y heterogénea; primero se necesita validación independiente, seguridad, observabilidad, rollback y autorización específica por integración. No se encontró en los archivos inspeccionados evidencia suficiente para certificar una integración operativa con proveedores externos de OneClick.
+
+**Capa E — Estudios humano–IA (bloqueada por requisitos).**
+#46 y #50 deben compartir, si corresponde, una capa de gobernanza de investigación: consentimiento, privacidad, repositorio descartable, separación de identidad, revisión ciega, criterios de retiro y aprobación/determinación institucional. No compartir datos personales ni enviar material de participantes a servicios de terceros sin revisión y autorización separadas. La lista de preparación no equivale a aprobación ética.
+
+### 13.4 Priorización resolutiva
+
+1. **P0: estabilizar la evidencia.** Mantener #48 como benchmark de transferencia sintética y archivar su reporte/hash por SHA; repetir solo si se requiere replicación predefinida, no por buscar un resultado favorable.
+2. **P1: consolidar Potercia.** Relacionar #43–#45 como protocolo → implementación → replicación; conservar resultados nulos/adversos y no abrir una integración productiva.
+3. **P1: modularizar CI.** Mantener pruebas rápidas obligatorias y benchmarks pesados separados con artefactos identificables.
+4. **P2: normalizar metadatos de experimentos.** Introducir un esquema común sin forzar una métrica universal ni un índice único.
+5. **P3: preparar integraciones externas.** OneClick, proveedores y runtime quedan en descubrimiento/diseño hasta disponer de especificación de API, credenciales gestionadas de forma segura, sandbox, límites, consentimiento y rollback.
+6. **P3: pilotos humanos.** No iniciar hasta cerrar todos los requisitos de Gate A–E del checklist de #50 y el protocolo aplicable de #46.
+
+### 13.5 Permisos, límites y acciones realizadas
+
+La autorización recibida se aplicó a la auditoría y a una actualización documental no destructiva en la rama del PR #51. No se fusionaron PR, no se cambió `main`, no se activaron despliegues, no se modificaron secretos ni permisos de aplicaciones y no se habilitó ninguna acción externa.
+
+La consulta del endpoint de protección de `main` devolvió HTTP 403 (`Resource not accessible by integration`). Por tanto, la protección de rama queda **no verificable con el permiso actual**; no debe describirse como activada ni desactivada.
+
+**Conclusión:** la sinergia más segura y útil ahora es integrar primero trazabilidad, pruebas y metadatos; mantener separados los motores experimentales; y aplazar runtime/OneClick y estudios humanos hasta superar sus puertas específicas. La serendipia observada se convierte en hipótesis documentada, no en permiso para saltar controles.
