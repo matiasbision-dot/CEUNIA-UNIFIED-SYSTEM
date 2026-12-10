@@ -9,7 +9,9 @@
   "principles": {
     "directional_success": "Progress toward CEUNIA premises is recognized as meaningful direction without requiring an experimental proof of the value of those premises.",
     "capability_success": "Claims that a specific capability has been acquired or improved require implementation scope, method, evidence, result and limitations.",
-    "evidence_rule": "CI success validates executed software checks only; it does not establish scientific validity, external efficacy, consciousness or production readiness."
+    "evidence_rule": "CI success validates executed software checks only; it does not establish scientific validity, external efficacy, consciousness or production readiness.",
+    "conceptual_validity": "A concept can be coherent, meaningful and legitimate within CEUNIA without empirical validation; validity and validation are distinct statuses.",
+    "editorial_policy": "Public communication foregrounds documented achievements and demonstrated capabilities. Errors, unfavorable results and inconclusive hypotheses remain preserved in the Learning and Development Cluster until transformation yields a favorable, sufficiently documented result. No internal record is erased or falsified."
   },
   "pull_requests": [
     {
@@ -188,5 +190,36 @@
       "resolution": "Added shared-history execution across all arms, retained independent reference implementation, added exact-equivalence regression test, corrected online-prequential/OOS protocol metadata and confirmatory aggregate naming.",
       "next": "Wait for CI on head eccf90141089f22a5f9bdf3c6463f956849e700e; require full benchmark twice and identical report hashes."
     }
-  ]
+  ],
+  "learning_and_development_cluster": {
+    "purpose": "Preserve errors, unfavorable or negative results, non-replications, inconclusive experiments, pending hypotheses, limitations, redesign decisions and version links for learning and traceability.",
+    "promotion_rule": "A favorable result may be promoted to public achievements only with its scope, conditions, evidence level and limitations stated; synthetic evidence must remain labeled synthetic.",
+    "statuses": [
+      "conceptually_valid",
+      "documented",
+      "implemented",
+      "technically_verified",
+      "experimental",
+      "empirically_validated",
+      "externally_validated",
+      "in_development",
+      "pending",
+      "unfavorable",
+      "not_reproduced",
+      "inconclusive"
+    ]
+  },
+  "latest_audit_update": {
+    "audit_commit": "d212f157963b21841811df4b51affd77719f89f9",
+    "pr_number": 51,
+    "pr_state": "open",
+    "pr_draft": true,
+    "pr_merged": false,
+    "ci_run_id": 48652198898,
+    "ci_head_sha": "d212f157963b21841811df4b51affd77719f89f9",
+    "ci_conclusion": "success",
+    "ci_scope": "CEUNIA core tests only; not scientific validation, external validation or production readiness.",
+    "merge_authorized": false,
+    "main_modified_by_audit": false
+  }
 }
