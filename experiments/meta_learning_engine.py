@@ -101,6 +101,11 @@ def compare_strategies(memory: EpisodeMemory, *, min_episodes: int = 3,
     """Compare strategies on the requested split only; lower loss is better."""
     if min_episodes < 1:
         raise ValueError("min_episodes must be positive")
+    if split not in {"train", "validation"}:
+        raise ValueError(
+            "Strategy selection is restricted to train/validation; "
+            "test and transfer are holdout-only."
+        )
     stats = memory.summary(split=split)
     eligible = {k: v for k, v in stats.items() if v["n"] >= min_episodes}
     ranked = sorted(eligible.items(), key=lambda kv: (kv[1]["mean_loss"], kv[0]))
