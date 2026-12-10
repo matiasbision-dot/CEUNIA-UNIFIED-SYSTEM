@@ -31,12 +31,17 @@ def load_rows(path: Path) -> list[dict]:
         if missing:
             raise ValueError(f"Faltan columnas: {', '.join(sorted(missing))}")
         rows = []
+        seen_ratings = set()
         for line, raw in enumerate(reader, start=2):
             row = {k: (v or "").strip() for k, v in raw.items()}
             if any(not row[k] for k in (*KEY, "condition", "evaluator_id")):
                 raise ValueError(f"Fila {line}: identificador obligatorio vacío")
             if row["condition"] not in CONDITIONS:
                 raise ValueError(f"Fila {line}: condición desconocida {row['condition']!r}")
+            rating_key = (*[row[k] for k in KEY], row["condition"], row["evaluator_id"])
+            if rating_key in seen_ratings:
+                raise ValueError(f"Fila {line}: evaluación duplicada para el mismo bloque y evaluador")
+            seen_ratings.add(rating_key)
             try:
                 row["session_index"] = int(row["session_index"])
             except ValueError as exc:
@@ -92,7 +97,7 @@ def aggregate(rows: list[dict]) -> dict:
     }
     return {
         "means": means, "matched": complete_quality, "integration": integration,
-        "participants": participants, "total_rating_rows": len(rows),
+        "participants": participants, "total_rating_rows": len(rows), "raw_rows": rows,
     }
 
 
@@ -129,15 +134,16 @@ def participant_cluster_bootstrap(pairs: dict, seed: int = 20261209, reps: int =
     ids = sorted(clusters)
     if not ids:
         return {"participants": 0, "blocks": 0, "mean": None, "ci95": None}
+    # Cada participante pesa igual, aunque tenga distinto número de bloques válidos.
+    participant_means = {pid: statistics.mean(values) for pid, values in clusters.items()}
     flat = [v for values in clusters.values() for v in values]
-    estimate = statistics.mean(flat)
+    estimate = statistics.mean(participant_means.values())
     rng = random.Random(seed)
     draws = []
     for _ in range(reps):
         sampled = rng.choices(ids, k=len(ids))
-        sample_values = [v for pid in sampled for v in clusters[pid]]
-        if sample_values:
-            draws.append(statistics.mean(sample_values))
+        if sampled:
+            draws.append(statistics.mean(participant_means[pid] for pid in sampled))
     draws.sort()
     return {
         "participants": len(ids), "blocks": len(flat), "mean": estimate,
@@ -184,6 +190,20 @@ def analyze(data: dict) -> dict:
         slope = sum((x - xbar) * (y - ybar) for x, y in zip(xs, ys)) / denom if denom else None
 
     condition_quality = {}
+    common_metric_comparison = {}
+    for metric in ("quality", "semantic_fidelity", "usefulness", "novelty",
+                   "coherence", "safety", "traceability"):
+        common_metric_comparison[metric] = {}
+        for condition in sorted(CONDITIONS):
+            values = [
+                cond[condition][metric]
+                for cond in matched.values()
+                if metric in cond[condition]
+            ]
+            common_metric_comparison[metric][condition] = {
+                "n_matched_blocks": len(values),
+                "mean": statistics.mean(values) if values else None,
+            }
     for condition in sorted(CONDITIONS):
         values = [
             cond[condition]["quality"]
@@ -195,6 +215,24 @@ def analyze(data: dict) -> dict:
             "mean_quality": statistics.mean(values) if values else None,
         }
 
+    # Desacuerdo absoluto medio entre evaluadores, por salida y dimensión.
+    rater_buckets = defaultdict(list)
+    for row in data["raw_rows"]:
+        for metric in SCORES:
+            if row[metric] is not None:
+                group = tuple(row[k] for k in KEY) + (row["condition"], metric)
+                rater_buckets[group].append(row[metric])
+    disagreements = [
+        abs(a - b)
+        for ratings in rater_buckets.values() if len(ratings) >= 2
+        for i, a in enumerate(ratings) for b in ratings[i + 1:]
+    ]
+    rater_agreement = {
+        "paired_rating_groups": sum(1 for v in rater_buckets.values() if len(v) >= 2),
+        "mean_absolute_rater_difference": statistics.mean(disagreements) if disagreements else None,
+        "note": "Desacuerdo absoluto descriptivo; no sustituye ICC ni un modelo ordinal."
+    }
+
     return {
         "study": "NEOHÉNESIS LAB Ω human-AI integration evaluation",
         "evidence_class": "observed_ratings" if data["total_rating_rows"] else "none",
@@ -203,6 +241,8 @@ def analyze(data: dict) -> dict:
         "complete_four_condition_blocks": len(matched),
         "complete_HC_NEO_integration_blocks": len(integration),
         "condition_quality": condition_quality,
+        "common_metric_comparison": common_metric_comparison,
+        "rater_agreement_descriptive": rater_agreement,
         "paired_contrasts": contrasts,
         "integration_trend_by_session": session_means,
         "integration_trend_slope_per_session": slope,
