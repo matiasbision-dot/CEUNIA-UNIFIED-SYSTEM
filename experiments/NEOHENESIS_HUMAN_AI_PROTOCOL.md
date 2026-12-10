@@ -92,13 +92,22 @@ Conservar prompts, respuestas, configuración, orden aleatorio, marcas de tiempo
 
 No se denomina “neogénesis demostrada” a la mera generación de alternativas. El término se reserva para resultados conjuntos nuevos, útiles y transferibles que superen comparadores adecuados.
 
-## 11. Reproducción del análisis
+## 11. Asignación y reproducción del análisis
 
-Desde la raíz del repositorio:
+Generar el calendario contrabalanceado antes de iniciar el piloto:
+
+```bash
+python experiments/neohenesis_randomization.py --participants 12 --seed 20261209 --output /tmp/neohenesis_randomization.csv
+```
+
+El generador asigna variantes mediante rotación balanceada y orden de condiciones con cuadrado de Williams; registra la semilla y valida que cada bloque tenga las cuatro condiciones y cuatro variantes. La semilla debe fijarse antes del reclutamiento y no cambiarse tras observar resultados.
+
+Desde la raíz del repositorio, analizar puntuaciones y probar el analizador:
 
 ```bash
 python experiments/neohenesis_human_ai_analysis.py --input data/neohenesis_human_ai_ratings.csv --output /tmp/neohenesis_human_ai_report.json
 python experiments/neohenesis_human_ai_analysis.py --self-test
+python -m unittest tests.test_neohenesis_randomization -v
 ```
 
 La plantilla CSV contiene solo encabezados. No contiene participantes ni resultados inventados. El analizador rechaza escalas fuera de 1–7, condiciones desconocidas y filas incompletas en campos obligatorios.
