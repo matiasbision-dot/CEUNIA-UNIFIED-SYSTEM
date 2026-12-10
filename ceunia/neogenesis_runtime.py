@@ -1,12 +1,13 @@
 """Continuous NEOGENESIS runtime with a traceable Punto Albedrío checkpoint.
 
-This is an experimental, append-only event model. It records observations,
-hypotheses, evaluations, decisions and outcomes while a system evolves.
-Punto Albedrío records a recommendation; it never executes the proposed action.
+Experimental append-only event model. It records observations, hypotheses,
+evaluations, decisions and outcomes. Punto Albedrío records a recommendation;
+it never executes the proposed action.
 """
 from __future__ import annotations
+
 from dataclasses import dataclass, asdict
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 import hashlib
 import json
@@ -14,11 +15,13 @@ from typing import Iterable
 
 GENESIS_HASH = "0" * 64
 
+
 class EvidenceLevel(str, Enum):
     PROVISIONAL = "provisional"
     VERIFIED = "verified"
     NEGATIVE = "negative"
     UNKNOWN = "unknown"
+
 
 class EvolutionDecision(str, Enum):
     CONTINUE = "continue"
@@ -26,12 +29,14 @@ class EvolutionDecision(str, Enum):
     WAIT = "wait"
     STOP = "stop"
 
+
 class EventKind(str, Enum):
     OBSERVATION = "observation"
     HYPOTHESIS = "hypothesis"
     EVALUATION = "evaluation"
     PUNTO_ALBEDRIO = "punto_albedrio"
     ACTION_RESULT = "action_result"
+
 
 @dataclass(frozen=True)
 class EvolutionEvent:
@@ -45,18 +50,30 @@ class EvolutionEvent:
     basis_hash: str
     digest: str
 
-def _timestamp(value: str) -> str:
-    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+def _parse_timestamp(value: str) -> datetime:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("occurred_at must be a non-empty ISO-8601 string")
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError("occurred_at must be a valid ISO-8601 timestamp") from exc
     if parsed.tzinfo is None or parsed.utcoffset() is None:
         raise ValueError("occurred_at must include a timezone")
-    return parsed.isoformat()
+    return parsed.astimezone(timezone.utc)
+
+
+def _timestamp(value: str) -> str:
+    return _parse_timestamp(value).isoformat().replace("+00:00", "Z")
+
 
 def _canonical_hash(fields: dict) -> str:
     payload = json.dumps(fields, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
+
 class NeogenesisRuntime:
-    """Append-only, hash-chained evolution log with an explicit PA checkpoint."""
+    """Append-only, hash-chained evolution log with chronological PA checkpoints."""
 
     def __init__(self) -> None:
         self._events: list[EvolutionEvent] = []
@@ -74,9 +91,11 @@ class NeogenesisRuntime:
                kind: EventKind | str, content: str,
                evidence_level: EvidenceLevel | str = EvidenceLevel.UNKNOWN,
                evidence_refs: Iterable[str] = ()) -> EvolutionEvent:
-        if not event_id.strip() or event_id in self._ids:
-            raise ValueError("event_id must be non-empty and unique")
-        if not content.strip():
+        if not isinstance(event_id, str) or not event_id or event_id != event_id.strip():
+            raise ValueError("event_id must be non-empty and have no surrounding whitespace")
+        if event_id in self._ids:
+            raise ValueError("event_id must be unique")
+        if not isinstance(content, str) or not content.strip():
             raise ValueError("content is required")
         kind_value = kind.value if isinstance(kind, EventKind) else str(kind)
         if kind_value not in {item.value for item in EventKind}:
@@ -87,13 +106,22 @@ class NeogenesisRuntime:
         refs = tuple(str(ref).strip() for ref in evidence_refs)
         if any(not ref for ref in refs):
             raise ValueError("evidence references cannot be empty")
+
         timestamp = _timestamp(occurred_at)
+        instant = _parse_timestamp(timestamp)
+        if self._events and instant < _parse_timestamp(self._events[-1].occurred_at):
+            raise ValueError("occurred_at must be monotonic; events cannot be appended out of chronological order")
+
         previous = self.head_hash
         fields = {
-            "event_id": event_id, "occurred_at": timestamp,
-            "kind": kind_value, "content": content,
-            "evidence_level": level_value, "evidence_refs": refs,
-            "previous_hash": previous, "basis_hash": previous,
+            "event_id": event_id,
+            "occurred_at": timestamp,
+            "kind": kind_value,
+            "content": content,
+            "evidence_level": level_value,
+            "evidence_refs": refs,
+            "previous_hash": previous,
+            "basis_hash": previous,
         }
         digest = _canonical_hash(fields)
         event = EvolutionEvent(**fields, digest=digest)
@@ -128,7 +156,7 @@ class NeogenesisRuntime:
         decision_value = decision.value if isinstance(decision, EvolutionDecision) else str(decision)
         if decision_value not in {item.value for item in EvolutionDecision}:
             raise ValueError("unsupported Punto Albedrío decision")
-        if not rationale.strip():
+        if not isinstance(rationale, str) or not rationale.strip():
             raise ValueError("Punto Albedrío rationale is required")
         return self.record(
             event_id=event_id, occurred_at=occurred_at,
@@ -149,14 +177,25 @@ class NeogenesisRuntime:
     def verify_chain(self) -> bool:
         previous = GENESIS_HASH
         seen: set[str] = set()
+        previous_instant: datetime | None = None
         for event in self._events:
-            if event.event_id in seen or event.previous_hash != previous or event.basis_hash != previous:
+            if (not event.event_id or event.event_id != event.event_id.strip()
+                    or event.event_id in seen
+                    or event.previous_hash != previous
+                    or event.basis_hash != previous):
+                return False
+            try:
+                instant = _parse_timestamp(event.occurred_at)
+            except ValueError:
+                return False
+            if previous_instant is not None and instant < previous_instant:
                 return False
             fields = asdict(event)
             digest = fields.pop("digest")
             if _canonical_hash(fields) != digest:
                 return False
             previous = digest
+            previous_instant = instant
             seen.add(event.event_id)
         return True
 
