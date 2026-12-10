@@ -105,6 +105,8 @@ class CEUNIAEngine:
     @staticmethod
     def classify(task: str, requested_type: str | None = None) -> str:
         if requested_type is not None:
+            if not isinstance(requested_type, str):
+                return "general"
             normalized = requested_type.strip().casefold()
             return normalized if normalized in ALLOWED_TASK_TYPES else "general"
         lowered = task.casefold()
@@ -120,6 +122,11 @@ class CEUNIAEngine:
 
     def register_handler(self, task_type: str,
                          handler: Callable[[str, str], dict]) -> None:
+        """Register a trusted local, deterministic, side-effect-free handler.
+
+        External model/provider integrations require a separate audited adapter;
+        they are intentionally not supported by this runtime version.
+        """
         if task_type not in ALLOWED_TASK_TYPES:
             raise ValueError("unsupported_task_type")
         if not callable(handler):
@@ -284,6 +291,26 @@ class CEUNIAEngine:
                 ORDER BY id DESC LIMIT ?""", (limit,)
             ).fetchall()
         return [dict(row) for row in rows]
+
+    def health(self) -> dict:
+        """Return storage health without exposing user content or provider state."""
+        try:
+            with self._connect() as db:
+                db.execute("SELECT 1").fetchone()
+            return {
+                "status": "READY",
+                "storage": "sqlite",
+                "external_model_adapters": 0,
+                "external_actions_enabled": False,
+            }
+        except Exception as exc:
+            return {
+                "status": "DEGRADED",
+                "storage": "sqlite",
+                "error_type": type(exc).__name__,
+                "external_model_adapters": 0,
+                "external_actions_enabled": False,
+            }
 
     def metrics(self) -> dict:
         with self._connect() as db:
