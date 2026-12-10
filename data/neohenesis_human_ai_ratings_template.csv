@@ -1,1 +1,1 @@
-participant_id,task_id,session_index,condition,evaluator_id,quality,semantic_fidelity,usefulness,novelty,coherence,safety,traceability,integration_quality
+participant_id,task_id,task_variant_id,session_index,condition,condition_order_position,evaluator_id,model_version,prompt_version,budget_units,deviation_flag,transfer_task,quality,semantic_fidelity,usefulness,novelty,coherence,safety,traceability,integration_quality
