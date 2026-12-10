@@ -412,3 +412,47 @@ Se incorpora [CEUNIA — Experimento A/B del término Ω](CEUNIA_EXPERIMENTO_AB_
 **Próximo hito:** revisión cognitiva con 5–8 personas no involucradas en la creación del término; corregir ambigüedades; luego ejecutar un piloto exploratorio de 30–50 participantes si es viable. Dimensionar el estudio confirmatorio a partir de la variabilidad observada, sin detener la recogida al aparecer resultados favorables.
 
 **Punto Albedrío:** hasta disponer de datos, mantener el uso contextual: nombre + definición en primera mención; nombre solo cuando el contexto esté establecido; formulación descriptiva sin CEUNIA cuando sea más clara.
+
+
+
+## 20. Política editorial, validez conceptual y trazabilidad de aprendizaje Ω
+
+Se incorpora como criterio transversal la política editorial acordada para CEUNIA:
+
+**La comunicación pública expone logros, avances y capacidades demostradas. Los errores, resultados desfavorables e hipótesis inconclusas se conservan en el Clúster de Aprendizaje y Desarrollo Ω para su análisis, transformación y eventual publicación cuando produzcan resultados favorables suficientemente documentados.**
+
+Esta política administra el momento y el formato de la comunicación externa; no autoriza borrar, alterar ni ocultar el registro interno. Cada resultado desfavorable conserva método, contexto, versión, datos disponibles, limitaciones, decisión adoptada y aprendizaje derivado. Cuando una nueva iteración obtiene un resultado favorable, se publica el logro y se mantiene el vínculo con su antecedente para preservar la trazabilidad.
+
+### 20.1 Válido no significa validado
+
+- **Conceptualmente válido:** una idea, término o marco puede ser coherente, significativo y legítimo dentro de CEUNIA, aunque todavía no haya sido probado empíricamente.
+- **Documentado:** existe un registro identificable, versionado y atribuible.
+- **Implementado:** existe una realización en código o sistema.
+- **Verificado técnicamente:** se ejecutaron controles técnicos definidos y se registró su resultado.
+- **Experimental:** fue sometido a una prueba con alcance y condiciones explícitos.
+- **Empíricamente validado:** la evidencia apropiada respalda una afirmación delimitada bajo condiciones especificadas.
+- **Externamente validado:** existe replicación o evaluación independiente.
+- **En desarrollo / pendiente:** faltan etapas para emitir una conclusión.
+- **Desfavorable / no reproducido / inconcluso:** resultado que debe conservarse como aprendizaje, sin presentarlo como logro confirmado.
+
+La ausencia de validación empírica no convierte automáticamente una idea en inválida. Del mismo modo, que una idea sea conceptualmente válida no demuestra que funcione como capacidad implementada.
+
+### 20.2 Clúster de Aprendizaje y Desarrollo Ω
+
+El clúster recibe:
+- errores de implementación y de medición;
+- resultados negativos o desfavorables;
+- experimentos inconclusos o no reproducidos;
+- hipótesis pendientes y límites de generalización;
+- decisiones de rediseño y nuevas versiones.
+
+La promoción a la comunicación de logros requiere describir el resultado favorable, su alcance, las condiciones de prueba y la evidencia disponible. Si la evidencia es solo sintética o de laboratorio, esa condición se declara. No se transforma una señal exploratoria en validación confirmatoria por razones editoriales.
+
+### 20.3 Estado de repositorio al corte de esta actualización
+
+- PR #51 permanece abierto, en borrador y sin fusionar; su base es `main`. La auditoría sigue limitada a la rama `audit/ceunia-resolutive-audit-2026-12-10`.
+- La ejecución de CI `48652198898` terminó con conclusión `success` sobre el SHA `d212f157963b21841811df4b51affd77719f89f9`. Esto confirma el éxito de la suite core ejecutada en ese commit; no equivale a validación científica, evaluación externa ni preparación productiva.
+- El PR #48 continúa abierto y en borrador. Su benchmark confirmatorio sigue pendiente de ejecución reproducible; no se agrega una conclusión de eficacia.
+- No se autoriza ni realiza fusión, despliegue, cambio de permisos, modificación de secretos ni activación de integraciones productivas.
+
+**Decisión resolutiva:** mantener la auditoría como documento vivo en la rama de trabajo; comunicar públicamente los logros sustentados y gestionar los resultados desfavorables en el clúster de aprendizaje hasta que una transformación genere evidencia favorable y publicable.
