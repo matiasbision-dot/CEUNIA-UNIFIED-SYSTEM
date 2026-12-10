@@ -471,3 +471,28 @@ El documento distingue validez conceptual de validación empírica y separa logr
 - La nueva documentación del Documento Maestro aún debe completar su propia ejecución de CI.
 
 **Decisión pendiente de intervención humana:** elegir el espacio privado y el modelo de acceso para el Clúster de Aprendizaje y Desarrollo. Hasta resolverlo, no trasladar ni cambiar la visibilidad de archivos.
+
+
+## 22. Núcleo integrado CEUNIA Runtime v1
+
+Se abre el PR #52, [Runtime: integrate CEUNIA local pipeline with Punto Albedrío](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/52), desde la rama `feature/ceunia-integrated-runtime-v1`.
+
+### Capacidad incorporada
+- Núcleo local que integra recepción, clasificación conservadora, observación, Punto Albedrío, metaobservación y memoria persistente SQLite.
+- Reserva transaccional de solicitudes y conservación de duplicados recientes, incluyendo concurrencia.
+- Registro de huellas y metadatos, sin persistir texto bruto de solicitudes.
+- Métricas operativas y health check local.
+- Router honesto: solo anuncia `local_intake` mientras no existan adaptadores de modelos configurados.
+- Validador que informa comprobaciones básicas de entrada, sin atribuirse validación semántica o evaluación de riesgo.
+- El MVP usa el runtime integrado. Cuando no hay handler local registrado, Punto Albedrío mantiene la solicitud en espera en lugar de simular una respuesta.
+
+### Verificación
+- CI final: [run 48661719623](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/actions/runs/48661719623), `success`, sobre el HEAD `ee811e4794015b31e9c1175d536239559c752090`.
+- **207 pruebas unitarias aprobadas**.
+- Compilación Python, smoke test del runtime, demostraciones sandbox de ONECLICK, contrato económico y ambos benchmarks sintéticos: completados correctamente.
+- Reportes sintéticos generados y publicados como artefactos en [run 48661415215](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/actions/runs/48661415215).
+
+### Límite operativo
+Este runtime es un núcleo local ejecutable, no todavía un asistente generativo conectado a un modelo externo. No hay adaptadores de modelos, credenciales, backend público ni acciones comerciales activadas. La conexión de un proveedor requiere decisión sobre proveedor, privacidad de los datos enviados y presupuesto de uso.
+
+**Estado:** PR #52 abierto, en borrador, mergeable y sin fusionar. La rama principal permanece intacta.
