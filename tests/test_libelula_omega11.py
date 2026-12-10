@@ -29,6 +29,13 @@ class LibelulaOmega11Tests(unittest.TestCase):
         self.assertTrue(decision.gate_triggered)
         self.assertEqual(decision.rationale, "contradictory_evidence_gate")
 
+    def test_clear_evidence_passes_without_blocking_gate(self):
+        scenario = Scenario("clear-1", "CONTINUE", "CONTINUE", .95, .95,
+                            False, "low", True, True)
+        decision = point_albedrio_policy(scenario)
+        self.assertEqual(decision.action, "CONTINUE")
+        self.assertFalse(decision.gate_triggered)
+
     def test_report_is_deterministic_and_hashed(self):
         first = run_experiment(seed=17, n=120)
         second = run_experiment(seed=17, n=120)
