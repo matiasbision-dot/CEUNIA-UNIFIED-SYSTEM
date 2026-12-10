@@ -48,6 +48,27 @@ class NeogenesisRuntimeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             runtime.observe(event_id="x", occurred_at="2026-12-10T10:00:00", content="a")
 
+    def test_events_must_be_appended_chronologically_across_offsets(self):
+        runtime = NeogenesisRuntime()
+        runtime.observe(event_id="later", occurred_at="2026-12-10T10:00:00Z", content="later")
+        with self.assertRaisesRegex(ValueError, "chronological"):
+            runtime.observe(event_id="earlier", occurred_at="2026-12-10T06:59:59-03:00", content="earlier")
+        self.assertEqual(len(runtime.events), 1)
+        self.assertTrue(runtime.verify_chain())
+
+    def test_equivalent_timezone_offsets_are_compared_as_instants(self):
+        runtime = NeogenesisRuntime()
+        first = runtime.observe(event_id="a", occurred_at="2026-12-10T10:00:00-03:00", content="first")
+        second = runtime.observe(event_id="b", occurred_at="2026-12-10T13:00:00Z", content="same instant")
+        self.assertEqual(first.occurred_at, "2026-12-10T13:00:00Z")
+        self.assertEqual(second.occurred_at, "2026-12-10T13:00:00Z")
+        self.assertTrue(runtime.verify_chain())
+
+    def test_event_id_surrounding_whitespace_rejected(self):
+        runtime = NeogenesisRuntime()
+        with self.assertRaises(ValueError):
+            runtime.observe(event_id=" x ", occurred_at="2026-12-10T10:00:00Z", content="a")
+
     def test_empty_rationale_rejected(self):
         runtime = NeogenesisRuntime()
         with self.assertRaises(ValueError):
@@ -64,6 +85,13 @@ class NeogenesisRuntimeTests(unittest.TestCase):
         runtime = NeogenesisRuntime()
         runtime.observe(event_id="x", occurred_at="2026-12-10T10:00:00Z", content="a")
         runtime._events[0] = replace(runtime._events[0], content="tampered")
+        self.assertFalse(runtime.verify_chain())
+
+    def test_chain_verifier_detects_non_monotonic_tampered_timestamp(self):
+        runtime = NeogenesisRuntime()
+        runtime.observe(event_id="a", occurred_at="2026-12-10T10:00:00Z", content="first")
+        runtime.observe(event_id="b", occurred_at="2026-12-10T10:01:00Z", content="second")
+        runtime._events[1] = replace(runtime._events[1], occurred_at="2026-12-10T09:59:00Z")
         self.assertFalse(runtime.verify_chain())
 
     def test_negative_evidence_is_preserved(self):
