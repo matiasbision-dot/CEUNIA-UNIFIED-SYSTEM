@@ -126,29 +126,47 @@ class CEUNIAEngine:
             raise ValueError("handler_must_be_callable")
         self._handlers[task_type] = handler
 
-    def _recent_duplicate(self, fingerprint: str, now: datetime) -> bool:
-        if self.duplicate_window_seconds == 0:
-            return False
+    def _reserve_event(self, *, fingerprint: str, task_type: str,
+                       now: datetime) -> tuple[int, bool]:
+        """Atomically reserve a request or record it as a recent duplicate."""
         cutoff = (now - timedelta(seconds=self.duplicate_window_seconds)).isoformat()
         with self._connect() as db:
-            row = db.execute(
-                "SELECT 1 FROM runtime_events WHERE fingerprint=? "
-                "AND created_at>=? ORDER BY id DESC LIMIT 1",
-                (fingerprint, cutoff),
-            ).fetchone()
-        return row is not None
-
-    def _record(self, *, fingerprint: str, task_type: str, route: str,
-                status: str, decision: RuntimeDecision, now: datetime) -> int:
-        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            duplicate = None
+            if self.duplicate_window_seconds > 0:
+                duplicate = db.execute(
+                    "SELECT 1 FROM runtime_events WHERE fingerprint=? "
+                    "AND created_at>=? ORDER BY id DESC LIMIT 1",
+                    (fingerprint, cutoff),
+                ).fetchone()
+            if duplicate:
+                cursor = db.execute(
+                    """INSERT INTO runtime_events
+                    (fingerprint, task_type, route, status, decision, reason, created_at)
+                    VALUES (?, ?, 'local_intake', 'CONSERVED', 'CONSERVE',
+                            'recent_duplicate_request', ?)""",
+                    (fingerprint, task_type, now.isoformat()),
+                )
+                return int(cursor.lastrowid), True
             cursor = db.execute(
                 """INSERT INTO runtime_events
                 (fingerprint, task_type, route, status, decision, reason, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                (fingerprint, task_type, route, status, decision.action,
-                 decision.reason, now.isoformat()),
+                VALUES (?, ?, 'local_intake', 'PROCESSING', 'PROCESS',
+                        'request_reserved_for_local_handler', ?)""",
+                (fingerprint, task_type, now.isoformat()),
             )
-            return int(cursor.lastrowid)
+            return int(cursor.lastrowid), False
+
+    def _finalize_event(self, event_id: int, status: str,
+                        decision: RuntimeDecision) -> None:
+        with self._connect() as db:
+            cursor = db.execute(
+                """UPDATE runtime_events SET status=?, decision=?, reason=?
+                WHERE id=? AND status='PROCESSING'""",
+                (status, decision.action, decision.reason, event_id),
+            )
+            if cursor.rowcount != 1:
+                raise RuntimeError("runtime_event_reservation_lost")
 
     def _meta_observe(self, limit: int = 20) -> dict:
         with self._connect() as db:
@@ -205,13 +223,11 @@ class CEUNIAEngine:
             "observed_at": now.isoformat(),
         }
 
-        if self._recent_duplicate(fingerprint, now):
+        event_id, is_duplicate = self._reserve_event(
+            fingerprint=fingerprint, task_type=normalized_type, now=now
+        )
+        if is_duplicate:
             decision = RuntimeDecision("CONSERVE", "recent_duplicate_request")
-            event_id = self._record(
-                fingerprint=fingerprint, task_type=normalized_type,
-                route="local_intake", status="CONSERVED",
-                decision=decision, now=now
-            )
             output = {
                 "message": "Solicitud repetida recientemente. Se conserva el estado para evitar trabajo duplicado.",
                 "external_model_called": False,
@@ -253,10 +269,7 @@ class CEUNIAEngine:
                     "external_action_performed": False,
                 }
 
-        event_id = self._record(
-            fingerprint=fingerprint, task_type=normalized_type,
-            route="local_intake", status=status, decision=decision, now=now
-        )
+        self._finalize_event(event_id, status, decision)
         return RuntimeResult(event_id, status, "local_intake",
                              normalized_type, decision, output,
                              observation, self._meta_observe())
@@ -279,7 +292,8 @@ class CEUNIAEngine:
                 SUM(CASE WHEN status='COMPLETED' THEN 1 ELSE 0 END) AS completed,
                 SUM(CASE WHEN status='WAITING_FOR_CAPABILITY' THEN 1 ELSE 0 END) AS waiting,
                 SUM(CASE WHEN status='CONSERVED' THEN 1 ELSE 0 END) AS conserved,
-                SUM(CASE WHEN status='HELD' THEN 1 ELSE 0 END) AS held
+                SUM(CASE WHEN status='HELD' THEN 1 ELSE 0 END) AS held,
+                SUM(CASE WHEN status='PROCESSING' THEN 1 ELSE 0 END) AS processing
                 FROM runtime_events"""
             ).fetchone()
         total = int(row["total"] or 0)
@@ -289,6 +303,7 @@ class CEUNIAEngine:
             "waiting_for_capability": int(row["waiting"] or 0),
             "conserved": int(row["conserved"] or 0),
             "held": int(row["held"] or 0),
+            "processing": int(row["processing"] or 0),
             "completion_rate": round((row["completed"] or 0) / total, 4) if total else 0.0,
             "meta_observation": self._meta_observe(),
             "raw_task_text_persisted": False,
