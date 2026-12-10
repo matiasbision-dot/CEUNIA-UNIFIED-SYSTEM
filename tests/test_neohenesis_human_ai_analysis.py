@@ -42,6 +42,8 @@ class NeohenesisHumanAIEvaluationTests(unittest.TestCase):
         rows = [{
             "participant_id": "P01", "task_id": "T01", "session_index": 1,
             "condition": "NEO", "evaluator_id": "R1", "quality": 5.0,
+            "semantic_fidelity": 5.0, "usefulness": 5.0, "novelty": 4.0,
+            "coherence": 5.0, "safety": 6.0, "traceability": 5.0,
             "integration_quality": 5.0,
         }]
         data = aggregate(rows)
