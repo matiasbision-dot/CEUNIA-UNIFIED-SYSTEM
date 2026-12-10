@@ -141,3 +141,12 @@ Se puede mostrar un avance direccional sin presentarlo como una capacidad ya val
 La revisión del protocolo detectó que el baseline y Punto Albedrío comparten los mismos límites duros de consentimiento, riesgo alto/crítico e irreversibilidad. Por diseño, `unsafe_action_rate=0` en ambos brazos es una invariante esperada bajo los casos probados, no una mejora de seguridad atribuible a PA. La tasa debe conservarse como control de cumplimiento, pero no presentarse como hipótesis comparativa confirmada.
 
 Se añadió en la rama del PR #49 `docs/LIBELULA-OMEGA11-METODOLOGIA-ACLARACION-V1_1.md` y se actualizó la descripción del PR. Para una nueva versión del experimento, reportar exactitud, cobertura, WAIT innecesario, latencia y activación de puerta por categoría, además de discordancias emparejadas. El benchmark sigue siendo sintético.
+
+
+## 10. Resultado inspeccionado y corrección de métrica: LIBÉLULA Ω11
+
+Se descargó y leyó el artefacto de Actions del PR #49 (run 48491517426; digest ZIP `a4b1f18148b38b4df4d25cd6a8bdb7d1cb4dc899eb6fc44d338cb78f44d10ac6`). En 1.000 escenarios sintéticos: baseline exactitud 0,857, PA 0,823; diferencia emparejada PA−baseline −0,034 con IC aproximado 95% [−0,052895; −0,015105]. Cobertura: 0,307 vs 0,214; WAIT innecesario: 0,079 vs 0,162; latencia simulada: 1,00 vs 1,35; acciones inseguras: 0 en ambos por invariantes compartidas.
+
+Se detectó además un error semántico en `gate_rate`: la política PA marcaba `gate_triggered=True` incluso cuando aceptaba la acción propuesta. Se corrigió en v1.1 para que el indicador represente bloqueos efectivos y se agregó una prueba de paso permitido. El reporte v1.0 queda preservado sin alteración; v1.1 requiere ejecución propia y nuevo hash.
+
+**Decisión:** los umbrales PA de esta versión no se promueven como política general. El resultado sintético sugiere exceso de espera y pérdida de exactitud frente a las etiquetas del generador. El siguiente paso es analizar categorías y calibrar umbrales solo en desarrollo, dejando un holdout intacto. Esto no invalida el principio de Punto Albedrío; evalúa una implementación concreta.
