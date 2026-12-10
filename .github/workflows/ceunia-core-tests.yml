@@ -27,6 +27,26 @@ jobs:
         run: python -m compileall -q core ceunia examples experiments mvp tests commercial
       - name: Run platform core tests
         run: python -m unittest discover -s tests -v
+      - name: Run CEUNIA meta-learning synthetic rehearsal twice
+        run: |
+          python experiments/meta_learning_benchmark.py > /tmp/meta-learning-run-1.txt
+          cp /tmp/ceunia_meta_learning_synthetic_report.json /tmp/meta-learning-report-1.json
+          python experiments/meta_learning_benchmark.py > /tmp/meta-learning-run-2.txt
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          first = json.loads(Path("/tmp/meta-learning-report-1.json").read_text())
+          second = json.loads(Path("/tmp/ceunia_meta_learning_synthetic_report.json").read_text())
+          assert first == second, "Meta-learning benchmark is not deterministic"
+          print("Deterministic report SHA-256:", second["report_sha256"])
+          print(json.dumps(second["summary"], indent=2, sort_keys=True))
+          PY
+      - name: Upload CEUNIA meta-learning synthetic report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceunia-meta-learning-synthetic-report
+          path: /tmp/ceunia_meta_learning_synthetic_report.json
+          if-no-files-found: error
       - name: Run ONECLICK sandbox demonstration
         run: python -m examples.oneclick_sandbox
       - name: Run ONECLICK intent intake demonstration
