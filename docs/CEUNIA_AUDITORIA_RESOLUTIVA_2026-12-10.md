@@ -366,3 +366,14 @@ Antes de instalar plataformas, construir un benchmark pequeño, reproducible y s
 - **No hacer ahora:** no instalar simultáneamente varios gateways/observatorios; no conectar acciones de escritura o pagos; no fusionar PR por acumulación; no cambiar main, secretos, permisos ni despliegues.
 
 **Resultado:** el radar inicial identifica oportunidades concretas, pero la primera integración recomendable no es un nuevo modelo: es una capa neutral de observabilidad y evidencia. Después se puede comparar el enrutamiento multi-modelo y la interoperabilidad MCP con costos y resultados visibles. La decisión final de cada candidato pasa por Punto Albedrío: integrar, experimentar, esperar o descartar.
+
+
+## 16. Principio rector: evolución abierta y trazable Ω
+
+Se incorpora el documento [CEUNIA Ω — Principio de Evolución Abierta y Trazable](CEUNIA_PRINCIPIO_EVOLUCION_ABIERTA_TRAZABLE_OMEGA.md) como marco conceptual y operativo complementario al Radar de Integraciones.
+
+El principio establece que la creación de conceptos y relaciones constituye evolución conceptual y no requiere una demostración matemática previa para existir o ser explorada. A la vez, exige distinguir conceptos, principios operativos, hipótesis, prototipos, experimentos, resultados observados y validaciones. La libertad conceptual se acompaña de trazabilidad, claridad epistemológica y conservación de resultados favorables, desfavorables e inconclusos.
+
+Punto Albedrío queda definido como instancia transversal para decidir continuar, modificar, detener, esperar o conservar. El metamétodo científico evalúa también los métodos de observación e investigación. La neogénesis en integración humana-IA se conserva como marco de investigación, sin convertir novedad conceptual en eficacia demostrada.
+
+**Alcance del cambio:** documentación en esta rama de auditoría. No modifica el núcleo ejecutable, no activa integraciones externas, no cambia permisos, secretos ni despliegues, y no implica fusión a `main`.
