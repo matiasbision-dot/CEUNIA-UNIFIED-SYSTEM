@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 import random
+from pathlib import Path
 from statistics import mean, median, stdev
 
 N = 720
@@ -233,5 +234,12 @@ def run_benchmark(seeds: tuple[int, ...] = CONFIRMATORY_SEEDS) -> dict:
 
 
 if __name__ == "__main__":
-    result=run_benchmark()
-    print(json.dumps({k:v for k,v in result.items() if k!="records"},indent=2,sort_keys=True))
+    result = run_benchmark()
+    output = Path("/tmp/metapotercia_cross_generator_report.json")
+    output.write_text(json.dumps(result, indent=2, sort_keys=True), encoding="utf-8")
+    print(json.dumps({
+        "report_sha256": result["report_sha256"],
+        "development_pooled_primary": result["development_pooled_primary"],
+        "transfer_primary": result["transfer_primary"],
+        "output": str(output),
+    }, indent=2, sort_keys=True))
