@@ -19,14 +19,16 @@ La hipótesis central es una mejora de la calidad de integración en la condici�
 | HC | Humano + IA convencional | Interacción libre con el mismo modelo y presupuesto. |
 | NEO | Humano + IA + NEOHÉNESIS | Mismo modelo y presupuesto; captura, representación explícita, alternativas, simulación, Punto Albedrío, decisión humana y registro. |
 
-Las cuatro condiciones reciben la misma tarea, contexto, tiempo máximo e información inicial. El orden se aleatoriza dentro de cada bloque. La condición IA sola usa el mismo modelo y configuración que HC y NEO. Se registran versión del modelo, prompt, presupuesto y cualquier desviación.
+Las cuatro condiciones reciben variantes paralelas del mismo conjunto, calibradas previamente en dificultad, longitud y restricciones. La asignación variante-condición y el orden se contrabalancean para que ninguna variante quede asociada sistemáticamente a una condición. La condición IA sola usa el mismo modelo y configuración que HC y NEO. Se registran versión del modelo, prompt, presupuesto, variante, orden y cualquier desviación.
 
 ## 3. Diseño por etapas
 
 ### Etapa A: piloto de factibilidad
-- Objetivo inicial: 12 participantes, 8 tareas estandarizadas por participante y 3 sesiones.
-- Cada bloque participante-tarea-sesión incluye las cuatro condiciones.
-- Resultado: comprobar comprensión del protocolo, pérdidas de datos, fiabilidad entre evaluadores, variabilidad y carga operativa.
+- Objetivo inicial: 12 participantes, 4 conjuntos de tareas por sesión y 3 sesiones (12 conjuntos por participante).
+- Cada conjunto contiene cuatro variantes paralelas preevaluadas; cada variante se asigna a una condición mediante cuadrado latino/aleatorización contrabalanceada. Así se evita que la misma persona resuelva exactamente la misma consigna cuatro veces y contamine las condiciones por aprendizaje inmediato.
+- Unidad de emparejamiento: participante × conjunto de tareas × sesión. El campo `task_id` identifica el conjunto; `task_variant_id` identifica la variante concreta y se conserva en el registro.
+- Cada participante completa 16 respuestas por sesión (4 conjuntos × 4 condiciones). Total previsto del piloto: 144 bloques emparejados y 576 respuestas, si no hay pérdidas.
+- Resultado: comprobar comprensión del protocolo, equivalencia de variantes, pérdidas de datos, fiabilidad entre evaluadores, variabilidad y carga operativa.
 - El piloto es exploratorio. No se presenta como confirmación de eficacia ni se declara un tamaño muestral definitivo.
 
 ### Etapa B: confirmatoria
@@ -46,7 +48,7 @@ Todas las escalas van de 1 (muy bajo) a 7 (muy alto):
 - `traceability`: posibilidad de reconstruir cómo se llegó al resultado.
 - `integration_quality`: calidad de la contribución conjunta, solo para HC y NEO.
 
-Se informa acuerdo entre evaluadores (ICC o medida ordinal apropiada) antes de interpretar diferencias. El analizador calcula promedios por bloque; un análisis estadístico confirmatorio completo deberá contemplar estructura multinivel y acuerdo entre evaluadores.
+Se informa acuerdo entre evaluadores (ICC o medida ordinal apropiada) antes de interpretar diferencias. El analizador calcula promedios por bloque y un desacuerdo absoluto descriptivo; este último no sustituye ICC. El análisis confirmatorio completo deberá contemplar estructura multinivel y acuerdo entre evaluadores.
 
 ## 5. Resultados separados
 
@@ -55,7 +57,7 @@ Se informa acuerdo entre evaluadores (ICC o medida ordinal apropiada) antes de i
 2. Tendencia de esa diferencia a través de las sesiones.
 3. Complementariedad: NEO frente a H e I en `quality`, sin confundir colaboración con delegación.
 4. Cambios en fidelidad, utilidad, novedad, coherencia, seguridad y trazabilidad.
-5. Evidencia de aprendizaje transferible: incluir tareas nuevas no vistas durante las sesiones de práctica y reportarlas por separado.
+5. Evidencia de aprendizaje transferible: incluir conjuntos reservados, con variantes no vistas durante las sesiones de práctica, y reportarlos por separado.
 
 ### Informe B: comparación de condiciones
 H, I, HC y NEO en calidad global y dimensiones comunes. HC y NEO además se comparan en integración. Mostrar tamaños de efecto, intervalos de confianza, datos faltantes y dispersión. No reducir la evaluación a un único puntaje compuesto.
