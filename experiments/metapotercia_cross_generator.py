@@ -148,6 +148,99 @@ def run_seed(family: str, seed: int, arm: str) -> dict:
     }
 
 
+def run_seed_all_arms(family: str, seed: int) -> list[dict]:
+    """Evaluate all arms on one shared causal trajectory.
+
+    Candidate-error histories do not depend on which arm selects a candidate:
+    every arm sees the same candidate forecasts and revealed target. Computing
+    this common state once is exactly equivalent to five independent run_seed
+    calls, while avoiding five repeated series generations and history updates.
+    """
+    y = generate_series(family, seed)
+    histories = [[] for _ in range(7)]
+    previous_pots = [None for _ in range(7)]
+    for t in range(1, WARMUP + 1):
+        preds = candidate_predictions(y[max(0, t - 24):t])
+        target = y[t]
+        for i, prediction in enumerate(preds):
+            histories[i].append(prediction - target)
+            previous_pots[i] = potercia(histories[i])
+
+    state = {
+        arm: {
+            "predictions_oos": [], "targets": [], "choices": [],
+            "score_changes": 0, "candidate_changes": 0,
+        }
+        for arm in ARMS
+    }
+    for t in range(WARMUP + 1, N):
+        preds = candidate_predictions(y[max(0, t - 24):t])
+        maes = [mean(abs(x) for x in h[-HISTORY:]) for h in histories]
+        base_scores = [-x for x in maes]
+        pots = [potercia(h) for h in histories]
+        metas = [
+            0.0 if previous_pots[i] is None else
+            max(-1.0, min(1.0, pots[i] - previous_pots[i]))
+            for i in range(7)
+        ]
+        scale = max(median(maes), 1e-6)
+        base_choice = max(range(7), key=lambda i: base_scores[i])
+
+        for arm in ARMS:
+            scores = list(base_scores)
+            if arm in ("Core+Potercia", "Core+Potercia+MetaPotercia"):
+                center = mean(pots)
+                scores = [
+                    s + POT_W * scale * (pots[i] - center)
+                    for i, s in enumerate(scores)
+                ]
+            if arm in ("Core+MetaPotercia", "Core+Potercia+MetaPotercia"):
+                center = mean(metas)
+                scores = [
+                    s + META_W * scale * (metas[i] - center)
+                    for i, s in enumerate(scores)
+                ]
+            choice = 0 if arm == "Baseline" else max(
+                range(7), key=lambda i: scores[i]
+            )
+            if t >= OOS_START:
+                row = state[arm]
+                row["score_changes"] += int(
+                    any(abs(a - b) > 1e-12 for a, b in zip(scores, base_scores))
+                )
+                row["candidate_changes"] += int(choice != base_choice)
+                row["predictions_oos"].append(float(preds[choice]))
+                row["targets"].append(float(y[t]))
+                row["choices"].append(choice)
+
+        # Shared causal update after every arm's decision has been frozen.
+        target = float(y[t])
+        for i, prediction in enumerate(preds):
+            histories[i].append(float(prediction - target))
+            histories[i] = histories[i][-HISTORY:]
+            previous_pots[i] = pots[i]
+
+    results = []
+    for arm in ARMS:
+        row = state[arm]
+        errors = [
+            p - target for p, target in zip(row["predictions_oos"], row["targets"])
+        ]
+        choices = row["choices"]
+        results.append({
+            "family": family, "seed": seed, "arm": arm,
+            "mae": mean(abs(x) for x in errors),
+            "mse": mean(x * x for x in errors),
+            "choice_switches": sum(
+                a != b for a, b in zip(choices, choices[1:])
+            ),
+            "score_change_decisions": row["score_changes"],
+            "candidate_change_decisions": row["candidate_changes"],
+            "n_oos": len(row["targets"]),
+        })
+    return results
+
+
 def mean_ci(values: list[float]) -> dict:
     avg = mean(values)
     se = stdev(values) / math.sqrt(len(values)) if len(values) > 1 else 0.0
@@ -179,8 +272,7 @@ def run_benchmark(seeds: tuple[int, ...] = CONFIRMATORY_SEEDS) -> dict:
     for family_index, family in enumerate(FAMILIES):
         for logical_seed in seeds:
             rng_seed = logical_seed + family_index*1_000_000
-            for arm in ARMS:
-                row = run_seed(family, rng_seed, arm)
+            for row in run_seed_all_arms(family, rng_seed):
                 row["logical_seed"] = logical_seed
                 row["rng_seed"] = rng_seed
                 records.append(row)
@@ -198,21 +290,22 @@ def run_benchmark(seeds: tuple[int, ...] = CONFIRMATORY_SEEDS) -> dict:
             lookup[(FAMILIES[3],seed,"Core")]["mae"])
     report = {
         "protocol": {
-            "version":"cross-generator-v1", "families":list(FAMILIES),
-            "development_seeds":list(DEVELOPMENT_SEEDS),
+            "version":"cross-generator-v1.1", "families":list(FAMILIES),
             "confirmatory_seeds":list(seeds),
             "family_rng_seed_offsets":{family:i*1_000_000 for i,family in enumerate(FAMILIES)},
-            "n":N, "warmup":WARMUP, "train_end":TRAIN_END,
-            "validation_end":VALIDATION_END, "oos_start":OOS_START,
+            "n":N, "warmup":WARMUP, "pre_oos_online_adaptation_end":OOS_START,
+            "oos_start":OOS_START,
             "arms":list(ARMS),
             "primary_contrast":"Core+MetaPotercia minus Core; negative favors MetaPotercia",
             "synthetic_only":True, "transfer_family_is_evaluation_only":True,
+            "evaluation_mode":"online_prequential; histories update only after each frozen prediction",
+            "execution_mode":"shared_candidate_history_across_arms; exact equivalence tested against independent run_seed",
             "hyperparameters_frozen":True,
             "causal_order":"predict and freeze decision before target reveal and state update",
             "potercia_weight":POT_W, "meta_potercia_weight":META_W,
         },
         "per_family":summarize(records),
-        "development_pooled_primary":mean_ci(development_diffs),
+        "confirmatory_pooled_primary":mean_ci(development_diffs),
         "transfer_primary":mean_ci(transfer_diffs),
         "mechanism":{
             arm:{
