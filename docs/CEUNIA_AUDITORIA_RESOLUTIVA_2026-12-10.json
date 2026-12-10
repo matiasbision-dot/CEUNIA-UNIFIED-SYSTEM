@@ -265,5 +265,18 @@
       "status": "concept/design track",
       "next": "pilot definition and autonomy governance"
     }
-  ]
+  ],
+  "last_completed_ci": {
+    "run_id": 48657929006,
+    "head_sha": "079ebd6c737d7e84e78874ef8b72f75560cb13c4",
+    "conclusion": "success",
+    "scope": "core tests and synthetic-report artifact generation; not scientific validation or production readiness."
+  },
+  "documentation_ci_note": {
+    "run_id": 48659103150,
+    "head_sha": "cd7670e9e95379698212c5f587b53fa937bede9c",
+    "conclusion": "cancelled",
+    "reason": "newer documentation commit superseded the run during rapid sequential updates.",
+    "required_action": "obtain a completed CI run for the final audit branch head before treating the integrated documentation update as CI-checked."
+  }
 }
