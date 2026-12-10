@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.potercia_v2 import (
+from potercia_v2 import (
     N, TRAIN_END, VALIDATION_END, OOS_START,
     run_baseline_seed, run_seed,
 )
