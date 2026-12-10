@@ -7,10 +7,10 @@ persisted by the runtime; only a SHA-256 fingerprint and metadata are stored.
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from contextlib import contextmanager
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import hashlib
-import json
 import os
 from pathlib import Path
 import sqlite3
@@ -56,15 +56,24 @@ class CEUNIAEngine:
         self._handlers: dict[str, Callable[[str, str], dict]] = {}
         self._initialize()
 
+    @contextmanager
     def _connect(self):
-        if self.database_path != ":memory:":
-            Path(self.database_path).expanduser().parent.mkdir(
-                parents=True, exist_ok=True
-            )
+        if self.database_path == ":memory:":
+            raise ValueError("use_a_file_path_for_persistent_runtime_storage")
+        Path(self.database_path).expanduser().parent.mkdir(
+            parents=True, exist_ok=True
+        )
         db = sqlite3.connect(self.database_path, timeout=10)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA busy_timeout=10000")
-        return db
+        try:
+            yield db
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        finally:
+            db.close()
 
     def _initialize(self):
         with self._connect() as db:
