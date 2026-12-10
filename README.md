@@ -178,8 +178,9 @@ python -m mvp.app
 - La huella SHA-256 es un identificador seudónimo, no anonimización: debe protegerse porque textos previsibles pueden ser objeto de ataques de diccionario. La base local y sus copias requieren controles de acceso y retención.
 - Conserva solicitudes duplicadas recientes en vez de ejecutarlas otra vez.
 - Se detiene si falta un ejecutor para la categoría solicitada.
-- Admite handlers locales explícitos mediante `register_handler`.
+- Admite handlers locales explícitos mediante `register_handler`; deben ser deterministas, locales y sin efectos externos.
 - No llama modelos externos, no ejecuta compras y no activa proveedores.
+- `health()` comprueba la disponibilidad de SQLite y declara explícitamente que no hay adaptadores externos ni acciones externas activadas.
 - Las métricas describen eventos locales; no son métricas de calidad de respuestas ni validación científica.
 - La base local predeterminada está en `data/ceunia_runtime.sqlite3`; se puede cambiar mediante `CEUNIA_RUNTIME_DB`.
 
