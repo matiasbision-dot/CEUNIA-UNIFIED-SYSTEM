@@ -97,7 +97,7 @@ def run_seed(family: str, seed: int, arm: str) -> dict:
     histories = [[] for _ in range(7)]
     previous_pots = [None for _ in range(7)]
     for t in range(1, WARMUP + 1):
-        preds = candidate_predictions(y[:t])
+        preds = candidate_predictions(y[max(0, t - 24):t])
         target = y[t]
         for i, prediction in enumerate(preds):
             histories[i].append(prediction-target)
@@ -106,7 +106,7 @@ def run_seed(family: str, seed: int, arm: str) -> dict:
     predictions_oos, targets, choices = [], [], []
     score_changes = candidate_changes = 0
     for t in range(WARMUP + 1, N):
-        preds = candidate_predictions(y[:t])
+        preds = candidate_predictions(y[max(0, t - 24):t])
         maes = [mean(abs(x) for x in h[-HISTORY:]) for h in histories]
         base_scores = [-x for x in maes]
         pots = [potercia(h) for h in histories]
