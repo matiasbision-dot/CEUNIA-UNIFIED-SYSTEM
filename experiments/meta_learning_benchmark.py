@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import random
+import statistics
 from pathlib import Path
 
 from meta_learning_engine import Episode, EpisodeMemory, compare_strategies, punto_albedrio_review
@@ -85,13 +86,29 @@ def main():
     per_seed = {str(seed): run_seed(seed) for seed in range(32)}
     arms = ("fixed", "direct_adaptation", "meta_learning", "meta_learning_pa")
     summary = {}
+    baseline_test = [per_seed[str(s)]["fixed"]["test_mean_loss"] for s in range(32)]
+    baseline_transfer = [per_seed[str(s)]["fixed"]["transfer_mean_loss"] for s in range(32)]
     for arm in arms:
         test = [per_seed[str(s)][arm]["test_mean_loss"] for s in range(32)]
         transfer = [per_seed[str(s)][arm]["transfer_mean_loss"] for s in range(32)]
+        paired_test = [x - b for x, b in zip(test, baseline_test)]
+        paired_transfer = [x - b for x, b in zip(transfer, baseline_transfer)]
+        def paired_stats(values):
+            mean = statistics.mean(values)
+            se = statistics.stdev(values) / (len(values) ** 0.5) if len(values) > 1 else 0.0
+            return {
+                "mean_difference_vs_fixed": mean,
+                "approx_95pct_ci": [mean - 1.96 * se, mean + 1.96 * se],
+                "wins_vs_fixed": sum(v < 0 for v in values),
+                "losses_vs_fixed": sum(v > 0 for v in values),
+                "ties_vs_fixed": sum(v == 0 for v in values),
+            }
         summary[arm] = {
-            "mean_test_loss": sum(test) / len(test),
-            "mean_transfer_loss": sum(transfer) / len(transfer),
+            "mean_test_loss": statistics.mean(test),
+            "mean_transfer_loss": statistics.mean(transfer),
             "n_seeds": len(test),
+            "paired_test_vs_fixed": paired_stats(paired_test),
+            "paired_transfer_vs_fixed": paired_stats(paired_transfer),
         }
     payload = {
         "experiment": "CEUNIA_METALEARNING_SYNTHETIC_REHEARSAL_V1",
