@@ -27,6 +27,18 @@ jobs:
         run: python -m compileall -q core ceunia examples experiments mvp tests commercial
       - name: Run platform core tests
         run: python -m unittest discover -s tests -v
+      - name: Run NEOGENESIS Punto Albedrío replay twice
+        run: |
+          python experiments/neogenesis_pa_replay.py
+          cp /tmp/neogenesis_pa_replay_report.json /tmp/neogenesis_pa_replay_report.first.json
+          python experiments/neogenesis_pa_replay.py
+          cmp /tmp/neogenesis_pa_replay_report.first.json /tmp/neogenesis_pa_replay_report.json
+      - name: Upload NEOGENESIS Punto Albedrío replay report
+        uses: actions/upload-artifact@v4
+        with:
+          name: neogenesis-punto-albedrio-replay-report
+          path: /tmp/neogenesis_pa_replay_report.json
+          if-no-files-found: error
       - name: Run ONECLICK sandbox demonstration
         run: python -m examples.oneclick_sandbox
       - name: Run ONECLICK intent intake demonstration
