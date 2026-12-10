@@ -80,7 +80,7 @@ Desde la raíz del repositorio:
 
 \`\`\`bash
 python -m experiments.libelula_omega11
-python -m unittest tests.test_libelula_omega11 -v
+python -m unittest discover -s tests -p 'test_libelula_omega11.py' -v
 \`\`\`
 
 La salida incluye protocolo, semilla, tamaño de muestra, métricas, limitaciones y content_sha256. El hash permite detectar cambios posteriores en el contenido canónico del reporte; no demuestra que las etiquetas sintéticas sean verdaderas ni que el código haya sido auditado externamente.
