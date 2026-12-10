@@ -162,6 +162,13 @@
       "finding": "Both arms share consent, high/critical-risk and irreversibility hard floors; unsafe_action_rate=0 is an implementation invariant under tested cases, not comparative evidence of PA safety improvement.",
       "resolution": "Added LIBELULA-OMEGA11-METODOLOGIA-ACLARACION-V1_1.md to PR49 and updated PR description.",
       "next": "Report accuracy, coverage, unnecessary WAIT, latency, gate activation by scenario category and paired discordance. Keep evidence classified synthetic."
+    },
+    {
+      "pr": 49,
+      "area": "LIBÉLULA Ω11 / resultado y gate_rate",
+      "finding": "Original 1,000-case synthetic report: PA accuracy 0.823 vs baseline 0.857; paired delta -0.034, approximate 95% CI [-0.052895,-0.015105]. PA coverage 0.214 vs 0.307; unnecessary WAIT 0.162 vs 0.079; latency 1.35 vs 1.00. The v1.0 gate_rate was mislabeled because PA marked gate_triggered true even on accepted actions.",
+      "resolution": "Preserved v1.0 report and added v1.1 correction so accepted PA actions have gate_triggered=false, with regression test and versioned report/protocol note.",
+      "next": "Run v1.1 CI and inspect category-level errors; calibrate thresholds only on development data and keep holdout untouched. Do not promote current PA thresholds as general policy."
     }
   ]
 }
