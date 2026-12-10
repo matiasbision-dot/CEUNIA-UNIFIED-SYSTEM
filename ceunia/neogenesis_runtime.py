@@ -1,0 +1,166 @@
+"""Continuous NEOGENESIS runtime with a traceable Punto Albedrío checkpoint.
+
+This is an experimental, append-only event model. It records observations,
+hypotheses, evaluations, decisions and outcomes while a system evolves.
+Punto Albedrío records a recommendation; it never executes the proposed action.
+"""
+from __future__ import annotations
+from dataclasses import dataclass, asdict
+from datetime import datetime
+from enum import Enum
+import hashlib
+import json
+from typing import Iterable
+
+GENESIS_HASH = "0" * 64
+
+class EvidenceLevel(str, Enum):
+    PROVISIONAL = "provisional"
+    VERIFIED = "verified"
+    NEGATIVE = "negative"
+    UNKNOWN = "unknown"
+
+class EvolutionDecision(str, Enum):
+    CONTINUE = "continue"
+    TRANSFORM = "transform"
+    WAIT = "wait"
+    STOP = "stop"
+
+class EventKind(str, Enum):
+    OBSERVATION = "observation"
+    HYPOTHESIS = "hypothesis"
+    EVALUATION = "evaluation"
+    PUNTO_ALBEDRIO = "punto_albedrio"
+    ACTION_RESULT = "action_result"
+
+@dataclass(frozen=True)
+class EvolutionEvent:
+    event_id: str
+    occurred_at: str
+    kind: str
+    content: str
+    evidence_level: str
+    evidence_refs: tuple[str, ...]
+    previous_hash: str
+    basis_hash: str
+    digest: str
+
+def _timestamp(value: str) -> str:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ValueError("occurred_at must include a timezone")
+    return parsed.isoformat()
+
+def _canonical_hash(fields: dict) -> str:
+    payload = json.dumps(fields, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+class NeogenesisRuntime:
+    """Append-only, hash-chained evolution log with an explicit PA checkpoint."""
+
+    def __init__(self) -> None:
+        self._events: list[EvolutionEvent] = []
+        self._ids: set[str] = set()
+
+    @property
+    def events(self) -> tuple[EvolutionEvent, ...]:
+        return tuple(self._events)
+
+    @property
+    def head_hash(self) -> str:
+        return self._events[-1].digest if self._events else GENESIS_HASH
+
+    def record(self, *, event_id: str, occurred_at: str,
+               kind: EventKind | str, content: str,
+               evidence_level: EvidenceLevel | str = EvidenceLevel.UNKNOWN,
+               evidence_refs: Iterable[str] = ()) -> EvolutionEvent:
+        if not event_id.strip() or event_id in self._ids:
+            raise ValueError("event_id must be non-empty and unique")
+        if not content.strip():
+            raise ValueError("content is required")
+        kind_value = kind.value if isinstance(kind, EventKind) else str(kind)
+        if kind_value not in {item.value for item in EventKind}:
+            raise ValueError("unsupported event kind")
+        level_value = evidence_level.value if isinstance(evidence_level, EvidenceLevel) else str(evidence_level)
+        if level_value not in {item.value for item in EvidenceLevel}:
+            raise ValueError("unsupported evidence level")
+        refs = tuple(str(ref).strip() for ref in evidence_refs)
+        if any(not ref for ref in refs):
+            raise ValueError("evidence references cannot be empty")
+        timestamp = _timestamp(occurred_at)
+        previous = self.head_hash
+        fields = {
+            "event_id": event_id, "occurred_at": timestamp,
+            "kind": kind_value, "content": content,
+            "evidence_level": level_value, "evidence_refs": refs,
+            "previous_hash": previous, "basis_hash": previous,
+        }
+        digest = _canonical_hash(fields)
+        event = EvolutionEvent(**fields, digest=digest)
+        self._events.append(event)
+        self._ids.add(event_id)
+        return event
+
+    def observe(self, *, event_id: str, occurred_at: str, content: str,
+                evidence_level: EvidenceLevel | str = EvidenceLevel.PROVISIONAL,
+                evidence_refs: Iterable[str] = ()) -> EvolutionEvent:
+        return self.record(event_id=event_id, occurred_at=occurred_at,
+                           kind=EventKind.OBSERVATION, content=content,
+                           evidence_level=evidence_level, evidence_refs=evidence_refs)
+
+    def hypothesize(self, *, event_id: str, occurred_at: str, content: str,
+                    evidence_refs: Iterable[str] = ()) -> EvolutionEvent:
+        return self.record(event_id=event_id, occurred_at=occurred_at,
+                           kind=EventKind.HYPOTHESIS, content=content,
+                           evidence_level=EvidenceLevel.UNKNOWN, evidence_refs=evidence_refs)
+
+    def evaluate(self, *, event_id: str, occurred_at: str, content: str,
+                 evidence_level: EvidenceLevel | str,
+                 evidence_refs: Iterable[str] = ()) -> EvolutionEvent:
+        return self.record(event_id=event_id, occurred_at=occurred_at,
+                           kind=EventKind.EVALUATION, content=content,
+                           evidence_level=evidence_level, evidence_refs=evidence_refs)
+
+    def punto_albedrio(self, *, event_id: str, occurred_at: str,
+                       decision: EvolutionDecision | str, rationale: str,
+                       evidence_refs: Iterable[str] = ()) -> EvolutionEvent:
+        """Record a decision checkpoint against the current state; execute nothing."""
+        decision_value = decision.value if isinstance(decision, EvolutionDecision) else str(decision)
+        if decision_value not in {item.value for item in EvolutionDecision}:
+            raise ValueError("unsupported Punto Albedrío decision")
+        if not rationale.strip():
+            raise ValueError("Punto Albedrío rationale is required")
+        return self.record(
+            event_id=event_id, occurred_at=occurred_at,
+            kind=EventKind.PUNTO_ALBEDRIO,
+            content=json.dumps({"decision": decision_value, "rationale": rationale},
+                               sort_keys=True, separators=(",", ":"), ensure_ascii=False),
+            evidence_level=EvidenceLevel.UNKNOWN, evidence_refs=evidence_refs,
+        )
+
+    def record_action_result(self, *, event_id: str, occurred_at: str,
+                             content: str, evidence_level: EvidenceLevel | str,
+                             evidence_refs: Iterable[str] = ()) -> EvolutionEvent:
+        """Record an externally executed result; this method does not execute actions."""
+        return self.record(event_id=event_id, occurred_at=occurred_at,
+                           kind=EventKind.ACTION_RESULT, content=content,
+                           evidence_level=evidence_level, evidence_refs=evidence_refs)
+
+    def verify_chain(self) -> bool:
+        previous = GENESIS_HASH
+        seen: set[str] = set()
+        for event in self._events:
+            if event.event_id in seen or event.previous_hash != previous or event.basis_hash != previous:
+                return False
+            fields = asdict(event)
+            digest = fields.pop("digest")
+            if _canonical_hash(fields) != digest:
+                return False
+            previous = digest
+            seen.add(event.event_id)
+        return True
+
+    def export_jsonl(self) -> str:
+        return "\n".join(json.dumps(asdict(event), sort_keys=True,
+                                     separators=(",", ":"), ensure_ascii=False)
+                         for event in self._events)
