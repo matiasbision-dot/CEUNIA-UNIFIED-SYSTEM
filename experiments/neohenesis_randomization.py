@@ -24,6 +24,16 @@ def build_schedule(participant_count: int = 12, seed: int = 20261209) -> list[di
     if participant_count < 4 or participant_count % 4:
         raise ValueError("participant_count debe ser múltiplo de 4 y al menos 4.")
     rng = random.Random(seed)
+    sequence_assignment = {}
+    variant_assignment = {}
+    for task_index in range(len(TASKS)):
+        sequences = [i for i in range(4) for _ in range(participant_count // 4)]
+        offsets = [i for i in range(4) for _ in range(participant_count // 4)]
+        rng.shuffle(sequences)
+        rng.shuffle(offsets)
+        for p_index in range(participant_count):
+            sequence_assignment[(p_index, task_index)] = sequences[p_index]
+            variant_assignment[(p_index, task_index)] = offsets[p_index]
     rows = []
     for p_index in range(participant_count):
         participant = f"P{p_index + 1:02d}"
@@ -31,8 +41,8 @@ def build_schedule(participant_count: int = 12, seed: int = 20261209) -> list[di
         rng.shuffle(task_order)
         for order_index, (task_index, task_id) in enumerate(task_order):
             session_index = 1 if order_index < 3 else 2 if order_index < 6 else 3
-            sequence = WILLIAMS[(p_index + task_index) % 4]
-            variant_offset = (p_index + task_index) % 4
+            sequence = WILLIAMS[sequence_assignment[(p_index, task_index)]]
+            variant_offset = variant_assignment[(p_index, task_index)]
             for position, condition in enumerate(sequence, start=1):
                 condition_index = CONDITIONS.index(condition)
                 variant = VARIANTS[(condition_index + variant_offset) % 4]
