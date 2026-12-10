@@ -36,13 +36,13 @@ A parallel bank is added as NEOGENESIS_PA_MATCHED_TASK_BANK_V1_1.md. Each pair n
 1. Recruit independent software practitioners who will not participate in the main study and will not score main-study outputs.
 2. Give each pilot reviewer only one variant from each pair; counterbalance A/B exposure across reviewers to reduce learning/carryover.
 3. Use the same environment, instructions, time budget, tools and hidden-test policy planned for the main study.
-4. Record completion time, acceptance-test pass/fail, help requests, perceived difficulty (1–7), and reviewer-reported ambiguity.
-5. Compare A/B variants within each pair using predeclared practical-equivalence margins. Suggested initial engineering margins: median completion-time ratio within 0.80–1.25; median perceived-difficulty difference within ±1 point on the 1–7 scale; acceptance pass-rate difference within ±10 percentage points. These are provisional design thresholds, not validated universal standards.
+4. Each reviewer assesses only one variant of each pair. Record a random pseudonymous reviewer code, completion time, acceptance-test pass/fail, help requests, perceived difficulty (1–7), and reviewer-reported ambiguity. Never allow the same reviewer code to appear in both arms of one pair.
+5. Analyze each pair with the versioned analyzer: distribution-free order-statistic intervals for median completion time and perceived difficulty, and conservative Wilson score difference intervals for acceptance pass rate and ambiguity rate. Suggested initial engineering margins: median completion-time ratio within 0.80–1.25; median perceived-difficulty difference within ±1 point on the 1–7 scale; acceptance pass-rate difference within ±10 percentage points; ambiguity-rate difference within ±10 percentage points. These are provisional design thresholds, not validated universal standards.
 6. Inspect task-level distributions and qualitative failure modes. Averages alone cannot hide a variant with a materially different failure pattern.
 7. Revise any pair outside a margin or with recurring ambiguity, then repeat the equivalence check on fresh reviewers.
 8. Freeze only pairs that pass. Exclude unresolved pairs before main-study randomization and document the exclusion.
 
-The pilot size must be determined by feasibility and precision needs; do not claim equivalence from a handful of observations or a non-significant difference. If the data are too sparse to assess the margins, classify the pair as **equivalence unknown**, not equivalent.
+The analyzer enforces a minimum count per arm, but that floor is not a power calculation. Confidence intervals must fit inside every margin; all-success or all-failure samples with wide Wilson intervals must remain NOT_CLEARED. The pilot size must be determined by feasibility and precision needs; do not claim equivalence from a handful of observations or a non-significant difference. If the data are too sparse to assess the margins, classify the pair as **equivalence unknown**, not equivalent.
 
 ## Readiness decision
 
