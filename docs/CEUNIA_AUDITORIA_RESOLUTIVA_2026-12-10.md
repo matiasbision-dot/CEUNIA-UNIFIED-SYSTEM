@@ -229,3 +229,65 @@ La autorización recibida se aplicó a la auditoría y a una actualización docu
 La consulta del endpoint de protección de `main` devolvió HTTP 403 (`Resource not accessible by integration`). Por tanto, la protección de rama queda **no verificable con el permiso actual**; no debe describirse como activada ni desactivada.
 
 **Conclusión:** la sinergia más segura y útil ahora es integrar primero trazabilidad, pruebas y metadatos; mantener separados los motores experimentales; y aplazar runtime/OneClick y estudios humanos hasta superar sus puertas específicas. La serendipia observada se convierte en hipótesis documentada, no en permiso para saltar controles.
+
+
+## 14. Actualización de mercado, CI y ONECLICK (2026-12-10)
+
+**Naturaleza:** corte adicional basado en la inspección del workflow, el PR #48, el PR #51 y los documentos actuales de ONECLICK. Esta sección actualiza los estados que hayan cambiado desde los cortes anteriores; no modifica ni elimina resultados históricos.
+
+### 14.1 Señales de mercado relevantes
+
+Fuentes públicas consultadas el 10 de diciembre de 2026:
+
+- La OCDE informa que el costo ajustado por calidad por tarea de IA cayó 53% en los últimos 18 meses, mientras que el razonamiento más prolongado y las capacidades agénticas elevan el consumo de tokens de los modelos más capaces. Fuente: https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html
+- HPE informa que 82% de las organizaciones encuestadas prueba o despliega agentes, pero 21% permite acciones autónomas dentro de flujos productivos y 10% decisiones plenamente autónomas en algunos flujos. Fuente: https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-research-highlights-agentic-ai-deployment-is-moving-faster-than-enterprise-readiness.html
+- Una encuesta de IDC indica que 92% de las empresas modificó su estrategia de selección de modelos durante los últimos 12 meses, con movimientos tanto hacia modelos abiertos como comerciales. Fuente: https://event.idc.com/wp-content/uploads/2026/12/Scaling-Agentic-AI-End-User-Presentation.pdf
+
+**Lectura para CEUNIA:** la ventaja no consiste en perseguir cada lanzamiento. Consiste en seleccionar el modelo y la herramienta adecuados por tarea, medir costo y calidad por resolución, observar cada acción y conservar control, permisos y reversibilidad. La interoperabilidad multi-modelo y multi-herramienta debe ser una capacidad de arquitectura, no una dependencia de un proveedor único.
+
+### 14.2 Estado actualizado de PR #48 y PR #51
+
+- PR #48, head `5392f1f1c942801661c9eadf7baa0fc7d4b9d18a`: workflow `48615936725`, conclusión `success`.
+- El job ejecutó el benchmark MetaPotercia cross-generator dos veces y completó la comparación exacta de reportes. El paso terminó correctamente.
+- Se publicaron tres artefactos. El artefacto `metapotercia-cross-generator-transfer-report` tiene digest ZIP SHA-256 `b4ad98899ba8f423d588aeef5ab6cf87c3377d9d8788eb8061d69b5813c73cdf`. Este digest identifica el ZIP, no sustituye la inspección de las métricas internas.
+- PR #51, head `1de16d93a52d10233163838672fef79cc4cec99a`: workflow `48646460015`, conclusión `success`. El job completó compilación, pruebas core, demostraciones ONECLICK, demostraciones económicas y benchmarks sintéticos PACR v0.4 y Omega10.
+- El estado `success` verifica los pasos ejecutados en esos SHA. No confirma eficacia científica, seguridad integral ni preparación para producción.
+
+### 14.3 CI actual: cobertura útil y mejora pendiente
+
+El workflow principal de `main`, `.github/workflows/ceunia-core-tests.yml`, tiene un límite de 15 minutos y actualmente reúne compilación, tests, ejemplos ONECLICK y benchmarks sintéticos de mayor duración. PR #48 añade su benchmark dos veces al mismo flujo y logró completarlo en el SHA indicado.
+
+**Decisión técnica:** conservar el gate rápido obligatorio y planificar una separación explícita:
+1. `core-pr.yml`: compilación, lint, tests unitarios, contratos, determinismo, privacidad y pruebas de invariantes; objetivo de feedback corto.
+2. `research-benchmarks.yml`: benchmarks completos, semillas congeladas, holdouts, doble ejecución cuando corresponda y artefactos versionados.
+3. `oneclick-demo.yml`: pruebas del flujo de producto separadas de las investigaciones.
+
+No cambiar tamaños muestrales ni criterios para acelerar el gate. La separación propuesta no debe bloquear la trazabilidad entre el SHA probado, la versión del protocolo y el artefacto publicado.
+
+### 14.4 ONECLICK: lo que existe y lo que falta
+
+Se inspeccionaron `ONECLICK/README.md`, `PROTOTYPE_STATUS.md`, `PUBLICATION.md`, `DIRECCION_SINFONICA_ADAPTATIVA_v0.1.md` y `deploy-oneclick-pages.yml`.
+
+**Verificado en el repositorio:**
+- Existe una demo web móvil en `ONECLICK/index.html`.
+- El prototipo permite expresar una necesidad, solicitar ubicación mediante el navegador y mostrar una respuesta local demostrativa.
+- El workflow `deploy-oneclick-pages.yml` está configurado para desplegar el directorio `ONECLICK/` en GitHub Pages al recibir cambios en `main`, o por ejecución manual.
+- El CI actual ejecuta demostraciones de sandbox, recepción de intención, revisión de propuesta, confirmación humana, memoria SQLite y límites de comercios.
+
+**Límites explícitos:** los documentos declaran que la demo no consulta proveedores, no verifica disponibilidad ni precios, no reserva, no contrata ni cobra. La existencia del workflow de Pages no demuestra por sí sola que el último despliegue HTTPS haya terminado correctamente. Tampoco se encontró evidencia suficiente de una API de proveedor real conectada.
+
+### 14.5 Prioridades de innovación revisadas
+
+1. **P0 — Observabilidad y contrato de evidencia:** por tarea registrar intención, modelo/herramienta elegidos, versión, permisos, costo, latencia, resultado, confirmación, errores y hash del registro. Medir costo por resolución correcta, no solo tokens.
+2. **P1 — Arquitectura multi-modelo:** crear una capa de selección por tarea con fallback controlado. Comparar modelos abiertos y comerciales con un mismo conjunto de pruebas y límites de privacidad. No elegir por benchmark general aislado.
+3. **P1 — ONECLICK piloto acotado:** mantener la experiencia universal, pero validar una sola categoría, una zona y un flujo operativo de extremo a extremo antes de ampliar. Comenzar con operador humano supervisado y confirmación explícita; registrar demanda, tasa de resolución, tiempo, costo, margen y satisfacción.
+4. **P1 — CI desacoplado:** separar pruebas de producto y núcleo de benchmarks de investigación para reducir el tiempo de feedback sin debilitar las pruebas científicas.
+5. **P2 — Interoperabilidad:** evaluar MCP y APIs de proveedores como conectores reemplazables, con permisos mínimos, sandbox, límites de gasto, idempotencia, auditoría y rollback. No convertir un protocolo de conexión en garantía de seguridad o calidad.
+6. **P2 — Punto Albedrío:** medir por separado la calidad de actuar, conservar y esperar. Penalizar tanto la intervención innecesaria como la espera innecesaria; incluir costo de oportunidad, reversibilidad y daño potencial.
+7. **P3 — Pilotos con personas:** mantenerlos bloqueados hasta equivalencia de tareas, consentimiento, privacidad, evaluación independiente y revisión institucional aplicable.
+
+### 14.6 Regla de adaptación al mercado
+
+Revisar el radar de modelos, herramientas, estándares y costos en ciclos frecuentes; promover una tecnología a prueba solo cuando tenga una hipótesis de valor para CEUNIA; y promoverla a integración únicamente cuando supere evaluación comparativa, seguridad, costo total y trazabilidad. Los cambios de modelo no deben alterar silenciosamente objetivos, memoria, permisos ni políticas de acción.
+
+**Conclusión:** CEUNIA debe competir en calidad de resolución, economía por tarea, observabilidad y libertad de elección. No necesita ser el modelo más grande ni el agente más autónomo; necesita ser el sistema que selecciona, coordina y verifica mejor, sin perder el control humano ni su identidad.
