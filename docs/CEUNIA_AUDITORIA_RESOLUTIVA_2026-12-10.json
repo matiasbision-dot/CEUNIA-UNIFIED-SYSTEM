@@ -284,11 +284,11 @@
     "title": "Runtime: integrate CEUNIA local pipeline with Punto Albedrío",
     "url": "https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/52",
     "branch": "feature/ceunia-integrated-runtime-v1",
-    "head_sha": "ee811e4794015b31e9c1175d536239559c752090",
+    "head_sha": "2599fb7f0512d93e19d2865dc3a1200c9e00ea3d",
     "state": "open",
     "draft": true,
     "merged": false,
-    "ci_run_id": 48661719623,
+    "ci_run_id": 48662246771,
     "ci_conclusion": "success",
     "unit_tests_passed": 207,
     "capabilities": [
@@ -304,6 +304,22 @@
       "no public backend",
       "no live merchant or payment integration",
       "local single-node SQLite only"
+    ],
+    "actions_versions": {
+      "checkout": "v7.0.1",
+      "setup_python": "v7.1.0",
+      "upload_artifact": "v7.0.2",
+      "node20_deprecation_warning": false
+    },
+    "artifacts": [
+      {
+        "name": "ceunia-e-pacr-v04-synthetic-report",
+        "artifact_id": 16464570694
+      },
+      {
+        "name": "ceunia-omega10-synthetic-protocol-report",
+        "artifact_id": 16464301225
+      }
     ]
   }
 }
