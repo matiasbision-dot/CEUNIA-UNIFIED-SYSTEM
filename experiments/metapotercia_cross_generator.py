@@ -102,9 +102,9 @@ def run_seed(family: str, seed: int, arm: str) -> dict:
     y = generate_series(family, seed)
     histories = [CandidateHistory([]) for _ in range(7)]
     # Seed histories with strictly causal predictions over the warm-up.
-    for t in range(WARMUP):
-        preds = candidate_predictions(y[:max(1, t+1)])
-        target = float(y[t+1]) if t+1 < TRAIN_END else float(y[t])
+    for t in range(1, WARMUP + 1):
+        preds = candidate_predictions(y[:t])
+        target = float(y[t])
         for i, p in enumerate(preds):
             histories[i].errors.append(float(p-target))
             histories[i].previous_pot = potercia(histories[i].errors)
@@ -112,7 +112,7 @@ def run_seed(family: str, seed: int, arm: str) -> dict:
     preds_oos, targets, choices = [], [], []
     trace_score_changes = 0
     trace_choice_changes = 0
-    for t in range(WARMUP, N):
+    for t in range(WARMUP + 1, N):
         preds = candidate_predictions(y[:t])
         maes = [float(np.mean(np.abs(h.errors[-HISTORY:]))) for h in histories]
         base_scores = [-v for v in maes]
