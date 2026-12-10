@@ -1,7 +1,5 @@
 import unittest
 
-import numpy as np
-
 from experiments.metapotercia_cross_generator import (
     FAMILIES, generate_series, run_seed, candidate_predictions,
 )
@@ -10,19 +8,17 @@ from experiments.metapotercia_cross_generator import (
 class TestCrossGeneratorTransfer(unittest.TestCase):
     def test_each_generator_is_deterministic(self):
         for family in FAMILIES:
-            np.testing.assert_array_equal(
-                generate_series(family, 2001),
-                generate_series(family, 2001),
-            )
+            self.assertEqual(generate_series(family, 2001),
+                             generate_series(family, 2001))
 
     def test_families_are_not_identical(self):
         outputs = [generate_series(family, 2001) for family in FAMILIES]
         for i in range(len(outputs)):
             for j in range(i + 1, len(outputs)):
-                self.assertFalse(np.array_equal(outputs[i], outputs[j]))
+                self.assertNotEqual(outputs[i], outputs[j])
 
     def test_candidate_bank_has_seven_forecasts(self):
-        self.assertEqual(len(candidate_predictions(np.arange(40, dtype=float))), 7)
+        self.assertEqual(len(candidate_predictions(list(range(40)))), 7)
 
     def test_causal_oos_length_and_seed_reproducibility(self):
         a = run_seed("smooth", 2007, "Core+MetaPotercia")
