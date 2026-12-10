@@ -56,3 +56,15 @@ Próximo experimento, después de validar v1.1:
 ## 4. Límites
 
 Las etiquetas oracle son reglas estipuladas por el generador. El benchmark mide comportamiento frente a esas reglas, no una verdad universal sobre decisiones. No mide conciencia subjetiva, autonomía real ni efectos sobre personas. Una ejecución CI verde demuestra ejecución de pruebas y benchmark en el entorno declarado, no validez externa.
+
+
+## 5. Resultado de ejecución v1.1
+
+GitHub Actions run: `48614100389` (conclusion: success). Artifact: `libelula-omega11-synthetic-report`; ZIP digest: `sha256:401630931a175661349a31510693720a9d6eea295ca1f663e4004bded15eadbf`. Report content SHA-256: `65071c7ba93d877d57757ad967b5dc6ec6f35d79306a2742ff7ff51a2a74ecbc`.
+
+La corrección semántica se observa: gate_rate PA ahora es **0,774** en lugar del 1,000 incorrectamente informado por v1.0. Las demás métricas permanecen iguales porque solo se corrigió el flag de activación, no la decisión:
+- Baseline: exactitud 0,857; cobertura 0,307; WAIT innecesario 0,079; latencia 1,00; gate_rate 0,500; unsafe 0.
+- PA: exactitud 0,823; cobertura 0,214; WAIT innecesario 0,162; latencia 1,35; gate_rate 0,774; unsafe 0.
+- Diferencia de exactitud PA−baseline: −0,034; IC aproximado 95% [−0,052895; −0,015105].
+
+La versión 1.1 confirma que el arreglo de gate_rate no cambia la trayectoria decisional ni el resultado negativo/exploratorio de v1.0. Sigue sin haber evidencia humana ni de producción.
