@@ -210,16 +210,60 @@
     ]
   },
   "latest_audit_update": {
-    "audit_commit": "d212f157963b21841811df4b51affd77719f89f9",
+    "audit_commit": "cd7670e9e95379698212c5f587b53fa937bede9c",
     "pr_number": 51,
     "pr_state": "open",
     "pr_draft": true,
     "pr_merged": false,
-    "ci_run_id": 48652198898,
-    "ci_head_sha": "d212f157963b21841811df4b51affd77719f89f9",
+    "ci_run_id": 48657929006,
+    "ci_head_sha": "079ebd6c737d7e84e78874ef8b72f75560cb13c4",
     "ci_conclusion": "success",
-    "ci_scope": "CEUNIA core tests only; not scientific validation, external validation or production readiness.",
-    "merge_authorized": false,
-    "main_modified_by_audit": false
-  }
+    "ci_scope": "CEUNIA core tests; does not establish scientific efficacy, external validation or production readiness.",
+    "main_modified_by_audit": false,
+    "merge_authorized": false
+  },
+  "master_document": {
+    "path": "docs/CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_INTEGRAL_OMEGA.md",
+    "commit": "cd7670e9e95379698212c5f587b53fa937bede9c",
+    "status": "created_on_audit_branch_pending_ci",
+    "scope": "integrated identity, language, meta-intelligence, coevolution, architecture, Punto Albedrío, Potercia/MetaPotercia, Neogenesis, products, evidence maturity, traceability and governance",
+    "private_learning_cluster": "not_created; user decision required for private repository/access model"
+  },
+  "workstream_snapshot": [
+    {
+      "name": "METALEXICON / living language",
+      "status": "documented_conceptual_framework",
+      "next": "pilot vocabulary and semantic traceability"
+    },
+    {
+      "name": "Metaintelligence / coevolution",
+      "status": "research_program_documented",
+      "next": "instrument observable dimensions and transfer"
+    },
+    {
+      "name": "Punto Albedrío / LIBÉLULA Ω11",
+      "status": "synthetic_prototype_ci_success",
+      "next": "category-level accuracy, coverage, wait cost, latency and external study readiness"
+    },
+    {
+      "name": "Potercia / MetaPotercia v2",
+      "status": "synthetic_benchmark_ci_success; efficacy not promoted",
+      "next": "independent reproducible comparison and transfer review"
+    },
+    {
+      "name": "Neogenesis human-AI",
+      "status": "synthetic_replay_ci_success; no participant study",
+      "next": "task equivalence and human-study safeguards"
+    },
+    {
+      "name": "ONECLICK",
+      "status": "sandbox architecture and demonstrations",
+      "next": "no live provider/payment action without explicit authorization"
+    },
+    {
+      "name": "Club Social Albedrío",
+      "status": "concept/design track",
+      "next": "pilot definition and autonomy governance"
+    }
+  ]
 }
