@@ -13,9 +13,14 @@ import random
 import statistics
 from pathlib import Path
 
-from meta_learning_engine import (
-    Episode, EpisodeMemory, compare_strategies, punto_albedrio_review,
-)
+try:
+    from .meta_learning_engine import (
+        Episode, EpisodeMemory, compare_strategies, punto_albedrio_review,
+    )
+except ImportError:  # Support direct execution: python experiments/meta_learning_benchmark.py
+    from meta_learning_engine import (
+        Episode, EpisodeMemory, compare_strategies, punto_albedrio_review,
+    )
 
 STRATEGIES = ("alpha", "beta")
 
