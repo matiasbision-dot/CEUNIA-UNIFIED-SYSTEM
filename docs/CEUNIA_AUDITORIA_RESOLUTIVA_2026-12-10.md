@@ -291,3 +291,78 @@ Se inspeccionaron `ONECLICK/README.md`, `PROTOTYPE_STATUS.md`, `PUBLICATION.md`,
 Revisar el radar de modelos, herramientas, estándares y costos en ciclos frecuentes; promover una tecnología a prueba solo cuando tenga una hipótesis de valor para CEUNIA; y promoverla a integración únicamente cuando supere evaluación comparativa, seguridad, costo total y trazabilidad. Los cambios de modelo no deben alterar silenciosamente objetivos, memoria, permisos ni políticas de acción.
 
 **Conclusión:** CEUNIA debe competir en calidad de resolución, economía por tarea, observabilidad y libertad de elección. No necesita ser el modelo más grande ni el agente más autónomo; necesita ser el sistema que selecciona, coordina y verifica mejor, sin perder el control humano ni su identidad.
+
+
+## 15. Radar de integraciones CEUNIA Ω — corte inicial (2026-12-10)
+
+**Alcance:** radar de oportunidades externas más propuestas internas ya visibles en GitHub. Es un inventario de candidatos, no un registro de integraciones activas. Las referencias externas se revisaron el 10 de diciembre de 2026. Las capacidades y precios pueden cambiar; antes de implementar se debe verificar versión, licencia, términos, región, seguridad y costo.
+
+### 15.1 Criterio de selección
+
+Cada candidato se evalúa por: (a) valor concreto para CEUNIA, (b) compatibilidad/interoperabilidad, (c) observabilidad y trazabilidad, (d) costo total y dependencia, (e) riesgo/permiso/reversibilidad. No se asigna un puntaje total hasta definir pesos con datos de uso. El estado se clasifica como **descubierto**, **documentado**, **prueba aislada**, **integrado**, o **operativo verificado**. Solo evidencia del repositorio o una prueba ejecutada permite avanzar de estado.
+
+### 15.2 Candidatos externos prioritarios
+
+| Candidato | Problema que resuelve | Encaje CEUNIA | Estado del radar | Decisión inicial |
+|---|---|---|---|---|
+| Model Context Protocol (MCP) 2026-07-28 | Contrato común para descubrir y ejecutar herramientas/contexto externos | Conectores reemplazables entre orquestador, modelos y servicios; útil para #1/#2/#9 | Estándar externo publicado; adopción en CEUNIA no verificada | **P1 — probar** un servidor de solo lectura en sandbox, con autorización explícita y registro de cada llamada |
+| LiteLLM Proxy/Router | Enrutamiento multi-proveedor, reintentos, fallback, límites y presupuesto | Capa candidata para selección por tarea y costo; evitar acoplamiento a un proveedor | Producto externo documentado; no instalado ni conectado en este repositorio | **P1 — benchmark de arquitectura** contra un router mínimo propio antes de elegir |
+| Arize Phoenix | Trazas, evaluaciones y diagnóstico de aplicaciones/agentes; opción self-hosted | Puede complementar el contrato de evidencia y detectar errores de secuencia/herramienta | Proyecto externo open source; no desplegado por CEUNIA | **P1 — prueba local** con datos sintéticos y sin datos personales |
+| OpenTelemetry / convenciones GenAI | Instrumentación portable de trazas y métricas | Evita casarse con un panel; permite exportar a Phoenix u otra plataforma | Estándar/ecosistema; instrumentación CEUNIA no verificada | **P0 — especificar primero** un esquema neutral de eventos y spans |
+| OpenAI Responses/Agents + MCP | Herramientas, function calling, MCP remoto y trazas en runtime | Integración posible por adaptador; no debe convertirse en dependencia exclusiva | Documentación oficial disponible; uso en runtime CEUNIA no verificado | **P2 — prueba comparativa**, solo si resuelve una tarea concreta mejor que el adaptador actual |
+| Google Cloud remote MCP | Acceso gobernado a servicios Google/Cloud mediante MCP | Posible fuente de herramientas y datos empresariales; candidato futuro | Documentación oficial compatible con MCP 2026-07-28; conexión CEUNIA no verificada | **P2 — mantener en radar**, sin desplegar hasta existir caso de uso |
+| Langfuse / LangSmith / Opik | Alternativas de trazabilidad y evaluación | Posibles sustitutos/complementos de Phoenix | Candidatos identificados; comparación técnica y de licencia pendiente | **P2 — shortlist**, evitar instalar varios observatorios redundantes |
+
+**Fuentes externas consultadas:**
+- MCP 2026-07-28: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+- Seguridad de autorización MCP: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+- LiteLLM router y fallbacks: https://docs.litellm.ai/docs/router/learn/concepts y https://docs.litellm.ai/docs/router/learn/reliability
+- LiteLLM budgets: https://docs.litellm.ai/docs/proxy/budgets
+- Arize Phoenix: https://github.com/Arize-ai/phoenix y https://arize.com/docs/phoenix
+- OpenAI tools y MCP: https://developers.openai.com/api/docs/guides/tools y https://developers.openai.com/api/docs/guides/agents-api/tools/mcp
+- Google Cloud MCP: https://docs.cloud.google.com/mcp/overview
+- Comparativa comunitaria de observabilidad, verificada por su autor el 16-11-2026: https://github.com/anhermon/awesome-agent-observability
+
+### 15.3 Oportunidades internas detectadas en GitHub
+
+| PR | Propuesta | Oportunidad | Brecha/condición | Prioridad |
+|---|---|---|---|---|
+| #1 | CEUNIA Trust Hub | Captura automática de evidencia en el límite del cliente MCP; hash de entradas/salidas y permisos | El registro manual actual no prueba captura automática ni cadena independiente | **P1** |
+| #2 | CEUNIA Ω MIP | Runtime determinista de ejecutores registrados, aprobación y log SQLite | Validador limitado; no es servidor MCP ni evaluador semántico general | **P1** |
+| #3 | Evidence validator v2 | Validación fail-closed de evidencia y contratos | No clasifica semánticamente cualquier texto ni demuestra mejora predictiva | **P1** |
+| #4 | Evidence Router | Enrutamiento por evidencia y modo shadow | No está conectado al router productivo; requiere comparación shadow y rollback | **P2** |
+| #6 | Runtime supervisado de 99 tríadas | Generación de planes y validación de misiones | No ejecuta misiones ni conecta modelos/proveedores automáticamente | **P2** |
+| #7 | MetaCode Ω 2.0 | Registro evolutivo que conserva resultados negativos y su procedencia | No opera autónomamente; requiere contrato de evidencia compartido | **P1** |
+| #8 | CEUNIA-E | Observatorio, aprendizaje adaptativo y priorización comercial | Supuestos comerciales subjetivos; benchmark sintético | **P2** |
+| #9 | ONECLICK Dirección Sinfónica Adaptativa | Coordinación de agentes y herramientas | PR fusionado como propuesta arquitectónica; no prueba que los conectores estén activos | **P2** |
+
+Las propuestas son evidencia de trabajo documentado, no solicitudes externas de terceros. No se encontraron Issues formales de integración en el corte previo. Debe actualizarse la búsqueda antes de afirmar que no existen nuevas solicitudes.
+
+### 15.4 ONECLICK: radar de conectores y brecha real
+
+La oportunidad más próxima a producto es validar una sola categoría y un flujo completo con operador humano. Los conectores candidatos deben investigarse por zona, cobertura, documentación, condiciones comerciales, API pública/privada, sandbox, idempotencia, webhooks, disponibilidad, catálogo, tarifas y política de cancelación. No se considera proveedor integrado por aparecer en documentación, por existir una demo o por contar con una URL.
+
+**Puerta mínima de un proveedor:** identidad y región verificadas; API y términos vigentes; sandbox; credenciales seguras; consulta real de catálogo/precio/disponibilidad; cotización con vencimiento; confirmación explícita; idempotencia; conciliación de resultados desconocidos; cancelación/reembolso; registro y rollback. Pagos y órdenes reales requieren autorización separada.
+
+### 15.5 Experimento recomendado: Radar Bench v0.1
+
+Antes de instalar plataformas, construir un benchmark pequeño, reproducible y sin datos sensibles:
+1. Definir 8–12 tareas representativas: clasificación de intención, extracción estructurada, consulta documental, planificación, selección de herramienta, abstención, decisión de esperar y manejo de error.
+2. Ejecutar el mismo conjunto en al menos dos modelos/proveedores disponibles y una ruta de fallback.
+3. Medir calidad de resolución, errores críticos, latencia p50/p95, costo por tarea resuelta, llamadas a herramientas, fallbacks, necesidad de intervención humana y tasa de abstención correcta/incorrecta.
+4. Repetir con presupuesto y límites equivalentes; fijar previamente criterios de aceptación y conservar los casos fallidos.
+5. Registrar versión, prompt, modelo, parámetros, proveedor, región, permisos, dataset sintético, semillas, trazas y hashes.
+6. Evaluar si LiteLLM o un router propio agrega valor; evaluar Phoenix solo después de instrumentar un contrato neutral OpenTelemetry.
+
+**No optimizar una métrica aislada:** menor costo no compensa errores graves; mayor autonomía no compensa acciones sin autorización; menor latencia no compensa pérdida de trazabilidad. Punto Albedrío debe comparar actuar, pedir aclaración, esperar y abstenerse, incluyendo el costo de oportunidad de cada opción.
+
+### 15.6 Decisión del corte
+
+- **P0:** especificar evento/trace neutral y contrato común de evidencia antes de adoptar una plataforma de observabilidad.
+- **P1:** realizar prueba aislada de MCP de solo lectura y benchmark comparativo de router multi-modelo; probar Phoenix con datos sintéticos si el contrato de trazas ya existe.
+- **P1:** convertir PR #1/#2/#3/#7 en una arquitectura coherente de confianza, ejecución autorizada y evidencia; resolver dependencias antes de fusionar.
+- **P2:** mantener OpenAI/Google MCP, otros observatorios y runtime de 99 tríadas como candidatos hasta demostrar un caso de uso.
+- **P3:** proveedores ONECLICK y pagos quedan en descubrimiento; no hay integración productiva acreditada.
+- **No hacer ahora:** no instalar simultáneamente varios gateways/observatorios; no conectar acciones de escritura o pagos; no fusionar PR por acumulación; no cambiar main, secretos, permisos ni despliegues.
+
+**Resultado:** el radar inicial identifica oportunidades concretas, pero la primera integración recomendable no es un nuevo modelo: es una capa neutral de observabilidad y evidencia. Después se puede comparar el enrutamiento multi-modelo y la interoperabilidad MCP con costos y resultados visibles. La decisión final de cada candidato pasa por Punto Albedrío: integrar, experimentar, esperar o descartar.
