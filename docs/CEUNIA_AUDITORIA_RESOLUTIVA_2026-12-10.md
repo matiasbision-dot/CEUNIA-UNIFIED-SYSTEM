@@ -401,3 +401,14 @@ Se incorpora [CEUNIA — Validación léxica y comunicativa Ω](CEUNIA_VALIDACIO
 **Límite de evidencia:** la revisión web exploratoria no aportó evidencia suficiente de uso generalizado independiente ni de reconocimiento público. La literatura sobre nombres inventados justifica medir distintividad, congruencia, comprensión y recuerdo, pero no valida específicamente CEUNIA. No se declara mejora real de comprensión o recuerdo hasta ejecutar el experimento A/B descrito en el documento.
 
 **Alcance:** incorporación documental en esta rama; no implica validación marcaria/legal ni despliegue de un experimento con participantes.
+
+
+## 19. Experimento A/B del término CEUNIA: protocolo preparado
+
+Se incorpora [CEUNIA — Experimento A/B del término Ω](CEUNIA_EXPERIMENTO_AB_TERMINO_OMEGA_PROTOCOLO_2026-12-10.md), con 12 pares de estímulos, asignación balanceada, segmentación por familiaridad, rúbrica de comprensión/atribución/confusión, métricas, plantilla de datos y reglas de decisión.
+
+**Estado:** protocolo documental preparado para revisión cognitiva y pilotaje. No se han reclutado participantes ni recogido respuestas; por lo tanto, no hay resultados experimentales ni mejora comunicativa demostrada.
+
+**Próximo hito:** revisión cognitiva con 5–8 personas no involucradas en la creación del término; corregir ambigüedades; luego ejecutar un piloto exploratorio de 30–50 participantes si es viable. Dimensionar el estudio confirmatorio a partir de la variabilidad observada, sin detener la recogida al aparecer resultados favorables.
+
+**Punto Albedrío:** hasta disponer de datos, mantener el uso contextual: nombre + definición en primera mención; nombre solo cuando el contexto esté establecido; formulación descriptiva sin CEUNIA cuando sea más clara.
