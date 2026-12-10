@@ -175,6 +175,7 @@ python -m mvp.app
 ```
 
 - Registra huellas SHA-256 y metadatos, no el texto bruto de las solicitudes.
+- La huella SHA-256 es un identificador seudónimo, no anonimización: debe protegerse porque textos previsibles pueden ser objeto de ataques de diccionario. La base local y sus copias requieren controles de acceso y retención.
 - Conserva solicitudes duplicadas recientes en vez de ejecutarlas otra vez.
 - Se detiene si falta un ejecutor para la categoría solicitada.
 - Admite handlers locales explícitos mediante `register_handler`.
