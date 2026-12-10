@@ -456,3 +456,18 @@ La promoción a la comunicación de logros requiere describir el resultado favor
 - No se autoriza ni realiza fusión, despliegue, cambio de permisos, modificación de secretos ni activación de integraciones productivas.
 
 **Decisión resolutiva:** mantener la auditoría como documento vivo en la rama de trabajo; comunicar públicamente los logros sustentados y gestionar los resultados desfavorables en el clúster de aprendizaje hasta que una transformación genere evidencia favorable y publicable.
+
+
+## 21. Documento Maestro Evolutivo Integral Ω
+
+Se crea [CEUNIA — Documento Maestro Evolutivo Integral Ω](CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_INTEGRAL_OMEGA.md) como índice narrativo y operativo que reúne identidad, valores, lenguaje vivo, metainteligencia, coevolución, arquitectura, Punto Albedrío, Potercia/MetaPotercia, Neogénesis, productos, estados de madurez, trazabilidad y gobernanza.
+
+El documento distingue validez conceptual de validación empírica y separa logros comunicables de líneas que continúan en desarrollo. Se aclara que el Clúster de Aprendizaje y Desarrollo requiere un espacio con acceso privado: el repositorio actual es público y no se afirma que sus documentos sean privados. No se ha cambiado la visibilidad, eliminado ni trasladado ningún antecedente.
+
+### Verificación de ejecución
+- La ejecución de CI `48657929006` terminó con `success` sobre el commit `079ebd6c737d7e84e78874ef8b72f75560cb13c4`.
+- La misma ejecución produjo artefactos `ceunia-omega10-synthetic-protocol-report` y `ceunia-e-pacr-v04-synthetic-report`; son reportes de pruebas sintéticas y no validación externa.
+- Las ejecuciones asociadas a los PR #48, #49 y #50 finalizaron con `success` en sus respectivos HEADs. Esto acredita la ejecución de sus workflows, no eficacia científica general.
+- La nueva documentación del Documento Maestro aún debe completar su propia ejecución de CI.
+
+**Decisión pendiente de intervención humana:** elegir el espacio privado y el modelo de acceso para el Clúster de Aprendizaje y Desarrollo. Hasta resolverlo, no trasladar ni cambiar la visibilidad de archivos.
