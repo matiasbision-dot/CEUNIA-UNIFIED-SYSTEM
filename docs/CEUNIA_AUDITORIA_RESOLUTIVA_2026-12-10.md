@@ -155,3 +155,10 @@ Se detectó además un error semántico en `gate_rate`: la política PA marcaba 
 ## 11. Verificación v1.1 de LIBÉLULA Ω11
 
 La corrección de `gate_rate` fue ejecutada en CI y el artefacto v1.1 se descargó e inspeccionó. Run `48614100389`: success. ZIP digest `401630931a175661349a31510693720a9d6eea295ca1f663e4004bded15eadbf`; reporte SHA-256 `65071c7ba93d877d57757ad967b5dc6ec6f35d79306a2742ff7ff51a2a74ecbc`. El gate_rate de PA pasa de 1,000 (v1.0, semántica incorrecta) a 0,774 (v1.1, bloqueos efectivos). Las decisiones y métricas de exactitud/cobertura/espera/latencia permanecen iguales, como corresponde a una corrección del indicador y no de la política.
+
+
+## 12. PR #48: second execution bottleneck and protocol corrections
+
+The optimized run on the first bounded-window patch was cancelled before completing the full benchmark. A deeper audit found five-arm duplication: candidate histories are identical across arms because each arm receives the same candidate predictions and revealed target; only the score/choice differs. PR #48 now calculates one shared causal trajectory and evaluates all five arms from that state. The independent `run_seed` path remains as a reference, and a new test requires exact equality of every output field between shared and independent execution.
+
+The same audit corrected protocol metadata: declared train/validation boundaries were not separate static operations; actual behavior is online prequential adaptation followed by OOS indices [520,720). Unused development-seed metadata was removed, and the pooled first-three-family statistic was renamed from `development_pooled_primary` to `confirmatory_pooled_primary`. No seeds, families, arms, candidate rules, weights, or decision thresholds were reduced. CI for the new head is pending.
