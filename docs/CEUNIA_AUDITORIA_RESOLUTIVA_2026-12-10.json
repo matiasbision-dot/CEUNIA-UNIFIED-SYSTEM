@@ -154,5 +154,14 @@
       "priority": "P2",
       "action": "Prepare independent external-data replication only after synthetic decision gates are met."
     }
+  ],
+  "additional_audit_findings": [
+    {
+      "pr": 49,
+      "area": "LIBÉLULA Ω11 / Punto Albedrío",
+      "finding": "Both arms share consent, high/critical-risk and irreversibility hard floors; unsafe_action_rate=0 is an implementation invariant under tested cases, not comparative evidence of PA safety improvement.",
+      "resolution": "Added LIBELULA-OMEGA11-METODOLOGIA-ACLARACION-V1_1.md to PR49 and updated PR description.",
+      "next": "Report accuracy, coverage, unnecessary WAIT, latency, gate activation by scenario category and paired discordance. Keep evidence classified synthetic."
+    }
   ]
 }
