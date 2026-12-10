@@ -76,7 +76,14 @@ Report separately by generator family and pooled across the three confirmatory f
 
 For the single primary contrast, report the predeclared 95% interval without post-hoc multiplicity claims. Secondary comparisons must be labelled exploratory and corrected using Holm's procedure within their declared family. Report all results, including neutral and adverse outcomes. Do not select only favorable families or seeds.
 
-Pooled results must not hide family-specific reversals. A pooled improvement is not considered transferable if any family shows a material adverse effect; define the materiality threshold before confirmatory execution and report the family estimates regardless.
+Pooled results must not hide family-specific reversals. Before confirmatory execution, freeze these engineering decision thresholds (not empirically calibrated):
+- Minimum practically meaningful improvement: at least 0.25% relative MAE reduction.
+- Material family-level harm threshold: 0.50% relative MAE worsening.
+- Development-scope promise: pooled primary 95% interval entirely below zero, pooled point estimate meets the 0.25% minimum, and no development family exceeds the 0.50% harm threshold.
+- Transfer supported: the delayed-coupling holdout's paired 95% interval is entirely below zero and its point estimate meets the 0.25% minimum improvement.
+- A family is flagged as materially harmful when its point estimate is at least 0.50% worse than Core, regardless of pooled direction.
+
+These thresholds are engineering choices fixed before confirmatory execution, not claims of universal practical significance. Report all family estimates and intervals regardless of whether a threshold is met.
 
 ## 6. Decision gates
 
