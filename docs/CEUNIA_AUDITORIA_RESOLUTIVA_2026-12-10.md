@@ -134,3 +134,10 @@ Se puede mostrar un avance direccional sin presentarlo como una capacidad ya val
 
 ---
 *Documento de auditoría versionado. Los estados de PR y CI son una fotografía del corte indicado y deben actualizarse antes de cualquier decisión posterior.*
+
+
+## 9. Hallazgo adicional: LIBÉLULA Ω11 (#49)
+
+La revisión del protocolo detectó que el baseline y Punto Albedrío comparten los mismos límites duros de consentimiento, riesgo alto/crítico e irreversibilidad. Por diseño, `unsafe_action_rate=0` en ambos brazos es una invariante esperada bajo los casos probados, no una mejora de seguridad atribuible a PA. La tasa debe conservarse como control de cumplimiento, pero no presentarse como hipótesis comparativa confirmada.
+
+Se añadió en la rama del PR #49 `docs/LIBELULA-OMEGA11-METODOLOGIA-ACLARACION-V1_1.md` y se actualizó la descripción del PR. Para una nueva versión del experimento, reportar exactitud, cobertura, WAIT innecesario, latencia y activación de puerta por categoría, además de discordancias emparejadas. El benchmark sigue siendo sintético.
