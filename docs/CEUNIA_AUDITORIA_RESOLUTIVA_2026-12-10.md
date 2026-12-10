@@ -150,3 +150,8 @@ Se descargó y leyó el artefacto de Actions del PR #49 (run 48491517426; digest
 Se detectó además un error semántico en `gate_rate`: la política PA marcaba `gate_triggered=True` incluso cuando aceptaba la acción propuesta. Se corrigió en v1.1 para que el indicador represente bloqueos efectivos y se agregó una prueba de paso permitido. El reporte v1.0 queda preservado sin alteración; v1.1 requiere ejecución propia y nuevo hash.
 
 **Decisión:** los umbrales PA de esta versión no se promueven como política general. El resultado sintético sugiere exceso de espera y pérdida de exactitud frente a las etiquetas del generador. El siguiente paso es analizar categorías y calibrar umbrales solo en desarrollo, dejando un holdout intacto. Esto no invalida el principio de Punto Albedrío; evalúa una implementación concreta.
+
+
+## 11. Verificación v1.1 de LIBÉLULA Ω11
+
+La corrección de `gate_rate` fue ejecutada en CI y el artefacto v1.1 se descargó e inspeccionó. Run `48614100389`: success. ZIP digest `401630931a175661349a31510693720a9d6eea295ca1f663e4004bded15eadbf`; reporte SHA-256 `65071c7ba93d877d57757ad967b5dc6ec6f35d79306a2742ff7ff51a2a74ecbc`. El gate_rate de PA pasa de 1,000 (v1.0, semántica incorrecta) a 0,774 (v1.1, bloqueos efectivos). Las decisiones y métricas de exactitud/cobertura/espera/latencia permanecen iguales, como corresponde a una corrección del indicador y no de la política.
