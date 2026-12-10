@@ -1,7 +1,7 @@
 import unittest
 
 from experiments.metapotercia_cross_generator import (
-    FAMILIES, generate_series, run_seed, candidate_predictions,
+    ARMS, FAMILIES, generate_series, run_seed, run_seed_all_arms, candidate_predictions,
 )
 
 
@@ -33,6 +33,14 @@ class TestCrossGeneratorTransfer(unittest.TestCase):
         b = run_seed("smooth", 2007, "Core+MetaPotercia")
         self.assertEqual(a, b)
         self.assertEqual(a["n_oos"], 200)
+
+    def test_shared_arm_execution_matches_independent_runs_exactly(self):
+        family, seed = "smooth", 2007
+        shared = run_seed_all_arms(family, seed)
+        independent = [
+            run_seed(family, seed, arm) for arm in ARMS
+        ]
+        self.assertEqual(shared, independent)
 
     def test_transfer_family_runs_without_changing_protocol(self):
         result = run_seed("delayed_coupling", 2029, "Core+MetaPotercia")
