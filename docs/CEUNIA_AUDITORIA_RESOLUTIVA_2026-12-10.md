@@ -487,8 +487,8 @@ Se abre el PR #52, [Runtime: integrate CEUNIA local pipeline with Punto Albedrí
 - El MVP usa el runtime integrado. Cuando no hay handler local registrado, Punto Albedrío mantiene la solicitud en espera en lugar de simular una respuesta.
 
 ### Verificación
-- CI final: [run 48661719623](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/actions/runs/48661719623), `success`, sobre el HEAD `ee811e4794015b31e9c1175d536239559c752090`.
-- **207 pruebas unitarias aprobadas**.
+- CI final: [run 48662246771](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/actions/runs/48662246771), `success`, sobre el HEAD `2599fb7f0512d93e19d2865dc3a1200c9e00ea3d`.
+- **207 pruebas unitarias aprobadas**. El workflow core fue actualizado a acciones compatibles con Node 24 y la advertencia de obsolescencia de Node 20 dejó de aparecer en la última ejecución.
 - Compilación Python, smoke test del runtime, demostraciones sandbox de ONECLICK, contrato económico y ambos benchmarks sintéticos: completados correctamente.
 - Reportes sintéticos generados y publicados como artefactos en [run 48661415215](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/actions/runs/48661415215).
 
