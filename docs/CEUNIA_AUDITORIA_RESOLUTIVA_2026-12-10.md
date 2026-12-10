@@ -377,3 +377,14 @@ El principio establece que la creación de conceptos y relaciones constituye evo
 Punto Albedrío queda definido como instancia transversal para decidir continuar, modificar, detener, esperar o conservar. El metamétodo científico evalúa también los métodos de observación e investigación. La neogénesis en integración humana-IA se conserva como marco de investigación, sin convertir novedad conceptual en eficacia demostrada.
 
 **Alcance del cambio:** documentación en esta rama de auditoría. No modifica el núcleo ejecutable, no activa integraciones externas, no cambia permisos, secretos ni despliegues, y no implica fusión a `main`.
+
+
+## 17. METALEXICON Ω: lenguaje evolutivo, Grimorio y gramática
+
+Se incorpora [CEUNIA METALEXICON Ω — Grimorio y Gramática Evolutiva](CEUNIA_METALEXICON_GRIMORIO_GRAMATICA_EVOLUTIVA_OMEGA.md) como capa conceptual y documental del ecosistema CEUNIA.
+
+El documento organiza cinco componentes: lexicón vivo, fonética evolutiva, sistema gráfico y sellos, Grimorio CEUNIA y gramática metainteligente. Incluye semillas del léxico existente, operadores morfológicos exploratorios, protocolo de neogénesis lingüística, control de ambigüedad, contrato de interoperabilidad y experimento piloto.
+
+**Criterio de integración:** las palabras y sonidos pueden crear marcos de interpretación, memoria, comunicación y acción; no se atribuyen efectos físicos automáticos a los signos. Los neologismos pueden existir desde su creación, mientras que su adopción compartida y utilidad se registran como estados distintos. Las propuestas etimológicas, fonéticas o semánticas de IA quedan identificadas como propuestas hasta su confirmación.
+
+**Alcance:** integración documental en la rama de auditoría. No se afirma que exista ya una gramática computable, un motor fonético o un idioma completo; no se modifican módulos ejecutables, `main`, permisos, secretos ni despliegues.
