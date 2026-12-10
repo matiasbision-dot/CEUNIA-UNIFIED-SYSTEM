@@ -388,3 +388,16 @@ El documento organiza cinco componentes: lexicón vivo, fonética evolutiva, sis
 **Criterio de integración:** las palabras y sonidos pueden crear marcos de interpretación, memoria, comunicación y acción; no se atribuyen efectos físicos automáticos a los signos. Los neologismos pueden existir desde su creación, mientras que su adopción compartida y utilidad se registran como estados distintos. Las propuestas etimológicas, fonéticas o semánticas de IA quedan identificadas como propuestas hasta su confirmación.
 
 **Alcance:** integración documental en la rama de auditoría. No se afirma que exista ya una gramática computable, un motor fonético o un idioma completo; no se modifican módulos ejecutables, `main`, permisos, secretos ni despliegues.
+
+
+## 18. Validación léxica y comunicativa del término CEUNIA
+
+Se incorpora [CEUNIA — Validación léxica y comunicativa Ω](CEUNIA_VALIDACION_LEXICA_Y_COMUNICATIVA_OMEGA_2026-12-10.md).
+
+**Dictamen:** se acepta conceptualmente «CEUNIA» como neologismo propio, nombre paraguas y referencia compacta del marco. El análisis comparó formulaciones con y sin el término y distinguió identidad, compresión referencial, comprensión, recordación y utilidad.
+
+**Resultado preliminar:** CEUNIA aporta identidad y continuidad documental; no mejora automáticamente cada frase. Para audiencias nuevas se recomienda primera mención con nombre y definición, y menciones posteriores con el nombre cuando el referente ya esté establecido. Se deben conservar expresiones sin CEUNIA cuando sean más claras o expresivas.
+
+**Límite de evidencia:** la revisión web exploratoria no aportó evidencia suficiente de uso generalizado independiente ni de reconocimiento público. La literatura sobre nombres inventados justifica medir distintividad, congruencia, comprensión y recuerdo, pero no valida específicamente CEUNIA. No se declara mejora real de comprensión o recuerdo hasta ejecutar el experimento A/B descrito en el documento.
+
+**Alcance:** incorporación documental en esta rama; no implica validación marcaria/legal ni despliegue de un experimento con participantes.
