@@ -20,6 +20,14 @@ class TestCrossGeneratorTransfer(unittest.TestCase):
     def test_candidate_bank_has_seven_forecasts(self):
         self.assertEqual(len(candidate_predictions(list(range(40)))), 7)
 
+    def test_candidate_predictions_need_only_the_last_24_observations(self):
+        for length in range(1, 200):
+            history = [((i * 17) % 31) / 7.0 for i in range(length)]
+            self.assertEqual(
+                candidate_predictions(history),
+                candidate_predictions(history[-24:]),
+            )
+
     def test_causal_oos_length_and_seed_reproducibility(self):
         a = run_seed("smooth", 2007, "Core+MetaPotercia")
         b = run_seed("smooth", 2007, "Core+MetaPotercia")
