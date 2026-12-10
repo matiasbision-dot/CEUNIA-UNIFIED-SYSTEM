@@ -187,15 +187,21 @@ def summarize(records: list[dict]) -> dict:
 
 def run_benchmark(seeds: tuple[int, ...] = CONFIRMATORY_SEEDS) -> dict:
     records = []
-    for family in FAMILIES:
+    for family_index, family in enumerate(FAMILIES):
         for seed in seeds:
+            # Disjoint deterministic RNG namespace per family. The report
+            # preserves the logical seed and records the actual RNG seed.
+            rng_seed = seed + family_index * 1_000_000
             for arm in ARMS:
-                records.append(run_seed(family, seed, arm))
+                row = run_seed(family, rng_seed, arm)
+                row["logical_seed"] = seed
+                row["rng_seed"] = rng_seed
+                records.append(row)
     summary = summarize(records)
     # Primary family-wise pooled contrast: all three development families.
     dev_diffs = []
     transfer_diffs = []
-    lookup = {(r["family"], r["seed"], r["arm"]): r for r in records}
+    lookup = {(r["family"], r["logical_seed"], r["arm"]): r for r in records}
     for family in FAMILIES[:3]:
         for seed in seeds:
             dev_diffs.append(lookup[(family,seed,"Core+MetaPotercia")]["mae"] -
@@ -209,6 +215,7 @@ def run_benchmark(seeds: tuple[int, ...] = CONFIRMATORY_SEEDS) -> dict:
             "families": list(FAMILIES),
             "development_seeds": list(DEVELOPMENT_SEEDS),
             "confirmatory_seeds": list(seeds),
+            "family_rng_seed_offsets": {family: i * 1_000_000 for i, family in enumerate(FAMILIES)},
             "n": N, "warmup": WARMUP, "train_end": TRAIN_END,
             "validation_end": VALIDATION_END, "oos_start": OOS_START,
             "arms": list(ARMS),
