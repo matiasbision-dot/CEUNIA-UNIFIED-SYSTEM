@@ -169,6 +169,17 @@
       "finding": "Original 1,000-case synthetic report: PA accuracy 0.823 vs baseline 0.857; paired delta -0.034, approximate 95% CI [-0.052895,-0.015105]. PA coverage 0.214 vs 0.307; unnecessary WAIT 0.162 vs 0.079; latency 1.35 vs 1.00. The v1.0 gate_rate was mislabeled because PA marked gate_triggered true even on accepted actions.",
       "resolution": "Preserved v1.0 report and added v1.1 correction so accepted PA actions have gate_triggered=false, with regression test and versioned report/protocol note.",
       "next": "Run v1.1 CI and inspect category-level errors; calibrate thresholds only on development data and keep holdout untouched. Do not promote current PA thresholds as general policy."
+    },
+    {
+      "pr": 49,
+      "area": "LIBÉLULA Ω11 / verificación v1.1",
+      "finding": "v1.1 CI succeeded and the report artifact was inspected. PA gate_rate corrected from 1.000 to 0.774; decision metrics unchanged.",
+      "evidence": {
+        "run_id": 48614100389,
+        "artifact_sha256": "401630931a175661349a31510693720a9d6eea295ca1f663e4004bded15eadbf",
+        "report_sha256": "65071c7ba93d877d57757ad967b5dc6ec6f35d79306a2742ff7ff51a2a74ecbc"
+      },
+      "decision": "Metric correction verified; retain the v1.0 negative/exploratory outcome and do not promote current PA thresholds."
     }
   ]
 }
