@@ -87,6 +87,16 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         self.assertEqual(sorted(r.status for r in results), ["COMPLETED", "CONSERVED"])
 
+    def test_invalid_requested_task_type_falls_back_safely(self):
+        result = self.engine.run("solicitud", 123)
+        self.assertEqual(result.task_type, "general")
+
+    def test_health_reports_local_only_capabilities(self):
+        health = self.engine.health()
+        self.assertEqual(health["status"], "READY")
+        self.assertEqual(health["external_model_adapters"], 0)
+        self.assertFalse(health["external_actions_enabled"])
+
     def test_history_limit_is_validated(self):
         with self.assertRaises(ValueError):
             self.engine.history(0)
