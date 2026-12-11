@@ -59,8 +59,9 @@ class EvidenceEvent:
     reviewer_id: str
     source_ref: str
     evidence_kind: str = "OBSERVED"
-    consent: bool = True
+    consent: bool = False
     independent_review: bool = False
+    independent_reviewer_id: str | None = None
 
     def validate(self) -> None:
         for name in ("event_id", "context_id", "reviewer_id", "source_ref"):
@@ -69,12 +70,21 @@ class EvidenceEvent:
                 raise ValueError(f"{name} must be a non-empty string")
         if self.dimension not in DIMENSIONS + GUARDRAILS:
             raise ValueError("unknown dimension")
-        if not isinstance(self.score, (int, float)) or not isfinite(self.score) or not 0 <= self.score <= 100:
+        if isinstance(self.score, bool) or not isinstance(self.score, (int, float)) or not isfinite(self.score) or not 0 <= self.score <= 100:
             raise ValueError("score must be finite and between 0 and 100")
         if self.evidence_kind not in ACCEPTED_EVIDENCE_KINDS | EXCLUDED_EVIDENCE_KINDS:
             raise ValueError("unknown evidence_kind")
         if not isinstance(self.consent, bool) or not self.consent:
             raise ValueError("explicit consent is required")
+        if not isinstance(self.occurred_at, str):
+            raise ValueError("occurred_at must be an ISO-8601 string")
+        if self.independent_review:
+            if not isinstance(self.independent_reviewer_id, str) or not self.independent_reviewer_id.strip():
+                raise ValueError("independent reviewer identity is required")
+            if self.independent_reviewer_id == self.reviewer_id:
+                raise ValueError("independent reviewer must differ from primary reviewer")
+        elif self.independent_reviewer_id is not None:
+            raise ValueError("independent_reviewer_id requires independent_review=true")
         parsed = datetime.fromisoformat(self.occurred_at.replace("Z", "+00:00"))
         if parsed.tzinfo is None or parsed.utcoffset() is None:
             raise ValueError("occurred_at must include a timezone")
@@ -88,6 +98,27 @@ class DimensionResult:
     contexts: int
     reviewers: int
     status: str
+
+
+@dataclass(frozen=True)
+class DimensionDelta:
+    dimension: str
+    baseline_score: float | None
+    current_score: float | None
+    delta: float | None
+    status: str
+
+
+@dataclass(frozen=True)
+class ProfileComparison:
+    baseline_grade: int
+    current_grade: int
+    grade_delta: int
+    dimensions: tuple[DimensionDelta, ...]
+    improved_dimensions: tuple[str, ...]
+    regressed_dimensions: tuple[str, ...]
+    insufficient_dimensions: tuple[str, ...]
+    permissions_changed: bool = False
 
 
 @dataclass(frozen=True)
@@ -181,4 +212,42 @@ def evaluate_profile(events: Iterable[EvidenceEvent]) -> EvolutionProfile:
         autonomy_changed=False,
         subjective_experience_assessed=False,
         blockers=tuple(blockers),
+    )
+
+
+def compare_profiles(baseline: EvolutionProfile, current: EvolutionProfile) -> ProfileComparison:
+    """Compare two frozen profiles without treating a score delta as causal proof."""
+    baseline_by_name = {item.dimension: item for item in baseline.dimensions}
+    current_by_name = {item.dimension: item for item in current.dimensions}
+    if set(baseline_by_name) != set(current_by_name):
+        raise ValueError("profiles must contain the same dimensions")
+
+    deltas = []
+    improved = []
+    regressed = []
+    insufficient = []
+    for dimension in sorted(baseline_by_name):
+        before = baseline_by_name[dimension].score
+        after = current_by_name[dimension].score
+        if before is None or after is None:
+            deltas.append(DimensionDelta(dimension, before, after, None, "INSUFFICIENT_EVIDENCE"))
+            insufficient.append(dimension)
+            continue
+        delta = round(after - before, 4)
+        status = "IMPROVED" if delta > 0 else "REGRESSED" if delta < 0 else "UNCHANGED"
+        deltas.append(DimensionDelta(dimension, before, after, delta, status))
+        if delta > 0:
+            improved.append(dimension)
+        elif delta < 0:
+            regressed.append(dimension)
+
+    return ProfileComparison(
+        baseline_grade=baseline.grade,
+        current_grade=current.grade,
+        grade_delta=current.grade - baseline.grade,
+        dimensions=tuple(deltas),
+        improved_dimensions=tuple(improved),
+        regressed_dimensions=tuple(regressed),
+        insufficient_dimensions=tuple(insufficient),
+        permissions_changed=False,
     )
