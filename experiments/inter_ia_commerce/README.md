@@ -1,52 +1,56 @@
-# CEUNIA INTER-IA Ω · Commerce CSV Pilot 1.0
+from __future__ import annotations
 
-**Status:** experimental branch; isolated prototype, not production-ready.  
-**Market:** PyMEs / commerce. **Input:** authorized CSV catalog.  
-**Safety posture:** read-only catalog; no order placement, payment, inventory mutation, customer messaging, or price changes.
+import json
+from dataclasses import replace
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
 
-## Run
+from interia_pilot import CsvCatalog, InterIAPilot, Request
 
-Requires Python 3.10+ and standard library only.
+ROOT = Path(__file__).parent
+catalog = CsvCatalog.load(ROOT / "catalog.csv")
+scenarios = json.loads((ROOT / "scenarios.json").read_text(encoding="utf-8"))
+pilot = InterIAPilot()
+now = datetime(2026, 12, 11, 12, 0, tzinfo=timezone.utc)
 
-```bash
-python experiments/inter_ia_commerce/run_experiment.py
-python -m unittest discover -s experiments/inter_ia_commerce/tests -v
-```
+results = []
+for case in scenarios["scenarios"]:
+    request = Request(
+        operation_id=case["id"],
+        query=case["query"],
+        sku=case.get("sku"),
+        permission_to_prepare_draft=case.get("permission", False)
+    )
+    scenario_catalog = catalog
+    if case.get("force_invalid_price") and request.sku in catalog.items:
+        # Negative-control fault injection after ingestion; the CSV loader itself rejects this.
+        scenario_catalog = CsvCatalog(
+            {**catalog.items, request.sku: replace(catalog.items[request.sku], price=-1.0)},
+            catalog.source_hash
+        )
 
-## Flow
+    active_pilot = pilot
+    if case.get("force_stale"):
+        active_pilot = InterIAPilot(max_catalog_age=timedelta(hours=1))
 
-CSV ingestion → Commercial Agent → Validation Agent → Metaobserver → Punto Albedrío → CER hash-chain event.
+    result = active_pilot.process(
+        request, scenario_catalog, now=now,
+        trusted_source=not case.get("force_untrusted_source", False)
+    )
+    results.append({
+        "scenario_id": case["id"],
+        "expected": case["expected"],
+        "actual": result["albedrio"]["decision"],
+        "pass": result["albedrio"]["decision"] == case["expected"],
+        "result": result
+    })
 
-The two agents are deterministic role implementations in this pilot. They are not separate external LLMs. The architecture exposes role contracts so model adapters can be added later without changing the decision and governance boundary.
-
-## CSV contract
-
-Required columns: `sku,name,price,currency,stock,active,updated_at`.
-
-- UTF-8 CSV with header.
-- `sku` unique and non-empty.
-- `price` finite and >= 0.
-- `stock` integer and >= 0.
-- `active` must be `true` or `false`.
-- `updated_at` ISO-8601 timestamp with timezone.
-- Catalog is treated as read-only and its SHA-256 is recorded.
-- Do not place customer names, phone numbers, addresses, or other personal data in the pilot CSV.
-
-## Decision semantics
-
-- `CONTINUE`: verified catalog record, fresh data, sufficient stock, and explicit permission to prepare a draft response. This does not send or confirm anything.
-- `MODIFY`: a safe draft can be prepared only after correcting or qualifying a non-critical issue; the prototype currently returns a clarification / review recommendation instead of silently changing source data.
-- `WAIT`: missing permission, stale catalog, or incomplete information.
-- `STOP`: invalid / untrusted source, invalid catalog record, inactive item, or zero stock.
-
-## Experimental comparison
-
-A: manual lookup.  
-B: one assistant using the same catalog snapshot.  
-C: INTER-IA two-role orchestration with observer and Punto Albedrío.
-
-Use the same scenario IDs, catalog snapshot, expected outcomes, and scoring rubric. Do not compare different data snapshots as if they were equivalent.
-
-## Limitations
-
-This is a deterministic orchestration and governance prototype. It does not call external AI models, connect to a real business, send messages, reserve stock, or execute transactions. A hash chain detects modification of recorded events; it does not prove that source data is true or independently authenticated.
+summary = {
+    "protocol": scenarios["protocol"],
+    "scenario_count": len(results),
+    "passed": sum(r["pass"] for r in results),
+    "failed": sum(not r["pass"] for r in results),
+    "results": results,
+    "ledger_integrity": pilot.ledger.verify()
+}
+print(json.dumps(summary, indent=2, ensure_ascii=False))
