@@ -107,3 +107,12 @@ Estas son relaciones de integración previstas. Este PR no fusiona ni modifica l
 ## 10. Reproducibilidad
 
 La evaluación debe registrar versión del estándar, versión del sistema, commit, protocolo, fuentes, fechas, contextos, revisores, clase de evidencia, datos faltantes, resultados y hash del artefacto. Un hash permite detectar cambios en el contenido hasheado; no demuestra autoría, verdad ni autenticidad de origen.
+
+## 11. Comparación longitudinal y salvaguardas de evidencia
+
+La versión 1.0.1 del prototipo añade comparación de perfiles congelados: informa mejoras, regresiones y dimensiones sin evidencia suficiente. Una variación positiva no prueba causalidad ni evolución general; debe interpretarse junto con protocolo, versión, distribución de escenarios y revisión.
+
+El consentimiento es denegado por defecto en el modelo de evento y debe declararse explícitamente. Una revisión independiente requiere identificar a una persona revisora distinta de quien realizó la evaluación primaria. No se acepta una bandera booleana sin identidad verificable.
+
+Los puntajes booleanos se rechazan aunque en Python sean subtipos numéricos. La comparación longitudinal nunca modifica permisos ni autonomía.
+
