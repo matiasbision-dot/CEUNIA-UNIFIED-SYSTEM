@@ -41,3 +41,26 @@ El ledger encadena registros mediante SHA-256. La verificación detecta alteraci
 6. No almacenar payloads personales en el ledger.
 7. No interpretar la aceptación de un contrato como autorización de ejecución.
 8. Mantener evidencia sintética separada de evidencia de producción.
+
+
+## MCPServerProfile y preflight
+
+`MCPServerProfile` modela la configuración para dos modalidades sin afirmar que el transporte esté implementado:
+
+- `local_stdio`: comando local declarado como datos; nunca se inicia desde el perfil.
+- `hosted_http`: endpoint remoto obligatorio con HTTPS; nunca se realiza conexión desde el perfil.
+- Los perfiles comienzan con `enabled=false`; solo los habilitados son candidatos de descubrimiento local.
+
+`ProjectInspection` acepta rutas relativas declaradas y bloquea traversal. `classify_project()` reconoce marcadores por nombre sin abrir archivos ni ejecutar código.
+
+`LaunchPlan` calcula un SHA-256 de los comandos propuestos. `evaluate_launch()` solo devuelve `approved` si existe confirmación explícita y el digest coincide exactamente. Una aprobación no ejecuta el plan.
+
+### Nuevas reglas de aceptación
+
+9. La detección de framework no importa módulos ni ejecuta comandos del proyecto.
+10. Rechazar rutas absolutas y traversal durante inspección.
+11. Exigir aprobación explícita ligada al digest exacto del plan.
+12. Rechazar perfiles MCP alojados sin HTTPS.
+13. Mantener deshabilitados por defecto los perfiles MCP locales y alojados.
+14. No conectar ni iniciar procesos al crear, validar o enumerar perfiles.
+15. Mantener separado el estado de aprobación del mecanismo de ejecución.
