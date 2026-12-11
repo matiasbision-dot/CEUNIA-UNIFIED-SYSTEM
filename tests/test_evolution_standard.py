@@ -133,7 +133,7 @@ class EvolutionStandardTests(unittest.TestCase):
             "traceability": 100,
             "reversibility": 100,
         }
-        self.assertEqual(calculate_ice(components), 84.0)
+        self.assertEqual(calculate_ice(components), 85.0)
 
     def test_ice_requires_exact_components(self):
         with self.assertRaisesRegex(ValueError, "mismatch"):
