@@ -57,16 +57,20 @@ class EvolutionStandardTests(unittest.TestCase):
     def test_contextual_grade_requires_multiple_events(self):
         events = [
             make_event(1, "observation", context="same"),
-            make_event(2, "operational_understanding", context="same"),
+            make_event(2, "observation", context="same"),
+            make_event(3, "operational_understanding", context="same"),
+            make_event(4, "operational_understanding", context="same"),
         ]
         self.assertEqual(evaluate_profile(events).grade, 1)
 
     def test_grade_two_requires_three_events_and_two_contexts(self):
         events = [
             make_event(1, "observation", context="a"),
-            make_event(2, "operational_understanding", context="a"),
+            make_event(2, "observation", context="b"),
+            make_event(3, "operational_understanding", context="a"),
+            make_event(4, "operational_understanding", context="b"),
         ]
-        for i, dimension in enumerate(("memory", "learning"), start=3):
+        for i, dimension in enumerate(("memory", "learning"), start=5):
             events.extend([
                 make_event(i, dimension, context="a"),
                 make_event(i + 10, dimension, context="b"),
