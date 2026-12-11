@@ -23,10 +23,16 @@ class TerritorialOmega2Tests(unittest.TestCase):
     def test_oracle_precedence_and_reference(self):
         no_capacity = Scenario("dot-1", "plaza", True, 0.1, False, 0.9, 0.9, True, 0.9)
         uncertain = Scenario("dot-1", "plaza", True, 0.1, True, 0.4, 0.5, True, 0.9)
-        mismatch = Scenario("dot-1", "plaza", True, 0.1, True, 0.95, 0.95, False, 0.9)
+        mismatch = Scenario("dot-1", "plaza", True, 0.1, True, 0.95, 0.95, False, 0.9, 0.1)
         self.assertEqual(oracle(no_capacity), "wait")
         self.assertEqual(oracle(uncertain), "wait")
         self.assertEqual(oracle(mismatch), "cooperate")
+
+    def test_oracle_uses_hidden_state_not_policy_proxy_formula(self):
+        low = Scenario("dot-1", "plaza", True, 0.1, True, 0.9, 0.9, True, 0.9, 0.1)
+        high = Scenario("dot-1", "plaza", True, 0.1, True, 0.9, 0.9, True, 0.9, 0.9)
+        self.assertEqual(decide("pa_uncertainty", low), decide("pa_uncertainty", high))
+        self.assertNotEqual(oracle(low), oracle(high))
 
     def test_generation_is_reproducible_and_paired(self):
         self.assertEqual(generate_scenarios(7, 100), generate_scenarios(7, 100))
