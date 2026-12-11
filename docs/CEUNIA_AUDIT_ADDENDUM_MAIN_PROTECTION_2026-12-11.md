@@ -57,3 +57,20 @@ La aplicación de la política queda pendiente de una autorización operativa es
 | Merge / deploy | Ninguno |
 
 **Dictamen:** la prioridad P0 de gobernanza queda especificada documentalmente. La protección efectiva de `main` sigue pendiente de aplicación y verificación posterior.
+
+
+## Verificación posterior del CI — 2026-12-11
+
+El workflow del commit `2dc735117268fa240e5bbbe26a37214fbea52f7f` finalizó:
+
+- Run: [48714209367](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/actions/runs/48714209367)
+- Workflow: `CEUNIA core tests`
+- Evento: `pull_request`
+- Estado: `completed`
+- Conclusión: `success`
+- Rama: `audit/ceunia-resolutive-audit-2026-12-10`
+- Base reportada por el run: `main` en `5238a399f2822ccea2820a430eeefbb87aedf9a0`
+
+Esto confirma que el workflow terminó correctamente para ese commit documental. No demuestra validez científica de los experimentos, preparación para producción ni protección activa de la rama.
+
+La consulta de PR #51 mantiene `state=open`, `draft=true` y `merged=false`. La rama principal conserva el SHA indicado por el run. No se realizó merge ni cambio de configuración.
