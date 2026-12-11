@@ -27,6 +27,8 @@ jobs:
         run: python -m compileall -q core ceunia examples experiments mvp tests commercial
       - name: Run platform core tests
         run: python -m unittest discover -s tests -v
+      - name: Run CEUNIA SYNERGY Ω synthetic contract rehearsal
+        run: python -m examples.ceunia_synergy_contract
       - name: Run ONECLICK sandbox demonstration
         run: python -m examples.oneclick_sandbox
       - name: Run ONECLICK intent intake demonstration
@@ -44,15 +46,15 @@ jobs:
       - name: Run ONECLICK mobility evolutionary autonomy demonstration
         run: python -m examples.oneclick_mobility_autonomy
       - name: Run ONECLICK Punto Albedrío synthetic replay benchmark
-        run: python experiments/oneclick_mobility_pa_replay.py
+        run: python -m experiments.oneclick_mobility_pa_replay
       - name: Run living-data economy demonstration
         run: python -m examples.live_data_economy
       - name: Run economic trial contract demonstration
         run: python -m examples.economic_trial_contract
       - name: Run full CEUNIA-E PACR v0.4 synthetic observatory benchmark
-        run: python experiments/ceunia_e_metacode_v04.py
+        run: python -m experiments.ceunia_e_metacode_v04
       - name: Run CEUNIA Omega10 paired synthetic protocol rehearsal
-        run: python experiments/ceunia_omega10_paired_protocol.py
+        run: python -m experiments.ceunia_omega10_paired_protocol
       - name: Upload ONECLICK Punto Albedrío replay report
         uses: actions/upload-artifact@v4
         with:
