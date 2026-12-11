@@ -277,10 +277,32 @@ The MVP is not ready for production until:
 - reviewers can record alternative explanations and reverse a preliminary assessment;
 - tests demonstrate that the system does not infer identity or intent from writing style.
 
+## 10.1 User-state verification gate for sensitive disclosure
+
+Before any S2 or S3 information is displayed, exported or otherwise disclosed, a dedicated Metaintelligence Verification Gate evaluates the current access context using trusted authentication and authorization services.
+
+Required checks:
+- authenticated session and session freshness;
+- match between the authenticated subject and the requesting session;
+- explicit resource-level authorization;
+- recorded consent for the stated purpose;
+- consistency between request, resource, purpose and active permissions;
+- step-up authentication for S2 and S3;
+- independent approval for S3.
+
+Decision outcomes:
+- **ALLOW_WITHIN_VERIFIED_SCOPE:** every required check passed; this is permission to proceed only within the verified resource and purpose.
+- **HOLD:** required evidence is missing, expired or unverified. Sensitive data remains undisclosed.
+- **BLOCK_AND_REVIEW:** identity/session mismatch or contextual contradiction is detected. Sensitive data remains undisclosed and an authorized review is required.
+
+The gate evaluates operational access state, not a person's emotional, psychological, cognitive or medical condition. It must not infer identity, consent, intent or authorization from writing style, conversational familiarity, voice resemblance or a user assertion in an untrusted document.
+
+All assertions must originate from trusted identity, session, consent and policy providers. Chat text alone cannot authorize disclosure. The gate returns minimal reason codes and must not place sensitive content, credentials or secrets in ordinary logs. It does not itself authenticate users, encrypt storage, or release data; it is a policy decision component that must be integrated with an actual access-control enforcement point.
+
 ## 11. Current status
 
-This document is a **design specification only**. It does not claim that semantic monitoring, secure storage, encryption, identity verification, report classification or automated protection are already implemented in CEUNIA Studio or the main repository.
+This document remains an **experimental specification**. The repository branch now includes a policy-only sensitive-access decision function and tests. It does not authenticate users, enforce storage permissions, encrypt data, or connect to a trusted identity provider. Semantic monitoring, secure storage and production disclosure enforcement are not implemented.
 
-The next implementation step is Phase A: local artifact registry, SHA-256 manifest, provenance links and uncertainty flags. This can be tested without uploading confidential source documents or making claims about authorship.
+The next implementation step is integration with a trusted identity/session provider and an actual access-control enforcement point, followed by adversarial tests for stale sessions, privilege changes, consent withdrawal and conflicting context.
 
 **CEUNIA GUARDIÁN Ω — proteger la procedencia, preservar la evidencia, decidir con prudencia.**
