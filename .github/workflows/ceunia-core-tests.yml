@@ -44,7 +44,7 @@ jobs:
       - name: Run ONECLICK mobility evolutionary autonomy demonstration
         run: python -m examples.oneclick_mobility_autonomy
       - name: Run ONECLICK Punto Albedrío synthetic replay benchmark
-        run: python experiments/oneclick_mobility_pa_replay.py
+        run: python -m experiments.oneclick_mobility_pa_replay
       - name: Run living-data economy demonstration
         run: python -m examples.live_data_economy
       - name: Run economic trial contract demonstration
