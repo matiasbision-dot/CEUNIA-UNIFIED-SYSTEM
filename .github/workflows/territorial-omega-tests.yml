@@ -1,0 +1,25 @@
+name: CEUNIA Territorial Omega 1
+on:
+  push:
+    paths:
+      - "ceunia/territorial_omega.py"
+      - "tests/test_territorial_omega.py"
+      - ".github/workflows/territorial-omega-tests.yml"
+  pull_request:
+    paths:
+      - "ceunia/territorial_omega.py"
+      - "tests/test_territorial_omega.py"
+      - ".github/workflows/territorial-omega-tests.yml"
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run tests
+        run: python -m unittest discover -s tests -p 'test_territorial_omega.py' -v
+      - name: Run deterministic demo
+        run: python -m ceunia.territorial_omega
