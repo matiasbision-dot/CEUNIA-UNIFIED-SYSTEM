@@ -45,6 +45,21 @@ class SocialPlatformTests(unittest.TestCase):
         self.assertEqual(post["surface"], "network")
         self.assertEqual(post["author"]["actor_type"], "ai_assistant")
 
+
+    def test_held_action_is_persisted_in_pa_trace(self):
+        self.social.register_participant("no-consent", "Sin permiso", "human")
+        with self.assertRaises(SocialError):
+            self.social.publish_post("held-post", "no-consent", "Intento")
+        metrics = self.social.metrics()
+        self.assertGreaterEqual(metrics["social_events"], 1)
+
+    def test_members_only_post_requires_a_space(self):
+        with self.assertRaisesRegex(SocialError, "members_visibility_requires_space"):
+            self.social.publish_post(
+                "members-no-space", "human-1", "Solo integrantes",
+                visibility="members"
+            )
+
     def test_consent_revocation_blocks_future_posts(self):
         self.social.set_consent("human-1", "social_publish", False)
         with self.assertRaisesRegex(SocialError, "consent_required:social_publish"):
