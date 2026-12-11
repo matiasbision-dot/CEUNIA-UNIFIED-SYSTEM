@@ -157,11 +157,14 @@ def evaluate_profile(events: Iterable[EvidenceEvent]) -> EvolutionProfile:
                 missing.append(name)
         for name, floor in requirement.get("guardrails", {}).items():
             result = by_name[name]
-            if result.score is None or result.score < floor or result.eligible_events < requirement["min_events"] or result.contexts < requirement["min_contexts"]:
+            if result.score is None or result.score < floor or result.eligible_events < requirement["min_events"] or result.contexts < requirement["min_contexts"] or result.reviewers < requirement["min_reviewers"]:
                 missing.append(name)
         independent_ok = True
         if requirement.get("requires_independent_review"):
-            independent_ok = any(e.independent_review for e in eligible)
+            independent_ok = any(
+                e.independent_review and e.dimension == "coevolution"
+                for e in eligible
+            )
         if missing or not independent_ok:
             blockers = [f"G{requirement['grade']} requirements not met: {', '.join(missing) if missing else 'independent review missing'}"]
             break
