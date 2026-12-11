@@ -1,4 +1,4 @@
-name: Deploy OneClick demo to GitHub Pages
+name: Deploy CEUNIA web apps to GitHub Pages
 
 on:
   workflow_dispatch:
@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "ONECLICK/**"
+      - "apps/ceunia-studio/**"
       - ".github/workflows/deploy-oneclick-pages.yml"
 
 permissions:
@@ -14,7 +15,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "oneclick-pages"
+  group: "ceunia-pages"
   cancel-in-progress: true
 
 jobs:
@@ -30,10 +31,15 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Upload OneClick site
+      - name: Assemble multi-app site
+        run: |
+          mkdir -p _site/studio
+          cp -R ONECLICK/. _site/
+          cp -R apps/ceunia-studio/. _site/studio/
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "ONECLICK"
+          path: "_site"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
