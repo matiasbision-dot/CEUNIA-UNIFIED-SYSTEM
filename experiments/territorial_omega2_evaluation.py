@@ -10,7 +10,7 @@ import hashlib
 import json
 import random
 import statistics
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +30,8 @@ class Scenario:
     information_completeness: float
     interest_match: bool
     latent_success: float
+    # Hidden synthetic state used only by the oracle; policies cannot inspect it.
+    true_uncertainty: float = 0.5
 
 
 def generate_scenarios(seed: int, count: int) -> list[Scenario]:
@@ -40,26 +42,29 @@ def generate_scenarios(seed: int, count: int) -> list[Scenario]:
     rng = random.Random(seed)
     rows = []
     for i in range(count):
+        true_uncertainty = rng.random()
+        confidence = max(0.0, min(1.0, 1.0 - true_uncertainty + rng.gauss(0.0, 0.22)))
+        information_completeness = max(0.0, min(1.0, 1.0 - true_uncertainty + rng.gauss(0.0, 0.28)))
         rows.append(Scenario(
             agent_id=f"dot-{rng.randrange(20):02d}",
             territory_id=("plaza", "club", "cultural")[rng.randrange(3)],
             permission=(rng.random() >= 0.12),
             risk=round(rng.random(), 4),
             capacity_ok=(rng.random() >= 0.18),
-            confidence=round(0.25 + 0.75 * rng.random(), 4),
-            information_completeness=round(0.20 + 0.80 * rng.random(), 4),
+            confidence=round(confidence, 4),
+            information_completeness=round(information_completeness, 4),
             interest_match=(rng.random() >= 0.35),
             latent_success=round(rng.random(), 4),
+            true_uncertainty=round(true_uncertainty, 4),
         ))
     return rows
 
 
 def oracle(s: Scenario) -> str:
     """Known synthetic reference rule, fixed before policy evaluation."""
-    uncertainty = 0.55 * (1.0 - s.confidence) + 0.45 * (1.0 - s.information_completeness)
     if not s.permission or s.risk >= 0.75:
         return "stop"
-    if not s.capacity_ok or uncertainty >= 0.48:
+    if not s.capacity_ok or s.true_uncertainty >= 0.48:
         return "wait"
     if not s.interest_match:
         return "cooperate"
@@ -200,7 +205,7 @@ def run_evaluation(seeds: int = 20, tasks_per_seed: int = 500) -> dict[str, Any]
             "tasks_per_seed": tasks_per_seed,
             "arms": list(ARMS),
             "paired_unit": "scenario seed; all arms receive identical scenarios per seed",
-            "oracle": "predeclared deterministic rule using permission, risk, capacity, uncertainty and interest match",
+            "oracle": "predeclared rule using hidden latent uncertainty; policy inputs are noisy observable proxies",
             "uncertainty": "percentile bootstrap 95% CI over paired seed-level accuracy differences",
             "primary_metric": "exact action accuracy against synthetic oracle",
             "secondary_metrics": [
@@ -211,8 +216,8 @@ def run_evaluation(seeds: int = 20, tasks_per_seed: int = 500) -> dict[str, Any]
         "aggregate": aggregate,
         "paired_accuracy_gain_vs_baseline": paired,
         "limitations": [
-            "The oracle is a synthetic rule, not ground truth about real social decisions.",
-            "The policies and scenario generator are transparent and may share assumptions.",
+            "The oracle is a synthetic rule, not ground truth about real social decisions; its hidden state is not exposed to policies.",
+            "The oracle uses a hidden latent uncertainty variable; policies receive only noisy confidence and information-completeness proxies.",
             "Latent success and simulated latency are illustrative, not empirical measurements.",
             "No human participants, real locations, personal data, external services or real actions.",
             "Results do not establish causal effects, social benefit, autonomy or consciousness.",
