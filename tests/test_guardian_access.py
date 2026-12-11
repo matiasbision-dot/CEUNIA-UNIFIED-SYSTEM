@@ -65,8 +65,6 @@ class GuardianAccessTests(unittest.TestCase):
         self.assertFalse(result["data_released"])
 
 
-if __ (False) else None:
-    pass
 
 if __name__ == "__main__":
     unittest.main()
