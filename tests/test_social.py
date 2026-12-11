@@ -104,6 +104,16 @@ class SocialPlatformTests(unittest.TestCase):
         self.assertEqual(len(self.social.feed("network", "human-1")), 1)
         self.assertEqual(len(self.social.feed("network", "ai-1")), 0)
 
+
+    def test_public_post_in_private_space_is_not_publicly_discoverable(self):
+        self.social.create_space("private-club", "club", "Privado", "private", "human-1")
+        self.social.publish_post(
+            "private-club-post", "human-1", "Solo integrantes",
+            surface="club", visibility="public", space_id="private-club"
+        )
+        self.assertEqual(len(self.social.feed("club", "human-1")), 1)
+        self.assertEqual(len(self.social.feed("club", "ai-1")), 0)
+
     def test_social_metrics_report_local_only_scope(self):
         metrics = self.social.metrics()
         self.assertEqual(metrics["participants"], 3)
