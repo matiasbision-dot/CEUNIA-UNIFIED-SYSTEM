@@ -19,14 +19,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.11"
       - name: Compile Python sources
         run: python -m compileall -q core ceunia examples experiments mvp tests commercial
       - name: Run platform core tests
         run: python -m unittest discover -s tests -v
+      - name: Run integrated CEUNIA runtime smoke test
+        run: python -m examples.ceunia_runtime
       - name: Run ONECLICK sandbox demonstration
         run: python -m examples.oneclick_sandbox
       - name: Run ONECLICK intent intake demonstration
@@ -48,13 +50,13 @@ jobs:
       - name: Run CEUNIA Omega10 paired synthetic protocol rehearsal
         run: python experiments/ceunia_omega10_paired_protocol.py
       - name: Upload CEUNIA-E PACR v0.4 report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ceunia-e-pacr-v04-synthetic-report
           path: /tmp/ceunia_e_pacr_v04_synthetic_report.json
           if-no-files-found: error
       - name: Upload CEUNIA Omega10 synthetic protocol report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ceunia-omega10-synthetic-protocol-report
           path: /tmp/ceunia_omega10_synthetic_report.json

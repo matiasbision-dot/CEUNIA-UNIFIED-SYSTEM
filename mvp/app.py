@@ -1,60 +1,39 @@
-"""
-CEUNIA MVP Integrated System
-Router + Validator + Memory + Meta Observer + Evolution
-"""
+"""CEUNIA MVP entry point backed by the integrated local runtime.
 
-from core.router import ceunia_router
-from core.validator import validate
-from core.memory import save, get_memory
-from core.meta_observer import observe
-from core.evolution import evolve
+The runtime provides durable metadata memory, meta-observation and Punto
+Albedrío. It does not pretend that an external model is connected.
+"""
+from core.runtime import CEUNIAEngine
 
 
 class CEUNIA_MVP:
+    def __init__(self, database_path=None):
+        self.version = "MVP v1.1"
+        self.runtime = CEUNIAEngine(database_path=database_path)
 
-    def __init__(self):
-        self.version = "MVP v1.0"
-
-    def run(self, task, task_type="general"):
-
-        model = ceunia_router(task_type)
-
-        validation = validate(task)
-
-        memory_record = {
-            "task": task,
-            "model": model,
-            "validation": validation
-        }
-
-        save(memory_record)
-
-        observation = observe(memory_record)
-
-        evolution = evolve(
-            observation,
-            validation
-        )
-
+    def run(self, task, task_type=None):
+        result = self.runtime.run(task, task_type)
         return {
-            "model": model,
-            "validation": validation,
-            "observation": observation,
-            "evolution": evolution
+            "route": result.route,
+            "task_type": result.task_type,
+            "status": result.status,
+            "decision": {
+                "action": result.decision.action,
+                "reason": result.decision.reason,
+            },
+            "output": result.output,
+            "observation": result.observation,
+            "meta_observation": result.meta_observation,
         }
+
+    def get_memory(self, limit=50):
+        return self.runtime.history(limit)
 
 
 if __name__ == "__main__":
-
     ceunia = CEUNIA_MVP()
-
-    result = ceunia.run(
-        "Primera prueba evolutiva CEUNIA",
-        "analysis"
-    )
-
+    result = ceunia.run("Primera prueba del núcleo integrado CEUNIA", "analysis")
     print("=== CEUNIA MVP ===")
     print(result)
-
-    print("=== MEMORY ===")
-    print(get_memory())
+    print("=== PERSISTED METADATA MEMORY ===")
+    print(ceunia.get_memory())

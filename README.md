@@ -163,3 +163,25 @@ La tesis de producto y arquitectura está documentada en [`docs/ONECLICK-DATA-EC
 - `core/live_data.py` validates source identity, purpose scope, explicit permission status, observation expiry and quality before a supplied observation may be used for a declared resolution purpose. It does not fetch data or establish legal consent.
 - `examples/live_data_economy.py` demonstrates admissibility using a local fixture, not live provider data. CI executes the demonstration.
 - Economic value is attributed to measured improvements in a real resolution, not raw data collection or simulated activity.
+
+## Núcleo integrado CEUNIA Runtime v1
+
+El módulo `core/runtime.py` integra recepción, clasificación conservadora, observación, Punto Albedrío, metaobservación y memoria SQLite persistente.
+
+```bash
+python -m unittest discover -s tests -v
+python -m examples.ceunia_runtime
+python -m mvp.app
+```
+
+- Registra huellas SHA-256 y metadatos, no el texto bruto de las solicitudes.
+- La huella SHA-256 es un identificador seudónimo, no anonimización: debe protegerse porque textos previsibles pueden ser objeto de ataques de diccionario. La base local y sus copias requieren controles de acceso y retención.
+- Conserva solicitudes duplicadas recientes en vez de ejecutarlas otra vez.
+- Se detiene si falta un ejecutor para la categoría solicitada.
+- Admite handlers locales explícitos mediante `register_handler`; deben ser deterministas, locales y sin efectos externos.
+- No llama modelos externos, no ejecuta compras y no activa proveedores.
+- `health()` comprueba la disponibilidad de SQLite y declara explícitamente que no hay adaptadores externos ni acciones externas activadas.
+- Las métricas describen eventos locales; no son métricas de calidad de respuestas ni validación científica.
+- La base local predeterminada está en `data/ceunia_runtime.sqlite3`; se puede cambiar mediante `CEUNIA_RUNTIME_DB`.
+
+La ruta predeterminada es deliberadamente conservadora: la arquitectura puede recibir y registrar una tarea, pero solo ejecuta una categoría cuando existe un handler conectado. La conexión de modelos externos requiere adaptadores, credenciales seguras, límites de gasto, evaluación y autorización separados.
