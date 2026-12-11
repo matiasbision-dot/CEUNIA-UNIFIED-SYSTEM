@@ -86,3 +86,19 @@ La primera validación debe usar ONECLICK e INTER-IA Ω por sus flujos experimen
 - Integraciones productivas: ninguna creada por este cambio.
 
 Toda capacidad se etiqueta como concepto, especificación, prototipo, prueba controlada, validación externa u operación real.
+
+
+## 9. Preflight seguro y MCP Dual (ampliación experimental)
+
+Se añade `core/synergy_preflight.py` como capa de política previa:
+
+- `ProjectInspection` recibe únicamente rutas/indicadores declarados y rechaza rutas absolutas o traversal.
+- `classify_project()` clasifica candidatos por nombres de archivos conocidos. No lee, importa ni ejecuta el proyecto.
+- `LaunchPlan` fija los comandos propuestos y calcula un digest SHA-256.
+- `evaluate_launch()` exige aprobación explícita ligada al digest exacto del plan. Si el plan cambia, la aprobación anterior no sirve.
+- `MCPServerProfile` modela dos perfiles: `local_stdio` y `hosted_http`. Los perfiles locales declaran comando; los alojados exigen HTTPS. Ambos permanecen deshabilitados por defecto.
+- `server_discovery_candidates()` solo filtra perfiles habilitados; no inicia procesos, abre sockets ni descubre servidores en la red.
+
+**Límite importante:** `APPROVED` significa que la política local acepta el plan exacto; no ejecuta los comandos ni prueba que sean seguros. La ejecución requiere un runner separado, sandbox, autorización contextual, límites de recursos, registro y mecanismo de cancelación. El adaptador de transporte MCP real y sus pruebas oficiales de conformidad siguen pendientes.
+
+La política reproduce el principio de seguridad observado en Fly.io: detección estática primero y comandos del proyecto solo después de aprobación explícita. No implica que CEUNIA use código de Fly.io.
