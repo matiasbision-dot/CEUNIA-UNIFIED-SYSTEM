@@ -1,308 +1,184 @@
 # CEUNIA GUARDIÁN Ω
 ## Silent Semantic and Metasemantic Provenance Layer
 
-**Version:** 0.1.0 (design specification)  
-**Status:** Experimental specification, not yet implemented  
+**Version:** 0.2.0 (experimental specification and Phase B prototype)  
+**Status:** Experimental; Phase A registry and Phase B deterministic candidate comparison implemented in branch  
 **Owner/project:** CEUNIA  
 **Decision authority:** Punto Albedrío  
-**Scope:** Authorship provenance, semantic comparison, sensitive-report protection, uncertainty handling.
+**Scope:** Artifact provenance, explainable concept comparison, sensitive-report policy gate, uncertainty handling.
 
 ---
 
 ## 1. Purpose
 
-GUARDIÁN Ω is a cross-cutting, low-interruption protection layer intended to help preserve the provenance of CEUNIA concepts, documents, code, datasets, experiments and derivative works.
+GUARDIÁN Ω is a cross-cutting, low-interruption protection layer intended to preserve the provenance of authorized CEUNIA concepts, documents, code, datasets, experiments and derivative works.
 
-It performs passive-by-default comparisons across authorized materials. It looks for:
-- semantic and metasemantic correspondence;
-- temporal and version-order evidence;
-- provenance and custody continuity;
-- unusual changes in attribution or source references;
-- possible disclosure of sensitive project information;
-- uncertainty that makes an authorship conclusion unsafe.
+It supports:
+- artifact integrity and provenance records;
+- deterministic, local comparison of concept records;
+- architectural-role and dependency comparison signals;
+- uncertainty-aware review;
+- sensitive-access policy decisions.
 
 It does **not** establish legal authorship, prove plagiarism, identify a person from writing style, or infer malicious intent from similarity alone.
 
-"Silent" means low-noise and non-disruptive for the user. It does not mean covert monitoring of people, devices, accounts or third-party systems. Monitoring is restricted to sources the project is authorized to process.
+"Silent" means low-noise and non-disruptive. It never means covert monitoring of people, devices, accounts or third-party systems. Only explicitly authorized sources may be processed.
 
 ## 2. Core principle
 
 **Similarity is a signal. Provenance is a chain. Authorship is a conclusion requiring corroboration.**
 
-A semantic match may arise from common terminology, prior public knowledge, independent invention, collaboration, quotation, licensed reuse or copying. The system must preserve these competing explanations.
+A match may arise from common terminology, public knowledge, independent invention, collaboration, quotation, licensed reuse or copying. These explanations must remain open until evidence supports a narrower conclusion.
 
-No automated score may be presented as a percentage probability that a named person stole an idea.
+No automated score is a probability of theft, authorship, copying or legal infringement.
 
-## 3. Architecture
+## 3. Implemented architecture
 
-```mermaid
-flowchart TD
-  A[Authorized sources] --> B[Local intake and minimization]
-  B --> C[Integrity and provenance ledger]
-  B --> D[Semantic comparison]
-  B --> E[Metasemantic comparison]
-  C --> F[Evidence fusion]
-  D --> F
-  E --> F
-  F --> G[Uncertainty and sensitivity gate]
-  G --> H{Punto Albedrío}
-  H -->|Continue| I[Quiet monitoring]
-  H -->|Preserve| J[Evidence snapshot]
-  H -->|Review| K[Restricted human review]
-  H -->|Contain| L[Access restriction / quarantine]
-  J --> M[Signed audit event]
-  K --> M
-  L --> M
-```
+1. **Phase A registry:** metadata-only artifact records, local SHA-256, declared/observed timestamp separation, path containment and JSONL hash-chain verification.
+2. **Phase B comparison:** deterministic local token overlap across labels, definitions, relations, architectural roles and dependencies.
+3. **Sensitive-access gate:** policy-only decision based on trusted assertions, returning ALLOW_WITHIN_VERIFIED_SCOPE, HOLD or BLOCK_AND_REVIEW.
+4. **Punto Albedrío:** human-governed interpretation of evidence and uncertainty; no automated accusation or disclosure.
 
-### 3.1 Intake and minimization
-- Accept only explicitly authorized project repositories, files, exports and records.
-- Record source, acquisition time, declared creation time, version and permissions separately.
-- Exclude private third-party material unless there is a lawful basis and explicit authorization.
-- Prefer local processing; transmit no sensitive source text to external embedding or language services by default.
-- Store only the minimum excerpts or derived features required for a review.
+The Phase B comparison is a transparent lexical/structural heuristic. It is **not** a true semantic model, embedding system, metasemantic graph or translation-aware engine. It does not understand intent or meaning. Its role is to retrieve explainable candidates for review.
 
-### 3.2 Integrity and provenance ledger
-For every artifact:
-- stable artifact ID;
-- original filename and media type;
-- byte length;
-- SHA-256 digest;
-- source and custodian;
-- declared and observed timestamps with timezone;
-- parent/derivative relationships;
-- commit, release or conversation references where available;
-- consent and access classification;
-- prior digest and version relation.
+## 4. Phase A: provenance registry
 
-A digest verifies that a specific byte sequence has not changed relative to a known digest. It does not independently prove who authored it or when it existed.
+Each artifact record includes:
+- artifact ID and relative path within an authorized root;
+- source and classification S0–S3;
+- consent declaration;
+- declared creation time, separately from observed registration time;
+- byte size and SHA-256;
+- optional parent artifact ID;
+- provenance gaps/flags;
+- authorship conclusion fixed to NOT_ASSESSED.
 
-### 3.3 Semantic comparison
-Compare meaning rather than only literal wording:
-- concept and proposition similarity;
-- relationships between concepts;
-- definitions, examples and operational consequences;
-- distinctive combinations and dependency structures;
-- paraphrase and translation candidates.
+The JSONL ledger chains events by digest and verifies internal consistency. It is not externally immutable, does not authenticate a custodian and cannot prove original creation time. Current hardening gaps include artifact-ID uniqueness across a registry, file re-hashing against prior records, cross-process append locking and external anchoring.
 
-Semantic similarity is a retrieval and triage signal, not an authorship verdict.
+## 5. Phase B: explainable local concept comparison
 
-### 3.4 Metasemantic comparison
-Compare the structure around meaning:
-- how a concept is defined and bounded;
-- its role in the architecture;
-- dependencies and causal claims;
-- naming history and changes in terminology;
-- relation to prior concepts and later implementations;
-- distinctive sequences of decisions, constraints and examples;
-- whether the same concept has changed meaning over time.
+Module: `ceunia/guardian_compare.py`  
+Tests: `tests/test_guardian_compare.py`
 
-The system should distinguish:
-1. shared vocabulary;
-2. shared general idea;
-3. similar conceptual structure;
-4. distinctive expression or implementation;
-5. documented derivation or collaboration;
-6. unexplained overlap requiring review.
+A concept record requires:
+- `concept_id`, `label`, `definition`;
+- `architectural_role`;
+- `version`;
+- optional string lists `relations` and `dependencies`.
 
-### 3.5 Sensitive-report protection
-Reports are classified:
+The comparison normalizes accents and case, tokenizes locally, removes a small generic stop-word set and computes Jaccard overlap by field. Current weighted retrieval heuristic:
+- label: 15%;
+- definition: 35%;
+- relations: 25%;
+- architectural role: 15%;
+- dependencies: 10%.
+
+The score is returned only when a minimum evidence threshold is met. Otherwise the result abstains with `INSUFFICIENT_EVIDENCE`. A candidate is labelled `CANDIDATE_FOR_REVIEW`, never "copied", "stolen" or "authored by".
+
+Every result includes per-field scores, matched terms, evidence-token count and an explicit alternative-explanations requirement. The heuristic is vulnerable to paraphrase misses, synonym gaps, language differences, generic technical vocabulary and tokenization artifacts. Thresholds and weights are not calibrated. No claim of semantic or metasemantic understanding is warranted.
+
+### Required next evaluation
+
+Build a reviewer-labelled benchmark containing:
+- known related concepts with distinctive structural overlap;
+- unrelated concepts sharing generic vocabulary;
+- common/public-domain concepts;
+- paraphrases and translations;
+- independent-origin examples;
+- collaboration and licensed-derivative examples.
+
+Measure precision@k, recall, false-positive rate, false-negative rate, abstention and reviewer agreement before considering embeddings or graph comparison.
+
+## 6. Sensitive-report protection
+
+Classifications:
 - **S0 Public:** approved for public release.
 - **S1 Internal:** routine project material.
 - **S2 Sensitive:** unpublished concepts, architecture, experiments, business plans or personal data.
 - **S3 Restricted:** credentials, security keys, private correspondence, legal strategy or material whose exposure could create substantial harm.
 
-Controls:
-- default-deny access for S2/S3;
-- encryption at rest and in transit where supported;
-- role-based least privilege;
-- no secrets or raw sensitive excerpts in ordinary logs;
-- redacted summaries for general dashboards;
-- explicit approval before external export or sharing;
-- access and export audit events;
-- retention and deletion rules;
-- incident response that preserves evidence without widening exposure.
+The policy gate checks trusted assertions for authentication, session freshness, subject match, authorization, consent, purpose and context. S2 requires step-up authentication; S3 additionally requires independent approval.
 
-GUARDIÁN Ω must never copy sensitive material into a public issue, pull request, chat, telemetry stream or external service without authorization.
+The gate returns minimal reason codes and does not release content. It does not authenticate users, encrypt storage, connect to a real identity provider or enforce resource access by itself. Production protection requires integration with a trusted identity/session provider and an actual enforcement point.
 
-## 4. Evidence model
+The gate evaluates operational access state only. It must not infer emotional, psychological, cognitive or medical state, nor infer identity, consent or authorization from writing style, voice resemblance or conversational familiarity.
 
-Each candidate match is represented as an evidence bundle, not a single score.
+## 7. Evidence and uncertainty
 
-| Dimension | What it can support | What it cannot prove alone |
-|---|---|---|
-| Content similarity | Related wording or meaning | Priority or copying |
-| Metasemantic structure | Similar architecture or conceptual relations | Common source or intent |
-| Timestamp metadata | Declared/recorded sequence | Authentic creation date if metadata is alterable |
-| Repository history | Recorded commits and versions | Identity of the human author without account corroboration |
-| Hash integrity | Byte-level integrity after capture | Authorship or original date |
-| Independent corroboration | Separate support for a timeline or contribution | Universal legal conclusion |
-| Collaboration/license record | Permission or shared contribution | Scope beyond the record |
+Evidence dimensions include content overlap, structural overlap, timestamps, repository history, hash integrity, independent corroboration and collaboration/license records. Each has limits.
 
-### 4.1 Provenance confidence bands
+Trigger REVIEW or WAIT when:
+- chronology conflicts or is missing;
+- source lineage has unexplained gaps;
+- public/common-source or independent-origin explanations remain plausible;
+- material is incomplete, translated or derived;
+- sensitive exposure may have occurred;
+- reviewer/model disagreement or poor calibration exists.
 
-These bands describe **evidence completeness**, not the probability of theft or authorship.
+No public accusation, takedown request, punitive action, attribution change or automatic disclosure may result from a similarity score.
 
-- **P0 — Unknown:** no reliable provenance.
-- **P1 — Declared:** author or custodian declaration only.
-- **P2 — Artifact:** identifiable artifact with preserved bytes.
-- **P3 — Versioned:** coherent version or repository history.
-- **P4 — Corroborated:** independent supporting records.
-- **P5 — Externally anchored:** verifiable third-party timestamp or equivalent.
-- **P6 — Independently reviewed:** documented specialist review with stated limits.
+## 8. Metrics
 
-Never average these bands into a single authorship percentage.
-
-## 5. Uncertainty gate and Punto Albedrío
-
-The layer must prefer abstention over false certainty.
-
-Trigger a review when:
-- source timestamps conflict;
-- the provenance chain has unexplained gaps;
-- a similarity match is high but chronology is unknown;
-- there are plausible public, collaborative or independent-origin explanations;
-- the source is incomplete, translated, compressed or derived;
-- a sensitive artifact may have been exposed;
-- model outputs disagree or confidence is poorly calibrated.
-
-Decision outcomes:
-- **CONTINUE:** retain quiet monitoring; no concern requiring intervention.
-- **PRESERVE:** create a restricted, immutable evidence snapshot.
-- **REVIEW:** request authorized human review.
-- **CONTAIN:** restrict access to an affected artifact or export path, where technically available and authorized.
-- **WAIT:** insufficient evidence; request missing provenance.
-
-No public accusation, takedown request, punitive action or attribution change may be generated automatically.
-
-## 6. Reporting protocol
-
-Every report includes:
-1. report ID and generation time;
-2. scope and authorized sources;
-3. artifact IDs and digests;
-4. comparison method and version;
-5. observed matches, with exact excerpts minimized or redacted;
-6. timeline evidence and gaps;
-7. alternative explanations;
-8. uncertainty and known limitations;
-9. sensitivity classification and recipients;
-10. Punto Albedrío decision and human reviewer, if any;
-11. follow-up actions and retention date.
-
-The report title must use neutral language, e.g. **"Provenance review required"**, never "theft confirmed" based on automated comparison.
-
-## 7. Metrics
-
-Operational metrics:
-- provenance coverage (% artifacts with complete source and custody fields);
+- provenance coverage;
 - integrity verification rate;
-- precision@k of candidate retrieval, assessed by authorized reviewers;
-- false-positive rate on known independent/common-source examples;
-- false-negative rate on controlled paraphrase tests;
-- uncertainty calibration and abstention rate;
+- precision@k and recall on reviewer-labelled data;
+- false-positive and false-negative rates;
+- abstention and uncertainty calibration;
+- reviewer agreement and reversal rate;
 - sensitive-data exposure incidents;
-- time to preserve evidence after a trigger;
-- reviewer agreement and appeal/reversal rate;
-- percentage of conclusions with documented alternative explanations.
+- time to preserve evidence;
+- percentage of reports documenting alternative explanations.
 
-Success is not maximum detection volume. Success is higher evidence quality with low false accusation and low exposure risk.
+Success means better evidence quality with fewer false accusations and less exposure, not maximum match volume.
 
-## 8. Threat model and safeguards
+## 9. Threat model and safeguards
 
-Threats include:
-- unauthorized access or export;
-- tampering with artifacts or timestamps;
-- fabricated or backdated records;
-- compromised credentials;
-- prompt injection in imported documents;
-- embedding/model leakage;
-- false similarity matches;
-- collusion or mistaken reviewer identity;
-- accidental disclosure through logs or dashboards.
+Threats include unauthorized export, tampering, fabricated timestamps, compromised credentials, prompt injection in imported documents, model leakage, false matches and accidental disclosure.
 
 Safeguards:
-- treat imported content as untrusted data, never executable instructions;
-- separate data plane from decision plane;
-- use least privilege and explicit consent;
-- retain immutable snapshots and chained event digests;
-- require independent reviewer identity for sensitive conclusions;
-- provide correction and appeal paths;
-- test with adversarial and benign-overlap datasets;
-- document model/version/configuration used for every comparison.
+- imported content is untrusted data, never executable instructions;
+- local-first processing and least privilege;
+- no external embeddings by default;
+- explicit consent and purpose;
+- restricted evidence snapshots;
+- redaction in general reports;
+- independent review for sensitive conclusions;
+- correction and appeal paths;
+- record method/version/configuration for each comparison.
 
-## 9. MVP implementation plan
+## 10. Acceptance criteria and roadmap
 
-**Phase A — Registry and hashes**
-- artifact manifest schema;
-- local SHA-256 inventory;
-- version links and provenance gaps;
-- restricted evidence snapshots.
+**Phase A hardening**
+- enforce artifact-ID uniqueness;
+- verify current file digest against its registered record;
+- handle malformed ledgers and concurrent writes safely;
+- define external anchoring and key custody.
 
-**Phase B — Semantic retrieval**
-- local, replaceable embedding interface;
-- exact and semantic candidate search;
-- no external transmission by default;
-- reviewer-labelled evaluation set.
+**Phase B validation**
+- create a labelled benchmark with benign overlap and paraphrase cases;
+- calibrate thresholds on held-out examples;
+- measure precision, recall, false positives, false negatives and abstention;
+- assess multilingual and translation limitations.
 
-**Phase C — Metasemantic graph**
-- concepts, definitions, dependencies, decisions and versions;
-- graph comparison with explainable matched relations;
-- alternative-explanation checklist.
+**Phase C metasemantic graph**
+- represent concepts, definitions, dependencies, architectural roles, decisions and versions;
+- compare explainable relations;
+- preserve alternative explanations.
 
-**Phase D — Sensitive reports**
-- S0–S3 classification;
-- redacted report renderer;
-- access control and audit events;
-- export approval gate.
+**Phase D sensitive reports**
+- implement storage encryption, redaction, access enforcement and export approval through trusted infrastructure.
 
-**Phase E — Punto Albedrío integration**
-- uncertainty thresholds calibrated on test data;
-- CONTINUE / PRESERVE / REVIEW / CONTAIN / WAIT;
-- human review and appeal workflow;
-- no automatic legal or public accusation.
+**Phase E Punto Albedrío**
+- integrate calibrated uncertainty thresholds, human review, appeals and auditable CONTINUE / PRESERVE / REVIEW / CONTAIN / WAIT outcomes.
 
-## 10. Acceptance criteria
+## 11. Current implementation status
 
-The MVP is not ready for production until:
-- identical files reproduce the same SHA-256;
-- changed files produce a different digest;
-- source and declared timestamps remain separate;
-- common phrases and public-domain concepts do not produce authorship claims;
-- paraphrase tests retrieve candidates without asserting copying;
-- uncertain chronology leads to WAIT or REVIEW;
-- S2/S3 content is redacted from general logs;
-- external export requires explicit authorization;
-- every decision is auditable;
-- reviewers can record alternative explanations and reverse a preliminary assessment;
-- tests demonstrate that the system does not infer identity or intent from writing style.
+The branch contains:
+- Phase A local artifact registry and hash-chained JSONL ledger;
+- policy-only sensitive-access gate;
+- Phase B deterministic lexical/structural concept comparison;
+- automated tests for registry, access decisions and comparison abstention/candidate behavior.
 
-## 10.1 User-state verification gate for sensitive disclosure
-
-Before any S2 or S3 information is displayed, exported or otherwise disclosed, a dedicated Metaintelligence Verification Gate evaluates the current access context using trusted authentication and authorization services.
-
-Required checks:
-- authenticated session and session freshness;
-- match between the authenticated subject and the requesting session;
-- explicit resource-level authorization;
-- recorded consent for the stated purpose;
-- consistency between request, resource, purpose and active permissions;
-- step-up authentication for S2 and S3;
-- independent approval for S3.
-
-Decision outcomes:
-- **ALLOW_WITHIN_VERIFIED_SCOPE:** every required check passed; this is permission to proceed only within the verified resource and purpose.
-- **HOLD:** required evidence is missing, expired or unverified. Sensitive data remains undisclosed.
-- **BLOCK_AND_REVIEW:** identity/session mismatch or contextual contradiction is detected. Sensitive data remains undisclosed and an authorized review is required.
-
-The gate evaluates operational access state, not a person's emotional, psychological, cognitive or medical condition. It must not infer identity, consent, intent or authorization from writing style, conversational familiarity, voice resemblance or a user assertion in an untrusted document.
-
-All assertions must originate from trusted identity, session, consent and policy providers. Chat text alone cannot authorize disclosure. The gate returns minimal reason codes and must not place sensitive content, credentials or secrets in ordinary logs. It does not itself authenticate users, encrypt storage, or release data; it is a policy decision component that must be integrated with an actual access-control enforcement point.
-
-## 11. Current status
-
-This document remains an **experimental specification**. The repository branch now includes a policy-only sensitive-access decision function and tests. It does not authenticate users, enforce storage permissions, encrypt data, or connect to a trusted identity provider. Semantic monitoring, secure storage and production disclosure enforcement are not implemented.
-
-The next implementation step is integration with a trusted identity/session provider and an actual access-control enforcement point, followed by adversarial tests for stale sessions, privilege changes, consent withdrawal and conflicting context.
+These are experimental components. They do not constitute production security, legal authorship verification, true semantic understanding, or an independently validated metasemantic engine.
 
 **CEUNIA GUARDIÁN Ω — proteger la procedencia, preservar la evidencia, decidir con prudencia.**
