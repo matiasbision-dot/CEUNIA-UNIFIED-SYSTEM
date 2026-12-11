@@ -4,17 +4,7 @@ on:
   push:
     branches:
       - experiment/ceunia-e-cg-standard-1.0
-    paths:
-      - "ceunia/evolution_standard.py"
-      - "tests/test_evolution_standard.py"
-      - "docs/CEUNIA_E_CG_OMEGA_STANDARD_v1.md"
-      - ".github/workflows/ceunia-e-cg-standard.yml"
   pull_request:
-    paths:
-      - "ceunia/evolution_standard.py"
-      - "tests/test_evolution_standard.py"
-      - "docs/CEUNIA_E_CG_OMEGA_STANDARD_v1.md"
-      - ".github/workflows/ceunia-e-cg-standard.yml"
   workflow_dispatch:
 
 permissions:
