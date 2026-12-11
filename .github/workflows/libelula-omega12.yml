@@ -1,0 +1,37 @@
+name: LIBÉLULA Ω12 Adaptive Punto Albedrío
+
+on:
+  push:
+    branches:
+      - feature/libelula-omega12-adaptive-punto-albedrio
+  pull_request:
+    paths:
+      - "experiments/libelula_omega12.py"
+      - "tests/test_libelula_omega12.py"
+      - "docs/LIBELULA-OMEGA12-METAOBSERVACION-ADAPTATIVA.md"
+      - ".github/workflows/libelula-omega12.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-protocol:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Ω12 unit tests
+        run: python -m unittest discover -s tests -p 'test_libelula_omega12.py' -v
+      - name: Run deterministic development and holdout benchmark
+        run: python -m experiments.libelula_omega12 > libelula_omega12_report.json
+      - name: Upload Ω12 synthetic report
+        uses: actions/upload-artifact@v4
+        with:
+          name: libelula-omega12-synthetic-report
+          path: libelula_omega12_report.json
+          if-no-files-found: error
