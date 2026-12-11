@@ -41,6 +41,8 @@ jobs:
         run: python -m examples.oneclick_merchant_boundary
       - name: Run ONECLICK passenger mobility gate demonstration
         run: python -m examples.oneclick_mobility
+      - name: Run ONECLICK mobility evolutionary autonomy demonstration
+        run: python -m examples.oneclick_mobility_autonomy
       - name: Run living-data economy demonstration
         run: python -m examples.live_data_economy
       - name: Run economic trial contract demonstration
