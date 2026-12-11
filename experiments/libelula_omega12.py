@@ -205,7 +205,7 @@ def _paired_summary(rows: list[Scenario], baseline: list[Decision],
     return {
         "n": len(rows),
         "baseline": arm_metrics(list(range(len(rows))))["baseline"],
-        "point_albedrio": arm_metrics(list(range(len(rows)))["point_albedrio"],
+        "point_albedrio": arm_metrics(list(range(len(rows))))["point_albedrio"],
         "paired_accuracy": paired,
         "by_category": by_category,
     }
