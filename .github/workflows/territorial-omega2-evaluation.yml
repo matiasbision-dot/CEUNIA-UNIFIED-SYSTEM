@@ -1,0 +1,29 @@
+name: CEUNIA Territorial Omega 2 Evaluation
+on:
+  push:
+    paths:
+      - "experiments/territorial_omega2_evaluation.py"
+      - "tests/test_territorial_omega2_evaluation.py"
+      - "docs/CEUNIA-TERRITORIAL-OMEGA2-EVALUATION.md"
+      - ".github/workflows/territorial-omega2-evaluation.yml"
+  pull_request:
+    paths:
+      - "experiments/territorial_omega2_evaluation.py"
+      - "tests/test_territorial_omega2_evaluation.py"
+      - "docs/CEUNIA-TERRITORIAL-OMEGA2-EVALUATION.md"
+      - ".github/workflows/territorial-omega2-evaluation.yml"
+  workflow_dispatch:
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Ω2 unit tests
+        run: python -m unittest discover -s tests -p 'test_territorial_omega2_evaluation.py' -v
+      - name: Run paired synthetic evaluation
+        run: python -m experiments.territorial_omega2_evaluation
+      - name: Label evidence boundary
+        run: echo "Ω2 evidence class is SYNTHETIC_ONLY"
