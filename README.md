@@ -163,3 +163,12 @@ La tesis de producto y arquitectura está documentada en [`docs/ONECLICK-DATA-EC
 - `core/live_data.py` validates source identity, purpose scope, explicit permission status, observation expiry and quality before a supplied observation may be used for a declared resolution purpose. It does not fetch data or establish legal consent.
 - `examples/live_data_economy.py` demonstrates admissibility using a local fixture, not live provider data. CI executes the demonstration.
 - Economic value is attributed to measured improvements in a real resolution, not raw data collection or simulated activity.
+
+
+### ONECLICK passenger mobility (Uber use case)
+
+- `core/mobility.py` validates a passenger-ride request and a provider quote for route identity, freshness, currency and source.
+- The gate returns `READY_FOR_REVIEW` only. It never calls Uber, requests a driver, books a trip or processes payment.
+- `tests/test_mobility.py` covers missing route details, confirmation, quote mismatch/expiry and non-execution invariants.
+- `examples/oneclick_mobility.py` uses a synthetic quote only; it is not a live Uber fare.
+- See [the Uber passenger mobility pilot contract](docs/ONECLICK_UBER_RIDES_MOBILITY_PILOT.md). Uber Direct remains a separate merchant-delivery product.
