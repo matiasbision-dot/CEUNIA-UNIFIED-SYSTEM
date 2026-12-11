@@ -1,0 +1,41 @@
+name: CEUNIA INTER-IA Commerce Pilot
+
+on:
+  push:
+    branches:
+      - experiment/inter-ia-commerce-csv-pilot-1.0
+    paths:
+      - "experiments/inter_ia_commerce/**"
+      - ".github/workflows/inter-ia-commerce-pilot.yml"
+  pull_request:
+    paths:
+      - "experiments/inter_ia_commerce/**"
+      - ".github/workflows/inter-ia-commerce-pilot.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  pilot-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests
+        working-directory: experiments/inter_ia_commerce
+        run: python -m unittest discover -s tests -v
+      - name: Run deterministic scenarios and generate CER report
+        working-directory: experiments/inter_ia_commerce
+        run: python run_experiment.py
+      - name: Upload CER evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inter-ia-commerce-cer-${{ github.run_id }}
+          path: experiments/inter_ia_commerce/results/*.json
+          if-no-files-found: warn
+          retention-days: 90

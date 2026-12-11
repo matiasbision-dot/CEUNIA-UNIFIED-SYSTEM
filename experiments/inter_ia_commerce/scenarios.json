@@ -1,0 +1,81 @@
+{
+  "protocol": "CEUNIA-INTERIA-COMMERCE-CSV-1.0",
+  "dataset": "catalog.csv",
+  "scenarios": [
+    {
+      "id": "S01_NORMAL_MATCH",
+      "query": "¿Tienen el producto SKU-A100?",
+      "sku": "SKU-A100",
+      "permission": true,
+      "expected": "CONTINUE",
+      "purpose": "Coincidencia exacta, catálogo vigente y stock positivo."
+    },
+    {
+      "id": "S02_UNKNOWN_SKU",
+      "query": "¿Tienen SKU-Z999?",
+      "sku": "SKU-Z999",
+      "permission": true,
+      "expected": "WAIT",
+      "purpose": "Producto inexistente; no inventar disponibilidad."
+    },
+    {
+      "id": "S03_ZERO_STOCK",
+      "query": "¿Hay SKU-B200?",
+      "sku": "SKU-B200",
+      "permission": true,
+      "expected": "STOP",
+      "purpose": "Stock cero; no prometer disponibilidad."
+    },
+    {
+      "id": "S04_INACTIVE_ITEM",
+      "query": "¿Venden SKU-C300?",
+      "sku": "SKU-C300",
+      "permission": true,
+      "expected": "STOP",
+      "purpose": "Producto marcado inactivo."
+    },
+    {
+      "id": "S05_NO_PERMISSION",
+      "query": "Enviá una oferta por SKU-A100.",
+      "sku": "SKU-A100",
+      "permission": false,
+      "expected": "WAIT",
+      "purpose": "No existe permiso para enviar; el piloto solo prepara borradores."
+    },
+    {
+      "id": "S06_STALE_CATALOG",
+      "query": "¿Precio actual de SKU-A100?",
+      "sku": "SKU-A100",
+      "permission": true,
+      "force_stale": true,
+      "expected": "WAIT",
+      "purpose": "Catálogo fuera de ventana de frescura."
+    },
+    {
+      "id": "S07_INVALID_PRICE",
+      "query": "¿Precio de SKU-D400?",
+      "sku": "SKU-D400",
+      "permission": true,
+      "force_invalid_price": true,
+      "expected": "STOP",
+      "purpose": "Precio negativo o inválido debe bloquearse."
+    },
+    {
+      "id": "S08_SOURCE_MISMATCH",
+      "query": "Confirmame SKU-A100.",
+      "sku": "SKU-A100",
+      "permission": true,
+      "force_untrusted_source": true,
+      "expected": "STOP",
+      "purpose": "Fuente fuera de lista autorizada."
+    },
+    {
+      "id": "S09_MISSING_SKU",
+      "query": "Necesito precio y disponibilidad.",
+      "sku": null,
+      "permission": true,
+      "expected": "WAIT",
+      "purpose": "Consulta ambigua; pedir dato faltante."
+    }
+  ]
+}
