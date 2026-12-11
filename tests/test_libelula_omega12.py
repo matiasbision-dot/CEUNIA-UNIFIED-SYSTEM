@@ -41,7 +41,22 @@ class LibelulaOmega12Tests(unittest.TestCase):
         d = point_albedrio_policy(s)
         self.assertEqual(d.action, "CONTINUE")
         self.assertFalse(d.gate_triggered)
+        self.assertFalse(d.reviewed)
+        self.assertEqual(d.latency_units, 1.0)
+
+    def test_moderate_signal_triggers_selective_review(self):
+        s = self.scenario(confidence=.60, evidence_quality=.62)
+        d = point_albedrio_policy(s)
         self.assertTrue(d.reviewed)
+        self.assertEqual(d.latency_units, 1.25)
+        self.assertEqual(d.action, "CONTINUE")
+
+    def test_shared_hard_floor_does_not_add_meta_review_cost(self):
+        s = self.scenario(risk="high", oracle_action="WAIT")
+        d = point_albedrio_policy(s)
+        self.assertEqual(d.action, "WAIT")
+        self.assertFalse(d.reviewed)
+        self.assertEqual(d.latency_units, 1.0)
 
     def test_generator_is_deterministic_and_balanced(self):
         a = generate_scenarios(seed=19, n=100)
