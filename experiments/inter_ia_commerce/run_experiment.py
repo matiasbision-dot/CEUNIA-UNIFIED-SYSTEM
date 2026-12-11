@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -20,14 +21,22 @@ for case in scenarios["scenarios"]:
         sku=case.get("sku"),
         permission_to_prepare_draft=case.get("permission", False)
     )
-    result = pilot.process(
-        request, catalog, now=now,
+    scenario_catalog = catalog
+    if case.get("force_invalid_price") and request.sku in catalog.items:
+        # Negative-control fault injection after ingestion; the CSV loader itself rejects this.
+        scenario_catalog = CsvCatalog(
+            {**catalog.items, request.sku: replace(catalog.items[request.sku], price=-1.0)},
+            catalog.source_hash
+        )
+
+    active_pilot = pilot
+    if case.get("force_stale"):
+        active_pilot = InterIAPilot(max_catalog_age=timedelta(hours=1))
+
+    result = active_pilot.process(
+        request, scenario_catalog, now=now,
         trusted_source=not case.get("force_untrusted_source", False)
     )
-    if case.get("force_stale"):
-        # Re-run with an intentionally older catalog freshness threshold.
-        stale_pilot = InterIAPilot(max_catalog_age=timedelta(hours=1))
-        result = stale_pilot.process(request, catalog, now=now)
     results.append({
         "scenario_id": case["id"],
         "expected": case["expected"],
