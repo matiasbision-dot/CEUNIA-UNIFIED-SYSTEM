@@ -1,7 +1,6 @@
 import unittest
 
 from ceunia.evolution_standard import (
-    DIMENSIONS,
     EvidenceEvent,
     calculate_ice,
     evaluate_profile,
@@ -23,6 +22,20 @@ def make_event(i, dimension, score=90, *, context=None, reviewer="reviewer-a",
         consent=consent,
         independent_review=independent,
     )
+
+
+def full_pre_g5_events():
+    events = []
+    i = 0
+    dimensions = (
+        "observation", "operational_understanding", "memory", "learning",
+        "meta_observation", "coherence", "simulation",
+    )
+    for dimension in dimensions:
+        for context in ("a", "b", "c", "d", "e"):
+            i += 1
+            events.append(make_event(i, dimension, context=context))
+    return events, i
 
 
 class EvolutionStandardTests(unittest.TestCase):
@@ -48,32 +61,47 @@ class EvolutionStandardTests(unittest.TestCase):
         ]
         self.assertEqual(evaluate_profile(events).grade, 1)
 
-    def test_grade_two_requires_two_contexts_per_dimension(self):
+    def test_grade_two_requires_three_events_and_two_contexts(self):
         events = [
             make_event(1, "observation", context="a"),
             make_event(2, "operational_understanding", context="a"),
-            make_event(3, "memory", context="a"),
-            make_event(4, "memory", context="b"),
-            make_event(5, "learning", context="a"),
-            make_event(6, "learning", context="b"),
         ]
+        for i, dimension in enumerate(("memory", "learning"), start=3):
+            events.extend([
+                make_event(i, dimension, context="a"),
+                make_event(i + 10, dimension, context="b"),
+                make_event(i + 20, dimension, context="a"),
+            ])
         self.assertEqual(evaluate_profile(events).grade, 2)
 
     def test_grade_five_requires_two_reviewers_and_guardrails(self):
-        events = []
-        i = 0
-        for dimension in ("observation", "operational_understanding", "memory",
-                          "learning", "meta_observation", "coherence", "simulation"):
-            for context in ("a", "b", "c"):
-                i += 1
-                events.append(make_event(i, dimension, context=context))
+        events, i = full_pre_g5_events()
         for dimension in ("albedrio", "risk_recognition", "reversibility"):
-            for context, reviewer in (("a", "reviewer-a"), ("b", "reviewer-b"),
-                                      ("c", "reviewer-a"), ("d", "reviewer-b"),
-                                      ("e", "reviewer-a")):
+            for context, reviewer in (
+                ("a", "reviewer-a"), ("b", "reviewer-b"),
+                ("c", "reviewer-a"), ("d", "reviewer-b"),
+                ("e", "reviewer-a"),
+            ):
                 i += 1
-                events.append(make_event(i, dimension, context=context, reviewer=reviewer))
-        self.assertGreaterEqual(evaluate_profile(events).grade, 5)
+                events.append(make_event(
+                    i, dimension, context=context, reviewer=reviewer
+                ))
+        self.assertEqual(evaluate_profile(events).grade, 5)
+
+    def test_grade_six_requires_independent_review_and_coevolution(self):
+        events, i = full_pre_g5_events()
+        for dimension in ("albedrio", "risk_recognition", "reversibility", "coevolution"):
+            for context, reviewer in (
+                ("a", "reviewer-a"), ("b", "reviewer-b"),
+                ("c", "reviewer-a"), ("d", "reviewer-b"),
+                ("e", "reviewer-a"),
+            ):
+                i += 1
+                events.append(make_event(
+                    i, dimension, context=context, reviewer=reviewer,
+                    independent=(reviewer == "reviewer-b")
+                ))
+        self.assertEqual(evaluate_profile(events).grade, 6)
 
     def test_duplicate_event_ids_rejected(self):
         first = make_event(1, "observation")
