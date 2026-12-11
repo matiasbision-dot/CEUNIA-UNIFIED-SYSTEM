@@ -101,3 +101,73 @@ Esta aprobación demuestra que la documentación añadida no rompe el workflow a
 ### Próximo cambio de código recomendado
 
 El primer cambio ejecutable debe ser pequeño y medible: separar el conjunto rápido de pruebas de núcleo sin eliminar ni reducir la suite integral existente. Antes de editar el workflow, hay que cerrar el mapa de módulos y pruebas compartidas y resolver la elegibilidad del Club como una corrección funcional independiente. La migración CI no debe ocultar ni posponer ese defecto.
+
+
+## 10. Auditoría integral de repositorios, notificaciones y CI (11-12-2026)
+
+### Alcance y método
+
+Se consultaron los repositorios CEUNIA accesibles mediante la instalación de GitHub, el estado de PR/issues/branches y una muestra de 100 ejecuciones recientes de Actions en `CEUNIA-UNIFIED-SYSTEM`. Gmail permitió localizar notificaciones de GitHub. La búsqueda de correo está limitada por paginación y filtros: no equivale a leer todo el buzón ni todas las notificaciones históricas.
+
+### Inventario de repositorios
+
+| Repositorio | Última actualización reportada | PR abiertos | Issues abiertos | Actions recientes |
+|---|---:|---:|---:|---:|
+| `CEUNIA-UNIFIED-SYSTEM` | 2026-11-12 | 50 | 0 | Sí |
+| `Ceunia` | 2026-07-13 | 0 | 0 | Sin ejecuciones recientes |
+| `Ceunia.-Core` | 2026-07-02 | 0 | 0 | Sin ejecuciones recientes |
+| `Ceunia_router` | 2026-07-01 | 0 | 0 | Sin ejecuciones recientes |
+| `ceunia-riaas` | 2026-05-05 | 0 | 0 | Sin ejecuciones recientes |
+
+Los cuatro repositorios auxiliares no muestran PR/issues abiertos ni ejecuciones recientes en la consulta. Esto no demuestra que estén obsoletos o vacíos: requiere inventario de código, dependencias, README, releases, secrets y uso antes de decidir archivarlos o integrarlos.
+
+### Estado de PR y ramas en CEUNIA-UNIFIED-SYSTEM
+
+- 50 PR abiertos: 45 en borrador y 5 listos para revisión.
+- Ninguno tiene revisores solicitados.
+- 32 PR apuntan directamente a `main`; los restantes dependen de ramas intermedias. La cadena protocol Ω6–Ω19 y las dependencias Runtime → Social / LIBÉLULA Ω11 → Ω12 requieren orden explícito.
+- Los PR #1–#8 conservan propuestas antiguas; #1, #3, #4, #5, #6 y #8 requieren revalidación de relevancia, conflictos funcionales y estado de CI antes de cualquier promoción.
+- Las ramas consultadas, incluida `main`, aparecen sin protección. El endpoint de repositorio informa `main` como rama por defecto. No se modificó ninguna regla.
+
+**Riesgo principal:** 50 PR simultáneos sin revisión asignada y con múltiples bases encadenadas dificultan saber qué constituye la línea integrada y qué es solo una propuesta. No se debe resolver fusionando en lote.
+
+### CI: muestra de 100 ejecuciones recientes
+
+| Resultado | Cantidad |
+|---|---:|
+| Éxito | 75 |
+| Fallo | 10 |
+| Cancelación | 15 |
+
+Las fallas visibles corresponden a iteraciones corregidas posteriormente en las ramas inspeccionadas:
+
+- E-CG Ω #61: ejecución posterior exitosa en SHA `6be62d6`.
+- INTER-IA #60: ejecución posterior exitosa en SHA `af2cd42`.
+- Territorial Ω2 #58: ejecuciones posteriores exitosas en SHA `340fd9b`.
+- LIBÉLULA Ω12 #55: ejecución posterior exitosa en SHA `bac3b1f`.
+- ONECLICK #54: ejecución posterior exitosa en SHA `2dd7dfe`.
+- MetaPotercia #48, Neogénesis #50, Neohénesis #46, Potercia #44, Untitled130 #41, replicación #45, Ω11 piloto humano #20 y MetaCode #7 también muestran ejecuciones exitosas posteriores a fallas o cancelaciones previas.
+
+El resultado agregado no mide la salud de una única versión: mezcla ramas, commits y workflows. Debe leerse como historial de iteración, no como una tasa de confiabilidad de producción. En la consulta de `main`, las ejecuciones recientes disponibles llegan al 2026-12-01 y fueron exitosas; no se observó una ejecución posterior sobre el SHA actual de `main`.
+
+### Gmail y señales externas
+
+- La búsqueda de Gmail devolvió una estimación de 68 notificaciones no leídas del repositorio principal y 4.605 relacionadas con `flyctl`; el buzón total devolvió una estimación de 10.000+ no leídos. Se inspeccionaron notificaciones recientes y relevantes, no todo el contenido histórico.
+- Los avisos de fallas de CI son históricos; los resultados actuales de las ramas indicadas muestran recuperaciones posteriores.
+- Fly.io fusionó cambios de autenticación MCP por defecto (#5935) y deprecación del servidor MCP local (#5988); también cerró la solicitud de inspector local read-only (#5973) mediante #5975. Son señales de diseño, no una obligación de migrar CEUNIA a Fly.io.
+- Los patrones transferibles son: autenticación por defecto, modo read-only por defecto, secretos fuera de argumentos/listados, inspección sin ejecutar código y trazas de fallas tipadas.
+
+### Prioridades resolutivas
+
+1. **Gobernanza de integración:** definir una matriz PR → base → dependencia → workflow → evidencia. Revisar en lotes pequeños; no fusionar PR antiguos solo por estar listos.
+2. **Protección de main:** proponer ruleset con checks obligatorios, bloqueo de force-push/deletion y revisión adecuada a un mantenedor. Requiere aprobación explícita antes de activar.
+3. **CI Core:** separar pruebas rápidas de experimentos y mantener una suite integral de integración. Añadir cobertura por rutas solo después de mapear dependencias.
+4. **Seguridad SYNERGY:** mantener MCP read-only por defecto, autenticación, redacción de secretos, inspección estática y aprobación ligada al plan exacto antes de efectos externos.
+5. **Datos de usuarios/sistemas:** establecer consentimiento por finalidad, minimización, clasificación, retención, revocación y trazabilidad antes de reutilizar datos para analítica o mejora de modelos.
+6. **Repositorios auxiliares:** hacer inventario técnico antes de consolidar, archivar o declarar redundancia.
+
+### Límites y gobernanza
+
+Esta auditoría es una fotografía de APIs y notificaciones consultadas el 11-12-2026. No se marcaron correos como leídos, no se archivaron notificaciones, no se cambiaron permisos, no se activó protección de ramas y no se fusionó ningún PR. Las notificaciones externas se usan como señales de ingeniería, no como especificaciones vinculantes.
+
+**Criterio:** menos PR simultáneos, más integración verificable; menos permisos implícitos, más consentimiento y trazabilidad.
