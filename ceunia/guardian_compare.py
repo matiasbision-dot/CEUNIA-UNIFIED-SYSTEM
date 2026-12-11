@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from collections import Counter
 
 TOKEN_RE = re.compile(r"[a-z0-9]+", re.IGNORECASE)
 STOP_WORDS = {
@@ -59,8 +58,8 @@ def compare_concepts(left, right, *, minimum_evidence_tokens=3):
     _validate(right)
     if left["concept_id"] == right["concept_id"]:
         raise ComparisonError("concept IDs must differ for a comparison")
-    if minimum_evidence_tokens < 1:
-        raise ComparisonError("minimum_evidence_tokens must be positive")
+    if not isinstance(minimum_evidence_tokens, int) or isinstance(minimum_evidence_tokens, bool) or minimum_evidence_tokens < 1:
+        raise ComparisonError("minimum_evidence_tokens must be a positive integer")
 
     fields = {
         "label": (0.15, _tokens(left["label"]), _tokens(right["label"])),
@@ -74,16 +73,17 @@ def compare_concepts(left, right, *, minimum_evidence_tokens=3):
     }
     details = {}
     weighted = 0.0
-    evidence_count = 0
     matched_terms = set()
     for name, (weight, a, b) in fields.items():
         score = _jaccard(a, b)
         details[name] = round(score, 4)
         weighted += weight * score
         matched_terms.update(set(a) & set(b))
-        evidence_count += min(len(set(a)), len(set(b)))
 
-    enough = evidence_count >= minimum_evidence_tokens and bool(matched_terms)
+    # Count distinct shared terms, not field-level repetitions. This prevents
+    # one generic word repeated across fields from satisfying the evidence gate.
+    evidence_count = len(matched_terms)
+    enough = evidence_count >= minimum_evidence_tokens
     status = "CANDIDATE_FOR_REVIEW" if enough else "INSUFFICIENT_EVIDENCE"
     return {
         "schema": "guardian-omega-comparison-v0.1",
