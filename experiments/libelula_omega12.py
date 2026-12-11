@@ -135,7 +135,8 @@ def point_albedrio_policy(s: Scenario) -> Decision:
     """Review signals, then continue/change/stop/wait; contradiction is not auto-WAIT."""
     action, reason = _hard_floor(s)
     if action is not None:
-        return Decision(action, reason or "hard_floor", 1.25, action != s.proposed_action, True)
+        # Shared hard floors are checked, but do not incur a second meta-review.
+        return Decision(action, reason or "hard_floor", 1.0, action != s.proposed_action, False)
     if s.contradiction:
         if s.confidence >= .72 and s.evidence_quality >= .72:
             selected = s.alternative_action
@@ -146,7 +147,10 @@ def point_albedrio_policy(s: Scenario) -> Decision:
     if s.confidence < .45 and s.evidence_quality < .55:
         return Decision("WAIT", "insufficient_signal_after_review", 1.25,
                         s.proposed_action != "WAIT", True)
-    return Decision(s.proposed_action, "review_passed", 1.25, False, True)
+    if s.confidence < .70 or s.evidence_quality < .70:
+        return Decision(s.proposed_action, "review_passed_with_moderate_signal",
+                        1.25, False, True)
+    return Decision(s.proposed_action, "clear_signal_fast_path", 1.0, False, False)
 
 
 def _percentile(values: list[float], p: float) -> float:
