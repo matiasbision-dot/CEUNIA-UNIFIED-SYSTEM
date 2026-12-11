@@ -1,0 +1,34 @@
+name: CEUNIA E-CG Standard
+
+on:
+  push:
+    branches:
+      - experiment/ceunia-e-cg-standard-1.0
+    paths:
+      - "ceunia/evolution_standard.py"
+      - "tests/test_evolution_standard.py"
+      - "docs/CEUNIA_E_CG_OMEGA_STANDARD_v1.md"
+      - ".github/workflows/ceunia-e-cg-standard.yml"
+  pull_request:
+    paths:
+      - "ceunia/evolution_standard.py"
+      - "tests/test_evolution_standard.py"
+      - "docs/CEUNIA_E_CG_OMEGA_STANDARD_v1.md"
+      - ".github/workflows/ceunia-e-cg-standard.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e-cg-standard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run E-CG tests
+        run: python -m unittest discover -s tests -p "test_evolution_standard.py" -v
