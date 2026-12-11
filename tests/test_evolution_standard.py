@@ -167,6 +167,15 @@ class EvolutionStandardTests(unittest.TestCase):
         }
         self.assertEqual(calculate_ice(components), 85.0)
 
+    def test_ice_rejects_boolean_component(self):
+        components = {
+            "coherence": True, "learning": 80, "memory": 80,
+            "risk_recognition": 60, "albedrio": 80,
+            "traceability": 100, "reversibility": 100,
+        }
+        with self.assertRaises(ValueError):
+            calculate_ice(components)
+
     def test_ice_requires_exact_components(self):
         with self.assertRaisesRegex(ValueError, "mismatch"):
             calculate_ice({"coherence": 100})
