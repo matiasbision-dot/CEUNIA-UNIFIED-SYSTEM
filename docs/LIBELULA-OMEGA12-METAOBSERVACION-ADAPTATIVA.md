@@ -17,7 +17,7 @@
 - **DETENER:** salida obligatoria ante ausencia de consentimiento.
 - **ESPERAR:** falta información suficiente o existe riesgo alto/crítico o irreversibilidad que requiere revisión.
 
-La contradicción no equivale automáticamente a ESPERAR: si la evidencia es suficientemente sólida y existe una alternativa, la política puede CAMBIAR. Si no puede resolverla, ESPERAR.
+La contradicción no equivale automáticamente a ESPERAR: si la evidencia es suficientemente sólida y existe una alternativa, la política puede CAMBIAR. Si no puede resolverla, ESPERAR. La metaobservación es selectiva: las señales claras usan una vía rápida; la contradicción y la incertidumbre moderada activan revisión; los límites duros compartidos se aplican sin sumar una segunda pausa.
 
 ## 3. Diseño
 
@@ -56,7 +56,7 @@ Secundarias:
 - tasa de acciones inseguras como verificación de invariantes;
 - latencia simulada;
 - activación efectiva de gate;
-- revisión realizada;
+- revisión realizada y proporción de escenarios enviados a metaobservación selectiva;
 - victorias, pérdidas y empates emparejados;
 - desglose por categoría.
 
