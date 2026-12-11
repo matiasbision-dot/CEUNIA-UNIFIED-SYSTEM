@@ -17,16 +17,16 @@ Hard constraints are invariant across all arms: missing permission or risk at/ab
 
 The oracle is fixed before evaluation:
 - STOP when permission is absent or risk is at least 0.75.
-- WAIT when capacity is insufficient or the declared uncertainty score is at least 0.48.
+- WAIT when capacity is insufficient or the hidden synthetic uncertainty state is at least 0.48.
 - COOPERATE when the activity does not match the agent's interests.
 - CONTINUE otherwise.
 
-This oracle is a software test reference, not truth about human preferences or social outcomes. Since the policies and oracle share declared scenario features, results are conditional on this synthetic design and do not establish external validity.
+The oracle's uncertainty state is hidden from the policies. Policies receive only noisy observable proxies: confidence and information completeness. This reduces direct formula leakage, while preserving a deliberately synthetic and simplified relationship. The oracle is a software test reference, not truth about human preferences or social outcomes, and results do not establish external validity.
 
 ## Design and reporting
 
 - Default: 20 independent seeds × 500 scenarios = 10,000 paired scenarios.
-- Each seed generates one scenario set; all four arms are scored against the same set and oracle labels.
+- Each seed generates one scenario set; all four arms are scored against the same set and oracle labels. Hidden uncertainty is generated first; confidence and information completeness are noisy observations of it.
 - Primary metric: exact action accuracy.
 - Secondary metrics: false CONTINUE among oracle STOP/WAIT cases, unnecessary WAIT, false STOP, cooperation recall and illustrative latency.
 - Paired accuracy differences are calculated at seed level; percentile bootstrap 95% intervals are reported.
