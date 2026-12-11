@@ -4,11 +4,12 @@ from ceunia.evolution_standard import (
     EvidenceEvent,
     calculate_ice,
     evaluate_profile,
+    compare_profiles,
 )
 
 
 def make_event(i, dimension, score=90, *, context=None, reviewer="reviewer-a",
-               kind="OBSERVED", independent=False, consent=True,
+               kind="OBSERVED", independent=False, independent_reviewer_id=None, consent=True,
                occurred_at="2026-12-11T12:00:00Z"):
     return EvidenceEvent(
         event_id=f"event-{i}",
@@ -21,6 +22,7 @@ def make_event(i, dimension, score=90, *, context=None, reviewer="reviewer-a",
         evidence_kind=kind,
         consent=consent,
         independent_review=independent,
+        independent_reviewer_id=independent_reviewer_id,
     )
 
 
@@ -103,9 +105,35 @@ class EvolutionStandardTests(unittest.TestCase):
                 i += 1
                 events.append(make_event(
                     i, dimension, context=context, reviewer=reviewer,
-                    independent=(reviewer == "reviewer-b")
+                    independent=(reviewer == "reviewer-b"),
+                    independent_reviewer_id=("external-reviewer" if reviewer == "reviewer-b" else None)
                 ))
         self.assertEqual(evaluate_profile(events).grade, 6)
+
+
+    def test_independent_review_requires_distinct_named_reviewer(self):
+        with self.assertRaisesRegex(ValueError, "identity"):
+            evaluate_profile([make_event(1, "coevolution", independent=True)])
+        with self.assertRaisesRegex(ValueError, "differ"):
+            evaluate_profile([make_event(2, "coevolution", reviewer="same", independent=True, independent_reviewer_id="same")])
+
+    def test_boolean_score_is_rejected(self):
+        with self.assertRaises(ValueError):
+            evaluate_profile([make_event(1, "observation", score=True)])
+
+    def test_consent_defaults_to_false_on_raw_event(self):
+        event = EvidenceEvent(event_id="no-consent", occurred_at="2026-12-11T12:00:00Z", dimension="observation", score=90, context_id="ctx", reviewer_id="reviewer", source_ref="evidence://no-consent")
+        with self.assertRaisesRegex(ValueError, "consent"):
+            evaluate_profile([event])
+
+    def test_longitudinal_comparison_reports_improvement_and_regression(self):
+        baseline = evaluate_profile([make_event(1, "observation", score=70, context="a"), make_event(2, "observation", score=70, context="b"), make_event(3, "operational_understanding", score=80, context="a"), make_event(4, "operational_understanding", score=80, context="b")])
+        current = evaluate_profile([make_event(11, "observation", score=90, context="a"), make_event(12, "observation", score=90, context="b"), make_event(13, "operational_understanding", score=60, context="a"), make_event(14, "operational_understanding", score=60, context="b")])
+        comparison = compare_profiles(baseline, current)
+        self.assertIn("observation", comparison.improved_dimensions)
+        self.assertIn("operational_understanding", comparison.regressed_dimensions)
+        self.assertFalse(comparison.permissions_changed)
+        self.assertGreater(len(comparison.insufficient_dimensions), 0)
 
     def test_duplicate_event_ids_rejected(self):
         first = make_event(1, "observation")
