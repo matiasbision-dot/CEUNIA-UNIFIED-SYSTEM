@@ -26,4 +26,4 @@ jobs:
       - name: Run paired synthetic evaluation
         run: python -m experiments.territorial_omega2_evaluation
       - name: Label evidence boundary
-        run: echo "Ω2 evidence class is SYNTHETIC_ONLY"
+        run: echo "Ω2 evidence class is SYNTHETIC_ONLY; oracle uncertainty is hidden from policy inputs"
