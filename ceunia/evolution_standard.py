@@ -142,7 +142,7 @@ def calculate_ice(components: Mapping[str, float]) -> float:
         extra = sorted(set(components) - set(ICE_WEIGHTS))
         raise ValueError(f"ICE components mismatch; missing={missing}, extra={extra}")
     for name, value in components.items():
-        if not isinstance(value, (int, float)) or not isfinite(value) or not 0 <= value <= 100:
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or not 0 <= value <= 100:
             raise ValueError(f"{name} must be finite and between 0 and 100")
     return round(sum(components[name] * weight for name, weight in ICE_WEIGHTS.items()), 4)
 
@@ -192,10 +192,13 @@ def evaluate_profile(events: Iterable[EvidenceEvent]) -> EvolutionProfile:
                 missing.append(name)
         independent_ok = True
         if requirement.get("requires_independent_review"):
-            independent_ok = any(
-                e.independent_review and e.dimension == "coevolution"
-                for e in eligible
-            )
+            coevolution_events = [e for e in eligible if e.dimension == "coevolution"]
+            primary_reviewers = {e.reviewer_id for e in coevolution_events}
+            independent_reviewers = {
+                e.independent_reviewer_id for e in coevolution_events
+                if e.independent_review and e.independent_reviewer_id
+            }
+            independent_ok = bool(independent_reviewers) and independent_reviewers.isdisjoint(primary_reviewers)
         if missing or not independent_ok:
             blockers = [f"G{requirement['grade']} requirements not met: {', '.join(missing) if missing else 'independent review missing'}"]
             break
@@ -206,7 +209,7 @@ def evaluate_profile(events: Iterable[EvidenceEvent]) -> EvolutionProfile:
         grade_label=GRADE_REQUIREMENTS[grade]["label"],
         dimensions=tuple(results),
         excluded_events=excluded,
-        independent_reviews=sum(e.independent_review for e in eligible),
+        independent_reviews=len({e.independent_reviewer_id for e in eligible if e.independent_review and e.independent_reviewer_id}),
         execution_authorized=False,
         permissions_changed=False,
         autonomy_changed=False,
