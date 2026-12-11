@@ -4,6 +4,9 @@ on:
     paths:
       - "ceunia/territorial_omega.py"
       - "tests/test_territorial_omega.py"
+      - "ceunia/territorial_scenario.py"
+      - "tests/test_territorial_scenario.py"
+      - "docs/TERRITORIAL-OMEGA1-SCENARIO.md"
       - ".github/workflows/territorial-omega-tests.yml"
   pull_request:
     paths:
@@ -21,5 +24,9 @@ jobs:
           python-version: "3.11"
       - name: Run tests
         run: python -m unittest discover -s tests -p 'test_territorial_omega.py' -v
+      - name: Run populated scenario tests
+        run: python -m unittest discover -s tests -p 'test_territorial_scenario.py' -v
       - name: Run deterministic demo
         run: python -m ceunia.territorial_omega
+      - name: Run 20-agent scenario
+        run: python -m ceunia.territorial_scenario
