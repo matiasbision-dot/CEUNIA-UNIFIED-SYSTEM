@@ -214,6 +214,7 @@ class SocialPlatform:
             if not self._consented(db, creator_id, required_scope):
                 self._record(db, creator_id, "space", space_id, "create",
                              "HOLD", f"missing_{required_scope}_consent")
+                db.commit()
                 raise SocialError(f"consent_required:{required_scope}")
             db.execute(
                 """INSERT INTO spaces
@@ -245,6 +246,7 @@ class SocialPlatform:
             if space["visibility"] == "private":
                 self._record(db, participant_id, "space", space_id, "join",
                              "HOLD", "private_space_requires_invitation")
+                db.commit()
                 raise SocialError("private_space_requires_invitation")
             db.execute(
                 "INSERT OR IGNORE INTO memberships(space_id, participant_id, role, joined_at) VALUES (?, ?, 'member', ?)",
@@ -265,11 +267,14 @@ class SocialPlatform:
             raise SocialError("surface_must_be_network_or_club")
         if visibility not in VISIBILITIES:
             raise SocialError("invalid_visibility")
+        if visibility == "members" and not space_id:
+            raise SocialError("members_visibility_requires_space")
         with self._connect() as db:
             self._participant(db, author_id)
             if not self._consented(db, author_id, "social_publish"):
                 self._record(db, author_id, "post", post_id, "publish",
                              "HOLD", "missing_social_publish_consent")
+                db.commit()
                 raise SocialError("consent_required:social_publish")
             if surface == "club" and not space_id:
                 raise SocialError("club_post_requires_club_space")
@@ -287,6 +292,7 @@ class SocialPlatform:
                 if not membership:
                     self._record(db, author_id, "post", post_id, "publish",
                                  "HOLD", "author_not_a_space_member")
+                    db.commit()
                     raise SocialError("space_membership_required")
             elif surface == "club":
                 raise SocialError("club_post_requires_club_space")
@@ -362,6 +368,7 @@ class SocialPlatform:
             if not self._consented(db, organizer_id, "club_host"):
                 self._record(db, organizer_id, "activity", activity_id, "create",
                              "HOLD", "missing_club_host_consent")
+                db.commit()
                 raise SocialError("consent_required:club_host")
             member = db.execute(
                 "SELECT 1 FROM memberships WHERE space_id=? AND participant_id=?",
@@ -404,6 +411,7 @@ class SocialPlatform:
             if not self._consented(db, participant_id, "club_participate"):
                 self._record(db, participant_id, "activity", activity_id, "join",
                              "HOLD", "missing_club_participate_consent")
+                db.commit()
                 raise SocialError("consent_required:club_participate")
             db.execute(
                 "INSERT OR IGNORE INTO activity_participants(activity_id, participant_id, joined_at) VALUES (?, ?, ?)",
