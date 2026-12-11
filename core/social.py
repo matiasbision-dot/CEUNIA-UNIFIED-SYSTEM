@@ -325,15 +325,20 @@ class SocialPlatform:
                 self._participant(db, viewer_id)
             rows = db.execute(
                 """SELECT p.*, a.display_name, a.actor_type, a.autonomy_level
-                FROM posts p JOIN participants a ON a.id=p.author_id
+                FROM posts p
+                JOIN participants a ON a.id=p.author_id
+                LEFT JOIN spaces s ON s.id=p.space_id
                 WHERE p.surface=? AND (
-                    p.visibility='public' OR
+                    (p.visibility='public' AND (
+                        p.space_id IS NULL OR s.visibility='public' OR
+                        p.space_id IN (SELECT space_id FROM memberships WHERE participant_id=?)
+                    )) OR
                     (p.visibility='members' AND p.space_id IN
                         (SELECT space_id FROM memberships WHERE participant_id=?)) OR
                     (p.visibility='private' AND p.author_id=?)
                 )
                 ORDER BY p.created_at DESC LIMIT ?""",
-                (surface, viewer_id or "", viewer_id or "", limit),
+                (surface, viewer_id or "", viewer_id or "", viewer_id or "", limit),
             ).fetchall()
             return [dict(row) for row in rows]
 
