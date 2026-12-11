@@ -1,7 +1,7 @@
-"""ONECLICK mobility quote gate.
+"""ONECLICK passenger-mobility quote gate.
 
-This module prepares a passenger-ride proposal for review. It does not call
-Uber, obtain live prices, request a driver, book a trip, or process payment.
+Validates a provider-supplied quote for review. This module never calls a
+provider, requests a driver, books a trip, or processes payment.
 """
 from __future__ import annotations
 
@@ -42,8 +42,16 @@ class MobilityAssessment:
     payment_performed: bool = False
 
 
-def _aware(value: datetime) -> bool:
-    return value.tzinfo is not None and value.utcoffset() is not None
+def _nonblank(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _aware(value: object) -> bool:
+    return (
+        isinstance(value, datetime)
+        and value.tzinfo is not None
+        and value.utcoffset() is not None
+    )
 
 
 def assess_mobility_request(
@@ -53,40 +61,67 @@ def assess_mobility_request(
     now: datetime,
     max_quote_age_seconds: int = 120,
 ) -> MobilityAssessment:
-    """Validate route and quote freshness; never book or charge."""
-    if not isinstance(now, datetime) or not _aware(now):
+    """Fail closed on malformed, mismatched, stale or unconfirmed ride data."""
+    if not _aware(now):
         raise ValueError("now_must_be_timezone_aware")
-    if isinstance(max_quote_age_seconds, bool) or not isinstance(max_quote_age_seconds, int) or max_quote_age_seconds < 0:
+    if (
+        isinstance(max_quote_age_seconds, bool)
+        or not isinstance(max_quote_age_seconds, int)
+        or max_quote_age_seconds < 0
+    ):
         raise ValueError("max_quote_age_seconds_must_be_non_negative_integer")
-    if not request.provider.strip() or not request.region.strip():
+    if not isinstance(request, MobilityRequest):
+        raise ValueError("mobility_request_required")
+    if not _nonblank(request.provider) or not _nonblank(request.region):
         return MobilityAssessment("NEEDS_DETAILS", ("provider_and_region_required",))
-    if not request.origin_ref or not request.origin_ref.strip():
+    if not _nonblank(request.origin_ref):
         return MobilityAssessment("NEEDS_DETAILS", ("origin_required",))
-    if not request.destination_ref or not request.destination_ref.strip():
+    if not _nonblank(request.destination_ref):
         return MobilityAssessment("NEEDS_DETAILS", ("destination_required",))
-    if request.origin_ref.strip() == request.destination_ref.strip():
+
+    origin = request.origin_ref.strip()
+    destination = request.destination_ref.strip()
+    if origin == destination:
         return MobilityAssessment("NEEDS_DETAILS", ("origin_and_destination_must_differ",))
-    if not request.route_confirmed:
-        return MobilityAssessment("ROUTE_CONFIRMATION_REQUIRED", ("user_must_confirm_origin_and_destination",))
+    if not isinstance(request.route_confirmed, bool) or not request.route_confirmed:
+        return MobilityAssessment(
+            "ROUTE_CONFIRMATION_REQUIRED",
+            ("user_must_confirm_origin_and_destination",),
+        )
     if quote is None:
         return MobilityAssessment("LIVE_QUOTE_REQUIRED", ("no_provider_quote_available",))
-    if not quote.provider.strip() or quote.provider.casefold() != request.provider.casefold():
+    if not isinstance(quote, MobilityQuote):
+        return MobilityAssessment("INVALID_QUOTE", ("mobility_quote_type_invalid",))
+    if not _nonblank(quote.provider) or quote.provider.strip().casefold() != request.provider.strip().casefold():
         return MobilityAssessment("INVALID_QUOTE", ("provider_mismatch",))
-    if quote.origin_ref != request.origin_ref or quote.destination_ref != request.destination_ref:
+    if not _nonblank(quote.origin_ref) or not _nonblank(quote.destination_ref):
+        return MobilityAssessment("INVALID_QUOTE", ("quote_route_required",))
+    if quote.origin_ref.strip() != origin or quote.destination_ref.strip() != destination:
         return MobilityAssessment("INVALID_QUOTE", ("quote_route_mismatch",))
-    if not quote.quote_id.strip() or not quote.source.strip():
+    if not _nonblank(quote.quote_id) or not _nonblank(quote.source):
         return MobilityAssessment("INVALID_QUOTE", ("quote_identity_and_source_required",))
-    if not isinstance(quote.amount, Decimal) or not quote.amount.is_finite() or quote.amount <= 0:
-        return MobilityAssessment("INVALID_QUOTE", ("quote_amount_must_be_positive_finite_decimal",))
-    if not re.fullmatch(r"[A-Z]{3}", quote.currency):
+    if (
+        not isinstance(quote.amount, Decimal)
+        or not quote.amount.is_finite()
+        or quote.amount <= 0
+    ):
+        return MobilityAssessment(
+            "INVALID_QUOTE",
+            ("quote_amount_must_be_positive_finite_decimal",),
+        )
+    if not isinstance(quote.currency, str) or not re.fullmatch(r"[A-Z]{3}", quote.currency):
         return MobilityAssessment("INVALID_QUOTE", ("currency_must_be_iso_4217_code",))
     if not _aware(quote.observed_at) or not _aware(quote.expires_at):
-        return MobilityAssessment("INVALID_QUOTE", ("quote_timestamps_must_be_timezone_aware",))
+        return MobilityAssessment(
+            "INVALID_QUOTE",
+            ("quote_timestamps_must_be_timezone_aware",),
+        )
+    if quote.expires_at <= quote.observed_at:
+        return MobilityAssessment("INVALID_QUOTE", ("quote_expiry_must_follow_observation",))
     age = (now - quote.observed_at).total_seconds()
-    if age < 0 or age > max_quote_age_seconds:
-        return MobilityAssessment("STALE_QUOTE", ("quote_outside_freshness_window",))
-    if quote.expires_at <= now:
-        return MobilityAssessment("STALE_QUOTE", ("quote_expired",))
+    if age < 0 or age > max_quote_age_seconds or quote.expires_at <= now:
+        return MobilityAssessment("STALE_QUOTE", ("quote_outside_freshness_window_or_expired",))
+
     return MobilityAssessment(
         "READY_FOR_REVIEW",
         ("quote_validated_not_booked_not_paid",),
