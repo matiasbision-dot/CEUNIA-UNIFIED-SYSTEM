@@ -1,8 +1,8 @@
 # CEUNIA GUARDIÁN Ω
 ## Silent Semantic and Metasemantic Provenance Layer
 
-**Version:** 0.2.0 (experimental specification and Phase B prototype)  
-**Status:** Experimental; Phase A registry and Phase B deterministic candidate comparison implemented in branch  
+**Version:** 0.3.0 (experimental specification, Phase B prototype and review benchmark)  
+**Status:** Experimental; Phase A registry, Phase B deterministic comparison and a small hand-curated retrieval benchmark are implemented in branch  
 **Owner/project:** CEUNIA  
 **Decision authority:** Punto Albedrío  
 **Scope:** Artifact provenance, explainable concept comparison, sensitive-report policy gate, uncertainty handling.
@@ -36,8 +36,9 @@ No automated score is a probability of theft, authorship, copying or legal infri
 
 1. **Phase A registry:** metadata-only artifact records, local SHA-256, declared/observed timestamp separation, path containment and JSONL hash-chain verification.
 2. **Phase B comparison:** deterministic local token overlap across labels, definitions, relations, architectural roles and dependencies.
-3. **Sensitive-access gate:** policy-only decision based on trusted assertions, returning ALLOW_WITHIN_VERIFIED_SCOPE, HOLD or BLOCK_AND_REVIEW.
-4. **Punto Albedrío:** human-governed interpretation of evidence and uncertainty; no automated accusation or disclosure.
+3. **Review benchmark:** small hand-curated synthetic fixture to expose retrieval behavior and count false positives, false negatives and abstentions.
+4. **Sensitive-access gate:** policy-only decision based on trusted assertions, returning ALLOW_WITHIN_VERIFIED_SCOPE, HOLD or BLOCK_AND_REVIEW.
+5. **Punto Albedrío:** human-governed interpretation of evidence and uncertainty; no automated accusation or disclosure.
 
 The Phase B comparison is a transparent lexical/structural heuristic. It is **not** a true semantic model, embedding system, metasemantic graph or translation-aware engine. It does not understand intent or meaning. Its role is to retrieve explainable candidates for review.
 
@@ -73,23 +74,24 @@ The comparison normalizes accents and case, tokenizes locally, removes a small g
 - architectural role: 15%;
 - dependencies: 10%.
 
-The score is returned only when a minimum evidence threshold is met. Otherwise the result abstains with `INSUFFICIENT_EVIDENCE`. A candidate is labelled `CANDIDATE_FOR_REVIEW`, never "copied", "stolen" or "authored by".
+The score is returned only when a minimum evidence threshold is met. The threshold counts distinct shared terms, not repetitions of one term across fields. Otherwise the result abstains with `INSUFFICIENT_EVIDENCE`. A candidate is labelled `CANDIDATE_FOR_REVIEW`, never "copied", "stolen" or "authored by".
 
 Every result includes per-field scores, matched terms, evidence-token count and an explicit alternative-explanations requirement. The heuristic is vulnerable to paraphrase misses, synonym gaps, language differences, generic technical vocabulary and tokenization artifacts. Thresholds and weights are not calibrated. No claim of semantic or metasemantic understanding is warranted.
 
-### Required next evaluation
+## 6. Hand-curated retrieval benchmark
 
-Build a reviewer-labelled benchmark containing:
-- known related concepts with distinctive structural overlap;
-- unrelated concepts sharing generic vocabulary;
-- common/public-domain concepts;
-- paraphrases and translations;
-- independent-origin examples;
-- collaboration and licensed-derivative examples.
+Fixture: `experiments/guardian_omega/guardian_review_benchmark_v0_1.json`  
+Runner: `experiments/guardian_omega/run_review_benchmark.py`
 
-Measure precision@k, recall, false-positive rate, false-negative rate, abstention and reviewer agreement before considering embeddings or graph comparison.
+The fixture contains six illustrative pairs covering distinctive overlap, related paraphrase with shared structure, generic-vocabulary false-positive probing, unrelated domains, translation without shared vocabulary and a common public concept.
 
-## 6. Sensitive-report protection
+The runner reports a confusion matrix, precision, recall, specificity, abstention count/rate and per-case matched terms. The labels mean only "candidate retrieval expected for human review"; they do not mean common authorship or copying.
+
+**Critical limitation:** this is a tiny, hand-curated synthetic fixture, not an independently labelled, representative or externally validated dataset. Its metrics are descriptive smoke-test outputs only. They must not be presented as real-world performance, calibrated confidence or evidence of authorship. The fixture is designed to reveal failure modes, not to certify the detector.
+
+Next benchmark expansion must include independent reviewers, adjudicated disagreements, larger samples, held-out evaluation, paraphrases, translations, common/public-domain material, collaboration, licensed derivatives and independently created examples. Report precision@k, recall, false-positive rate, false-negative rate, abstention, reviewer agreement and subgroup/language performance. Do not tune and report on the same examples.
+
+## 7. Sensitive-report protection
 
 Classifications:
 - **S0 Public:** approved for public release.
@@ -103,7 +105,7 @@ The gate returns minimal reason codes and does not release content. It does not 
 
 The gate evaluates operational access state only. It must not infer emotional, psychological, cognitive or medical state, nor infer identity, consent or authorization from writing style, voice resemblance or conversational familiarity.
 
-## 7. Evidence and uncertainty
+## 8. Evidence and uncertainty
 
 Evidence dimensions include content overlap, structural overlap, timestamps, repository history, hash integrity, independent corroboration and collaboration/license records. Each has limits.
 
@@ -117,7 +119,7 @@ Trigger REVIEW or WAIT when:
 
 No public accusation, takedown request, punitive action, attribution change or automatic disclosure may result from a similarity score.
 
-## 8. Metrics
+## 9. Metrics
 
 - provenance coverage;
 - integrity verification rate;
@@ -131,7 +133,7 @@ No public accusation, takedown request, punitive action, attribution change or a
 
 Success means better evidence quality with fewer false accusations and less exposure, not maximum match volume.
 
-## 9. Threat model and safeguards
+## 10. Threat model and safeguards
 
 Threats include unauthorized export, tampering, fabricated timestamps, compromised credentials, prompt injection in imported documents, model leakage, false matches and accidental disclosure.
 
@@ -146,7 +148,7 @@ Safeguards:
 - correction and appeal paths;
 - record method/version/configuration for each comparison.
 
-## 10. Acceptance criteria and roadmap
+## 11. Acceptance criteria and roadmap
 
 **Phase A hardening**
 - enforce artifact-ID uniqueness;
@@ -155,8 +157,8 @@ Safeguards:
 - define external anchoring and key custody.
 
 **Phase B validation**
-- create a labelled benchmark with benign overlap and paraphrase cases;
-- calibrate thresholds on held-out examples;
+- expand the hand-curated fixture into a reviewer-adjudicated benchmark;
+- calibrate thresholds on training data and evaluate on held-out data;
 - measure precision, recall, false positives, false negatives and abstention;
 - assess multilingual and translation limitations.
 
@@ -171,13 +173,16 @@ Safeguards:
 **Phase E Punto Albedrío**
 - integrate calibrated uncertainty thresholds, human review, appeals and auditable CONTINUE / PRESERVE / REVIEW / CONTAIN / WAIT outcomes.
 
-## 11. Current implementation status
+## 12. Current implementation status
 
 The branch contains:
 - Phase A local artifact registry and hash-chained JSONL ledger;
 - policy-only sensitive-access gate;
 - Phase B deterministic lexical/structural concept comparison;
-- automated tests for registry, access decisions and comparison abstention/candidate behavior.
+- tests for registry, access decisions and comparison abstention/candidate behavior;
+- six-case hand-curated synthetic retrieval benchmark and CI runner.
+
+CI run `48887220842` passed on commit `988c568e177ee1dfe5830e7b4cd6152ee1e9b1b9`, including the core suite, all three GUARDIÁN Ω test modules and existing repository demonstrations/benchmarks. The benchmark runner was added after that run and therefore still requires its own fresh CI validation.
 
 These are experimental components. They do not constitute production security, legal authorship verification, true semantic understanding, or an independently validated metasemantic engine.
 
