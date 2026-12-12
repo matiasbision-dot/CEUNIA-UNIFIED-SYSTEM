@@ -27,6 +27,14 @@ jobs:
         run: python -m compileall -q core ceunia examples experiments mvp tests commercial
       - name: Run platform core tests
         run: python -m unittest discover -s tests -v
+      - name: Run GUARDIÁN Ω provenance tests
+        run: python -m unittest discover -s tests -p 'test_guardian_omega.py' -v
+      - name: Run GUARDIÁN Ω sensitive-access gate tests
+        run: python -m unittest discover -s tests -p 'test_guardian_access.py' -v
+      - name: Run GUARDIÁN Ω concept comparison tests
+        run: python -m unittest discover -s tests -p 'test_guardian_compare.py' -v
+      - name: Run GUARDIÁN Ω hand-curated retrieval benchmark
+        run: python experiments/guardian_omega/run_review_benchmark.py
       - name: Run ONECLICK sandbox demonstration
         run: python -m examples.oneclick_sandbox
       - name: Run ONECLICK intent intake demonstration
