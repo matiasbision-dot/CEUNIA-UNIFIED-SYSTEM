@@ -6,8 +6,9 @@ from pathlib import Path
 
 from ceunia.guardian_omega import (
     GuardianError, append_ledger_event, build_artifact_record,
-    sha256_file, verify_ledger,
+    sha256_file, verify_artifact_record, verify_ledger,
 )
+
 
 class GuardianOmegaTests(unittest.TestCase):
     def setUp(self):
@@ -53,6 +54,34 @@ class GuardianOmegaTests(unittest.TestCase):
         with self.assertRaises(GuardianError):
             self.make_record(classification="S4")
 
+    def test_registered_file_integrity_and_post_registration_change(self):
+        record = self.make_record()
+        self.assertTrue(verify_artifact_record(root=self.root, record=record)["valid"])
+        (self.root / "original.txt").write_text("changed after registration", encoding="utf-8")
+        result = verify_artifact_record(root=self.root, record=record)
+        self.assertFalse(result["valid"])
+        self.assertEqual(result["error"], "ARTIFACT_SIZE_MISMATCH")
+
+    def test_missing_registered_file_is_reported(self):
+        record = self.make_record()
+        (self.root / "original.txt").unlink()
+        result = verify_artifact_record(root=self.root, record=record)
+        self.assertFalse(result["valid"])
+        self.assertEqual(result["error"], "ARTIFACT_UNAVAILABLE_OR_UNSAFE")
+
+    def test_duplicate_artifact_id_is_rejected(self):
+        ledger = self.root / "cer" / "guardian.jsonl"
+        append_ledger_event(ledger, self.make_record())
+        with self.assertRaises(GuardianError):
+            append_ledger_event(ledger, self.make_record())
+
+    def test_malformed_ledger_refuses_append(self):
+        ledger = self.root / "cer" / "guardian.jsonl"
+        ledger.parent.mkdir()
+        ledger.write_text('{"broken": true}\n', encoding="utf-8")
+        with self.assertRaises(GuardianError):
+            append_ledger_event(ledger, self.make_record())
+
     def test_hash_chain_and_tamper_detection(self):
         ledger = self.root / "cer" / "guardian.jsonl"
         append_ledger_event(ledger, self.make_record())
@@ -64,6 +93,7 @@ class GuardianOmegaTests(unittest.TestCase):
         lines[0] = json.dumps(event, sort_keys=True)
         ledger.write_text("\n".join(lines) + "\n", encoding="utf-8")
         self.assertFalse(verify_ledger(ledger)["valid"])
+
 
 if __name__ == "__main__":
     unittest.main()
