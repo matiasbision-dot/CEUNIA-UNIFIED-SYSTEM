@@ -1,0 +1,72 @@
+"""Run the hand-curated GUARDIÁN Ω retrieval benchmark.
+
+Metrics describe this small synthetic fixture only. They are not evidence of
+real-world semantic performance, authorship, plagiarism, or provenance.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from ceunia.guardian_compare import compare_concepts
+
+DATA_PATH = Path(__file__).with_name("guardian_review_benchmark_v0_1.json")
+
+
+def evaluate(dataset):
+    cases = dataset.get("cases")
+    if not isinstance(cases, list) or not cases:
+        raise ValueError("benchmark must contain a non-empty cases list")
+
+    tp = fp = tn = fn = abstain = 0
+    details = []
+    for case in cases:
+        expected = case["expected_candidate"]
+        result = compare_concepts(case["left"], case["right"])
+        predicted = result["status"] == "CANDIDATE_FOR_REVIEW"
+        if result["status"] == "INSUFFICIENT_EVIDENCE":
+            abstain += 1
+        if predicted and expected:
+            tp += 1
+        elif predicted and not expected:
+            fp += 1
+        elif not predicted and not expected:
+            tn += 1
+        else:
+            fn += 1
+        details.append({
+            "case_id": case["case_id"],
+            "group": case["group"],
+            "expected_candidate": expected,
+            "predicted_candidate": predicted,
+            "status": result["status"],
+            "heuristic_score": result["heuristic_score"],
+            "matched_terms": result["matched_terms"],
+        })
+
+    precision = tp / (tp + fp) if tp + fp else None
+    recall = tp / (tp + fn) if tp + fn else None
+    specificity = tn / (tn + fp) if tn + fp else None
+    return {
+        "schema": "guardian-omega-benchmark-report-v0.1",
+        "dataset_status": dataset.get("status", "UNSPECIFIED"),
+        "case_count": len(cases),
+        "confusion": {"true_positive": tp, "false_positive": fp,
+                      "true_negative": tn, "false_negative": fn},
+        "precision": precision,
+        "recall": recall,
+        "specificity": specificity,
+        "abstention_count": abstain,
+        "abstention_rate": abstain / len(cases),
+        "cases": details,
+        "interpretation": (
+            "Descriptive results for a tiny hand-curated synthetic fixture only. "
+            "Not externally validated; not a semantic benchmark; not evidence "
+            "of authorship, copying, plagiarism or legal provenance."
+        ),
+    }
+
+
+if __name__ == "__main__":
+    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    print(json.dumps(evaluate(data), ensure_ascii=False, indent=2))
