@@ -95,5 +95,13 @@ class GuardianOmegaTests(unittest.TestCase):
         self.assertFalse(verify_ledger(ledger)["valid"])
 
 
+    def test_same_size_content_change_is_detected_by_hash(self):
+        record = self.make_record()
+        (self.root / "original.txt").write_text("CEUNIA provenance test!", encoding="utf-8")
+        result = verify_artifact_record(root=self.root, record=record)
+        self.assertFalse(result["valid"])
+        self.assertEqual(result["error"], "ARTIFACT_HASH_MISMATCH")
+
+
 if __name__ == "__main__":
     unittest.main()
