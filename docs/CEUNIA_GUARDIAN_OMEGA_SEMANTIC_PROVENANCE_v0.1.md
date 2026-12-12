@@ -182,7 +182,7 @@ The branch contains:
 - tests for registry, access decisions and comparison abstention/candidate behavior;
 - six-case hand-curated synthetic retrieval benchmark and CI runner.
 
-CI run `48887220842` passed on commit `988c568e177ee1dfe5830e7b4cd6152ee1e9b1b9`, including the core suite, all three GUARDIÁN Ω test modules and existing repository demonstrations/benchmarks. The benchmark runner was added after that run and therefore still requires its own fresh CI validation.
+CI run `48887220842` passed on commit `988c568e177ee1dfe5830e7b4cd6152ee1e9b1b9`, including the core suite, all three GUARDIÁN Ω test modules and existing repository demonstrations/benchmarks. The first benchmark CI attempt (`48911696680`) reached the new benchmark step after all 216 core tests and all GUARDIÁN Ω tests passed, but failed because the standalone runner could not resolve the repository package import. The runner was corrected to add the repository root to its import path in commit `250cb22a85286c3de4e41356fe52038e365908c1`. A fresh CI run for that corrective commit is still required.
 
 These are experimental components. They do not constitute production security, legal authorship verification, true semantic understanding, or an independently validated metasemantic engine.
 
