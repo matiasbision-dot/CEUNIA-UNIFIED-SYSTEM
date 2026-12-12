@@ -16,6 +16,8 @@ Abrir index.html en un navegador moderno. Para PWA y service worker, servir la c
 ## Privacidad y límites
 Los datos quedan en localStorage del navegador. No hay autenticación, sincronización, servidor, IA conectada, pago ni ejecución comercial. Borrar datos del navegador puede eliminarlos. El hash encadenado detecta cambios en el paquete exportado, pero no demuestra autoría, fecha confiable ni que un evento haya ocurrido. No cargar información sensible.
 
+Las escrituras se serializan dentro de la pestaña para conservar el orden de la cadena. Si el almacenamiento no se puede leer o guardar, la interfaz informa el problema y no reemplaza los registros existentes; los datos dañados no se reparan automáticamente. Esto no coordina escrituras simultáneas desde varias pestañas ni reemplaza una copia de seguridad.
+
 ## CSV
 Cabeceras recomendadas: subject,domain,detail,confidence,evidence. Los campos con comas pueden ir entre comillas dobles.
 
