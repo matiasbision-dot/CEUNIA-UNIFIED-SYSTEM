@@ -223,9 +223,14 @@ document.querySelector("#csvFile").addEventListener("change",async event=>{
     const rows=parseCsv((await file.text()).replace(/^\uFEFF/,""));
     if(rows.length<2)throw new Error("El archivo no contiene filas de datos.");
     const headers=rows[0].map(value=>value.trim().toLowerCase());
+    const allowedHeaders=new Set(["subject","domain","detail","confidence","evidence"]);
+    if(headers.some(header=>!header))throw new Error("El CSV contiene una cabecera vacía.");
+    if(new Set(headers).size!==headers.length)throw new Error("El CSV contiene cabeceras duplicadas.");
+    if(headers.some(header=>!allowedHeaders.has(header)))throw new Error("El CSV contiene columnas no admitidas.");
     if(!headers.includes("subject")&&!headers.includes("detail"))throw new Error("Se requiere una columna subject o detail.");
     const imports=[];
-    for(const values of rows.slice(1)){
+    for(const [rowIndex,values] of rows.slice(1).entries()){
+      if(values.length!==headers.length)throw new Error("La fila "+(rowIndex+2)+" tiene "+values.length+" campos; se esperaban "+headers.length+".");
       const data=Object.fromEntries(headers.map((header,index)=>[header,values[index]??""]));
       if(!data.subject?.trim()&&!data.detail?.trim())continue;
       imports.push({type:"observation",data:{
