@@ -53,6 +53,46 @@ class GuardianCompareTests(unittest.TestCase):
         result = compare_concepts(left, right)
         self.assertEqual(result["status"], "INSUFFICIENT_EVIDENCE")
 
+    def test_generic_shared_vocabulary_does_not_satisfy_evidence_gate(self):
+        left = self.concept(
+            label="Sistema de datos",
+            definition="Modelo general para organizar datos y procesos.",
+            relations=["datos procesos modelos"],
+            architectural_role="gestión de información",
+            dependencies=["sistema información"],
+        )
+        right = self.concept(
+            concept_id="concept-g",
+            label="Sistema de modelos",
+            definition="Estructura general para organizar modelos y datos.",
+            relations=["modelos procesos datos"],
+            architectural_role="gestión de información",
+            dependencies=["sistema información"],
+        )
+        result = compare_concepts(left, right)
+        self.assertEqual(result["status"], "INSUFFICIENT_EVIDENCE")
+        self.assertGreater(result["raw_similarity_score"], 0.3)
+        self.assertEqual(result["evidence_token_count"], 0)
+
+    def test_low_similarity_abstains_even_with_shared_terms(self):
+        left = self.concept(
+            label="Sistema de análisis",
+            definition="Comparar riesgos y alternativas para decidir.",
+            relations=["riesgos alternativas decisión"],
+            architectural_role="evaluación previa",
+            dependencies=["historial contexto"],
+        )
+        right = self.concept(
+            concept_id="concept-h",
+            label="Sistema de sensores",
+            definition="Medir temperatura y presión con equipos locales.",
+            relations=["temperatura presión medición"],
+            architectural_role="monitoreo ambiental",
+            dependencies=["historial sensores"],
+        )
+        result = compare_concepts(left, right)
+        self.assertEqual(result["status"], "INSUFFICIENT_EVIDENCE")
+
     def test_same_id_rejected(self):
         with self.assertRaises(ComparisonError):
             compare_concepts(self.concept(), self.concept())
