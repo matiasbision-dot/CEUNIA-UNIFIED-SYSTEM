@@ -1,0 +1,47 @@
+name: CEUNIA Learning Omega EXP-001
+
+on:
+  push:
+    branches: [main, feat/ceunia-learning-omega-exp001]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ceunia-learning-exp001-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reproducibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run focused unit tests
+        run: python -m unittest tests.test_meta_learning_engine tests.test_meta_learning_benchmark -v
+      - name: Run synthetic benchmark twice
+        run: |
+          python experiments/meta_learning_benchmark.py > /tmp/run1.txt
+          cp /tmp/ceunia_meta_learning_synthetic_report.json /tmp/report1.json
+          python experiments/meta_learning_benchmark.py > /tmp/run2.txt
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a = json.loads(Path('/tmp/report1.json').read_text())
+          b = json.loads(Path('/tmp/ceunia_meta_learning_synthetic_report.json').read_text())
+          assert a == b, 'Benchmark output is not deterministic'
+          print('Deterministic report SHA-256:', b['report_sha256'])
+          print(json.dumps(b['summary'], indent=2, sort_keys=True))
+          PY
+      - name: Upload synthetic report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceunia-meta-learning-synthetic-report
+          path: /tmp/ceunia_meta_learning_synthetic_report.json
+          if-no-files-found: error
