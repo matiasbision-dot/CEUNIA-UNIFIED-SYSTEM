@@ -15,7 +15,7 @@ if str(REPOSITORY_ROOT) not in sys.path:
 
 from ceunia.guardian_compare import compare_concepts
 
-DATA_PATH = Path(__file__).with_name("guardian_review_benchmark_v0_1.json")
+DATA_PATH = Path(__file__).with_name("guardian_review_benchmark_v0_2.json")
 
 
 def evaluate(dataset):
@@ -47,13 +47,14 @@ def evaluate(dataset):
             "status": result["status"],
             "heuristic_score": result["heuristic_score"],
             "matched_terms": result["matched_terms"],
+            "review_note": case.get("review_note"),
         })
 
     precision = tp / (tp + fp) if tp + fp else None
     recall = tp / (tp + fn) if tp + fn else None
     specificity = tn / (tn + fp) if tn + fp else None
     return {
-        "schema": "guardian-omega-benchmark-report-v0.1",
+        "schema": "guardian-omega-benchmark-report-v0.2",
         "dataset_status": dataset.get("status", "UNSPECIFIED"),
         "case_count": len(cases),
         "confusion": {"true_positive": tp, "false_positive": fp,
