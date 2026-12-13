@@ -1,30 +1,42 @@
-# CEUNIA Studio Ω — MVP 0.1.0
+# CEUNIA Studio Ω — MVP 0.2.0
 
-Aplicación web progresiva estática para probar el flujo operativo CEUNIA sin backend.
+Aplicación web progresiva estática para probar el flujo operativo CEUNIA. Esta versión continúa siendo un prototipo local, sin backend.
 
-## Módulos
-- CORE: registro de observaciones en almacenamiento local.
-- Punto Albedrío: registro explícito de continuar / cambiar / esperar / detener, con riesgo, calidad de evidencia y fundamento.
-- Evolution Audit: indicadores descriptivos e importación CSV.
-- INTER-IA: registro de pruebas de agentes, sin conexión a agentes externos.
-- OneClick: captura local de solicitudes de prueba, sin despacho, pagos ni proveedores.
-- CER: exportación JSON y cadena SHA-256 verificable.
+## Módulos disponibles
+
+- **CORE / Observación:** registro de observaciones en almacenamiento local.
+- **Punto Albedrío:** evaluación explícita de continuar, cambiar, esperar, detener o conservar sin intervenir. Registra si la evaluación fue iniciada por una persona o por una IA; no ejecuta acciones externas.
+- **Evolution Audit:** indicadores descriptivos e importación CSV con validación y escritura por lote.
+- **INTER-IA:** registro de pruebas de agentes, sin conexión a agentes externos.
+- **OneClick:** captura local de solicitudes de prueba, sin despacho, pagos ni proveedores.
+- **CER:** exportación JSON y cadena SHA-256 verificable localmente.
+- **Estado de conexión:** informa si el dispositivo está online u offline; no implica sincronización.
 
 ## Ejecutar
-Abrir index.html en un navegador moderno. Para PWA y service worker, servir la carpeta por HTTP/HTTPS. Puede publicarse como subdirectorio cuando el despliegue del repositorio lo incorpore.
 
-## Privacidad y límites
-Los datos quedan en localStorage del navegador. No hay autenticación, sincronización, servidor, IA conectada, pago ni ejecución comercial. Borrar datos del navegador puede eliminarlos. El hash encadenado detecta cambios en el paquete exportado, pero no demuestra autoría, fecha confiable ni que un evento haya ocurrido. No cargar información sensible.
+Servir esta carpeta mediante HTTP/HTTPS. Para probar localmente se puede usar un servidor estático. El service worker requiere un contexto seguro (HTTPS o localhost).
+
+## Persistencia, privacidad y límites
+
+Los datos quedan en localStorage del navegador y en este dispositivo/origen. No hay autenticación, sincronización, servidor, IA conectada, pagos ni ejecución comercial. Borrar los datos del navegador puede eliminarlos. No cargar información sensible.
+
+Las escrituras se serializan dentro de la pestaña. Las importaciones CSV se validan y se guardan como un único lote para evitar importaciones parciales por errores de almacenamiento. Si no se pueden leer los registros existentes, las escrituras se bloquean para protegerlos. Esto no coordina escrituras simultáneas entre varias pestañas y no reemplaza copias de seguridad.
+
+La cadena SHA-256 permite detectar alteraciones dentro del paquete verificado. Por sí sola no demuestra autoría, identidad, fecha confiable ni que un evento haya ocurrido.
 
 ## CSV
-Cabeceras recomendadas: subject,domain,detail,confidence,evidence. Los campos con comas pueden ir entre comillas dobles.
+
+Cabeceras admitidas: subject, domain, detail, confidence, evidence. Se requiere subject o detail. Se admiten campos entre comillas y saltos de línea dentro de campos entrecomillados.
 
 ## Próximas etapas
-1. Tests funcionales automatizados y revisión de accesibilidad.
-2. API FastAPI + SQLite/PostgreSQL, autenticación y permisos.
-3. Sincronización y almacenamiento de evidencias con backup.
-4. Conectores INTER-IA con sandbox y contratos de capacidades.
-5. Piloto OneClick supervisado, con consentimiento, confirmación, idempotencia y conciliación.
-6. Auditoría de seguridad y despliegue de producción.
 
-Estado: prototipo experimental. No presentar como certificación ni producto de producción.
+1. Pruebas funcionales automatizadas de la PWA y revisión de accesibilidad.
+2. CORE como servicio independiente y API versionada.
+3. Persistencia de servidor, autenticación, permisos y copias de seguridad.
+4. Sincronización y resolución de conflictos.
+5. MCP como capa de interoperabilidad con herramientas bajo permisos explícitos.
+6. Conectores INTER-IA en sandbox.
+7. Piloto OneClick supervisado con consentimiento, confirmación, idempotencia y conciliación.
+8. Auditoría de seguridad y despliegue verificado.
+
+**Estado:** prototipo experimental. No presentar como certificación ni producto de producción.
