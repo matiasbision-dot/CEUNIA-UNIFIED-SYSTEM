@@ -1,4 +1,4 @@
-# CEUNIA Studio Ω — MVP 0.2.0
+# CEUNIA Studio Ω — MVP 0.2.1
 
 Aplicación web progresiva estática para probar el flujo operativo CEUNIA. Esta versión continúa siendo un prototipo local, sin backend.
 
@@ -20,7 +20,7 @@ Servir esta carpeta mediante HTTP/HTTPS. Para probar localmente se puede usar un
 
 Los datos quedan en localStorage del navegador y en este dispositivo/origen. No hay autenticación, sincronización, servidor, IA conectada, pagos ni ejecución comercial. Borrar los datos del navegador puede eliminarlos. No cargar información sensible.
 
-Las escrituras se serializan dentro de la pestaña. Las importaciones CSV se validan y se guardan como un único lote para evitar importaciones parciales por errores de almacenamiento. Si no se pueden leer los registros existentes, las escrituras se bloquean para protegerlos. Esto no coordina escrituras simultáneas entre varias pestañas y no reemplaza copias de seguridad.
+Las escrituras se serializan dentro de cada pestaña y, cuando el navegador ofrece Web Locks, también entre pestañas del mismo origen. Antes de anexar eventos se relee el estado almacenado y se verifica la cadena completa. Los cambios válidos realizados desde otra pestaña actualizan la vista abierta mediante el evento `storage`. En navegadores sin Web Locks no se garantiza la coordinación de escrituras simultáneas entre pestañas. Las importaciones CSV se validan y se guardan como un único lote. Si no se pueden leer los registros o la cadena falla la verificación, las escrituras se bloquean para proteger los datos. Esto no reemplaza copias de seguridad.
 
 La cadena SHA-256 permite detectar alteraciones dentro del paquete verificado. Por sí sola no demuestra autoría, identidad, fecha confiable ni que un evento haya ocurrido.
 
@@ -39,4 +39,4 @@ Cabeceras admitidas: subject, domain, detail, confidence, evidence. Se requiere 
 7. Piloto OneClick supervisado con consentimiento, confirmación, idempotencia y conciliación.
 8. Auditoría de seguridad y despliegue verificado.
 
-**Estado:** prototipo experimental. No presentar como certificación ni producto de producción.
+**Estado:** prototipo experimental 0.2.1. Preparado para revisión/publicación de demostración, no para producción. No presentar como certificación ni producto de producción.
