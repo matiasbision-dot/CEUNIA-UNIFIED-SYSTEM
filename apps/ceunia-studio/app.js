@@ -210,6 +210,23 @@ window.addEventListener("offline",()=>{
   const status=document.querySelector("#networkStatus");
   if(status)status.textContent="Sin conexión. Podés seguir trabajando con el almacenamiento local de este dispositivo.";
 });
+
+// Keep every open tab in sync with changes made by another same-origin tab.
+window.addEventListener("storage",async event=>{
+  if(event.storageArea!==localStorage||(event.key!==KEY&&event.key!==null))return;
+  try{
+    const raw=localStorage.getItem(KEY);
+    const latest=raw?JSON.parse(raw):[];
+    if(!Array.isArray(latest)||!(await verifyChain(latest)))throw new Error("Updated local event chain is invalid.");
+    events=latest;
+    storageLoadError=null;
+    render();
+  }catch(error){
+    storageLoadError=error;
+    console.error("External local storage update failed integrity checks.",error);
+    render();
+  }
+});
 render();
 const networkStatus=document.querySelector("#networkStatus");
 if(networkStatus)networkStatus.textContent=navigator.onLine?"Conexión disponible. Los registros siguen siendo locales.":"Sin conexión. Podés seguir trabajando con el almacenamiento local de este dispositivo.";
