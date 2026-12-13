@@ -29,7 +29,13 @@ async function appendEventsUnderLock(items){
   if(storageConflict)throw new Error("An external storage deletion was detected; reload and inspect the device state before writing.");
   if(storageLoadError)throw new Error("Local records could not be loaded; writes are disabled to protect them.");
   const raw=localStorage.getItem(KEY);
-  const latest=raw?JSON.parse(raw):[];
+  if(raw===null&&events.length>0){
+    storageConflict=true;
+    storageLoadError=new Error("Stored event key disappeared before the storage event was processed.");
+    render();
+    throw new Error("Stored records disappeared; writes are disabled to prevent recreating an incomplete log.");
+  }
+  const latest=raw===null?[]:JSON.parse(raw);
   if(!Array.isArray(latest))throw new Error("Stored events are not a valid array; writes are disabled.");
   if(!(await verifyChain(latest)))throw new Error("Stored event chain failed integrity verification; writes are disabled.");
   const nextEvents=[...latest];
