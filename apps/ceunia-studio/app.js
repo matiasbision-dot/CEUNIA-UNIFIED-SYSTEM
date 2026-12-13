@@ -24,23 +24,31 @@ async function digest(value){
   const hash=await crypto.subtle.digest("SHA-256",bytes);
   return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("");
 }
+async function appendEventsUnderLock(items){
+  if(storageLoadError)throw new Error("Local records could not be loaded; writes are disabled to protect them.");
+  const raw=localStorage.getItem(KEY);
+  const latest=raw?JSON.parse(raw):[];
+  if(!Array.isArray(latest))throw new Error("Stored events are not a valid array; writes are disabled.");
+  if(!(await verifyChain(latest)))throw new Error("Stored event chain failed integrity verification; writes are disabled.");
+  const nextEvents=[...latest];
+  for(const item of items){
+    const previousHash=nextEvents.length?nextEvents[nextEvents.length-1].hash:"GENESIS";
+    const record={id:uid(),type:item.type,created_at:new Date().toISOString(),data:item.data,previous_hash:previousHash};
+    record.hash=await digest(JSON.stringify(record));
+    nextEvents.push(record);
+  }
+  localStorage.setItem(KEY,JSON.stringify(nextEvents));
+  events=nextEvents;
+  render();
+  document.querySelector("#appStatus").classList.add("hidden");
+  return nextEvents.slice(-items.length);
+}
 function addEvents(items){
   const operation=appendQueue.then(async()=>{
-    if(storageLoadError)throw new Error("Local records could not be loaded; writes are disabled to protect them.");
-    const nextEvents=[...events];
-    for(const item of items){
-      const previousHash=nextEvents.length?nextEvents[nextEvents.length-1].hash:"GENESIS";
-      const record={id:uid(),type:item.type,created_at:new Date().toISOString(),data:item.data,previous_hash:previousHash};
-      record.hash=await digest(JSON.stringify(record));
-      nextEvents.push(record);
+    if(navigator.locks&&typeof navigator.locks.request==="function"){
+      return navigator.locks.request("ceunia-studio-events-v1",()=>appendEventsUnderLock(items));
     }
-    const serialized=JSON.stringify(nextEvents);
-    localStorage.setItem(KEY,serialized);
-    events=nextEvents;
-    render();
-    const status=document.querySelector("#appStatus");
-    status.classList.add("hidden");
-    return nextEvents.slice(-items.length);
+    return appendEventsUnderLock(items);
   });
   appendQueue=operation.catch(()=>{});
   return operation;
