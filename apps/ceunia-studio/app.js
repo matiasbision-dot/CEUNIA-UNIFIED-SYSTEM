@@ -24,23 +24,30 @@ async function digest(value){
   const hash=await crypto.subtle.digest("SHA-256",bytes);
   return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("");
 }
+async function appendEventsSafely(items){
+  if(storageLoadError)throw new Error("No se pudieron leer los registros; las escrituras están bloqueadas para protegerlos.");
+  const raw=localStorage.getItem(KEY);
+  const latest=raw?JSON.parse(raw):[];
+  if(!Array.isArray(latest))throw new Error("El almacenamiento local no contiene una lista válida. No se modificó.");
+  const nextEvents=[...latest];
+  for(const item of items){
+    const previousHash=nextEvents.length?nextEvents[nextEvents.length-1].hash:"GENESIS";
+    const record={id:uid(),type:item.type,created_at:new Date().toISOString(),data:item.data,previous_hash:previousHash};
+    record.hash=await digest(JSON.stringify(record));
+    nextEvents.push(record);
+  }
+  localStorage.setItem(KEY,JSON.stringify(nextEvents));
+  events=nextEvents;
+  render();
+  document.querySelector("#appStatus").classList.add("hidden");
+  return nextEvents.slice(-items.length);
+}
 function addEvents(items){
   const operation=appendQueue.then(async()=>{
-    if(storageLoadError)throw new Error("Local records could not be loaded; writes are disabled to protect them.");
-    const nextEvents=[...events];
-    for(const item of items){
-      const previousHash=nextEvents.length?nextEvents[nextEvents.length-1].hash:"GENESIS";
-      const record={id:uid(),type:item.type,created_at:new Date().toISOString(),data:item.data,previous_hash:previousHash};
-      record.hash=await digest(JSON.stringify(record));
-      nextEvents.push(record);
+    if(navigator.locks?.request){
+      return navigator.locks.request("ceunia-studio-events-v1",()=>appendEventsSafely(items));
     }
-    const serialized=JSON.stringify(nextEvents);
-    localStorage.setItem(KEY,serialized);
-    events=nextEvents;
-    render();
-    const status=document.querySelector("#appStatus");
-    status.classList.add("hidden");
-    return nextEvents.slice(-items.length);
+    return appendEventsSafely(items);
   });
   appendQueue=operation.catch(()=>{});
   return operation;
@@ -126,6 +133,52 @@ async function verifyChain(records){
   }
   return true;
 }
+async function validateCerPackage(pkg){
+  if(!pkg||pkg.schema!=="ceunia.cer.v1"||!Array.isArray(pkg.events))throw new Error("El archivo no tiene un paquete CER v1 válido.");
+  if(pkg.event_count!==undefined&&pkg.event_count!==pkg.events.length)throw new Error("La cantidad declarada no coincide con los eventos.");
+  if(!await verifyChain(pkg.events))throw new Error("La cadena CER no supera la verificación criptográfica local.");
+  const ids=new Set();
+  for(const record of pkg.events){
+    if(!record.id||ids.has(record.id)||typeof record.type!=="string"||!record.data||typeof record.data!=="object")throw new Error("El paquete contiene eventos incompletos o identificadores duplicados.");
+    ids.add(record.id);
+  }
+  return true;
+}
+document.querySelector("#importCer").addEventListener("change",async event=>{
+  const file=event.target.files[0];
+  if(!file)return;
+  const status=document.querySelector("#restoreStatus");
+  status.textContent="Validando paquete CER…";
+  try{
+    const pkg=JSON.parse(await file.text());
+    await validateCerPackage(pkg);
+    const current=JSON.parse(localStorage.getItem(KEY)||"[]");
+    if(!Array.isArray(current))throw new Error("El almacenamiento local actual no es válido; no se modificó.");
+    if(current.length)throw new Error("Este dispositivo ya tiene registros. La restauración se bloqueó para no reemplazarlos. Exportá primero y usá un dispositivo vacío.");
+    localStorage.setItem(KEY,JSON.stringify(pkg.events));
+    events=pkg.events;
+    render();
+    status.textContent="Restauración completada: "+events.length+" evento(s) recuperados y cadena verificada. No se reemplazaron registros previos.";
+  }catch(error){
+    status.textContent="Restauración cancelada: "+error.message;
+  }finally{
+    event.target.value="";
+  }
+});
+window.addEventListener("storage",event=>{
+  if(event.key!==KEY)return;
+  try{
+    const updated=event.newValue?JSON.parse(event.newValue):[];
+    if(!Array.isArray(updated))throw new Error("Formato de almacenamiento inválido.");
+    events=updated;
+    render();
+    const status=document.querySelector("#networkStatus");
+    if(status)status.textContent="Registros actualizados desde otra pestaña del mismo dispositivo. Verificá la cadena antes de continuar.";
+  }catch(error){
+    storageLoadError=error;
+    render();
+  }
+});
 document.querySelector("#verifyBtn").addEventListener("click",async()=>{
   const status=document.querySelector("#verifyStatus");
   status.textContent="Verificando…";
