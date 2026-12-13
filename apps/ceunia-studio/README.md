@@ -20,7 +20,7 @@ Servir esta carpeta mediante HTTP/HTTPS. Para probar localmente se puede usar un
 
 Los datos quedan en localStorage del navegador y en este dispositivo/origen. No hay autenticación, sincronización, servidor, IA conectada, pagos ni ejecución comercial. Borrar los datos del navegador puede eliminarlos. No cargar información sensible.
 
-Las escrituras se serializan dentro de la pestaña. Las importaciones CSV se validan y se guardan como un único lote para evitar importaciones parciales por errores de almacenamiento. Si no se pueden leer los registros existentes, las escrituras se bloquean para protegerlos. Esto no coordina escrituras simultáneas entre varias pestañas y no reemplaza copias de seguridad.
+Las escrituras se serializan dentro de la pestaña y usan Web Locks para coordinar pestañas del mismo origen cuando el navegador lo soporta. En navegadores sin Web Locks, la coordinación entre pestañas no está garantizada. Las importaciones CSV se validan y se guardan como un único lote. La restauración CER verifica esquema, cantidad, identificadores y cadena antes de recuperar, y solo se permite si el dispositivo está vacío: nunca reemplaza registros existentes. Si no se pueden leer los registros, las escrituras se bloquean para protegerlos. Esto no reemplaza copias de seguridad.
 
 La cadena SHA-256 permite detectar alteraciones dentro del paquete verificado. Por sí sola no demuestra autoría, identidad, fecha confiable ni que un evento haya ocurrido.
 
