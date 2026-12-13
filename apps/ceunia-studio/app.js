@@ -1,5 +1,6 @@
 const KEY="ceunia.studio.events.v1";
 let storageLoadError=null;
+let storageConflict=false;
 let events=load();
 let appendQueue=Promise.resolve();
 
@@ -25,6 +26,7 @@ async function digest(value){
   return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("");
 }
 async function appendEventsUnderLock(items){
+  if(storageConflict)throw new Error("An external storage deletion was detected; reload and inspect the device state before writing.");
   if(storageLoadError)throw new Error("Local records could not be loaded; writes are disabled to protect them.");
   const raw=localStorage.getItem(KEY);
   const latest=raw?JSON.parse(raw):[];
@@ -60,7 +62,7 @@ function esc(value){
 function render(){
   const status=document.querySelector("#appStatus");
   if(storageLoadError){
-    status.textContent="No se pudieron leer los registros locales. No se modificaron; las acciones de escritura y exportación están deshabilitadas para protegerlos.";
+    status.textContent=storageConflict?"Se detectó una eliminación o limpieza externa del almacenamiento local. Esta pestaña entra en modo de protección: no se sobrescriben ni reinician los registros. Exportación y escrituras deshabilitadas hasta revisar el estado.":"No se pudieron leer los registros locales. No se modificaron; las acciones de escritura y exportación están deshabilitadas para protegerlos.";
     status.classList.remove("hidden");
     document.querySelectorAll("form button[type=submit],#exportBtn,#downloadCer,#verifyBtn,#csvFile").forEach(control=>control.disabled=true);
     ["#eventCount","#decisionCount","#obsMetric","#paMetric","#evidenceMetric","#lastHash"].forEach(selector=>document.querySelector(selector).textContent="—");
@@ -214,12 +216,21 @@ window.addEventListener("offline",()=>{
 // Keep every open tab in sync with changes made by another same-origin tab.
 window.addEventListener("storage",async event=>{
   if(event.storageArea!==localStorage||(event.key!==KEY&&event.key!==null))return;
+  // A removed key or localStorage.clear() is not equivalent to a valid empty event log.
+  // Preserve the in-memory view and fail closed instead of silently accepting data loss.
+  if(event.newValue===null){
+    storageConflict=true;
+    storageLoadError=new Error("External deletion or clear detected; manual inspection required.");
+    console.error("External local storage deletion detected; writes are disabled.");
+    render();
+    return;
+  }
   try{
-    const raw=localStorage.getItem(KEY);
-    const latest=raw?JSON.parse(raw):[];
+    const latest=JSON.parse(event.newValue);
     if(!Array.isArray(latest)||!(await verifyChain(latest)))throw new Error("Updated local event chain is invalid.");
     events=latest;
     storageLoadError=null;
+    storageConflict=false;
     render();
   }catch(error){
     storageLoadError=error;
