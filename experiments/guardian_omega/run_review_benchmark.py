@@ -23,22 +23,24 @@ def evaluate(dataset):
     if not isinstance(cases, list) or not cases:
         raise ValueError("benchmark must contain a non-empty cases list")
 
-    tp = fp = tn = fn = abstain = 0
+    tp = fp = fn = abstain = positive_abstain = negative_abstain = 0
     details = []
     for case in cases:
         expected = case["expected_candidate"]
         result = compare_concepts(case["left"], case["right"])
         predicted = result["status"] == "CANDIDATE_FOR_REVIEW"
-        if result["status"] == "INSUFFICIENT_EVIDENCE":
-            abstain += 1
         if predicted and expected:
             tp += 1
         elif predicted and not expected:
             fp += 1
-        elif not predicted and not expected:
-            tn += 1
         else:
-            fn += 1
+            # INSUFFICIENT_EVIDENCE is abstention, not a negative verdict.
+            abstain += 1
+            if expected:
+                positive_abstain += 1
+                fn += 1
+            else:
+                negative_abstain += 1
         details.append({
             "case_id": case["case_id"],
             "group": case["group"],
@@ -52,23 +54,30 @@ def evaluate(dataset):
 
     precision = tp / (tp + fp) if tp + fp else None
     recall = tp / (tp + fn) if tp + fn else None
-    specificity = tn / (tn + fp) if tn + fp else None
+    # The comparator has no explicit negative-decision state, so specificity
+    # cannot be estimated. Do not misclassify negative-case abstentions as TN.
+    specificity = None
+    coverage = (tp + fp) / len(cases)
     return {
         "schema": "guardian-omega-benchmark-report-v0.2",
         "dataset_status": dataset.get("status", "UNSPECIFIED"),
         "case_count": len(cases),
         "confusion": {"true_positive": tp, "false_positive": fp,
-                      "true_negative": tn, "false_negative": fn},
+                      "true_negative": None, "false_negative": fn},
         "precision": precision,
         "recall": recall,
         "specificity": specificity,
+        "candidate_coverage": coverage,
         "abstention_count": abstain,
+        "positive_abstention_count": positive_abstain,
+        "negative_abstention_count": negative_abstain,
         "abstention_rate": abstain / len(cases),
         "cases": details,
         "interpretation": (
-            "Descriptive results for a tiny hand-curated synthetic fixture only. "
-            "Not externally validated; not a semantic benchmark; not evidence "
-            "of authorship, copying, plagiarism or legal provenance."
+            "Descriptive results for a tiny hand-curated synthetic tuning fixture only. "
+            "Not externally validated or held out. Abstentions are not negative verdicts; "
+            "specificity is unavailable because the comparator has no explicit reject state. "
+            "Not evidence of authorship, copying, plagiarism or legal provenance."
         ),
     }
 
