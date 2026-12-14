@@ -167,3 +167,8 @@ La tesis de producto y arquitectura está documentada en [`docs/ONECLICK-DATA-EC
 ## Integraciones del ecosistema
 
 - [Arquitectura de Integraciones CEUNIA Ω v1.0](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md): GitHub, OpenAI, Microsoft, Mercado Pago, adaptadores, seguridad, monetización, visibilidad y hoja de ruta.
+
+
+## Observabilidad de producto
+
+- [Contrato de observabilidad CEUNIA Ω + PostHog v1.0](docs/CEUNIA_POSTHOG_OBSERVABILITY_V1.md): eventos permitidos, minimización de datos, privacidad, Punto Albedrío, pruebas y despliegue gradual. Especificación pendiente de instalación y verificación del SDK en el runtime real.
