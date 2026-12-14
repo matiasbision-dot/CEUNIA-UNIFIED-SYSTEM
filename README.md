@@ -201,3 +201,10 @@ CEUNIA conserva errores y resultados desfavorables en un clúster interno de apr
 
 - [Política del Clúster Interno de Aprendizaje Evolutivo](learning/README.md)
 - [Documento Maestro Evolutivo v1.3](docs/CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_OMEGA_V1.md)
+
+
+## Auditoría sistémica y escalado
+
+- [Auditoría sistémica de integración y escalado (14/12/2026)](docs/CEUNIA_AUDITORIA_SISTEMICA_ESCALADO_2026-12-14.md)
+
+La auditoría prioriza la cadena de PR apilados, los contratos comunes INTER-IA, la memoria de evidencia, la continuidad temporal/offline, el aislamiento de dominios y las puertas de publicación. No recomienda fusiones masivas.
