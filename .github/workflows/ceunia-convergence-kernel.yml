@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile convergence kernel
-        run: python -m compileall -q ceunia/integration tests/test_convergence_kernel.py tests/test_universal_capability_contract.py
+        run: python -m compileall -q ceunia/integration tests/test_convergence_kernel.py tests/test_universal_capability_contract.py tests/test_umc3_protocol.py tests/test_metalquimia_singular.py
       - name: Run contract tests
         env:
           PYTHONPATH: .
@@ -28,3 +28,11 @@ jobs:
         env:
           PYTHONPATH: .
         run: python -m unittest discover -s tests -p 'test_universal_capability_contract.py' -v
+      - name: Run UMC Omega 3 protocol tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_umc3_protocol.py' -v
+      - name: Run Metalquimia Singular tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_metalquimia_singular.py' -v
