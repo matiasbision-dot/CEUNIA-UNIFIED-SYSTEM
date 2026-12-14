@@ -46,7 +46,10 @@ def assess_opportunity(candidate: OpportunityCandidate) -> OpportunityAssessment
         raise ValueError("evidence_count must be an integer")
     if candidate.evidence_count < 0:
         raise ValueError("evidence_count cannot be negative")
-    _bounded_number("confidence", candidate.confidence * 5)
+    if isinstance(candidate.confidence, bool) or not isinstance(candidate.confidence, (int, float)):
+        raise ValueError("confidence must be numeric")
+    if not isfinite(candidate.confidence) or not 0 <= candidate.confidence <= 1:
+        raise ValueError("confidence must be finite and between 0 and 1")
     _bounded_number("value", candidate.value)
     _bounded_number("effort", candidate.effort)
     _bounded_number("risk", candidate.risk)
