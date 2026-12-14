@@ -1,0 +1,33 @@
+name: CEUNIA INTER-IA Omega3 read-only identity and audit
+
+on:
+  pull_request:
+    paths:
+      - "ceunia/integration/interia_identity_audit.py"
+      - "tests/test_interia_identity_audit_omega3.py"
+      - "docs/CEUNIA_INTERIA_OMEGA3_READONLY_IDENTITY_AUDIT.md"
+      - ".github/workflows/ceunia-interia-omega3.yml"
+  push:
+    branches:
+      - "experiment/ceunia-interia-omega3-readonly-identity-audit"
+    paths:
+      - "ceunia/integration/interia_identity_audit.py"
+      - "tests/test_interia_identity_audit_omega3.py"
+      - "docs/CEUNIA_INTERIA_OMEGA3_READONLY_IDENTITY_AUDIT.md"
+      - ".github/workflows/ceunia-interia-omega3.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  identity-audit-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile INTER-IA Omega3
+        run: python -m py_compile ceunia/integration/interia_identity_audit.py
+      - name: Run identity and audit contract tests
+        run: python -m unittest discover -s tests -p "test_interia_identity_audit_omega3.py" -v
