@@ -11,6 +11,7 @@ on:
       - ".github/workflows/ceunia-metatiempo-tice.yml"
   push:
     branches:
+      - "integration/ceunia-metatiempo-tice-v1b"
       - "feature/ceunia-metatiempo-tice-v2-scalable"
 jobs:
   metatiempo-tice-tests:
