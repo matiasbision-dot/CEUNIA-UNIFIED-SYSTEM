@@ -69,6 +69,40 @@ class Omega19Tests(unittest.TestCase):
         result = admin.assess_resonance()[0]
         self.assertAlmostEqual(result.resonance_delta, .25)
 
+    def test_resonance_requires_each_participant_baseline(self):
+        admin = setup_admin()
+        admin.record(obs(1, sid="A", peers=("B",), mode="inter_singular",
+                         utility=.9, task="T1", ctx="C1"))
+        admin.record(obs(2, sid="A", utility=.6, task="T1", ctx="C1"))
+        result = admin.assess_resonance()[0]
+        self.assertEqual(result.status, "INSUFFICIENT_MATCHED_BASELINE")
+
+    def test_resonance_averages_repeated_trials(self):
+        admin = setup_admin()
+        admin.record(obs(1, sid="A", peers=("B",), mode="inter_singular",
+                         utility=.8, task="T1", ctx="C1"))
+        admin.record(obs(2, sid="A", peers=("B",), mode="inter_singular",
+                         utility=1.0, task="T1", ctx="C1"))
+        admin.record(obs(3, sid="A", utility=.5, task="T1", ctx="C1"))
+        admin.record(obs(4, sid="B", utility=.7, task="T1", ctx="C1"))
+        result = admin.assess_resonance()[0]
+        self.assertAlmostEqual(result.mean_interaction_utility, .9)
+        self.assertAlmostEqual(result.mean_individual_baseline, .6)
+        self.assertEqual(result.matched_contexts, 1)
+
+    def test_punto_albedrio_uses_declared_scope(self):
+        admin = setup_admin()
+        admin.record(obs(1))
+        admin.record(obs(2, task="T2", ctx="C2"))
+        self.assertEqual(
+            admin.punto_albedrio("A", ("communication",)).recommendation,
+            "CONTINUE",
+        )
+        self.assertEqual(
+            admin.punto_albedrio("A").recommendation,
+            "WAIT",
+        )
+
     def test_independence_uses_unassisted_events_only(self):
         admin = setup_admin()
         admin.record(obs(1, mode="unassisted", assistance=False))
