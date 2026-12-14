@@ -52,7 +52,7 @@ class Observation:
     utility_score: float | None = None
     assistance_used: bool = False
 
-    def validate(self, singular_ids: set[str]) -> None:
+    def validate(self, singular_ids: set[str], consent_scopes: tuple[str, ...]) -> None:
         if not self.event_id.strip() or not self.context_id.strip() or not self.task_id.strip():
             raise ValueError("event_id, context_id and task_id are required")
         if self.singular_id not in singular_ids:
@@ -69,18 +69,13 @@ class Observation:
             raise ValueError("inter_singular observations require at least one peer")
         if not self.evidence_ref.strip() or not self.evaluator_id.strip():
             raise ValueError("evidence_ref and evaluator_id are required")
-        singular = self._singular
-        if self.consent_scope not in singular.consent_scope:
+        if self.consent_scope not in consent_scopes:
             raise ValueError("observation is outside the singular consent scope")
         if self.utility_score is not None and not 0.0 <= self.utility_score <= 1.0:
             raise ValueError("utility_score must be between 0 and 1")
         parsed = datetime.fromisoformat(self.occurred_at.replace("Z", "+00:00"))
         if parsed.tzinfo is None or parsed.utcoffset() is None:
             raise ValueError("occurred_at must include a timezone")
-
-    # Set by the ledger only for validation; not serialized.
-    _singular: Singular = Singular("_validation", "artificial", ("evaluation",))
-
 
 @dataclass(frozen=True)
 class CapabilityAssessment:
@@ -150,8 +145,10 @@ class UniversalSingularAdministrator:
                 raise ValueError("unknown or inactive peer singular")
             if observation.consent_scope not in participant.consent_scope:
                 raise ValueError("all participants must consent to this scope")
-        object.__setattr__(observation, "_singular", self._singulars[observation.singular_id])
-        observation.validate(set(self._singulars))
+        observation.validate(
+            set(self._singulars),
+            self._singulars[observation.singular_id].consent_scope,
+        )
         self._observations.append(observation)
         self._event_ids.add(observation.event_id)
 
