@@ -343,6 +343,7 @@ Los enlaces siguientes están expresados desde la ubicación de este archivo (`d
 - [Temporal & Offline Continuum Ω v1](CEUNIA_TEMPORAL_OFFLINE_CONTINUUM_V1.md): tiempo y continuidad offline.
 - [Temporal ↔ Learning Bridge Ω v1](CEUNIA_TEMPORAL_LEARNING_BRIDGE_V1.md): puente de eventos offline a memoria de evidencia.
 - [Public Demo Ω v1](CEUNIA_PUBLIC_DEMO_V1.md): demostración pública local.
+- [Carta de Consolidación Arquitectónica Ω v1](CEUNIA_CARTA_DE_CONSOLIDACION_ARQUITECTONICA_OMEGA_V1.md): autoridad documental, contratos comunes, separación de responsabilidades, memoria/evidencia y orden de integración.
 - [INTER-IA Ω v1](CEUNIA_INTERIA_UNIVERSAL_ADAPTER_V1.md), [Ω2](CEUNIA_INTERIA_OMEGA2_TRANSPORT_CONFORMANCE.md) y [Ω3](CEUNIA_INTERIA_OMEGA3_READONLY_IDENTITY_AUDIT.md): protocolos por versión, incluidos en la cadena de ramas que precede a esta propuesta.
 - Documentación del runtime de tríadas: enlazar únicamente cuando se confirme la ruta existente.
 
