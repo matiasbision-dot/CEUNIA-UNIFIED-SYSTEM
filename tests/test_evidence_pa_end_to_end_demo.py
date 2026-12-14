@@ -16,7 +16,7 @@ class EvidencePaEndToEndDemoTests(unittest.TestCase):
     def test_pa_is_consultative_and_never_executes_or_promotes(self):
         report = run_demo()
         self.assertEqual(report["pa_decisions"], ["wait", "wait", "wait"])
-        self.assertFalse(report["no_action_executed"] is False)
+        self.assertTrue(report["no_action_executed"])
         self.assertFalse(report["promotion_authorized"])
         self.assertEqual(report["event_count"], 6)
         self.assertEqual(report["event_kinds"].count("punto_albedrio"), 3)
