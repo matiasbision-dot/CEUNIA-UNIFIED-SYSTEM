@@ -1,0 +1,71 @@
+import unittest
+
+from ceunia.opportunity import OpportunityCandidate, assess_opportunity
+
+
+class OpportunityAssessmentTests(unittest.TestCase):
+    def candidate(self, **changes):
+        values = dict(
+            opportunity_id="opp-001",
+            title="Reduce stockout friction",
+            evidence_count=3,
+            confidence=0.9,
+            value=4.0,
+            effort=2.0,
+            risk=1.0,
+            reversible=True,
+        )
+        values.update(changes)
+        return OpportunityCandidate(**values)
+
+    def test_sufficient_evidence_and_low_risk_recommend_act(self):
+        result = assess_opportunity(self.candidate())
+        self.assertEqual(result.action, "act")
+        self.assertFalse(result.execution_authorized)
+
+    def test_missing_evidence_requests_information(self):
+        self.assertEqual(assess_opportunity(self.candidate(evidence_count=0)).action, "ask")
+
+    def test_low_confidence_requests_information(self):
+        self.assertEqual(assess_opportunity(self.candidate(confidence=0.3)).action, "ask")
+
+    def test_medium_confidence_waits(self):
+        self.assertEqual(assess_opportunity(self.candidate(confidence=0.6)).action, "wait")
+
+    def test_elevated_reversible_risk_waits(self):
+        self.assertEqual(assess_opportunity(self.candidate(risk=3.0)).action, "wait")
+
+    def test_high_risk_abstains(self):
+        self.assertEqual(assess_opportunity(self.candidate(risk=4.7)).action, "abstain")
+
+    def test_irreversible_risk_abstains(self):
+        self.assertEqual(
+            assess_opportunity(self.candidate(risk=3.8, reversible=False)).action,
+            "abstain",
+        )
+
+    def test_irreversible_low_risk_waits_for_human_review(self):
+        self.assertEqual(
+            assess_opportunity(self.candidate(reversible=False)).action,
+            "wait",
+        )
+
+    def test_invalid_numeric_range_is_rejected(self):
+        with self.assertRaises(ValueError):
+            assess_opportunity(self.candidate(value=5.1))
+
+    def test_nan_is_rejected(self):
+        with self.assertRaises(ValueError):
+            assess_opportunity(self.candidate(risk=float("nan")))
+
+    def test_no_execution_authority_is_ever_granted(self):
+        for candidate in (
+            self.candidate(),
+            self.candidate(evidence_count=0),
+            self.candidate(risk=5.0),
+        ):
+            self.assertFalse(assess_opportunity(candidate).execution_authorized)
+
+
+if __name__ == "__main__":
+    unittest.main()
