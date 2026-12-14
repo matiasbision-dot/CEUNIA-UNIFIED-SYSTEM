@@ -2,7 +2,7 @@
 
 **Fecha de corte:** 14 de diciembre de 2026  
 **Versión:** 1.2.0  
-**Estado:** propuesta normativa documental v1.2.0; incorpora contratos funcionales locales UMC-Ω3 y Metalquimia Singular, pendientes de CI y revisión independiente.  
+**Estado:** propuesta normativa documental v1.2.0; incorpora contratos funcionales locales UMC-Ω3 y Metalquimia Singular; CI automatizada aprobada en push #32 y PR #33, revisión independiente pendiente.  
 **Rama documental:** `docs/ceunia-master-evolutionary-whitepaper-v1`
 
 ## 1. Decisión de consolidación
@@ -236,7 +236,7 @@ Se incorporan dos contratos de referencia locales:
 - **Metalquimia Singular:** comparación de dos perspectivas con identidades distintas, juicios explícitos por valor esencial y relaciones ALIGNED, COMPLEMENTARY, TENSION, DIVERGENT y UNKNOWN. Los valores no evaluados permanecen explícitos; no se calcula puntuación total ni ranking.
 - Las candidaturas de nuevos valores exigen orígenes plurales, ejemplos, contraejemplos y criterio de revisión, y permanecen en estado PROPOSED.
 
-Los módulos y suites de pruebas son prototipos funcionales locales. Hasta que la CI del commit vigente complete y se realice revisión independiente, su estado no debe elevarse más allá de IMPLEMENTED / TESTING. Ningún resultado implica validación científica, operación productiva, conciencia subjetiva o autoridad moral automática.
+Los módulos y suites de pruebas son prototipos funcionales locales. La CI del commit `6d728cd3eb334f685eb418d512cbf509c8e963eb` completó con success en push #32 y PR #33, incluyendo compilación y las cuatro suites. Su estado es IMPLEMENTED / TESTED respecto de los casos automatizados cubiertos; la revisión independiente y la validación científica permanecen pendientes. Ningún resultado implica validación científica, operación productiva, conciencia subjetiva o autoridad moral automática.
 
 
 ## 11. Declaración de estado
