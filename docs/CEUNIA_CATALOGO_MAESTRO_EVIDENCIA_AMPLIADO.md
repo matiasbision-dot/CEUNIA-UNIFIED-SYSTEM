@@ -142,3 +142,77 @@ Estados recomendados: `PROPOSED` → `IMPLEMENTED` → `SYNTHETIC_RUN` → `REPR
 6. **P2 — Integración:** vincular estos registros al Learning Continuum sin colapsar métricas ni convertir importación documental en nueva validación.
 
 **Conclusión:** CEUNIA dispone de hitos cuantitativos históricos, pruebas sintéticas de escalabilidad y componentes de control, además de líneas de inteligencia colectiva, finanzas y MULTIVOZ que requieren recuperación o nueva evaluación. El registro conserva ese valor sin presentar simulaciones, diseños o cifras históricas como evidencia externa validada.
+
+
+## 9. Contrato de integración con Learning Continuum / NEOGÉNESIS
+
+**Relación con PR #74:** `CEUNIA Ω: evidence-first Learning Continuum integration contract`  
+URL: https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/74
+
+PR #74 aporta el contrato común y los adaptadores actualmente descritos para PACR v0.4, Potercia v2 y Learning Ω EXP-001. Este catálogo ampliado no debe importarse como un único resultado ni convertirse en un score universal. Las familias nuevas requieren adaptadores explícitos y pruebas de comparabilidad. Esta sección especifica el contrato de incorporación; **no afirma que los nuevos adaptadores ya estén implementados en el runtime de PR #74**.
+
+### 9.1 Familias y tratamiento de importación
+
+| Familia canónica | Registros a vincular | Dominio | Estado inicial de importación |
+|---|---|---|---|
+| `HIST-POTERCIADOR-V1` | POTERCIADOR v1.0 | Predicción/adaptación | `REPORTED_HISTORICAL`; no promover a replicado sin artefacto |
+| `HIST-PA-WATCH-O6` | PA-WATCH Ω6 | Decisión/observación | `MIXED`; separar efecto global de efecto específico PA |
+| `HIST-CEUNICIO-64` | CEUNICIO-64 | Arquitectura multicapa | `REPORTED_HISTORICAL` |
+| `HIST-CROSS-UTAT-FULL` | Ω-CROSS-UTAT FULL | Evaluación OOS | `REPORTED_HISTORICAL` |
+| `HIST-COEVOLVE-242` | Ω-COEVOLVE v2.4.2 | Coevolución/adaptación | `REPORTED_HISTORICAL` |
+| `SYN-METAPOTERCIA-64S` | MetaPotercia, 64 semillas | Predicción sintética | `SYNTHETIC_REPLICATED`; limitar a su generador |
+| `SYN-METAAGENCY-10K` | Metaagencia 10K / Scale-Max | Escalabilidad sintética | `SYNTHETIC_REPORTED`; separar agentes lógicos de slots |
+| `DES-TRIAD-01` | Fibonacci–Tesla–Einstein y otras tríadas | Asesoramiento multiperspectiva | `DESIGN_ONLY` hasta recuperar respuestas y evaluaciones |
+| `SYN-RISK-DRIFT-GATE` | Ω6 Drift Monitor Gate | Riesgo/deriva | `SYNTHETIC_TESTS`; pruebas de software, no eficacia de riesgo |
+| `SYN-TERRITORIAL-O1` | TERRITORIAL Ω1 | Interacción multiagente | `SYNTHETIC_SIMULATION` |
+| `SYN-SYNERGY-O` | SYNERGY Ω | Contratos y trazas de agentes | `SYNTHETIC_CONTRACT_TESTS` |
+| `PEND-FINANCE-SAEA` | Finanzas / SAEA / F01–F06 | Finanzas | `PENDING_SOURCE_RECOVERY`; no backtest reproducido |
+| `PEND-MULTIVOZ` | Activación MULTIVOZ | Síntesis de perspectivas | `PENDING_SOURCE_RECOVERY`; sin métrica atribuible recuperada |
+
+### 9.2 Campos mínimos por registro
+
+Cada adaptador debe emitir, sin sobrescribir el artefacto original:
+
+- `evidence_id`, `family_id`, `experiment_name`, `version`, `source_artifact_ref`;
+- `source_commit`, `source_branch`, `source_sha256`, `run_id`, `run_timestamp`, `environment`;
+- `evidence_class`, `epistemic_status`, `domain`, `task`, `cohort`, `split`, `seed`;
+- `metric_name`, `metric_value`, `metric_unit`, `direction`, `baseline_ref`, `comparison_group`;
+- `sample_size`, `uncertainty_method`, `interval_lower`, `interval_upper`, `p_value` cuando existan;
+- `controls`, `ablations`, `leakage_checks`, `limitations`, `negative_or_null_findings`;
+- `pa_checkpoint_ref` y decisión PA cuando exista; ausencia de PA debe permanecer explícita, no completarse por inferencia.
+
+Los campos desconocidos se guardan como nulos/ausentes con motivo; no se imputan valores. Un hash sin el contenido fuente disponible es una referencia de integridad declarada, no verificación de procedencia.
+
+### 9.3 Reglas de comparabilidad
+
+1. Comparar solo dentro de grupos compatibles en tarea, dominio, métrica, unidad, dirección, baseline, partición y protocolo.
+2. No ordenar los seis hitos como una liga estadística: sus porcentajes no comparten denominador ni métrica.
+3. No sumar métricas de rendimiento, riesgo, diversidad, latencia, escalabilidad o calidad de síntesis en un único índice.
+4. No comparar el throughput local de agentes lógicos con concurrencia distribuida o autonomía de agentes.
+5. No comparar tríadas/MULTIVOZ contra una voz hasta recuperar corpus, versión, prompts, evaluadores y rúbrica común.
+6. Finanzas exige series temporales sin leakage, walk-forward, costos, slippage, drawdown y benchmark; no usar datos ambientales como proxy bursátil.
+7. Pruebas unitarias y CI validan código/contratos; no equivalen a eficacia del sistema en el dominio objetivo.
+
+### 9.4 Integridad, idempotencia y Punto Albedrío
+
+- Importar por `evidence_id + source_artifact_ref + source_sha256`; la reimportación exacta debe ser idempotente.
+- Si el mismo identificador llega con contenido/hash diferente, rechazar la colisión y emitir evento de conflicto, sin sobrescritura.
+- Conservar `source_observed_at` separado de `imported_at`; normalizar UTC sin borrar zona y valor originales.
+- Validar la cadena de integridad sobre los bytes reales del JSONL/artefacto, no solo sobre un digest declarado en metadatos.
+- Mantener resultados negativos, nulos y mixtos como eventos append-only.
+- Punto Albedrío es consultivo: puede recomendar `CONTINUE`, `TRANSFORM`, `WAIT` o `STOP`; no ejecuta acciones, no concede permisos ni eleva autonomía.
+- Los registros de diseño, simulación y resultados históricos no auditados no habilitan progresión de capacidades ni inferencias de conciencia subjetiva.
+
+### 9.5 Pruebas de aceptación para los adaptadores nuevos
+
+- Importación exacta repetida sin duplicar observaciones.
+- Colisión de hash/contenido rechazada y trazada.
+- Ausencia de artefacto original preservada como estado reportado/pendiente.
+- Métricas con unidades y dirección; intervalos ausentes no inventados.
+- PA ausente, mixto o negativo conservado correctamente.
+- Separación de cohortes sintéticas, simuladas, humanas y externas.
+- No comparabilidad bloqueada entre finanzas, predicción, riesgo, TRIAD, MULTIVOZ y throughput.
+- Reproducción determinista del import y verificación de integridad de bytes.
+- Revisión del artefacto de CI y manifest antes de promoción de estado.
+
+**Estado de integración:** contrato documental definido en esta rama. Adaptadores ejecutables para Metaagencia, TRIAD, riesgo, finanzas y MULTIVOZ quedan pendientes de implementación/revisión en una rama de integración derivada de PR #74 o en un PR sucesor. No se modifica `main` ni se declara importación efectiva por el hecho de documentar el contrato.
