@@ -1,0 +1,85 @@
+name: CEUNIA Learning Continuum artifact import
+
+on:
+  workflow_dispatch:
+    inputs:
+      observed_at:
+        description: "Optional timezone-aware ISO-8601 timestamp; blank uses current UTC"
+        required: false
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  import-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout experimental integration branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download PACR v0.4 source report
+        uses: actions/download-artifact@v4
+        with:
+          name: ceunia-e-pacr-v04-synthetic-report
+          run-id: 46594842855
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/pacr
+      - name: Download Potercia v2 original report
+        uses: actions/download-artifact@v4
+        with:
+          name: ceunia-potercia-v2-report
+          run-id: 48434381161
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/potercia-original
+      - name: Download Potercia v2 independent replication
+        uses: actions/download-artifact@v4
+        with:
+          name: ceunia-potercia-v2-independent-replication-seeds-32-63
+          run-id: 48453126846
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/potercia-replication
+      - name: Download Learning Omega EXP-001 report
+        uses: actions/download-artifact@v4
+        with:
+          name: ceunia-meta-learning-synthetic-report
+          run-id: 49120823475
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/meta-learning
+      - name: Download NEOGÉNESIS + Punto Albedrío replay report
+        uses: actions/download-artifact@v4
+        with:
+          name: neogenesis-punto-albedrio-replay-report
+          run-id: 48595860995
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/neogenesis-replay
+      - name: Import reports into append-only evidence log
+        env:
+          OBSERVED_AT: ${{ inputs.observed_at }}
+        run: |
+          ARGS=()
+          if [ -n "$OBSERVED_AT" ]; then
+            ARGS+=(--observed-at "$OBSERVED_AT")
+          fi
+          python scripts/import_learning_continuum_artifacts.py \
+            --pacr artifacts/pacr \
+            --potercia-original artifacts/potercia-original \
+            --potercia-replication artifacts/potercia-replication \
+            --meta-learning artifacts/meta-learning \
+            --neogenesis-replay artifacts/neogenesis-replay \
+            --output artifacts/ceunia_learning_continuum_events.jsonl \
+            --manifest artifacts/ceunia_learning_continuum_manifest.json \
+            "${ARGS[@]}"
+      - name: Upload NEOGÉNESIS event log and import manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceunia-learning-continuum-neogenesis-import
+          path: |
+            artifacts/ceunia_learning_continuum_events.jsonl
+            artifacts/ceunia_learning_continuum_manifest.json
+          if-no-files-found: error
+          retention-days: 90
