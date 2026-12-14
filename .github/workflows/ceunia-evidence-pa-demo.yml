@@ -1,0 +1,25 @@
+name: CEUNIA evidence and Punto Albedrio demo
+
+on:
+  push:
+    branches:
+      - demo/ceunia-evidence-pa-end-to-end-v1
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-pa-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile CEUNIA demo and core modules
+        run: python -m compileall -q ceunia examples tests
+      - name: Run focused evidence and PA tests
+        run: python -m unittest tests.test_evidence_pa_end_to_end_demo -v
+      - name: Execute end-to-end evidence and PA demonstration
+        run: python -m examples.ceunia_evidence_pa_demo
