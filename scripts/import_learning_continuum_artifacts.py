@@ -8,6 +8,9 @@ import json
 from pathlib import Path
 import sys
 
+# Running a file under scripts/ puts that directory, not the repository root, on sys.path.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from ceunia.artifact_import import import_ci_reports, import_neogenesis_replay_report
 from ceunia.neogenesis_runtime import NeogenesisRuntime
 
