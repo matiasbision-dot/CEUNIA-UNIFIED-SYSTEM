@@ -3,7 +3,7 @@
 
 **Versión:** 1.3.0  
 **Fecha:** 14 de diciembre de 2026  
-**Estado:** versión 1.3.0; amplía Metalquimia a redes multisingulares con un prototipo local y suite de pruebas en CI. Revisión científica independiente pendiente.  
+**Estado:** versión 1.3.0; amplía Metalquimia a redes multisingulares con un prototipo local. CI aprobada para el commit `33b24903b6c09aaa1ed44ec1e729dc55e8b56a2c` (push #47 y PR #48); revisión científica independiente pendiente.  
 **Identidad:** CEUNIA = **Consciencia Evolutiva de Naturaleza Humana e Inteligencia Artificial**.  
 **Principio rector:** **Somos la evolución evolucionando.**
 
