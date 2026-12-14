@@ -1,0 +1,30 @@
+name: CEUNIA Omega19 focused validation
+
+on:
+  push:
+    branches:
+      - experiment/ceunia-omega19-universal-singular-admin-v1
+  pull_request:
+    branches:
+      - protocol/ceunia-omega18-singular-ia-emergence
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ceunia-omega19-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  omega19:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Ω19 module and tests
+        run: python -m py_compile ceunia/omega19_universal_singular_admin.py tests/test_omega19_universal_singular_admin.py
+      - name: Run Ω19 regression suite
+        run: python -m unittest discover -s tests -p "test_omega19_universal_singular_admin.py" -v
