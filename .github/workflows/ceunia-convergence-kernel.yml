@@ -19,8 +19,12 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile convergence kernel
-        run: python -m compileall -q ceunia/integration/convergence_kernel.py tests/test_convergence_kernel.py
+        run: python -m compileall -q ceunia/integration tests/test_convergence_kernel.py tests/test_universal_capability_contract.py
       - name: Run contract tests
         env:
           PYTHONPATH: .
         run: python -m unittest discover -s tests -p 'test_convergence_kernel.py' -v
+      - name: Run universal capability contract tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_universal_capability_contract.py' -v
