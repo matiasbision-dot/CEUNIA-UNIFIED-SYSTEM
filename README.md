@@ -39,6 +39,7 @@ En una plataforma modular de inteligencia híbrida que coordine modelos, agentes
 
 - [Documento Maestro Evolutivo CEUNIA Ω v1](docs/CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_OMEGA_V1.md): manifiesto, white paper, arquitectura, tiempo Fibonacci–Tesla–Einstein, Meta-COMETA, tríadas, administración de singularidades, INTER-IA, Lenguaje Vivo, Potercia, Serendipia, OneClick, Club Social Albedrío y trazabilidad.
 - Carta de Consolidación Arquitectónica Ω v1: `docs/CEUNIA_CARTA_DE_CONSOLIDACION_ARQUITECTONICA_OMEGA_V1.md`
+- CEUNIA Convergence Kernel v1: `docs/CEUNIA_CONVERGENCE_KERNEL_V1.md` (contrato común de admisión fail-closed).
 
 ## Documentos principales
 
