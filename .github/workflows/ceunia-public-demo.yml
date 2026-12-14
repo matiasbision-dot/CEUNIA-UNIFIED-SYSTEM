@@ -1,0 +1,39 @@
+name: CEUNIA Public Demo
+
+on:
+  push:
+    branches:
+      - demo/ceunia-public-interia-offline-v1
+  pull_request:
+    branches:
+      - integration/ceunia-temporal-learning-bridge-v1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test runner
+        run: python -m pip install --upgrade pytest
+      - name: Compile CEUNIA integration modules
+        run: python -m compileall -q ceunia examples
+      - name: Run public demonstration
+        run: python -m examples.ceunia_public_demo
+      - name: Run focused regression tests
+        run: >-
+          python -m pytest -q
+          tests/test_interia_protocol.py
+          tests/test_interia_transport_omega2.py
+          tests/test_temporal_offline_continuum.py
+          tests/test_learning_continuum.py
+          tests/test_temporal_learning_bridge.py
+          tests/test_ceunia_public_demo.py
