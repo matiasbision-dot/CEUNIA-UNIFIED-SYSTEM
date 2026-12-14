@@ -68,6 +68,21 @@ class ArtifactImportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "collision"):
             import_evidence_records(runtime, [rec("base", "forecast:Core", 0.25)], **args)
 
+    def test_potercia_core_is_compared_to_variants_not_reference_baseline(self):
+        runtime = NeogenesisRuntime()
+        summary = import_evidence_records(
+            runtime,
+            [rec("reference", "potercia:Baseline", 0.21),
+             rec("core", "potercia:Core", 0.20),
+             rec("meta", "potercia:Core+MetaPotercia", 0.19)],
+            occurred_at="2026-12-14T00:01:00Z", event_prefix="test-potercia-arms",
+        )
+        self.assertEqual(summary.assessments, 1)
+        evaluations = [e for e in runtime.events if e.kind == "evaluation"]
+        payload = json.loads(evaluations[0].content)
+        self.assertEqual(payload["baseline_record"], "core")
+        self.assertEqual(payload["candidate_record"], "meta")
+
     def test_cross_cohort_records_are_not_compared(self):
         runtime = NeogenesisRuntime()
         summary = import_evidence_records(

@@ -94,6 +94,8 @@ def main(argv: list[str] | None = None) -> int:
         "summary": asdict(summary),
         "neogenesis_replay_observation_imported": replay_added,
         "total_events": len(runtime.events),
+        "event_head_before_replay": summary.event_head,
+        "final_event_head": runtime.head_hash,
         "event_chain_valid": runtime.verify_chain(),
         "scope": "synthetic_research_and_replay_integrity_only",
         "limitations": [
