@@ -33,3 +33,36 @@ python experiments/ceunia_omega20_1_pa_ablation.py
 ```
 
 No mide conciencia subjetiva, autonomía general ni transferencia a tareas reales.
+
+
+## Primera ejecución CI de Ω20.1
+
+**Run:** 49250762649 (run #20), conclusión success.  
+**Commit:** 87542e806fdf0a5c89a6b219e9d8a6c01a52d55c.  
+**Pruebas:** 6/6 aprobadas para Ω20.1; también se aprobaron las 6 pruebas Ω20 y el benchmark base.  
+**Muestra:** 12 semillas × 120 episodios por brazo.
+
+| Brazo | Accuracy | Brier | Post-drift | Intervención PA |
+|---|---:|---:|---:|---:|
+| A0 promedio de conjunto | 89,24 % | 0,1276 | 87,50 % | 0 % |
+| A1 voto mayoritario | 85,83 % | 0,1149 | 83,61 % | 0 % |
+| A2 promedio solo ante desacuerdo | 89,24 % | 0,1327 | 87,50 % | 54,79 % |
+| A3 selección histórica + PA | 82,29 % | 0,1490 | 80,28 % | 54,79 % |
+
+Deltas emparejados de accuracy frente a A0:
+- A1: −3,40 puntos porcentuales.
+- A2: 0,00 puntos porcentuales.
+- A3: −6,94 puntos porcentuales.
+
+**Lectura técnica:**
+- A2 conserva el mismo accuracy de A0, pero empeora Brier y activa PA en más de la mitad de los episodios. En este escenario no aparece una mejora de accuracy que compense el coste de intervención.
+- A3 pierde 6,94 puntos frente a A0. La regla de selección histórica es el principal candidato a rediseño.
+- A1 reduce accuracy, aunque presenta Brier menor. Esto muestra por qué no conviene elegir arquitectura con una única métrica.
+- El resultado no demuestra que PA sea perjudicial en general; solo que estas reglas concretas no mejoran este generador.
+
+**Digest interno del informe:** `5c3236f54985e7e7d3ebdfae7671694013fb22e76e3e688d27e8932875569c56`.  
+**Artefacto:** `ceunia-omega20-1-pa-ablation-report`, ID `16733671353`, SHA-256 ZIP `4dfd36729e100778e11abff7e506e63dc31b3992a37301f3540b540d1ce7c774`.  
+**Artefacto base Ω20:** ID `16733252502`, SHA-256 ZIP `2cd50a92eb466cc2296febfe185e6d9a1494124b42a9cc66fd53da9e24454558`.
+
+### Incidencia técnica preservada
+El run #18 falló al ejecutar el script directamente porque el import `experiments.*` no estaba disponible en ese modo de ejecución. Se añadió fallback de import local y el run #20 completó todas las pruebas, ambas simulaciones y las dos cargas de artefactos. El fallo original queda registrado como incidencia de empaquetado, no como resultado del benchmark.
