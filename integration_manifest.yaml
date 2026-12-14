@@ -27,7 +27,11 @@ components:
     branch: "integration/ceunia-learning-continuum-v1"
     pinned_commit: "8f43fff3a8741c75c04bfc6a0bad31c4fdc8c8dd"
     role: "evidence-memory-and-replay"
-    integration_mode: "selective-cherry-pick-after-review"
+    integration_mode: "selective-port-of-runtime-and-learning-contracts"
+    selectively_integrated_files:
+      - "ceunia/neogenesis_runtime.py"
+      - "ceunia/learning_continuum.py"
+      - "tests/test_learning_continuum.py"
     pr: 74
   - id: "singular-admin-and-benchmarks"
     repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
@@ -53,8 +57,14 @@ components:
     branch: "integration/ceunia-temporal-offline-continuum-v1"
     pinned_commit: "8f6c9e5d6f1e8b0da4f4431ea0d3ddc03a5f58c3"
     role: "physical-organic-astronomical-informational-time-and-offline-event-continuity"
-    integration_mode: "reference-module-and-tests"
+    integration_mode: "reference-module-and-tests-plus-learning-continuum-bridge"
     status: "candidate_pending_review"
+    learning_continuum_source_branch: "integration/ceunia-learning-continuum-v1"
+    learning_continuum_source_commit: "8f43fff3a8741c75c04bfc6a0bad31c4fdc8c8dd"
+    selective_ports:
+      - "ceunia/neogenesis_runtime.py"
+      - "ceunia/learning_continuum.py"
+      - "tests/test_learning_continuum.py"
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"
