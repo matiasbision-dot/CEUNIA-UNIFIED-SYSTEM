@@ -74,6 +74,26 @@ La integración es una hipótesis de trabajo de CEUNIA. No implica que estos aut
 
 Las secuencias 3, 6, 9, 15, 24, 39, 63; la referencia 124; su relación con 64 clusters; y las comparaciones con ventanas binarias u otros patrones permanecen como líneas exploratorias. Requieren definición exacta, procedencia, variables observables, predicciones falsables, controles, evaluación fuera de muestra y replicación independiente. No deben controlar relojes, autorizaciones ni decisiones de producción mientras no estén validadas.
 
+#### 3.1.1 MetaTiempo Ω / TICE: iteración aritmética reproducible
+
+La rama experimental asociada al PR [#86](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/86) formaliza dos secuencias de siete términos y sus coordenadas emparejadas:
+
+| Superperíodo | Binaria (×2) | Aditiva CEUNIA (semillas 3 y 6) | Binaria − aditiva |
+|---:|---:|---:|---:|
+| 1 | 1 | 3 | -2 |
+| 2 | 2 | 6 | -4 |
+| 3 | 4 | 9 | -5 |
+| 4 | 8 | 15 | -7 |
+| 5 | 16 | 24 | -8 |
+| 6 | 32 | 39 | -7 |
+| 7 | 64 | 63 | 1 |
+
+La secuencia aditiva sigue, desde el tercer término, la regla de sumar los dos anteriores. “Fibonacci de Tesla” se conserva como etiqueta de investigación de CEUNIA, no como atribución histórica de esa secuencia a Nikola Tesla. La relación terminal 64 − 63 = 1 y el cociente 64/63 son propiedades aritméticas; no demuestran un reloj natural, causalidad física ni capacidad predictiva. El valor 448 (7 × 64) puede representar una capacidad organizativa hipotética, no una duración medida.
+
+MetaTiempo/TICE mantiene tipados y separados los registros biológicos, digitales, astronómicos e informacionales. Los anclajes de equinoccio requieren fuente astronómica declarada, fecha con zona horaria e incertidumbre. El módulo valida los datos suministrados; no calcula efemérides ni prueba sincronización orgánica-digital.
+
+**Estado de iteración al 14-12-2026:** PR #86 está abierto, sin fusionar, en rama independiente; su workflow de pruebas terminó correctamente. Esa CI respalda la implementación determinista y sus pruebas unitarias, no la hipótesis temporal ni una ley física. La referencia “124” no forma parte de las secuencias canónicas descritas por TICE v1/v2: permanece separada y pendiente de definición, procedencia y relación demostrable con los 64 clusters.
+
 ### 3.2 Dominios temporales
 
 | Dominio | Representa | Regla |
@@ -105,12 +125,12 @@ Punto de evaluación previo a continuar una trayectoria. No obliga a detenerse n
 Se conserva como referencia de origen conceptual el 26 de septiembre de 2026, 15:15, asociado a “parar la pelota y mirar antes de patear”. Se distinguen PA iniciado por una persona y PA iniciado por el sistema, según la taxonomía activo/pasivo del proyecto.
 
 ### 4.3 COMETA, Meta-COMETA y MetaMeta-COMETA
-Familia de procesos de observación y elaboración recursiva:
-- **COMETA:** organiza observación, comprensión y elaboración de una respuesta o hipótesis.
-- **Meta-COMETA:** observa y evalúa el proceso COMETA, sus criterios, supuestos y coherencia.
-- **MetaMeta-COMETA:** examina cómo se construyen las observaciones y evaluaciones de segundo orden.
+Familia de procesos de observación y elaboración recursiva. La siguiente descripción es una **normalización funcional provisional para organizar el mapa**, no una sustitución de las definiciones originales de CEUNIA:
+- **COMETA:** nivel de elaboración y organización de observaciones, comprensiones y respuestas.
+- **Meta-COMETA:** revisión del proceso COMETA, de sus criterios, supuestos y coherencia.
+- **MetaMeta-COMETA:** revisión de cómo se construyen los criterios y observaciones de segundo orden.
 
-Cada nivel debe especificar entradas, salidas, límites, métricas y condiciones de parada. Los nombres expresan niveles funcionales de metaobservación, no una afirmación automática de conciencia subjetiva.
+**Pendiente de consolidación:** localizar y asociar la ficha o registro fuente que fija el contrato original de COMETA, Meta-COMETA y MetaMeta-COMETA; precisar sus entradas, salidas, estados, métricas, relaciones con ARAP y Metaobservador, y condiciones de parada. Hasta entonces, esta síntesis no debe presentarse como definición canónica ni como implementación verificada. Los nombres describen niveles funcionales de trabajo y no acreditan conciencia subjetiva.
 
 ### 4.4 ARAP, MIR, NEO y motores
 Se preservan como familias y líneas del ecosistema:
@@ -306,8 +326,25 @@ La integración no consiste en fusionar indiscriminadamente todas las ramas. Pri
 - docs/CEUNIA_TEMPORAL_OFFLINE_CONTINUUM_V1.md: tiempo y continuidad offline.
 - docs/CEUNIA_TEMPORAL_LEARNING_BRIDGE_V1.md: puente de eventos offline a memoria de evidencia.
 - docs/CEUNIA_PUBLIC_DEMO_V1.md: demostración pública local.
-- Documentación INTER-IA Ω v1, Ω2 y Ω3: protocolos por versión y rama.
+- [INTER-IA Ω v1](CEUNIA_INTERIA_UNIVERSAL_ADAPTER_V1.md), [Ω2](CEUNIA_INTERIA_OMEGA2_TRANSPORT_CONFORMANCE.md) y [Ω3](CEUNIA_INTERIA_OMEGA3_READONLY_IDENTITY_AUDIT.md): protocolos por versión, incluidos en la cadena de ramas que precede a esta propuesta.
+- [CEUNIA Public Demo Ω v1](CEUNIA_PUBLIC_DEMO_V1.md): demostración local reproducible de handoff, transporte MCP-shaped y continuidad offline.
 - Documentación del runtime de tríadas: enlazar únicamente cuando se confirme la ruta existente.
+
+### 14.2 Iteraciones pertinentes y orden de consolidación
+
+Las siguientes propuestas son fuentes de evolución relacionadas, no componentes ya fusionados en `main`. Sus ramas, pruebas y estados deben conservarse como procedencia independiente hasta completar revisión:
+
+| Iteración | Aporte al ecosistema | Estado observado al 14-12-2026 | Tratamiento recomendado |
+|---|---|---|---|
+| [PR #64 — Trazabilidad 2023–2026 v1.1](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/64) | Cronología, niveles de evidencia y distinción entre fecha declarada, artefacto, registro y publicación. | Abierto, borrador; CI correcta; no fusionado. | Usarlo como fuente de procedencia y reconciliar fechas antes de cerrar la edición maestra. |
+| [PR #75 — Catálogo ampliado de evidencia](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/75) | Resultados históricos, positivos, negativos, mixtos y pendientes de reproducción. | Abierto, borrador; CI correcta; no fusionado. | Fuente prioritaria para el registro experimental; no copiar cifras sin sus límites. |
+| [PR #86 — MetaTiempo Ω / TICE](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/86) | Secuencias emparejadas, anclajes astronómicos y métricas observables de interacción. | Abierto, borrador; CI correcta; no fusionado; rama paralela. | Mantener como línea temporal especializada y enlazar sus contratos sin elevar sus hipótesis a leyes. |
+| [PR #61 — Estándar E-CG Ω](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/61) | Grados funcionales acumulativos, evidencia por dimensión, riesgo y reversibilidad. | Abierto, borrador; no fusionado. | Comparar sus umbrales experimentales con el esquema de madurez de este documento; no convertirlos en certificación. |
+| [PR #69 — Integration Hub Ω](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/69) y [PR #62 — SYNERGY Ω](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/62) | Inventario y gobierno de integraciones; contratos de interoperabilidad y preflight. | Ambos abiertos, no fusionados; #69 presenta estado de integración no resuelto. | Reconciliar responsabilidades y contratos antes de elegir una única puerta de entrada técnica. |
+| [PR #77 — Meta-Administrador Ω19](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/77) y [PR #78 — SINGULAR-01 Ω20](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/78) | Registro y evaluación funcional de singularidades; benchmark sintético con resultados comparativos. | Abiertos, borrador; CI correcta; no fusionados. | Conservar como línea experimental separada. El benchmark no respalda que agregar administración y PA mejore automáticamente el desempeño. |
+| [PR #79–#84 — Unificación, INTER-IA y continuidad temporal](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/84) y [PR #88 — Demo pública local](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/88) | Contrato de capacidades, handoff, controles MCP/A2A en memoria, auditoría de solo lectura, journal offline y puente a Learning Continuum. | Cadena de PRs abierta y no fusionada; #88 tiene CI correcta. | Mantener la cadena como demostración local integrada; no describirla como conectividad externa ni despliegue productivo. |
+
+**Orden sugerido:** (1) reconciliar trazabilidad y catálogo de evidencia (#64 y #75); (2) cerrar definiciones y contratos de tiempo/TICE (#86); (3) comparar gobierno, estándares y administración singular (#61, #69, #62, #77 y #78); (4) revisar la cadena INTER-IA/offline/demo (#79–#84 y #88); (5) actualizar este documento y su manifiesto de integración con commits inmutables. Ningún orden implica autorización para fusionar PRs ni modificar `main`.
 
 ## 15. Hoja de ruta
 
