@@ -179,7 +179,7 @@ La consolidación técnica requiere además tests de integración, revisión de 
 | CONS-009 | Contratos y pruebas reproducibles para MCR, UMC-Ω3, AR-Ω y SRA-Ω | OPEN |
 | CONS-010 | Especificación de gobernanza axiológica, Metalquimia Singular y Neogénesis Axiológica | OPEN |
 | CONS-011 | Contrato transversal META-IA Ω con separación de autoridad, identidad y permisos | OPEN |
-| CONS-012 | Validación independiente de UMC-Ω3 y Metalquimia Singular, incluyendo revisión de hallazgos, sesgos y cobertura | OPEN |\n| CONS-013 | Validación multisingular: consistencia de relaciones por pares, desacuerdo entre anotadores, sensibilidad contextual y equidad entre perspectivas | OPEN |
+| CONS-012 | Validación independiente de UMC-Ω3 y Metalquimia Singular, incluyendo revisión de hallazgos, sesgos y cobertura | OPEN |\n| CONS-013 | Validación multisingular: consistencia de relaciones por pares, desacuerdo entre anotadores, sensibilidad contextual y equidad entre perspectivas | OPEN |\n| CONS-014 | Implementar almacenamiento restringido del Clúster de Aprendizaje: permisos, auditoría de accesos, retención, versionado y ciclo de transformación | OPEN |
 
 
 ## 10. Adenda v1.1.0 — Metaconciencia relacional, valores y META-IA Ω
@@ -250,6 +250,14 @@ Se incorpora un contrato funcional local para redes de dos o más perspectivas:
 - No se genera ranking, centralidad, consenso obligatorio ni puntuación agregada.
 
 El conteo de pares posibles (n(n-1)/2) describe el tamaño combinatorio de la red, no su calidad. La complejidad y los límites de escala deben revisarse antes de ampliar el tamaño de las cohortes. La CI del commit `33b24903b6c09aaa1ed44ec1e729dc55e8b56a2c` completó con success en push #47 y PR #48, incluyendo compilación y las cinco suites. El módulo puede clasificarse IMPLEMENTED / TESTED respecto de los casos automatizados cubiertos; la revisión independiente y la validación científica siguen pendientes. La validación independiente, la sensibilidad cultural/contextual, el análisis de desacuerdo y la evaluación de sesgos permanecen abiertos.
+
+### 10.9 Adenda v1.3.1 — Separación entre evolución observable y aprendizaje interno
+
+Se establece que los resultados negativos, nulos, contradictorios, inconclusos y los errores se conservan en el Clúster Interno de Aprendizaje Evolutivo, con acceso restringido y trazabilidad. No se exponen públicamente como expedientes de errores.
+
+La comunicación externa prioriza avances y capacidades respaldados por evidencia y declara el nivel real de madurez. No debe inducir a error ni ocultar limitaciones materiales de una afirmación técnica o científica. Los aprendizajes pueden comunicarse de forma agregada o anonimizada cuando corresponda.
+
+La política se encuentra en `learning/README.md`. Su presencia documental no equivale a almacenamiento privado operativo. La implementación técnica y sus controles quedan registrados en CONS-014.
 
 ## 11. Declaración de estado
 
