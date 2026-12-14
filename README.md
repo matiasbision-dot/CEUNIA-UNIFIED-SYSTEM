@@ -193,3 +193,11 @@ The demo uses local fixtures only: no network calls, external providers, or exte
 - Pruebas multisingulares: `tests/test_metalquimia_multisingular.py`
 
 La vista multisingular compara relaciones explícitas entre pares, preserva identidades, informa cobertura y deja visibles los espacios no evaluados. No produce una puntuación colectiva ni demuestra conciencia subjetiva.
+
+
+## Aprendizaje evolutivo interno
+
+CEUNIA conserva errores y resultados desfavorables en un clúster interno de aprendizaje, con trazabilidad y acceso restringido. La carpeta `learning/` de este repositorio publica únicamente la política, nunca expedientes internos ni trazas privadas.
+
+- [Política del Clúster Interno de Aprendizaje Evolutivo](learning/README.md)
+- [Documento Maestro Evolutivo v1.3](docs/CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_OMEGA_V1.md)
