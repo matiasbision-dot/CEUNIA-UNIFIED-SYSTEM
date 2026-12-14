@@ -163,3 +163,14 @@ La tesis de producto y arquitectura está documentada en [`docs/ONECLICK-DATA-EC
 - `core/live_data.py` validates source identity, purpose scope, explicit permission status, observation expiry and quality before a supplied observation may be used for a declared resolution purpose. It does not fetch data or establish legal consent.
 - `examples/live_data_economy.py` demonstrates admissibility using a local fixture, not live provider data. CI executes the demonstration.
 - Economic value is attributed to measured improvements in a real resolution, not raw data collection or simulated activity.
+
+## CEUNIA Public Demo Ω v1
+
+Run a local, reproducible demonstration of INTER-IA handoff, scoped MCP-shaped transport, and offline event continuity into the Learning Continuum:
+
+```bash
+python -m examples.ceunia_public_demo
+python -m pytest -q tests/test_ceunia_public_demo.py
+```
+
+The demo uses local fixtures only: no network calls, external providers, or external actions. It verifies explicit handoff authorization, trace preservation, payload integrity, offline hash-chain integrity, and conservative import as UNKNOWN evidence. See [the demo specification](docs/CEUNIA_PUBLIC_DEMO_V1.md) for the exact scope and limitations.
