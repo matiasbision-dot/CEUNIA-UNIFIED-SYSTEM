@@ -29,7 +29,7 @@ class InterIATransportOmega2Tests(unittest.TestCase):
     def request(self, *, key="idem-001", payload=None):
         return TransportRequest.create(
             message_id="msg-001", trace_id="trace-001", correlation_id="corr-001",
-            idempotency_key=key, task_type="summarize", resource_id="dataset-01",
+            authorized_by="human-operator", idempotency_key=key, task_type="summarize", resource_id="dataset-01",
             schema_version="1.0", payload=payload or {"text": "CEUNIA"},
             created_at=self.now, deadline_at=self.now + timedelta(minutes=2),
         )
@@ -126,6 +126,25 @@ class InterIATransportOmega2Tests(unittest.TestCase):
         request = replace(self.request(), payload_sha256="0" * 64)
         with self.assertRaisesRegex(ValueError, "payload_digest_mismatch"):
             adapter.dispatch(request, self.grant(adapter), now=self.now)
+        self.assertEqual(self.calls, [])
+
+
+    def test_grant_principal_must_match_declared_authorizer(self):
+        adapter = self.adapters[0]
+        grant = self.grant(adapter, principal="different-principal")
+        with self.assertRaisesRegex(PermissionError, "grant_principal_mismatch"):
+            adapter.dispatch(self.request(), grant, now=self.now)
+        self.assertEqual(self.calls, [])
+
+    def test_future_created_request_is_rejected(self):
+        adapter = self.adapters[0]
+        future_request = replace(
+            self.request(),
+            created_at=self.now + timedelta(seconds=1),
+            deadline_at=self.now + timedelta(minutes=3),
+        )
+        with self.assertRaisesRegex(ValueError, "request_creation_time_is_in_future"):
+            adapter.dispatch(future_request, self.grant(adapter), now=self.now)
         self.assertEqual(self.calls, [])
 
     def test_missing_dispatch_scope_is_rejected(self):
