@@ -78,3 +78,6 @@ Ninguna promoción automática. Cada afirmación requiere evidencia compatible, 
 - Punto Albedrío evalúa un alcance explícito de capacidades. El alcance predeterminado es comunicación, diálogo y autorrevisión; puede declararse otro conjunto de capacidades observables. CONTINUE nunca autoriza ejecución.
 - Una capacidad fuera del alcance no bloquea ni habilita el checkpoint. La ausencia de evidencia dentro del alcance produce WAIT.
 - Los conteos de observaciones no equivalen a tamaños muestrales independientes.
+
+
+La validación automatizada específica de Ω19 se ejecuta mediante `.github/workflows/ceunia-omega19-validation.yml`, separada del pipeline general. El estado de ejecución debe consultarse en GitHub Actions; la presencia del workflow no equivale a pruebas aprobadas.
