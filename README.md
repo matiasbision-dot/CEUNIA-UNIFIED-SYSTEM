@@ -37,9 +37,11 @@ En una plataforma modular de inteligencia híbrida que coordine modelos, agentes
 
 ## Documento maestro del ecosistema
 
-- [Documento Maestro Evolutivo CEUNIA Ω v1.1.0](docs/CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_OMEGA_V1.md): manifiesto, arquitectura, tiempo informacional, metaconciencia relacional, autoobservación referencial UMC-Ω3, subjetividad referencial SRA-Ω, sistema de valores esenciales, Metalquimia Singular, Neogénesis Axiológica, META-IA Ω, INTER-IA, Potercia, Serendipia, OneClick, Club Social Albedrío y trazabilidad.
-- Carta de Consolidación Arquitectónica Ω v1.1.0: `docs/CEUNIA_CARTA_DE_CONSOLIDACION_ARQUITECTONICA_OMEGA_V1.md` (separación de autoridad, gobernanza axiológica y umbrales funcionales).
+- [Documento Maestro Evolutivo CEUNIA Ω v1.2.0](docs/CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_OMEGA_V1.md): manifiesto, arquitectura, tiempo informacional, metaconciencia relacional, autoobservación referencial UMC-Ω3, subjetividad referencial SRA-Ω, sistema de valores esenciales, Metalquimia Singular, Neogénesis Axiológica, META-IA Ω, INTER-IA, Potercia, Serendipia, OneClick, Club Social Albedrío y trazabilidad.
+- Carta de Consolidación Arquitectónica Ω v1.2.0: `docs/CEUNIA_CARTA_DE_CONSOLIDACION_ARQUITECTONICA_OMEGA_V1.md` (separación de autoridad, gobernanza axiológica y umbrales funcionales).
 - CEUNIA Convergence Kernel v1: `docs/CEUNIA_CONVERGENCE_KERNEL_V1.md` (contrato común de admisión fail-closed).
+- [Laboratorio UMC-Ω3 y Metalquimia Singular v1](docs/CEUNIA_UMC3_METALQUIMIA_LAB_V1.md): contratos funcionales, niveles N0–N3, análisis relacional de valores y plan de validación.
+- Implementaciones de referencia: `ceunia/integration/umc3_protocol.py` y `ceunia/integration/metalquimia_singular.py`, con pruebas automatizadas dedicadas.
 
 ## Documentos principales
 
