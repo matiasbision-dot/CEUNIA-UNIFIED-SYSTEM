@@ -45,6 +45,7 @@ class TransportRequest:
     message_id: str
     trace_id: str
     correlation_id: str
+    authorized_by: str
     idempotency_key: str
     task_type: str
     resource_id: str
@@ -63,7 +64,7 @@ class TransportRequest:
     ) -> "TransportRequest":
         normalized = _canonical(payload)
         request = cls(
-            message_id, trace_id, correlation_id, idempotency_key, task_type,
+            message_id, trace_id, correlation_id, authorized_by, idempotency_key, task_type,
             resource_id, schema_version, normalized, payload_digest(normalized),
             _utc(created_at, "created_at"), _utc(deadline_at, "deadline_at"),
         )
@@ -72,7 +73,7 @@ class TransportRequest:
 
     def validate(self) -> None:
         required = (
-            self.message_id, self.trace_id, self.correlation_id, self.idempotency_key,
+            self.message_id, self.trace_id, self.correlation_id, self.authorized_by, self.idempotency_key,
             self.task_type, self.resource_id, self.schema_version,
         )
         if any(not isinstance(item, str) or not item.strip() for item in required):
@@ -167,6 +168,10 @@ class InMemoryTransportAdapter:
 
         if not self.enabled:
             raise PermissionError("adapter_disabled")
+        if request.created_at > current:
+            raise ValueError("request_creation_time_is_in_future")
+        if grant.principal != request.authorized_by:
+            raise PermissionError("grant_principal_mismatch")
         if request.schema_version not in self.supported_schema_versions:
             raise ValueError("schema_version_not_supported")
         if grant.audience != self.adapter_id:
