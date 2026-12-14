@@ -4,7 +4,10 @@ from dataclasses import asdict, dataclass
 import hashlib
 import json
 from statistics import mean
-from experiments.ceunia_omega20_singular01 import _task_bank, _prob, _clip
+try:
+    from experiments.ceunia_omega20_singular01 import _task_bank, _prob, _clip
+except ModuleNotFoundError:  # direct script execution from the experiments directory
+    from ceunia_omega20_singular01 import _task_bank, _prob, _clip
 
 ARMS = ("A0_ensemble_mean", "A1_majority_vote",
         "A2_disagreement_gated_mean", "A3_history_gated_pa")
