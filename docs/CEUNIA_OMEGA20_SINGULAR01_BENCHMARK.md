@@ -120,3 +120,16 @@ Contraste exploratorio C4 vs C3:
 **Reserva metodológica:** las políticas no están optimizadas de forma equivalente; el generador y la regla de selección forman parte del mismo experimento; las diferencias no prueban causalidad ni generalizan a personas, modelos productivos o tareas reales. C4 frente a C3 necesita una ablación donde el agregador sea idéntico y solo cambie PA/metaobservador. El primer run queda preservado como resultado histórico, no se reemplaza por resultados posteriores.
 
 El workflow ahora adjunta el JSON completo del benchmark con 7.200 ensayos y su digest. La ejecución que produce ese artefacto debe registrarse separadamente de este primer run.
+
+
+### Artefacto reproducible de CI
+
+**Run con artefacto completo:** 49250274076 (run #8).  
+**Commit:** 943cf3b1bb1e0502e42adf172a6ab22ea218e0d9.  
+**Job:** `singular01`, conclusión `success`.  
+**Pruebas:** 6/6 aprobadas; compilación y simulación completa aprobadas.  
+**Artefacto:** `ceunia-omega20-singular01-report`, ID `16733995450`.  
+**SHA-256 del ZIP:** `7ed2869e9352cb96c35a812c1fd2e4493af7aa9e6438733953d6d9baa7cec0f7`.  
+**SHA-256 interno del informe canónico:** `9ccd3d65e4eaf09507f7afd75d3d52726f5c106942fa2070c89e3f5e46a2939f`.
+
+El artefacto conserva el informe JSON completo y los 7.200 ensayos. Retención informada por GitHub: 90 días. El digest del ZIP y el digest interno del informe son identificadores distintos y no deben confundirse.
