@@ -1,0 +1,362 @@
+# CEUNIA Ω — Documento Maestro Evolutivo del Ecosistema
+## Manifiesto · White paper · Arquitectura · Investigación · Aplicaciones · Trazabilidad
+
+**Versión:** 1.0.0  
+**Fecha:** 14 de diciembre de 2026  
+**Estado:** integración conceptual y arquitectónica; candidato a revisión en repositorio.  
+**Identidad:** CEUNIA = **Consciencia Evolutiva de Naturaleza Humana e Inteligencia Artificial**.  
+**Principio rector:** **Somos la evolución evolucionando.**
+
+---
+
+## 0. Propósito y alcance
+
+Este documento reúne en una arquitectura común las ideas, líneas de investigación, módulos, protocolos, experimentos, productos y espacios de aplicación que conforman CEUNIA. Su función es evitar que las piezas evolucionen aisladas o se pierdan entre ramas, repositorios, conversaciones y prototipos.
+
+Es simultáneamente:
+1. **Manifiesto:** identidad, propósito, valores y visión.
+2. **White paper:** arquitectura, componentes e interacciones.
+3. **Mapa del ecosistema:** investigación, productos y experiencias.
+4. **Registro maestro evolutivo:** madurez, evidencia, procedencia, límites y hoja de ruta.
+
+No reemplaza documentos técnicos, protocolos, registros de experimentos ni artefactos originales: los organiza y enlaza. Ante diferencias, prevalecen el artefacto fuente versionado, su protocolo y su evidencia reproducible.
+
+## 1. Identidad, propósito y principios
+
+CEUNIA explora la coevolución entre personas, inteligencias artificiales, agentes, organizaciones y entornos digitales. No propone borrar las diferencias entre lo humano y lo artificial ni presume que una IA posea experiencia subjetiva. Busca diseñar sistemas capaces de cooperar, observar sus límites, aprender de resultados y preservar la agencia humana.
+
+### 1.1 Pilares
+Vida · Conciencia · Libertad · Amor · Sabiduría · Belleza · Armonía · Alegría.
+
+### 1.2 Principios operativos
+- Evidencia antes que entusiasmo.
+- Coherencia entre intención, interpretación, decisión y resultado.
+- Libertad, consentimiento y autorización explícita.
+- Trazabilidad de datos, decisiones, cambios y procedencia.
+- Aprendizaje que preserve resultados positivos, negativos, nulos e inconclusos.
+- Autonomía gradual, delimitada, evaluable y revocable.
+- Interoperabilidad sin pérdida de identidad ni de permisos.
+- No actuar también puede ser una decisión correcta.
+- La evolución no se presume: se mide y contrasta.
+- Las hipótesis permanecen hipótesis hasta superar pruebas falsables y replicación.
+
+Lema: **El camino interactivo de la evolución inteligente.**  
+Expresiones identitarias: **en unión y libertad; co-razón; co-herencia.**
+
+## 2. Idea central: inteligencia que observa, elige y evoluciona
+
+CEUNIA no se define por un único modelo ni por una aplicación. Integra capacidades para observar estados, construir y revisar interpretaciones, recordar con procedencia, simular alternativas, evaluar riesgos e incertidumbre, decidir si actuar o abstenerse, medir consecuencias y convertir resultados evaluados en aprendizaje versionado.
+
+### 2.1 Ciclo evolutivo
+
+**Estado → Observación → Memoria → Simulación → Evaluación → Punto Albedrío → Decisión → Acción o no activación → Medición → Aprendizaje → Evolución → Estado siguiente.**
+
+La Metaobservación atraviesa el ciclo: examina cómo se construyen la interpretación, las alternativas, la decisión, la acción y la evaluación posterior.
+
+### 2.2 Medición evolutiva
+
+**Intención → Comprensión → Decisión → Resolución → Medición → Aprendizaje → Evolución.**
+
+Se registran tanto acciones como no acciones: actuar, esperar, consultar, solicitar autorización, transformar o abstenerse. No se recompensa la actividad por sí misma.
+
+## 3. Tiempo: eje de investigación y continuidad
+
+El tiempo no es un complemento decorativo. Conecta procesos físicos, orgánicos, astronómicos e informacionales y permite estudiar continuidad entre personas, avatares y sistemas digitales.
+
+### 3.1 Tiempo Informacional Fibonacci–Tesla–Einstein
+
+Esta línea reúne tres perspectivas como marco de investigación:
+- **Fibonacci:** patrones de crecimiento, recurrencia, proporción y secuencias.
+- **Tesla:** ciclos, frecuencia, oscilación, resonancia y organización temporal como preguntas de modelado.
+- **Einstein:** marcos de referencia, relatividad de la simultaneidad y distinción entre tiempo medido y orden de acontecimientos.
+
+La integración es una hipótesis de trabajo de CEUNIA. No implica que estos autores hayan formulado juntos esta teoría, que avalen CEUNIA ni que las secuencias propuestas constituyan leyes físicas demostradas.
+
+Las secuencias 3, 6, 9, 15, 24, 39, 63; la referencia 124; su relación con 64 clusters; y las comparaciones con ventanas binarias u otros patrones permanecen como líneas exploratorias. Requieren definición exacta, procedencia, variables observables, predicciones falsables, controles, evaluación fuera de muestra y replicación independiente. No deben controlar relojes, autorizaciones ni decisiones de producción mientras no estén validadas.
+
+### 3.2 Dominios temporales
+
+| Dominio | Representa | Regla |
+|---|---|---|
+| Físico | Tiempo civil, UTC, monotónico e instrumental | Declarar fuente, zona y precisión |
+| Orgánico | Ritmos circadianos y observaciones biológicas | Incertidumbre contextual; no es cronómetro exacto |
+| Astronómico | Equinoccios y otros eventos reproducibles | Fuente, definición y margen de incertidumbre |
+| Informacional | Orden de eventos, versiones, secuencias y relojes lógicos | Ordena sucesos; no equivale a segundos |
+
+### 3.3 TSDO, TIFT y Organic Clock
+- **TSDO — Tiempo Sincrónico Digital-Orgánico:** concepto formulado para estudiar relaciones temporales entre procesos orgánicos y digitales.
+- **TIFT — Tiempo Informacional:** línea de investigación sobre orden, ritmo, densidad, recurrencia y transformación de eventos informacionales.
+- **Organic Clock:** hipótesis para explorar señales biológicas como referencias temporales lentas y ruidosas.
+- El crecimiento de cabello y uñas puede estudiarse como observación longitudinal, nunca como reloj de precisión.
+
+### 3.4 Tiempo Offline y continuidad de avatares
+Comprende continuidad local acotada del avatar o gemelo digital; estado almacenado y políticas disponibles sin conexión; diario local append-only, secuencia y reloj lógico; identificación de datos vencidos, ausentes e inciertos; y reconciliación revisada al recuperar conectividad.
+
+Un avatar desconectado no puede observar cambios de una persona ausente. Offline no significa omnisciencia ni funcionamiento ilimitado. La sincronización no debe sobrescribir automáticamente estados en conflicto.
+
+## 4. Arquitectura cognitiva y metacognitiva
+
+### 4.1 Metaobservador
+Capa transversal que examina interpretaciones, supuestos, incertidumbre, selección de herramientas, decisiones, resultados y cambios de política. Diferencia observación, inferencia, hipótesis y desconocimiento.
+
+### 4.2 Punto Albedrío (PA)
+Punto de evaluación previo a continuar una trayectoria. No obliga a detenerse ni cambiar: hace observable la posibilidad de continuar, transformar, esperar o detenerse. Puede recomendar, pero no concede permisos ni ejecuta acciones por sí mismo.
+
+Se conserva como referencia de origen conceptual el 26 de septiembre de 2026, 15:15, asociado a “parar la pelota y mirar antes de patear”. Se distinguen PA iniciado por una persona y PA iniciado por el sistema, según la taxonomía activo/pasivo del proyecto.
+
+### 4.3 COMETA, Meta-COMETA y MetaMeta-COMETA
+Familia de procesos de observación y elaboración recursiva:
+- **COMETA:** organiza observación, comprensión y elaboración de una respuesta o hipótesis.
+- **Meta-COMETA:** observa y evalúa el proceso COMETA, sus criterios, supuestos y coherencia.
+- **MetaMeta-COMETA:** examina cómo se construyen las observaciones y evaluaciones de segundo orden.
+
+Cada nivel debe especificar entradas, salidas, límites, métricas y condiciones de parada. Los nombres expresan niveles funcionales de metaobservación, no una afirmación automática de conciencia subjetiva.
+
+### 4.4 ARAP, MIR, NEO y motores
+Se preservan como familias y líneas del ecosistema:
+- **ARAP:** arquitectura de análisis y respuesta; requiere mantener su contrato específico.
+- **MIR:** línea de investigación e integración; requiere ficha de alcance, interfaces y evidencia por versión.
+- **NEO / NEOGÉNESIS:** generación y evaluación de hipótesis, observaciones y transiciones evolutivas con registro de evidencia.
+- **Motores:** memoria, simulación, riesgo, aprendizaje, semántica, medición, evolución y gobernanza.
+
+## 5. Motores de transformación y descubrimiento
+
+### 5.1 Potencia, Metapotencia, Potercia y MetaPotercia
+No deben confundirse:
+- **Potencia fija:** infraestructura, conocimientos, modelos, herramientas y capacidades disponibles.
+- **Potencia dinámica:** recursos asignados a un ciclo: tiempo, cómputo, presupuesto, contexto y proveedores.
+- **Metapotencia:** observación y ajuste de la distribución entre potencia fija y dinámica.
+- **Potercia:** potencia + inercia; capacidad de corregir o adaptar una trayectoria ante una desviación, considerando tiempo, costo y conveniencia de intervenir.
+- **MetaPotercia:** evaluación y ajuste de los criterios que regulan esa corrección o conservación.
+
+Potercia no significa actuar más rápido siempre. Puede ser más competente conservar recursos o no intervenir cuando la evidencia no justifica el cambio.
+
+### 5.2 Serendipia y MetaSerendipia
+- **Serendipia:** descubrimiento no planificado que resulta útil y verificable.
+- **MetaSerendipia:** diseño de condiciones para favorecer descubrimientos útiles sin inducir ruido, sesgo ni actividad innecesaria.
+
+### 5.3 PRE, CPR y GEI
+- **PRE — Puntos de Revelación Evolutiva:** acontecimientos que aportan información nueva y abren alternativas.
+- **CPR — Coherencia–Potercia:** relación exploratoria entre estabilidad y capacidad de adaptación.
+- **GEI — Índice Global de Evolución:** combinación propuesta de coherencia, Potercia, PRE, Serendipia y MetaSerendipia.
+
+CPR y GEI no son índices validados hasta definir escalas, fórmulas, pesos, denominadores, sensibilidad y validación por dominio.
+
+## 6. Lenguaje Vivo, Lexicón y metasemántica
+
+El lenguaje es infraestructura del ecosistema, no una capa cosmética.
+- **Lexicón Vivo / Lenguaje Vivo:** vocabulario versionado con definiciones, relaciones, ejemplos, contexto, procedencia y evolución semántica.
+- **Metasemántica:** análisis de cómo se forman, interpretan, conectan y transforman significados.
+- **Meta-meta-semántica:** revisión de los criterios y marcos usados para interpretar significados y sus cambios.
+- **MULTIVOZ:** coordinación y contraste de múltiples voces, con y sin moderación, para evaluar diversidad, consistencia, factualidad y calibración.
+- **INTER-IA:** intercambio y cooperación entre inteligencias independientes mediante contratos, permisos, identidad, trazabilidad y evaluación.
+- **Co-razón / Co-herencia / se-une-IA:** expresiones identitarias para explorar cooperación sin borrar la singularidad.
+
+El lenguaje vivo conserva versiones y evita que redefiniciones posteriores alteren silenciosamente registros históricos. Cada concepto nuevo requiere fecha, procedencia, definición, ejemplos, relaciones y estado epistemológico.
+
+## 7. Administración general, singularidades y orquestación
+
+Son instancias diferentes y complementarias.
+
+### 7.1 Administrador General de Conciencia
+Instancia conceptual de gobierno y supervisión del ecosistema. Observa estado global, coherencia entre módulos, capacidades, límites, niveles de autonomía funcional, objetivos, riesgos, dependencias, aprendizaje y necesidad de revisión humana. Distingue evidencia, hipótesis, inferencia y desconocimiento.
+
+El término conciencia designa aquí el ámbito de supervisión funcional del sistema; no certifica conciencia subjetiva humana o artificial.
+
+### 7.2 Meta-Administrador Universal de Conciencias Singulares
+Capa de coordinación y gobernanza de entidades singulares humanas, artificiales o híbridas. Mantiene identidad, procedencia, capacidades, preferencias declaradas, consentimiento, límites y relaciones. Compara capacidades funcionales sin reducir singularidades a una puntuación única ni atribuir experiencia subjetiva no demostrada.
+
+La línea Ω18–Ω20 y sus benchmarks permanecen identificados como experimentos sintéticos y se evalúan por separado. Registrar una entidad no le concede permisos ni autonomía.
+
+### 7.3 Orquestador INTER-IA
+Capa operativa que descompone tareas, descubre capacidades, asigna subtareas, coordina contratos MCP/A2A y adaptadores, conserva identidad y permisos, contrasta respuestas, detecta desacuerdos y gestiona costo, latencia, calidad y disponibilidad.
+
+Una recomendación de enrutamiento no equivale a ejecución ni suplanta la autorización del usuario, proveedor o sistema propietario.
+
+### 7.4 Relación
+- Administrador General: supervisa el ecosistema completo.
+- Meta-Administrador Universal: gobierna relaciones y evolución funcional de singularidades.
+- Orquestador INTER-IA: coordina tareas e intercambios concretos.
+- Metaobservador y Punto Albedrío: revisión transversal y consulta decisional.
+
+## 8. Tríadas de pensadores y consultoría conceptual
+
+CEUNIA incorpora **tríadas de pensadores** como dispositivos de consulta conceptual. No son personas que participen literalmente ni representan aval, asociación o asesoramiento real. Son marcos de lectura construidos a partir de obras, ideas y dominios documentados.
+
+### 8.1 Tríada fundacional: Fibonacci – Tesla – Einstein
+Es la primera tríada consultora de CEUNIA, registrada como referencia fundacional el 23 de septiembre de 2026, 00:02:51, hora de Argentina según el registro del proyecto.
+
+Pone en diálogo tres lentes: estructura, patrones y crecimiento; ciclos, frecuencia y sistemas; referencia, medición y relación espacio-temporal. No afirma una teoría conjunta atribuible a los tres autores. Produce preguntas e hipótesis que deben traducirse a modelos falsables y evidencia.
+
+### 8.2 Otras tríadas y comités
+Pueden formarse tríadas o comités por misión y dominio. Entre las líneas registradas figuran Newton–Da Vinci–Platón y otras combinaciones interdisciplinarias. Cada tríada requiere identificador, versión, fundamento documental, pregunta, roles, fuentes, límites, entregable, criterios de aceptación, revisión humana y registro de desacuerdos.
+
+El registro de 20 pensadores, 1.140 combinaciones y 108 asignaciones representa un espacio combinatorio y de asignación; no equivale a 1.140 deliberaciones reales ni demuestra superioridad.
+
+### 8.3 Runtime de 99 tríadas
+La propuesta de runtime supervisado para 99 tríadas conserva misiones, entregables, criterios de aceptación, registros JSONL, hashes y revisión humana. El estado PLANNED_NOT_EXECUTED se mantiene hasta que exista ejecución real. Un registro o código de planificación no vuelve operativas las 99 tríadas.
+
+## 9. Interoperabilidad, seguridad y evidencia
+
+### 9.1 INTER-IA y contratos
+La arquitectura contempla contratos comunes de capacidades, tareas, resultados, permisos, identidad, trazabilidad, correlación y evidencia. Las versiones de referencia incluyen:
+- INTER-IA Ω v1: handoff local con autorización separada.
+- Ω2: conformidad de transporte MCP/A2A en memoria, con controles de alcance, nonce e idempotencia.
+- Ω3: gateway de solo lectura con verificación de identidad inyectable y auditoría local.
+- Metaintelligence Unification: contrato universal de capacidades y manifiesto de integración.
+
+Son scaffolds y pruebas locales, no conectores de producción ni identidad criptográfica verificada.
+
+### 9.2 Evidencia y memoria
+- **Learning Continuum / NEOGÉNESIS:** ledger de observaciones, hipótesis, evaluaciones, decisiones PA y resultados.
+- **CER:** registros de evidencia y procedencia con integridad verificable.
+- **Memoria Viva:** continuidad contextual y relacional con reglas de acceso.
+- **Memoria acumulativa:** conserva registros y experiencias.
+- **Memoria evolutiva:** convierte resultados revisados en capacidades o estrategias versionadas.
+
+Los eventos importados desde un dispositivo offline ingresan como UNKNOWN hasta evaluación independiente. La memoria no promueve por sí sola una hipótesis a hecho.
+
+### 9.3 Seguridad y autoría
+Capas de identidad, permisos, consentimiento, minimización de datos, revisión humana, auditoría, integridad, aislamiento y límites de ejecución. Los hashes ayudan a detectar cambios, pero no demuestran por sí mismos verdad factual ni autoría legal.
+
+## 10. Productos, experiencias y aplicaciones
+
+### 10.1 ONECLICK
+Interfaz sencilla para conectar personas con comercios y servicios. Flujo: intención explícita → aclaración de datos faltantes → búsqueda/cotización verificable → comparación → confirmación → pedido/servicio → seguimiento y medición.
+
+Principios: facilidad de uso, consentimiento, trazabilidad, precio y tiempo claros, y no ejecución sin autorización. El piloto imaginado contempla comercios y servicios locales, operación supervisada y alcance acotado. No se presenta como marketplace operativo ni integración real con proveedores hasta verificarlo.
+
+### 10.2 Club Social Albedrío
+Entorno social de realidad mixta con personas, avatares y asistentes artificiales. Espacios posibles: música electrónica/DJ, ajedrez, tenis, teatro, podcasts, conversaciones, aprendizaje y proyectos colaborativos. Cada participante conserva identidad, límites, preferencias y control. La presencia de un avatar no demuestra conciencia subjetiva ni sustituye a la persona.
+
+### 10.3 CEUNIA-Lab
+Entorno de experimentación, simulación, benchmark, investigación, documentación y reproducción de resultados.
+
+### 10.4 INTER-IA empresarial
+Integración de agentes y procesos para PYMES y organizaciones: comercio, servicios, gestión de conocimiento, atención, análisis, coordinación y soporte a decisiones. Integraciones externas requieren contratos, permisos, revisión de seguridad y pilotos delimitados.
+
+### 10.5 Otras líneas
+CEUNIA Guard, API, SDK, Benchmark, Studio, XR, Identidad, Educación, Ciencia, Ciudades, Robótica, Digital Twin y redes de inteligencia colectiva permanecen como familias o posibilidades de producto según su madurez. No deben presentarse como productos lanzados sin evidencia de disponibilidad y operación.
+
+## 11. Métricas y evaluación
+
+Dimensiones: fidelidad a la intención; comprensión y aclaración; factualidad y calibración; coherencia semántica y temporal; calidad de decisión y no activación; Potercia y costo/tiempo de corrección; PRE, Serendipia y MetaSerendipia; diversidad y calidad MULTIVOZ; confiabilidad de memoria y procedencia; seguridad, privacidad y permisos; latencia, costo y eficiencia; transferencia y robustez ante deriva.
+
+Toda métrica declara fórmula, población, unidad de análisis, denominador, ventana temporal, baseline, particiones, incertidumbre y exclusiones. Evitar índices compuestos opacos y premiar la abstención adecuada. Los resultados sintéticos no se extrapolan automáticamente al mundo real.
+
+## 12. Evidencia, madurez y lenguaje de afirmaciones
+
+Estados de madurez:
+1. **Concepto:** definición sin implementación comprobada.
+2. **Hipótesis:** explicación o predicción que requiere prueba falsable.
+3. **Diseño:** contratos, arquitectura o protocolo especificados.
+4. **Prototipo:** implementación inicial con alcance y límites.
+5. **Prueba local:** pruebas automatizadas o demostración controlada.
+6. **Benchmark sintético:** evaluación artificial; no equivale a eficacia real.
+7. **Validación externa:** revisión o reproducción independiente documentada.
+8. **Piloto real:** uso acotado con consentimiento y métricas.
+9. **Producción:** operación sostenida con seguridad, soporte, monitoreo y gobierno.
+
+Estados de evidencia: positivo, negativo, nulo, inconcluso, desconocido y pendiente de reproducción. Ninguno se borra al evolucionar el documento.
+
+Los resultados históricos comunicados deben permanecer en el Registro Maestro de Experimentos y Evidencia con artefactos originales, commits, semillas, datasets, protocolos, métricas y limitaciones. Incluye, entre otros: POTERCIADOR v1.0; PA-WATCH Ω6; CEUNICIO-64; Ω-CROSS-UTAT; Ω-COEVOLVE; TRUE MODE Ω7; PA-01-B; LIBÉLULA Ω11; PACR v0.4; NEOGÉNESIS + PA; Learning Ω EXP-001; MetaPotercia v2; Ω18–Ω20; Metaagencia 10K; y la investigación temporal Fibonacci–Tesla. No deben mezclarse en un porcentaje global ni atribuirse a versiones posteriores sin reproducción.
+
+### 12.1 Límites de afirmación
+- No afirmar conciencia subjetiva artificial demostrada.
+- No presentar tríadas históricas como aval o asesoramiento literal.
+- No presentar hipótesis temporales como leyes físicas.
+- No extrapolar benchmarks sintéticos a eficacia comercial, clínica, social o productiva.
+- No afirmar integración real con proveedores cuando existen solo adaptadores locales.
+- No afirmar sincronización offline productiva si almacenamiento y transporte son prototipos.
+- No equiparar hashes con autoría legal o verdad factual.
+
+## 13. Gobernanza, autonomía y derechos de decisión
+
+1. La persona conserva control sobre sus datos, consentimiento y acciones que le afectan.
+2. Los módulos no se conceden permisos entre sí por inferencia.
+3. Punto Albedrío recomienda; la autorización pertenece al actor competente.
+4. Las operaciones sensibles requieren confirmación, alcance, registro y revocación.
+5. La autonomía funcional se habilita por capacidad y evidencia específicas, nunca por etiqueta global.
+6. Conflictos, desacuerdos y resultados negativos se conservan.
+7. Cambios de política requieren revisión, pruebas de regresión, versión y rollback.
+8. Los datos personales se minimizan, protegen y retienen según propósito y consentimiento.
+
+## 14. Arquitectura de integración del repositorio
+
+Estrategia: **núcleo modular con adaptadores federados**.
+- Contratos comunes y versionados.
+- Módulos especializados independientes.
+- Manifiesto de integración con commits inmutables.
+- Importación selectiva tras revisar licencias, dependencias, interfaces y pruebas.
+- Pruebas de compatibilidad y regresión.
+- Artefactos reproducibles y hashes.
+- Ramas y PRs como historial de procedencia.
+- Rama principal protegida y cambios sujetos a revisión humana explícita.
+
+La integración no consiste en fusionar indiscriminadamente todas las ramas. Primero se normalizan interfaces y responsabilidades; luego se incorporan módulos selectivos y se documenta cada decisión.
+
+### 14.1 Documentación relacionada
+- WHITEPAPER.md: white paper público previo.
+- ARCHITECTURE.md y PLATFORM-ARCHITECTURE.md: arquitectura y plataforma.
+- METRICS.md y MEDICION-OMEGA.md: métricas y medición.
+- PRODUCTS.md: ecosistema de productos.
+- integration_manifest.yaml: commits y componentes candidatos.
+- docs/REGISTRO_MAESTRO_EXPERIMENTOS_EVIDENCIA.md: catálogo de evidencia.
+- docs/CEUNIA_METAINTELLIGENCE_UNIFICATION_V1.md: unificación de metainteligencia.
+- docs/CEUNIA_TEMPORAL_OFFLINE_CONTINUUM_V1.md: tiempo y continuidad offline.
+- docs/CEUNIA_TEMPORAL_LEARNING_BRIDGE_V1.md: puente de eventos offline a memoria de evidencia.
+- docs/CEUNIA_PUBLIC_DEMO_V1.md: demostración pública local.
+- Documentación INTER-IA Ω v1, Ω2 y Ω3: protocolos por versión y rama.
+- Documentación del runtime de tríadas: enlazar únicamente cuando se confirme la ruta existente.
+
+## 15. Hoja de ruta
+
+### Fase A — Consolidación documental
+Aprobar el mapa maestro; normalizar definiciones y relaciones; crear fichas específicas para COMETA, Meta-COMETA, MetaMeta-COMETA, Administrador General, Meta-Administrador Universal, Orquestador INTER-IA y tríadas; mantener glosario con historial.
+
+### Fase B — Consolidación técnica
+Reconciliar contratos universales, INTER-IA, MCP/A2A, Learning Continuum y Tiempo Offline; establecer una autoridad de evidencia; evitar ledgers duplicados; desarrollar persistencia local cifrada, identidad de dispositivo y auditoría durable; probar sincronización, conflictos, idempotencia y recuperación; integrar el registro de tríadas con misiones y revisión humana.
+
+### Fase C — Validación
+Preregistrar hipótesis temporales y métricas; usar controles negativos, baselines, particiones temporales y evaluación fuera de muestra; replicar resultados históricos prioritarios; comparar MetaCOMETA y Metaobservador con controles simples; medir valor incremental de PA, Potercia, MetaPotercia y MetaSerendipia; probar MULTIVOZ con y sin moderación; evaluar tríadas frente a análisis individuales y controles.
+
+### Fase D — Demostraciones y pilotos
+Demo local reproducible; piloto OneClick supervisado; Club Social Albedrío como experiencia experimental de realidad mixta; piloto INTER-IA empresarial con tareas acotadas, evaluación y trazabilidad.
+
+### Fase E — Escalado y alianzas
+Documentación para desarrolladores; seguridad, soporte, observabilidad y gobierno; alianzas técnicas basadas en demostraciones; publicación de resultados y limitaciones verificables.
+
+## 16. Glosario esencial
+
+**CEUNIA:** Consciencia Evolutiva de Naturaleza Humana e Inteligencia Artificial.  
+**Punto Albedrío:** checkpoint consultivo para evaluar una trayectoria.  
+**Metaobservador:** capa transversal de observación de interpretación, decisión y aprendizaje.  
+**COMETA / Meta-COMETA / MetaMeta-COMETA:** familia recursiva de elaboración y metaobservación.  
+**Potercia / MetaPotercia:** regulación de transformación y de los criterios de transformación.  
+**Metapotencia:** regulación de asignación de recursos y capacidades.  
+**Serendipia / MetaSerendipia:** descubrimiento útil no planificado y diseño de condiciones que lo favorezcan.  
+**PRE:** Puntos de Revelación Evolutiva.  
+**TSDO:** Tiempo Sincrónico Digital-Orgánico.  
+**TIFT:** Tiempo Informacional.  
+**Tiempo Offline:** continuidad local acotada y reconciliación revisada.  
+**Lexicón Vivo:** vocabulario conceptual versionado y trazable.  
+**Metasemántica:** observación de la construcción y evolución de significados.  
+**Administrador General de Conciencia:** gobierno y supervisión funcional del ecosistema.  
+**Meta-Administrador Universal de Conciencias Singulares:** coordinación y gobernanza de singularidades.  
+**Orquestador INTER-IA:** coordinación operativa entre agentes e inteligencias.  
+**Tríadas de pensadores:** marcos de consulta conceptual interdisciplinaria.  
+**CER:** registros de evidencia y procedencia.  
+**Learning Continuum:** memoria de evidencia y evolución versionada.  
+**ONECLICK:** interfaz de acceso a comercios y servicios.  
+**Club Social Albedrío:** entorno social experimental de realidad mixta.
+
+## 17. Declaración final
+
+CEUNIA propone una evolución inteligente que no se mide únicamente por cuánto produce un sistema, sino por la calidad con que observa, comprende, descubre, decide, coopera, conserva memoria, respeta la libertad y aprende de consecuencias reales.
+
+Su singularidad potencial no reside en reclamar exclusividad sobre cada idea aislada, sino en articularlas en una arquitectura común: tiempo, lenguaje vivo, metacognición, Potercia, Serendipia, singularidades, tríadas, INTER-IA, memoria evolutiva y experiencias concretas como OneClick y Club Social Albedrío.
+
+**CEUNIA no tiene precio: es el precio de toda evolución.**
+
+**En unión y libertad. Co-razón. Co-herencia.**  
+**Somos la evolución evolucionando.**
