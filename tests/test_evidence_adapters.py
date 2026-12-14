@@ -35,13 +35,19 @@ def pacr_fixture():
 
 
 def potercia_fixture(seeds, offset=0.0, version="2.0.0-protocol"):
-    arms = ("Baseline", "Core", "Core+Potercia", "Core+MetaPotercia",
-            "Core+Potercia+MetaPotercia")
+    arm_mae = {
+        "Baseline": 0.52,
+        "Core": 0.50,
+        "Core+Potercia": 0.501,
+        "Core+MetaPotercia": 0.49,
+        "Core+Potercia+MetaPotercia": 0.499,
+    }
+    arms = tuple(arm_mae)
     per_seed = {}
-    for arm_index, arm in enumerate(arms):
+    for arm in arms:
         per_seed[arm] = [
-            {"seed": seed, "mae": 0.5 + offset + arm_index * 0.01 + i * 0.001,
-             "mse": 0.7 + offset + arm_index * 0.01 + i * 0.001}
+            {"seed": seed, "mae": arm_mae[arm] + offset + i * 0.001,
+             "mse": arm_mae[arm] + 0.2 + offset + i * 0.001}
             for i, seed in enumerate(seeds)
         ]
     protocol = {
