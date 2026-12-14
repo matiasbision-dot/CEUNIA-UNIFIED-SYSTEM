@@ -1,0 +1,33 @@
+name: CEUNIA INTER-IA Omega2 transport conformance
+
+on:
+  pull_request:
+    paths:
+      - "ceunia/integration/interia_transport.py"
+      - "tests/test_interia_transport_omega2.py"
+      - "docs/CEUNIA_INTERIA_OMEGA2_TRANSPORT_CONFORMANCE.md"
+      - ".github/workflows/ceunia-interia-omega2.yml"
+  push:
+    branches:
+      - "experiment/ceunia-interia-omega2-transport-conformance"
+    paths:
+      - "ceunia/integration/interia_transport.py"
+      - "tests/test_interia_transport_omega2.py"
+      - "docs/CEUNIA_INTERIA_OMEGA2_TRANSPORT_CONFORMANCE.md"
+      - ".github/workflows/ceunia-interia-omega2.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  transport-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile INTER-IA Ω2
+        run: python -m py_compile ceunia/integration/interia_transport.py
+      - name: Run transport conformance tests
+        run: python -m unittest discover -s tests -p "test_interia_transport_omega2.py" -v
