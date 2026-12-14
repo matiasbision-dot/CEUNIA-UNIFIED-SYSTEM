@@ -64,6 +64,8 @@ class EvidenceRef:
     scope: str = "unspecified"
 
     def validate(self) -> None:
+        if not isinstance(self.status, EvidenceStatus):
+            raise ValueError("invalid_evidence_status")
         if not self.evidence_id or not self.scope:
             raise ValueError("evidence_id_and_scope_required")
         if self.source_commit is not None and not _SHA_RE.fullmatch(self.source_commit):
@@ -89,6 +91,8 @@ class ModuleManifest:
     def validate(self) -> None:
         if not self.module_id or not self.version:
             raise ValueError("module_id_and_version_required")
+        if not isinstance(self.maturity, Maturity) or not isinstance(self.effect, Effect):
+            raise ValueError("invalid_module_maturity_or_effect")
         if not _SHA_RE.fullmatch(self.source_commit):
             raise ValueError("source_commit_must_be_git_sha")
         if not self.input_schema or not self.output_schema:
@@ -172,10 +176,10 @@ def evaluate_admission(
     structurally checked here; a trusted identity/authorization service must
     authenticate its issuer and enforce nonce replay protection in production.
     """
-    current = _aware(now or datetime.now(timezone.utc), "now")
     reasons: list[str] = []
 
     try:
+        current = _aware(now or datetime.now(timezone.utc), "now")
         manifest.validate()
         request.validate()
     except (TypeError, ValueError) as exc:
