@@ -54,6 +54,14 @@ class OpportunityAssessmentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             assess_opportunity(self.candidate(value=5.1))
 
+    def test_confidence_above_one_is_rejected(self):
+        with self.assertRaises(ValueError):
+            assess_opportunity(self.candidate(confidence=1.1))
+
+    def test_boolean_confidence_is_rejected(self):
+        with self.assertRaises(ValueError):
+            assess_opportunity(self.candidate(confidence=True))
+
     def test_nan_is_rejected(self):
         with self.assertRaises(ValueError):
             assess_opportunity(self.candidate(risk=float("nan")))
