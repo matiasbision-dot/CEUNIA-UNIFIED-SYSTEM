@@ -1,0 +1,21 @@
+name: CEUNIA MetaTiempo TICE
+on:
+  pull_request:
+    paths:
+      - "ceunia/integration/metatiempo_tice.py"
+      - "tests/test_metatiempo_tice.py"
+      - "docs/CEUNIA_METATIEMPO_TICE_V1.md"
+      - ".github/workflows/ceunia-metatiempo-tice.yml"
+  push:
+    branches:
+      - "integration/ceunia-metatiempo-tice-v1"
+jobs:
+  metatiempo-tice-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m compileall -q ceunia
+      - run: python -m unittest tests.test_metatiempo_tice
