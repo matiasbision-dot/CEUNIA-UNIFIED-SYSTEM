@@ -95,6 +95,46 @@ class ArtifactImportTests(unittest.TestCase):
         self.assertEqual(summary.assessments, 0)
         self.assertEqual(summary.pa_checkpoints_imported, 0)
 
+
+    def test_source_artifact_refs_are_scoped_to_their_evidence_family(self):
+        runtime = NeogenesisRuntime()
+        pacr_ref = "github_artifact_id:pacr"
+        pot_original = "github_artifact_id:potercia-original"
+        pot_replication = "github_artifact_id:potercia-replication"
+        import_evidence_records(
+            runtime,
+            [
+                rec("pacr-base", "pacr_v04:single_online_logistic", 0.20,
+                    domain="classification", family="drift", protocol="pacr-v04",
+                    metric="log_loss", unit="nats"),
+                rec("pacr-candidate", "pacr_v04:adaptive_ensemble", 0.19,
+                    domain="classification", family="drift", protocol="pacr-v04",
+                    metric="log_loss", unit="nats"),
+                rec("pot-core", "potercia_v2:Core", 0.30,
+                    domain="forecasting", family="selection", protocol="potercia-v2"),
+            ],
+            occurred_at="2026-12-14T00:01:00Z",
+            event_prefix="test-provenance",
+            source_artifact_refs_by_module={
+                "pacr_v04": (pacr_ref,),
+                "potercia_v2": (pot_original, pot_replication),
+            },
+        )
+        observations = [e for e in runtime.events if e.kind == "observation"]
+        by_id = {json.loads(e.content)["record_id"]: json.loads(e.content)
+                 for e in observations}
+        self.assertEqual(by_id["pacr-base"]["source_artifact_refs"], [pacr_ref])
+        self.assertEqual(by_id["pacr-candidate"]["source_artifact_refs"], [pacr_ref])
+        self.assertEqual(set(by_id["pot-core"]["source_artifact_refs"]),
+                         {pot_original, pot_replication})
+        self.assertNotIn(pot_original, by_id["pacr-base"]["source_artifact_refs"])
+        self.assertNotIn(pacr_ref, by_id["pot-core"]["source_artifact_refs"])
+        evaluations = [e for e in runtime.events if e.kind == "evaluation"]
+        self.assertEqual(len(evaluations), 1)
+        evaluation_refs = set(evaluations[0].evidence_refs)
+        self.assertIn(pacr_ref, evaluation_refs)
+        self.assertNotIn(pot_original, evaluation_refs)
+
     def test_replay_report_digest_and_claim_boundary(self):
         payload = {
             "benchmark": "neogenesis-pa-deterministic-replay-v1",

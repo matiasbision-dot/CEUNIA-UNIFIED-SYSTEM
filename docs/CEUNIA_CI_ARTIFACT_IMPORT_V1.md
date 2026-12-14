@@ -34,7 +34,8 @@ For PR #74 only, the existing `ceunia-core-tests.yml` workflow downloads the ret
 - Exact re-imports within an existing runtime are idempotently skipped.
 - Reusing an event ID with different content is rejected as a collision.
 - Runtime SHA-256 chain verification remains available through `NeogenesisRuntime.verify_chain()`.
-- Source artifact IDs/URLs and report SHA-256 values are retained independently.
+- Source artifact IDs are attached only to the evidence family they produced: PACR to PACR, both Potercia runs to pooled Potercia records, EXP-001 to meta-learning records, and the replay artifact to the replay observation.
+- Report SHA-256 values remain on normalized evidence records; the manifest preserves the family-to-artifact mapping.
 
 ## Current boundaries
 

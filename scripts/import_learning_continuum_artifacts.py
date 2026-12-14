@@ -73,7 +73,11 @@ def main(argv: list[str] | None = None) -> int:
         meta_learning_report=meta_learning,
         occurred_at=occurred_at,
         event_prefix="ci-learning-continuum-2026-12",
-        source_artifact_refs=artifact_refs,
+        source_artifact_refs_by_module={
+            "pacr_v04": (artifact_refs[0],),
+            "potercia_v2": (artifact_refs[1], artifact_refs[2]),
+            "meta_learning_exp001": (artifact_refs[3],),
+        },
     )
     replay_added = import_neogenesis_replay_report(
         runtime, replay, occurred_at=occurred_at,
@@ -91,6 +95,12 @@ def main(argv: list[str] | None = None) -> int:
         "schema": "CEUNIA-LEARNING-CONTINUUM-IMPORT-1.0",
         "observed_at": occurred_at,
         "source_artifact_refs": list(artifact_refs),
+        "source_artifact_refs_by_family": {
+            "pacr_v04": [artifact_refs[0]],
+            "potercia_v2": [artifact_refs[1], artifact_refs[2]],
+            "meta_learning_exp001": [artifact_refs[3]],
+            "neogenesis_replay": [artifact_refs[4]],
+        },
         "summary": asdict(summary),
         "neogenesis_replay_observation_imported": replay_added,
         "total_events": len(runtime.events),

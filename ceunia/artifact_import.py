@@ -108,6 +108,7 @@ def import_evidence_records(
     occurred_at: str,
     event_prefix: str,
     source_artifact_refs: Iterable[str] = (),
+    source_artifact_refs_by_module: dict[str, Iterable[str]] | None = None,
 ) -> ImportSummary:
     """Record observations, compare only within matching cohorts, and consult PA.
 
@@ -122,10 +123,25 @@ def import_evidence_records(
     source_refs = tuple(source_artifact_refs)
     if any(not isinstance(ref, str) or not ref.strip() for ref in source_refs):
         raise ValueError("invalid_source_artifact_reference")
+    scoped_refs = {}
+    for prefix, refs in (source_artifact_refs_by_module or {}).items():
+        if not isinstance(prefix, str) or not prefix.strip():
+            raise ValueError("invalid_source_artifact_module_prefix")
+        normalized = tuple(refs)
+        if any(not isinstance(ref, str) or not ref.strip() for ref in normalized):
+            raise ValueError("invalid_scoped_source_artifact_reference")
+        scoped_refs[prefix] = normalized
+
+    def refs_for(record: EvidenceRecord) -> tuple[str, ...]:
+        matched = [ref for prefix, refs in scoped_refs.items()
+                   if record.module == prefix or record.module.startswith(prefix + ":")
+                   for ref in refs]
+        return tuple(dict.fromkeys(source_refs + tuple(matched)))
 
     obs_added = obs_skipped = 0
     for record in rows:
-        payload = _record_payload(record, source_refs)
+        record_source_refs = refs_for(record)
+        payload = _record_payload(record, record_source_refs)
         content = json.dumps(payload, sort_keys=True, separators=(",", ":"),
                              ensure_ascii=False, allow_nan=False)
         identity = record.record_id
@@ -133,7 +149,7 @@ def import_evidence_records(
             runtime, event_id=_event_id(event_prefix, identity, "observation"),
             occurred_at=occurred_at, kind="observation", content=content,
             evidence_level=EvidenceLevel(record.evidence_level),
-            evidence_refs=tuple(record.evidence_refs) + source_refs,
+            evidence_refs=tuple(record.evidence_refs) + record_source_refs,
         )
         if added:
             obs_added += 1
@@ -164,7 +180,8 @@ def import_evidence_records(
                 assessment = assess_pair(baseline, candidate)
                 assessment_count += 1
                 refs = tuple(dict.fromkeys(
-                    baseline.evidence_refs + candidate.evidence_refs + source_refs
+                    baseline.evidence_refs + candidate.evidence_refs
+                    + refs_for(baseline) + refs_for(candidate)
                 ))
                 payload = {
                     "status": assessment.status.value,
@@ -231,6 +248,7 @@ def import_ci_reports(
     occurred_at: str,
     event_prefix: str = "learning-continuum",
     source_artifact_refs: Iterable[str] = (),
+    source_artifact_refs_by_module: dict[str, Iterable[str]] | None = None,
 ) -> ImportSummary:
     """Validate all three report families, then append them as one import batch."""
     records = (
@@ -241,6 +259,7 @@ def import_ci_reports(
     return import_evidence_records(
         runtime, records, occurred_at=occurred_at,
         event_prefix=event_prefix, source_artifact_refs=source_artifact_refs,
+        source_artifact_refs_by_module=source_artifact_refs_by_module,
     )
 
 
