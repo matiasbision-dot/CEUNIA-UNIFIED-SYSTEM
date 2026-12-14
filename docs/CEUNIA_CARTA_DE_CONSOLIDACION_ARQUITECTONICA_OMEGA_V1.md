@@ -2,7 +2,7 @@
 
 **Fecha de corte:** 14 de diciembre de 2026  
 **Versión:** 1.3.0  
-**Estado:** propuesta normativa documental v1.3.0; incorpora Metalquimia Multisingular como prototipo local con CI pendiente para este commit y revisión independiente pendiente.  
+**Estado:** propuesta normativa documental v1.3.0; incorpora Metalquimia Multisingular como prototipo local. CI aprobada para el commit `33b24903b6c09aaa1ed44ec1e729dc55e8b56a2c` (push #47 y PR #48); revisión independiente pendiente.  
 **Rama documental:** `docs/ceunia-master-evolutionary-whitepaper-v1`
 
 ## 1. Decisión de consolidación
@@ -249,7 +249,7 @@ Se incorpora un contrato funcional local para redes de dos o más perspectivas:
 - Las observaciones relacionales pueden involucrar dos o más participantes y deben conservar observador, contexto, fuentes y timestamp.
 - No se genera ranking, centralidad, consenso obligatorio ni puntuación agregada.
 
-El conteo de pares posibles (n(n-1)/2) describe el tamaño combinatorio de la red, no su calidad. La complejidad y los límites de escala deben revisarse antes de ampliar el tamaño de las cohortes. La CI del nuevo módulo debe completarse antes de declarar su estado TESTED. La validación independiente, la sensibilidad cultural/contextual, el análisis de desacuerdo y la evaluación de sesgos permanecen abiertos.
+El conteo de pares posibles (n(n-1)/2) describe el tamaño combinatorio de la red, no su calidad. La complejidad y los límites de escala deben revisarse antes de ampliar el tamaño de las cohortes. La CI del commit `33b24903b6c09aaa1ed44ec1e729dc55e8b56a2c` completó con success en push #47 y PR #48, incluyendo compilación y las cinco suites. El módulo puede clasificarse IMPLEMENTED / TESTED respecto de los casos automatizados cubiertos; la revisión independiente y la validación científica siguen pendientes. La validación independiente, la sensibilidad cultural/contextual, el análisis de desacuerdo y la evaluación de sesgos permanecen abiertos.
 
 ## 11. Declaración de estado
 
