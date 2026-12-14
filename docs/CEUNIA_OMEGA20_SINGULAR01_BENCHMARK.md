@@ -83,3 +83,40 @@ La salida de consola omite el arreglo completo de ensayos; `run_benchmark()` dev
 
 **Conclusión permitida en esta etapa:** el protocolo y su simulador están implementados para validación.  
 **Conclusión no permitida:** que Meta-Administrador, PA o cualquier arquitectura demuestre superioridad, conciencia o autonomía real.
+
+
+## Primera ejecución registrada
+
+**Run de CI:** 49250089851  
+**Commit evaluado:** 2a8f027b658300c9a1a453d2fe637b4af07b3459  
+**Resultado CI:** success; compilación, 6 pruebas y simulación completa aprobadas.  
+**Configuración:** 12 semillas × 120 episodios × 5 condiciones = 7.200 ensayos.  
+**SHA-256 del informe canónico:** `9ccd3d65e4eaf09507f7afd75d3d52726f5c106942fa2070c89e3f5e46a2939f`.
+
+| Condición | Accuracy | Brier | Accuracy post-drift | Coste relativo |
+|---|---:|---:|---:|---:|
+| C0 individual | 78,54 % | 0,1552 | 76,11 % | 1,00 |
+| C1 memoria acumulativa | 77,29 % | 0,1634 | 76,94 % | 1,10 |
+| C2 memoria evolutiva | 76,53 % | 0,1659 | 74,72 % | 1,20 |
+| C3 múltiples sin administrador | 89,24 % | 0,1276 | 87,50 % | 2,40 |
+| C4 múltiples + Meta-Admin + PA | 82,29 % | 0,1490 | 80,28 % | 3,07 |
+
+Diferencias de accuracy emparejadas por semilla respecto de C0:
+- C1: −1,25 puntos porcentuales.
+- C2: −2,01 puntos porcentuales.
+- C3: +10,69 puntos porcentuales.
+- C4: +3,75 puntos porcentuales.
+
+Contraste exploratorio C4 vs C3:
+- Accuracy: −6,94 puntos porcentuales.
+- Brier: +0,0214 (peor calibración).
+- Accuracy post-drift: −7,22 puntos porcentuales.
+- Coste relativo: +0,674 unidades.
+- Latencia relativa: +0,392 unidades.
+- Intervención PA en C4: 54,79 % de los episodios.
+
+**Lectura:** en este generador, la agregación multi-singular sin administrador supera a las otras cuatro políticas. La regla Meta-Admin/PA no recupera ese rendimiento y añade coste/latencia. La memoria C1/C2 tampoco supera C0. Es un resultado negativo para la hipótesis de beneficio incremental de la administración/metaobservación en esta implementación.
+
+**Reserva metodológica:** las políticas no están optimizadas de forma equivalente; el generador y la regla de selección forman parte del mismo experimento; las diferencias no prueban causalidad ni generalizan a personas, modelos productivos o tareas reales. C4 frente a C3 necesita una ablación donde el agregador sea idéntico y solo cambie PA/metaobservador. El primer run queda preservado como resultado histórico, no se reemplaza por resultados posteriores.
+
+El workflow ahora adjunta el JSON completo del benchmark con 7.200 ensayos y su digest. La ejecución que produce ese artefacto debe registrarse separadamente de este primer run.
