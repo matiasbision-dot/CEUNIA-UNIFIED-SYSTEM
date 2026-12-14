@@ -67,6 +67,8 @@ def _prob(signal: float, correction: float = 0.0) -> float:
 def _run_condition(seed: int, bank, condition: str) -> list[Trial]:
     history = {f: [] for f in range(4)}
     recent = {f: [] for f in range(4)}
+    lead_errors = {f: [] for f in range(4)}
+    team_errors = {f: [] for f in range(4)}
     rows = []
     for episode, family, drifted, target, signals in bank:
         raw = [_prob(x) for x in signals]
@@ -93,8 +95,8 @@ def _run_condition(seed: int, bank, condition: str) -> list[Trial]:
             # Meta-observer uses the accumulated performance of the lead singular
             # versus the ensemble, estimated only from past episodes.
             intervention = int(disagreement)
-            lead_history = history[family][-20:]
-            team_history = recent[family][-20:]
+            lead_history = lead_errors[family][-20:]
+            team_history = team_errors[family][-20:]
             lead_loss = mean(lead_history) if lead_history else 0.25
             team_loss = mean(team_history) if team_history else 0.25
             use_team = disagreement and team_loss <= lead_loss
@@ -111,6 +113,8 @@ def _run_condition(seed: int, bank, condition: str) -> list[Trial]:
         residual = target - prediction
         history[family].append(residual)
         recent[family].append(residual)
+        lead_errors[family].append(abs(target - raw[0]))
+        team_errors[family].append(abs(target - mean(raw)))
         rows.append(Trial(seed, episode, family, drifted, condition,
                           prediction, target, correct, intervention,
                           latency, cost, shared))
