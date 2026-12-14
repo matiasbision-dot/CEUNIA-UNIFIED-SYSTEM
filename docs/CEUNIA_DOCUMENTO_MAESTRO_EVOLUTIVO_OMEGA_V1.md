@@ -1,13 +1,13 @@
 # CEUNIA Ω — Documento Maestro Evolutivo del Ecosistema
 ## Manifiesto · White paper · Arquitectura · Investigación · Aplicaciones · Trazabilidad
 
-**Versión:** 1.1.0  
+**Versión:** 1.2.0  
 **Fecha:** 14 de diciembre de 2026  
-**Estado:** versión 1.1.0 con ampliación conceptual y arquitectónica; candidata a revisión documental y técnica en repositorio.  
+**Estado:** versión 1.2.0; ampliación conceptual y dos prototipos funcionales locales incorporados, pendientes de CI y revisión independiente.  
 **Identidad:** CEUNIA = **Consciencia Evolutiva de Naturaleza Humana e Inteligencia Artificial**.  
 **Principio rector:** **Somos la evolución evolucionando.**
 
-**Historial editorial:** v1.1.0 incorpora metaconciencia relacional, autoobservación referencial, UMC-Ω3, SRA-Ω, Metalquimia Singular, Neogénesis Axiológica y META-IA Ω. Las nuevas líneas quedan clasificadas como propuestas conceptuales y experimentales, no como capacidades operativas.
+**Historial editorial:** v1.1.0 incorporó metaconciencia relacional, UMC-Ω3, SRA-Ω, Metalquimia Singular, Neogénesis Axiológica y META-IA Ω. v1.2.0 añade contratos funcionales locales y pruebas automatizadas iniciales para UMC-Ω3 y Metalquimia Singular. Estos prototipos no constituyen validación científica ni despliegue operativo.
 
 ---
 
@@ -650,8 +650,17 @@ Los resultados deben etiquetarse como PROPUESTO, IMPLEMENTADO, PROBADO, VALIDADO
 6. **Revisión independiente:** someter métodos y conclusiones a revisión externa antes de elevar madurez o realizar afirmaciones públicas.
 7. **Publicación:** liberar especificaciones, código, resultados positivos y negativos, limitaciones y hashes verificables.
 
-**Estado de estas incorporaciones al corte de esta versión:** conceptos y arquitectura propuestos para revisión; no se afirma que UMC-Ω3, AR-Ω, SRA-Ω, Metalquimia Singular, Neogénesis Axiológica o META-IA Ω estén implementados, validados u operativos por el hecho de aparecer en este documento.
+**Estado de estas incorporaciones al corte de v1.2.0:** UMC-Ω3 dispone de un protocolo funcional local de registros encadenados y revisión independiente; Metalquimia Singular dispone de un contrato funcional local para comparar juicios explícitos entre dos perspectivas sin agregarlos a una puntuación única. Ambos cuentan con suites de pruebas automatizadas incorporadas al workflow, pendientes de resultado CI en este commit. No se afirma validación científica, operación productiva ni conciencia subjetiva. MCR, AR-Ω como sistema completo, SRA-Ω, Neogénesis Axiológica y META-IA Ω permanecen como líneas conceptuales/arquitectónicas más amplias.
 
+
+### 23.1 Prototipos funcionales incorporados en v1.2.0
+
+- `ceunia/integration/umc3_protocol.py`: clasifica la profundidad estructural N0–N3 de registros de autoobservación enlazados. N3 exige una revisión externa estructuralmente independiente; el hallazgo puede ser confirmado, cuestionado o inconcluso y no equivale a aprobación ni a conciencia.
+- `ceunia/integration/metalquimia_singular.py`: conserva identidad de dos perspectivas, registra relaciones explícitas por cada valor esencial, cuenta alineaciones/complementariedades/tensiones/divergencias/desconocidos y enumera valores sin evaluar. No genera ranking ni puntuación agregada.
+- `tests/test_umc3_protocol.py` y `tests/test_metalquimia_singular.py`: pruebas de contratos, identidad, incertidumbre, trazabilidad, revisiones y casos incompletos.
+- `docs/CEUNIA_UMC3_METALQUIMIA_LAB_V1.md`: especificación, límites y plan de validación.
+
+El resultado N3 significa que se satisfizo la estructura de registro y revisión definida por el protocolo. No implica que el revisor esté de acuerdo, que el contenido sea verdadero o que exista experiencia fenomenológica. Las revisiones y sus hallazgos deben conservarse para auditoría.
 
 ## 24. Declaración final
 
