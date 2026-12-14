@@ -37,7 +37,7 @@ class EvidencePaEndToEndDemoTests(unittest.TestCase):
         lines[0] = json.dumps(
             first_event, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
         )
-        tampered = "\\n".join(lines)
+        tampered = "\n".join(lines)
         self.assertNotEqual(jsonl, tampered)
         self.assertFalse(verify_exported_jsonl(tampered))
 
