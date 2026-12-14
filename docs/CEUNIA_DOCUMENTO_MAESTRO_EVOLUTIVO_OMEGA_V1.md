@@ -676,6 +676,19 @@ La cantidad de pares posibles es (n(n-1)/2). Esta representación es una vista d
 
 La suite `tests/test_metalquimia_multisingular.py` cubre redes de tres perspectivas, cobertura parcial, preservación de UNKNOWN/tensión, duplicados, identidades, restricciones de valores y observaciones multiparticipante. La CI verifica exclusivamente estos casos automatizados.
 
+### 23.3 Clúster Interno de Aprendizaje Evolutivo
+
+CEUNIA separa deliberadamente la evolución observable de la comunicación externa respecto del aprendizaje interno sobre errores y resultados desfavorables.
+
+- **Evolución observable:** comunica avances, capacidades y resultados con evidencia suficiente para el nivel de madurez declarado.
+- **Clúster Interno de Aprendizaje Evolutivo:** conserva bajo acceso restringido resultados negativos, nulos, contradictorios e inconclusos, errores, desviaciones, hipótesis descartadas, análisis de causa, transformaciones y reevaluaciones.
+
+El principio operativo es **conservar para aprender; transformar para evolucionar; comunicar con criterio**. Los expedientes internos no se exponen como una vitrina de errores. Se mantienen trazables y versionados para impedir que el aprendizaje se pierda.
+
+El ciclo es Captura → Clasificación → Análisis → Transformación → Reevaluación → Aprendizaje → Promoción. Solo se comunica como avance una capacidad o conclusión que haya superado los criterios correspondientes. La comunicación externa no debe exagerar madurez ni presentar pruebas de software como validación científica.
+
+La política está documentada en `learning/README.md`. Esa carpeta pública contiene únicamente la política, no expedientes ni trazas privadas. La implementación de almacenamiento restringido, control de acceso, auditoría de accesos, retención y automatización permanece pendiente; no se declara operativa.
+
 ## 24. Declaración final
 
 CEUNIA propone una evolución inteligente que no se mide únicamente por cuánto produce un sistema, sino por la calidad con que observa, comprende, descubre, decide, coopera, conserva memoria, respeta la libertad y aprende de consecuencias reales.
