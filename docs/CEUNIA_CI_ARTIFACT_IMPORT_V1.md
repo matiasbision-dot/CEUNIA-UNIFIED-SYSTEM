@@ -2,11 +2,11 @@
 
 ## Purpose
 
-Import validated CI benchmark reports into the append-only NEOGÉNESIS evidence log. The importer is an experimental research/governance bridge. It does not fetch artifacts itself, execute actions, modify models, authorize deployment, or promote synthetic results.
+Import validated CI benchmark reports into the append-only NEOGÉNESIS evidence log. The importer is an experimental research/governance bridge. It does not execute actions, modify models, authorize deployment, or promote synthetic results.
 
 ## Inputs
 
-The caller supplies decoded report dictionaries from:
+The importer consumes decoded report dictionaries from:
 - PACR v0.4 synthetic nonstationary classification report.
 - Potercia v2 report and its independent seeds 32–63 replication.
 - Learning Ω EXP-001 synthetic meta-learning report.
@@ -26,7 +26,7 @@ The domain adapters validate each report's canonical digest and protocol-specifi
 
 `scripts/import_learning_continuum_artifacts.py` consumes the five decoded JSON reports, validates them through the domain adapters, creates a new JSONL event log and a JSON manifest, and verifies the event chain before writing. It refuses to overwrite existing output files.
 
-The manual GitHub Actions workflow `.github/workflows/ceunia-learning-continuum-import.yml` downloads the retained source artifacts by their exact workflow run IDs, runs the importer, and uploads `ceunia-learning-continuum-neogenesis-import`. It is `workflow_dispatch` only. No automatic import occurs on every push or benchmark run.
+For PR #74 only, the existing `ceunia-core-tests.yml` workflow downloads the retained source artifacts by their exact historical run IDs, runs the importer, and uploads `ceunia-learning-continuum-neogenesis-import`. The steps are gated to PR #74 and do not run on ordinary pushes, other pull requests, or `main`.
 
 ## Integrity and replay
 

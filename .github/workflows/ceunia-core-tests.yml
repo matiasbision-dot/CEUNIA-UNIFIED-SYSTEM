@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -32,9 +33,70 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile Python sources
-        run: python -m compileall -q core ceunia examples experiments mvp tests commercial
+        run: python -m compileall -q core ceunia examples experiments mvp tests commercial scripts
       - name: Run platform core tests
         run: python -m unittest discover -s tests -v
+      - name: Download PACR v0.4 source report for PR #74
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 74
+        uses: actions/download-artifact@v4
+        with:
+          name: ceunia-e-pacr-v04-synthetic-report
+          run-id: 46594842855
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/pacr
+      - name: Download Potercia v2 original report for PR #74
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 74
+        uses: actions/download-artifact@v4
+        with:
+          name: ceunia-potercia-v2-report
+          run-id: 48434381161
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/potercia-original
+      - name: Download Potercia v2 independent replication for PR #74
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 74
+        uses: actions/download-artifact@v4
+        with:
+          name: ceunia-potercia-v2-independent-replication-seeds-32-63
+          run-id: 48453126846
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/potercia-replication
+      - name: Download Learning Omega EXP-001 report for PR #74
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 74
+        uses: actions/download-artifact@v4
+        with:
+          name: ceunia-meta-learning-synthetic-report
+          run-id: 49120823475
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/meta-learning
+      - name: Download NEOGÉNESIS + Punto Albedrío replay report for PR #74
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 74
+        uses: actions/download-artifact@v4
+        with:
+          name: neogenesis-punto-albedrio-replay-report
+          run-id: 48595860995
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/neogenesis-replay
+      - name: Import historical CI evidence into NEOGÉNESIS for PR #74
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 74
+        run: |
+          python scripts/import_learning_continuum_artifacts.py \
+            --pacr artifacts/pacr \
+            --potercia-original artifacts/potercia-original \
+            --potercia-replication artifacts/potercia-replication \
+            --meta-learning artifacts/meta-learning \
+            --neogenesis-replay artifacts/neogenesis-replay \
+            --output artifacts/ceunia_learning_continuum_events.jsonl \
+            --manifest artifacts/ceunia_learning_continuum_manifest.json
+      - name: Upload NEOGÉNESIS Learning Continuum event log for PR #74
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 74
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceunia-learning-continuum-neogenesis-import
+          path: |
+            artifacts/ceunia_learning_continuum_events.jsonl
+            artifacts/ceunia_learning_continuum_manifest.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Run ONECLICK sandbox demonstration
         run: python -m examples.oneclick_sandbox
       - name: Run ONECLICK intent intake demonstration
