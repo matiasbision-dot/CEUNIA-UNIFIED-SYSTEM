@@ -17,9 +17,9 @@ Create a controlled convergence layer for specialized AIs, agents, tools, reposi
 5. **Inter-IA coordination:** decomposes tasks, exchanges typed results, records provenance and detects shared failure modes.
 6. **Meta-observation:** evaluates the system's own routing, confidence, assumptions and coordination overhead.
 7. **Punto Albedrío:** consultative checkpoint returning CONTINUE, TRANSFORM or WAIT. It never grants permission or executes an action.
-8. **Learning Continuum / CER:** append-only evidence, versioned policies, reproducible evaluations and integrity manifests.
+8. **Learning Continuum / CER:** append-only evidence, versioned policies, reproducible evaluations and integrity manifests.\n9. **Temporal & Offline Continuum:** distinct physical, organic, astronomical and informational references; local event continuity, logical clocks and reviewed synchronization.
 
-## Universal capability contract
+## Temporal and offline continuity\n\nThe temporal substrate is defined in `ceunia/integration/temporal_offline_continuum.py`. It preserves physical timestamps, organic observations, astronomical anchors and informational ordering as separate domains. Its offline journal is append-only and hash-chained; synchronization only classifies events for review and never merges or transmits them automatically. See `docs/CEUNIA_TEMPORAL_OFFLINE_CONTINUUM_V1.md`.\n\nTSDO remains a formulated concept, TIFT a research line and Organic Clock a hypothesis. Equinoxes may be reproducible astronomical anchors when sourced and uncertainty-bounded. Hair/nail growth is not a precision clock. Numerical sequences remain unvalidated hypotheses and do not drive system behavior.\n\n## Universal capability contract
 
 The initial Python contract is deliberately small and deterministic. It validates declared scope, domain, skills, availability, budget and latency. It returns a transparent ranking with reasons. It does not call external services, persist memory, train models or execute tasks.
 
