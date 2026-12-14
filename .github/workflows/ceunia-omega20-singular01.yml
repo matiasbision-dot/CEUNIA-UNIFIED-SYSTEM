@@ -30,3 +30,11 @@ jobs:
         run: python -m unittest tests.test_omega20_singular01 -v
       - name: Run Ω20 synthetic benchmark
         run: python experiments/ceunia_omega20_singular01.py
+
+      - name: Upload Ω20 full reproducibility report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceunia-omega20-singular01-report
+          path: /tmp/ceunia_omega20_singular01_report.json
+          if-no-files-found: error
+          retention-days: 90
