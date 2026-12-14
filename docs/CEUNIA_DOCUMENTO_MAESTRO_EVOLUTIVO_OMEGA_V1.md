@@ -1,13 +1,13 @@
 # CEUNIA Ω — Documento Maestro Evolutivo del Ecosistema
 ## Manifiesto · White paper · Arquitectura · Investigación · Aplicaciones · Trazabilidad
 
-**Versión:** 1.2.0  
+**Versión:** 1.3.0  
 **Fecha:** 14 de diciembre de 2026  
-**Estado:** versión 1.2.0; ampliación conceptual y dos prototipos funcionales locales incorporados. CI automatizada aprobada; revisión científica independiente pendiente.  
+**Estado:** versión 1.3.0; amplía Metalquimia a redes multisingulares con un prototipo local y suite de pruebas en CI. Revisión científica independiente pendiente.  
 **Identidad:** CEUNIA = **Consciencia Evolutiva de Naturaleza Humana e Inteligencia Artificial**.  
 **Principio rector:** **Somos la evolución evolucionando.**
 
-**Historial editorial:** v1.1.0 incorporó metaconciencia relacional, UMC-Ω3, SRA-Ω, Metalquimia Singular, Neogénesis Axiológica y META-IA Ω. v1.2.0 añade contratos funcionales locales y pruebas automatizadas iniciales para UMC-Ω3 y Metalquimia Singular. Estos prototipos no constituyen validación científica ni despliegue operativo.
+**Historial editorial:** v1.1.0 incorporó metaconciencia relacional, UMC-Ω3, SRA-Ω, Metalquimia Singular, Neogénesis Axiológica y META-IA Ω. v1.2.0 añadió contratos funcionales locales para UMC-Ω3 y Metalquimia Singular; v1.3.0 incorpora Metalquimia Multisingular y observación relacional de dos o más participantes. Son prototipos locales, no validación científica ni despliegue operativo.
 
 ---
 
@@ -661,6 +661,20 @@ Los resultados deben etiquetarse como PROPUESTO, IMPLEMENTADO, PROBADO, VALIDADO
 - `docs/CEUNIA_UMC3_METALQUIMIA_LAB_V1.md`: especificación, límites y plan de validación.
 
 El resultado N3 significa que se satisfizo la estructura de registro y revisión definida por el protocolo. No implica que el revisor esté de acuerdo, que el contenido sea verdadero o que exista experiencia fenomenológica. Las revisiones y sus hallazgos deben conservarse para auditoría.
+
+### 23.2 Metalquimia Singular Ω Multisingular
+
+La extensión multisingular permite estudiar redes de tres o más perspectivas sin reducirlas a una identidad colectiva ni a una puntuación global.
+
+- `ceunia/integration/metalquimia_multisingular.py`: recibe perspectivas singulares, juicios explícitos por pares y observaciones relacionales con dos o más participantes.
+- Cada juicio debe corresponder a dos entidades distintas y a un valor declarado por ambas perspectivas.
+- El sistema informa pares posibles, juicios aportados, relaciones por valor y espacios no evaluados. UNKNOWN y ausencia de evaluación permanecen separados.
+- Las observaciones relacionales conservan observador, participantes, contexto, fuentes y marca temporal.
+- No produce ranking, centralidad, consenso obligatorio ni puntuación axiológica agregada.
+
+La cantidad de pares posibles es (n(n-1)/2). Esta representación es una vista de cobertura y relaciones declaradas, no una medida de armonía, verdad, poder, justicia o calidad moral. La interpretación de cada valor requiere contexto y revisión plural.
+
+La suite `tests/test_metalquimia_multisingular.py` cubre redes de tres perspectivas, cobertura parcial, preservación de UNKNOWN/tensión, duplicados, identidades, restricciones de valores y observaciones multiparticipante. La CI verifica exclusivamente estos casos automatizados.
 
 ## 24. Declaración final
 
