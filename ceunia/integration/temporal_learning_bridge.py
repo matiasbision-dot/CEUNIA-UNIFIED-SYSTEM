@@ -11,7 +11,7 @@ from enum import Enum
 import json
 from datetime import datetime
 
-from .neogenesis_runtime import EvidenceLevel, EventKind, NeogenesisRuntime
+from ..neogenesis_runtime import EvidenceLevel, EventKind, NeogenesisRuntime
 from .temporal_offline_continuum import OfflineContinuum, OfflineEvent
 
 
