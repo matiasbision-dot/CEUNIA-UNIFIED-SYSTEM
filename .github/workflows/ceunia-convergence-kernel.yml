@@ -1,0 +1,42 @@
+name: CEUNIA Convergence Kernel
+on:
+  push:
+    branches:
+      - integration/ceunia-convergence-kernel-v1
+  pull_request:
+    branches:
+      - docs/ceunia-master-evolutionary-whitepaper-v1
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  convergence-kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile convergence kernel
+        run: python -m compileall -q ceunia/integration tests/test_convergence_kernel.py tests/test_universal_capability_contract.py tests/test_umc3_protocol.py tests/test_metalquimia_singular.py tests/test_metalquimia_multisingular.py
+      - name: Run contract tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_convergence_kernel.py' -v
+      - name: Run universal capability contract tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_universal_capability_contract.py' -v
+      - name: Run UMC Omega 3 protocol tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_umc3_protocol.py' -v
+      - name: Run Metalquimia Singular tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_metalquimia_singular.py' -v
+      - name: Run Metalquimia Multisingular tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_metalquimia_multisingular.py' -v

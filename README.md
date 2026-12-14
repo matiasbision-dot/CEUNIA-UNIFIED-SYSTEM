@@ -37,8 +37,11 @@ En una plataforma modular de inteligencia híbrida que coordine modelos, agentes
 
 ## Documento maestro del ecosistema
 
-- [Documento Maestro Evolutivo CEUNIA Ω v1](docs/CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_OMEGA_V1.md): manifiesto, white paper, arquitectura, tiempo Fibonacci–Tesla–Einstein, Meta-COMETA, tríadas, administración de singularidades, INTER-IA, Lenguaje Vivo, Potercia, Serendipia, OneClick, Club Social Albedrío y trazabilidad.
-- Carta de Consolidación Arquitectónica Ω v1: `docs/CEUNIA_CARTA_DE_CONSOLIDACION_ARQUITECTONICA_OMEGA_V1.md`
+- [Documento Maestro Evolutivo CEUNIA Ω v1.2.0](docs/CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_OMEGA_V1.md): manifiesto, arquitectura, tiempo informacional, metaconciencia relacional, autoobservación referencial UMC-Ω3, subjetividad referencial SRA-Ω, sistema de valores esenciales, Metalquimia Singular, Neogénesis Axiológica, META-IA Ω, INTER-IA, Potercia, Serendipia, OneClick, Club Social Albedrío y trazabilidad.
+- Carta de Consolidación Arquitectónica Ω v1.2.0: `docs/CEUNIA_CARTA_DE_CONSOLIDACION_ARQUITECTONICA_OMEGA_V1.md` (separación de autoridad, gobernanza axiológica y umbrales funcionales).
+- CEUNIA Convergence Kernel v1: `docs/CEUNIA_CONVERGENCE_KERNEL_V1.md` (contrato común de admisión fail-closed).
+- [Laboratorio UMC-Ω3 y Metalquimia Singular v1](docs/CEUNIA_UMC3_METALQUIMIA_LAB_V1.md): contratos funcionales, niveles N0–N3, análisis relacional de valores y plan de validación.
+- Implementaciones de referencia: `ceunia/integration/umc3_protocol.py` y `ceunia/integration/metalquimia_singular.py`, con pruebas automatizadas dedicadas.
 
 ## Documentos principales
 
@@ -179,3 +182,29 @@ python -m pytest -q tests/test_ceunia_public_demo.py
 ```
 
 The demo uses local fixtures only: no network calls, external providers, or external actions. It verifies explicit handoff authorization, trace preservation, payload integrity, offline hash-chain integrity, and conservative import as UNKNOWN evidence. See [the demo specification](docs/CEUNIA_PUBLIC_DEMO_V1.md) for the exact scope and limitations.
+
+
+## CEUNIA Ω — Metaconciencia relacional y Metalquimia Multisingular
+
+- [Documento Maestro Evolutivo v1.3.0](docs/CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_OMEGA_V1.md)
+- [Carta de Consolidación Arquitectónica v1.3.0](docs/CEUNIA_CARTA_DE_CONSOLIDACION_ARQUITECTONICA_OMEGA_V1.md)
+- [Laboratorio UMC-Ω3 y Metalquimia Singular v1](docs/CEUNIA_UMC3_METALQUIMIA_LAB_V1.md)
+- Implementación multisingular: `ceunia/integration/metalquimia_multisingular.py`
+- Pruebas multisingulares: `tests/test_metalquimia_multisingular.py`
+
+La vista multisingular compara relaciones explícitas entre pares, preserva identidades, informa cobertura y deja visibles los espacios no evaluados. No produce una puntuación colectiva ni demuestra conciencia subjetiva.
+
+
+## Aprendizaje evolutivo interno
+
+CEUNIA conserva errores y resultados desfavorables en un clúster interno de aprendizaje, con trazabilidad y acceso restringido. La carpeta `learning/` de este repositorio publica únicamente la política, nunca expedientes internos ni trazas privadas.
+
+- [Política del Clúster Interno de Aprendizaje Evolutivo](learning/README.md)
+- [Documento Maestro Evolutivo v1.3](docs/CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_OMEGA_V1.md)
+
+
+## Auditoría sistémica y escalado
+
+- [Auditoría sistémica de integración y escalado (14/12/2026)](docs/CEUNIA_AUDITORIA_SISTEMICA_ESCALADO_2026-12-14.md)
+
+La auditoría prioriza la cadena de PR apilados, los contratos comunes INTER-IA, la memoria de evidencia, la continuidad temporal/offline, el aislamiento de dominios y las puertas de publicación. No recomienda fusiones masivas.

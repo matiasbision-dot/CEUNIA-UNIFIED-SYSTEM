@@ -70,6 +70,6 @@ quality_gates:
   - "license_and_provenance_reviewed"
   - "contracts_and_permissions_are_compatible"
   - "unit_and_integration_tests_pass"
-  - "negative_results_remain_visible"
+  - "negative_results_preserved_in_restricted_learning_cluster"
   - "no_component_can_self_grant_permissions"
   - "no_unverified_learning_updates"

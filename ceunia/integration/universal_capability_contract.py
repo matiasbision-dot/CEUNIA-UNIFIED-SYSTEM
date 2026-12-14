@@ -115,8 +115,10 @@ def recommend_route(
 ) -> RoutingRecommendation:
     if minimum_evidence < 0 or not 0.0 <= minimum_score <= 1.0:
         raise ValueError("invalid routing thresholds")
-    evaluations = [evaluate_candidate(task, c) for c in capabilities]
-    by_id = {c.capability_id: c for c in capabilities}
+    # Materialize once: callers may supply a one-shot generator.
+    capability_list = tuple(capabilities)
+    evaluations = [evaluate_candidate(task, capability) for capability in capability_list]
+    by_id = {capability.capability_id: capability for capability in capability_list}
     evaluations.sort(key=lambda item: (
         item.score is None,
         -(item.score or 0.0),
