@@ -1,19 +1,22 @@
-# CEUNIA Ω Learning Continuum v1.1 · domain adapters
+# CEUNIA Ω Learning Continuum v1.2 · domain adapters
 
 ## Adaptadores de evidencia
 
 ### PACR v0.4
-`adapt_pacr_v04(report, observed_at=...)` acepta el reporte reproducible del benchmark PACR, comprueba el SHA-256, secuencia de semillas y cadenas de ledger, y normaliza log-loss por semilla para el modelo online y cada brazo adaptativo. Su dominio es clasificación binaria con deriva conceptual; unidad nats; alcance sintético.
+`adapt_pacr_v04(report, observed_at=...)` comprueba SHA-256, secuencia de semillas y cadenas de ledger; normaliza log-loss por semilla para el modelo online y cada brazo adaptativo. Dominio: clasificación binaria con deriva conceptual; unidad: nats; alcance: sintético.
 
 ### Potercia v2
-`adapt_potercia_v2_reports(reports, observed_at=...)` acepta uno o varios reportes de Potercia v2. Comprueba integridad de cada reporte, versión y cortes temporales, orden de semillas, conjunto de brazos y ausencia de solapamiento entre bloques. Puede combinar semillas 0–31 con 32–63 únicamente si el protocolo es equivalente y los bloques no se superponen. Normaliza MAE y MSE por brazo, manteniendo cohortes emparejadas.
+`adapt_potercia_v2_reports(reports, observed_at=...)` valida hashes, protocolo, cortes temporales, brazos, orden y no solapamiento de semillas. Puede reunir bloques disjuntos 0–31 y 32–63 solo cuando los protocolos coinciden. Normaliza MAE y MSE por brazo, manteniendo cohortes emparejadas.
 
-### Límites
-- Los adaptadores verifican estructura, integridad declarada y compatibilidad de protocolo; no autentican la fuente original del dato.
-- Los valores agregados son descriptivos. Los intervalos y correcciones por comparaciones múltiples deben leerse en los informes de origen.
-- PACR y Potercia siguen siendo dominios incomparables entre sí. No se crea una puntuación global.
-- Evidencia sintética verificada por reproducibilidad se mantiene como `SYNTHETIC_ONLY` en la evaluación. No autoriza promoción.
-- La marca de tiempo `observed_at` debe proceder del proceso que importa el artefacto y llevar zona horaria.
+### Learning Ω EXP-001
+`adapt_meta_learning_exp001(report, observed_at=...)` comprueba el hash, conjunto de semillas y coherencia entre resultados por semilla y resumen. Conserva por separado TEST y TRANSFER, con familias de tarea y cohortes diferentes. No permite que una mejora en TEST oculte una transferencia desfavorable.
+
+## Reglas comunes
+- Los adaptadores verifican estructura, integridad declarada y compatibilidad; no autentican por sí mismos la fuente original.
+- Los promedios son descriptivos. Los intervalos, correcciones múltiples y conclusiones inferenciales permanecen en los informes originales.
+- PACR, Potercia y metaaprendizaje conservan dominios, métricas y unidades diferentes. No se crea una puntuación global.
+- Evidencia sintética reproducible se mantiene como `SYNTHETIC_ONLY`; no autoriza promoción.
+- `observed_at` debe proceder del proceso que importa el artefacto y llevar zona horaria.
 
 ## Pruebas
-Las pruebas de adaptadores cubren resúmenes por semilla, integridad SHA-256, cohorte emparejada, agregación de bloques disjuntos y rechazo de semillas solapadas o reportes manipulados.
+Las pruebas cubren integridad SHA-256, coherencia por semilla, cohortes emparejadas, agregación de bloques disjuntos, rechazo de semillas solapadas y separación TEST/TRANSFER.

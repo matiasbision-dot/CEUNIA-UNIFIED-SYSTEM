@@ -2,14 +2,16 @@ import hashlib
 import json
 import unittest
 
-from ceunia.evidence_adapters import adapt_pacr_v04, adapt_potercia_v2_reports
+from ceunia.evidence_adapters import (
+    adapt_meta_learning_exp001, adapt_pacr_v04, adapt_potercia_v2_reports,
+)
 from ceunia.learning_continuum import AssessmentStatus, assess_pair
 
 
-def seal(report, field):
+def seal(report, field, *, ensure_ascii=False):
     payload = dict(report)
     payload.pop(field, None)
-    raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=ensure_ascii,
                      allow_nan=False).encode("utf-8")
     report[field] = hashlib.sha256(raw).hexdigest()
     return report
@@ -36,11 +38,8 @@ def pacr_fixture():
 
 def potercia_fixture(seeds, offset=0.0, version="2.0.0-protocol"):
     arm_mae = {
-        "Baseline": 0.52,
-        "Core": 0.50,
-        "Core+Potercia": 0.501,
-        "Core+MetaPotercia": 0.49,
-        "Core+Potercia+MetaPotercia": 0.499,
+        "Baseline": 0.52, "Core": 0.50, "Core+Potercia": 0.501,
+        "Core+MetaPotercia": 0.49, "Core+Potercia+MetaPotercia": 0.499,
     }
     arms = tuple(arm_mae)
     per_seed = {}
@@ -58,7 +57,35 @@ def potercia_fixture(seeds, offset=0.0, version="2.0.0-protocol"):
         "hyperparameters_tuned_on_replication": False,
         "formulas_weights_windows_and_candidate_logic_changed": False,
     }
-    return seal({"protocol": protocol, "per_seed": per_seed}, "result_sha256")
+    return seal({"protocol": protocol, "per_seed": per_seed}, "result_sha256", ensure_ascii=True)
+
+
+def meta_fixture():
+    seeds = [0, 1, 2]
+    arms = ("fixed", "meta_learning_context", "meta_learning_pa")
+    per_seed = {}
+    for seed in seeds:
+        per_seed[str(seed)] = {
+            "fixed": {"test_mean_loss": 0.36 + seed * 0.001,
+                      "transfer_mean_loss": 0.31 + seed * 0.001},
+            "meta_learning_context": {"test_mean_loss": 0.27 + seed * 0.001,
+                                      "transfer_mean_loss": 0.32 + seed * 0.001},
+            "meta_learning_pa": {"test_mean_loss": 0.35 + seed * 0.001,
+                                 "transfer_mean_loss": 0.33 + seed * 0.001},
+        }
+    summary = {}
+    for arm in arms:
+        summary[arm] = {
+            "mean_test_loss": sum(per_seed[str(s)][arm]["test_mean_loss"] for s in seeds) / len(seeds),
+            "mean_transfer_loss": sum(per_seed[str(s)][arm]["transfer_mean_loss"] for s in seeds) / len(seeds),
+            "n_seeds": len(seeds),
+        }
+    return seal({
+        "experiment": "CEUNIA_METALEARNING_SYNTHETIC_REHEARSAL_V2",
+        "status": "synthetic_mechanics_rehearsal_not_efficacy_evidence",
+        "seeds": seeds, "summary": summary, "per_seed": per_seed,
+        "policy_definitions": {"meta_learning_pa": "Punto Albedrío recommendation using validation only"},
+    }, "report_sha256", ensure_ascii=True)
 
 
 class PacrAdapterTests(unittest.TestCase):
@@ -102,6 +129,23 @@ class PoterciaAdapterTests(unittest.TestCase):
         report["per_seed"]["Core"][0]["mae"] = 999
         with self.assertRaisesRegex(ValueError, "digest_mismatch"):
             adapt_potercia_v2_reports([report], observed_at="2026-12-14T00:00:00Z")
+
+
+class MetaLearningAdapterTests(unittest.TestCase):
+    def test_keeps_test_and_transfer_as_distinct_evidence_families(self):
+        records = adapt_meta_learning_exp001(meta_fixture(), observed_at="2026-12-14T00:00:00Z")
+        baseline_test = next(r for r in records if r.module == "meta_learning_exp001:fixed" and r.task_family.endswith("_test"))
+        context_test = next(r for r in records if r.module == "meta_learning_exp001:meta_learning_context" and r.task_family.endswith("_test"))
+        baseline_transfer = next(r for r in records if r.module == "meta_learning_exp001:fixed" and r.task_family.endswith("_transfer"))
+        context_transfer = next(r for r in records if r.module == "meta_learning_exp001:meta_learning_context" and r.task_family.endswith("_transfer"))
+        self.assertEqual(assess_pair(baseline_test, context_test).status, AssessmentStatus.SYNTHETIC_ONLY)
+        self.assertEqual(assess_pair(baseline_transfer, context_transfer).status, AssessmentStatus.NO_DEMONSTRATED_GAIN)
+
+    def test_rejects_tampered_report(self):
+        report = meta_fixture()
+        report["per_seed"]["0"]["fixed"]["test_mean_loss"] = 0.01
+        with self.assertRaisesRegex(ValueError, "digest_mismatch"):
+            adapt_meta_learning_exp001(report, observed_at="2026-12-14T00:00:00Z")
 
 
 if __name__ == "__main__":

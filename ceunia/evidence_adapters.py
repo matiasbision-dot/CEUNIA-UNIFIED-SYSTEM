@@ -1,8 +1,4 @@
-"""Domain-specific adapters from benchmark reports to Learning Continuum evidence.
-
-Only seed-level, same-cohort summaries are normalized. Raw scores from
-different domains are never converted into a common scale.
-"""
+"""Domain-specific adapters from benchmark reports to Learning Continuum evidence."""
 from __future__ import annotations
 
 import hashlib
@@ -14,13 +10,14 @@ from .learning_continuum import EvidenceRecord, MetricDirection
 from .neogenesis_runtime import EvidenceLevel
 
 
-def _digest(payload: Any) -> str:
+def _digest(payload: Any, *, ensure_ascii: bool = False) -> str:
     raw = json.dumps(payload, sort_keys=True, separators=(",", ":"),
-                     ensure_ascii=False, allow_nan=False).encode("utf-8")
+                     ensure_ascii=ensure_ascii, allow_nan=False).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
 
 
-def _verified_report(report: dict[str, Any], digest_field: str) -> str:
+def _verified_report(report: dict[str, Any], digest_field: str,
+                     *, ensure_ascii: bool = False) -> str:
     if not isinstance(report, dict):
         raise ValueError("report_must_be_object")
     expected = report.get(digest_field)
@@ -28,7 +25,7 @@ def _verified_report(report: dict[str, Any], digest_field: str) -> str:
         raise ValueError("report_digest_missing")
     content = dict(report)
     content.pop(digest_field, None)
-    actual = _digest(content)
+    actual = _digest(content, ensure_ascii=ensure_ascii)
     if actual != expected:
         raise ValueError("report_digest_mismatch")
     return expected
@@ -66,8 +63,7 @@ def _record(*, record_id: str, module: str, domain: str,
 
 
 def adapt_pacr_v04(report: dict[str, Any], *, observed_at: str) -> tuple[EvidenceRecord, ...]:
-    """Normalize PACR v0.4 per-seed log-loss without hiding its synthetic scope."""
-    report_hash = _verified_report(report, "report_sha256")
+    report_hash = _verified_report(report, "report_sha256", ensure_ascii=False)
     if report.get("version") != "CEUNIA-E-PACR-0.4":
         raise ValueError("unsupported_pacr_report_version")
     if report.get("dataset") != "synthetic_nonstationary_stream":
@@ -125,12 +121,6 @@ def adapt_pacr_v04(report: dict[str, Any], *, observed_at: str) -> tuple[Evidenc
 def adapt_potercia_v2_reports(
     reports: Iterable[dict[str, Any]], *, observed_at: str,
 ) -> tuple[EvidenceRecord, ...]:
-    """Pool disjoint frozen-seed reports, then summarize paired arms by seed.
-
-    Original seeds 0-31 and independent seeds 32-63 can be pooled only
-    because their protocols, temporal splits and arm definitions match.
-    Overlapping seed sets or altered protocols are rejected.
-    """
     report_list = list(reports)
     if not report_list:
         raise ValueError("potercia_reports_required")
@@ -142,8 +132,7 @@ def adapt_potercia_v2_reports(
     expected_protocol: tuple[Any, ...] | None = None
 
     for report in report_list:
-        digest_field = "result_sha256"
-        report_hash = _verified_report(report, digest_field)
+        report_hash = _verified_report(report, "result_sha256", ensure_ascii=True)
         protocol = report.get("protocol", {})
         version = protocol.get("version")
         if version not in {"2.0.0-protocol", "2.0.0-independent-replication"}:
@@ -234,5 +223,66 @@ def adapt_potercia_v2_reports(
                 metric=metric, value=_mean(values), unit=unit,
                 sample_size=n, observed_at=observed_at,
                 artifact_hashes=hashes, limitations=limitations,
+            ))
+    return tuple(records)
+
+
+def adapt_meta_learning_exp001(
+    report: dict[str, Any], *, observed_at: str,
+) -> tuple[EvidenceRecord, ...]:
+    """Normalize TEST and unseen-family TRANSFER results as separate families."""
+    report_hash = _verified_report(report, "report_sha256", ensure_ascii=True)
+    if report.get("experiment") != "CEUNIA_METALEARNING_SYNTHETIC_REHEARSAL_V2":
+        raise ValueError("unsupported_meta_learning_experiment")
+    if report.get("status") != "synthetic_mechanics_rehearsal_not_efficacy_evidence":
+        raise ValueError("meta_learning_scope_not_explicitly_synthetic")
+
+    seeds = report.get("seeds")
+    per_seed = report.get("per_seed")
+    summary = report.get("summary")
+    if not isinstance(seeds, list) or len(seeds) < 2 or len(set(seeds)) != len(seeds):
+        raise ValueError("meta_learning_seed_list_invalid")
+    if not isinstance(per_seed, dict) or set(per_seed) != {str(seed) for seed in seeds}:
+        raise ValueError("meta_learning_per_seed_set_mismatch")
+    if not isinstance(summary, dict):
+        raise ValueError("meta_learning_summary_required")
+
+    arms = set(summary)
+    if "fixed" not in arms or len(arms) < 2 or any(set(per_seed[str(seed)]) != arms for seed in seeds):
+        raise ValueError("meta_learning_arm_set_invalid")
+
+    group_base = f"meta-learning-exp001-seeds-{min(seeds)}-{max(seeds)}-n{len(seeds)}"
+    limitations = (
+        "Synthetic task outcomes only; no human participants or deployed AI.",
+        "The transfer family is unseen and uses fallback behavior; this is not proof of generalization.",
+        "The adapter preserves TEST and TRANSFER as separate evaluation families.",
+        "No real-world learning efficacy or causal superiority is established.",
+    )
+    records = []
+    for split, field, family in (
+        ("test", "test_mean_loss", "strategy_selection_test"),
+        ("transfer", "transfer_mean_loss", "strategy_selection_transfer"),
+    ):
+        for arm in sorted(arms):
+            values = [per_seed[str(seed)][arm][field] for seed in seeds]
+            mean = _mean(values)
+            summary_mean = summary[arm].get(f"mean_{split}_loss")
+            if isinstance(summary_mean, bool) or not isinstance(summary_mean, (int, float)):
+                raise ValueError("meta_learning_summary_metric_missing")
+            if not math.isclose(mean, float(summary_mean), rel_tol=1e-10, abs_tol=1e-12):
+                raise ValueError("meta_learning_summary_per_seed_mismatch")
+            if summary[arm].get("n_seeds") != len(seeds):
+                raise ValueError("meta_learning_summary_seed_count_mismatch")
+            group = f"{group_base}:{split}"
+            records.append(_record(
+                record_id=f"{group}:{arm}:mean_loss",
+                module=f"meta_learning_exp001:{arm}",
+                domain="meta_learning_policy_selection",
+                task_family=family,
+                protocol="CEUNIA_METALEARNING_SYNTHETIC_REHEARSAL_V2",
+                comparison_group=group,
+                metric="mean_loss", value=mean, unit="loss_units",
+                sample_size=len(seeds), observed_at=observed_at,
+                artifact_hashes=(report_hash,), limitations=limitations,
             ))
     return tuple(records)
