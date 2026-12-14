@@ -1,0 +1,20 @@
+name: CEUNIA temporal-learning bridge
+on:
+  pull_request:
+    paths:
+      - "ceunia/integration/temporal_learning_bridge.py"
+      - "tests/test_temporal_learning_bridge.py"
+      - ".github/workflows/ceunia-temporal-learning-bridge.yml"
+  push:
+    branches:
+      - "integration/ceunia-temporal-learning-bridge-v1"
+jobs:
+  bridge-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m compileall -q ceunia
+      - run: python -m pytest -q tests/test_temporal_offline_continuum.py tests/test_learning_continuum.py tests/test_temporal_learning_bridge.py
