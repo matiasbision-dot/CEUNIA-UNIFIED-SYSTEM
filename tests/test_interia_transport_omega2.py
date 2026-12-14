@@ -86,7 +86,7 @@ class InterIATransportOmega2Tests(unittest.TestCase):
 
     def test_expired_grant_and_expired_request_are_rejected(self):
         adapter = self.adapters[0]
-        expired = self.grant(adapter, expires_at=self.now - timedelta(seconds=1))
+        expired = self.grant(adapter, issued_at=self.now - timedelta(minutes=2), expires_at=self.now - timedelta(seconds=1))
         with self.assertRaisesRegex(PermissionError, "grant_expired"):
             adapter.dispatch(self.request(), expired, now=self.now)
         expired_request = replace(self.request(), created_at=self.now - timedelta(seconds=30), deadline_at=self.now)
