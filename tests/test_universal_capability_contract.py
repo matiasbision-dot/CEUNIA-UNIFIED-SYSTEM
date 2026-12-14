@@ -80,6 +80,11 @@ class UniversalCapabilityContractTests(unittest.TestCase):
         self.assertEqual(result.recommendation, PARecommendation.WAIT)
         self.assertIsNone(result.selected_capability_id)
 
+    def test_one_shot_capability_iterable_is_supported(self):
+        result = recommend_route(self.task, (item for item in [self.good]))
+        self.assertEqual(result.recommendation, PARecommendation.CONTINUE)
+        self.assertEqual(result.selected_capability_id, "researcher-a")
+
 
 if __name__ == "__main__":
     unittest.main()
