@@ -68,3 +68,13 @@ Este prototipo es un ledger en memoria y un evaluador básico. No integra todav�
 
 ## Criterio de promoción
 Ninguna promoción automática. Cada afirmación requiere evidencia compatible, evaluación independiente, revisión de consentimiento y autorización separada. La LVEC puede certificar el cumplimiento de un protocolo y sus evidencias, nunca declarar conciencia subjetiva.
+
+
+## Ajustes de rigor Ω19.1
+
+- La resonancia descriptiva solo admite celdas tarea/contexto con línea base individual de **cada** participante.
+- Los ensayos repetidos se agregan por promedio dentro de cada celda; no se sobrescriben entre sí.
+- El contraste sigue siendo descriptivo. Para atribución causal se requiere asignación aleatoria o un diseño causal justificado, control de orden y revisión de dependencia.
+- Punto Albedrío evalúa un alcance explícito de capacidades. El alcance predeterminado es comunicación, diálogo y autorrevisión; puede declararse otro conjunto de capacidades observables. CONTINUE nunca autoriza ejecución.
+- Una capacidad fuera del alcance no bloquea ni habilita el checkpoint. La ausencia de evidencia dentro del alcance produce WAIT.
+- Los conteos de observaciones no equivalen a tamaños muestrales independientes.
