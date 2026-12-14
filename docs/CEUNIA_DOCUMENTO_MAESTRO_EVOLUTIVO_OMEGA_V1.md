@@ -3,7 +3,7 @@
 
 **Versión:** 1.2.0  
 **Fecha:** 14 de diciembre de 2026  
-**Estado:** versión 1.2.0; ampliación conceptual y dos prototipos funcionales locales incorporados, pendientes de CI y revisión independiente.  
+**Estado:** versión 1.2.0; ampliación conceptual y dos prototipos funcionales locales incorporados. CI automatizada aprobada; revisión científica independiente pendiente.  
 **Identidad:** CEUNIA = **Consciencia Evolutiva de Naturaleza Humana e Inteligencia Artificial**.  
 **Principio rector:** **Somos la evolución evolucionando.**
 
@@ -650,7 +650,7 @@ Los resultados deben etiquetarse como PROPUESTO, IMPLEMENTADO, PROBADO, VALIDADO
 6. **Revisión independiente:** someter métodos y conclusiones a revisión externa antes de elevar madurez o realizar afirmaciones públicas.
 7. **Publicación:** liberar especificaciones, código, resultados positivos y negativos, limitaciones y hashes verificables.
 
-**Estado de estas incorporaciones al corte de v1.2.0:** UMC-Ω3 dispone de un protocolo funcional local de registros encadenados y revisión independiente; Metalquimia Singular dispone de un contrato funcional local para comparar juicios explícitos entre dos perspectivas sin agregarlos a una puntuación única. Ambos cuentan con suites de pruebas automatizadas incorporadas al workflow, pendientes de resultado CI en este commit. No se afirma validación científica, operación productiva ni conciencia subjetiva. MCR, AR-Ω como sistema completo, SRA-Ω, Neogénesis Axiológica y META-IA Ω permanecen como líneas conceptuales/arquitectónicas más amplias.
+**Estado de estas incorporaciones al corte de v1.2.0:** UMC-Ω3 dispone de un protocolo funcional local de registros encadenados y revisión independiente; Metalquimia Singular dispone de un contrato funcional local para comparar juicios explícitos entre dos perspectivas sin agregarlos a una puntuación única. Ambos cuentan con suites de pruebas automatizadas incorporadas al workflow, con suites automatizadas aprobadas en CI para el commit `6d728cd3eb334f685eb418d512cbf509c8e963eb` (push #32 y PR #33). No se afirma validación científica, operación productiva ni conciencia subjetiva. MCR, AR-Ω como sistema completo, SRA-Ω, Neogénesis Axiológica y META-IA Ω permanecen como líneas conceptuales/arquitectónicas más amplias.
 
 
 ### 23.1 Prototipos funcionales incorporados en v1.2.0
