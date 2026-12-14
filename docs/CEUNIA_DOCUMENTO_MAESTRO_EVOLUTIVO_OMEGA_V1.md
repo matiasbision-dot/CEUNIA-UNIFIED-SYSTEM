@@ -316,18 +316,18 @@ Estrategia: **núcleo modular con adaptadores federados**.
 La integración no consiste en fusionar indiscriminadamente todas las ramas. Primero se normalizan interfaces y responsabilidades; luego se incorporan módulos selectivos y se documenta cada decisión.
 
 ### 14.1 Documentación relacionada
-- WHITEPAPER.md: white paper público previo.
-- ARCHITECTURE.md y PLATFORM-ARCHITECTURE.md: arquitectura y plataforma.
-- METRICS.md y MEDICION-OMEGA.md: métricas y medición.
-- PRODUCTS.md: ecosistema de productos.
-- integration_manifest.yaml: commits y componentes candidatos.
-- docs/REGISTRO_MAESTRO_EXPERIMENTOS_EVIDENCIA.md: catálogo de evidencia.
-- docs/CEUNIA_METAINTELLIGENCE_UNIFICATION_V1.md: unificación de metainteligencia.
-- docs/CEUNIA_TEMPORAL_OFFLINE_CONTINUUM_V1.md: tiempo y continuidad offline.
-- docs/CEUNIA_TEMPORAL_LEARNING_BRIDGE_V1.md: puente de eventos offline a memoria de evidencia.
-- docs/CEUNIA_PUBLIC_DEMO_V1.md: demostración pública local.
+Los enlaces siguientes están expresados desde la ubicación de este archivo (`docs/`) y se verifican contra la rama base de esta propuesta:
+- [WHITEPAPER.md](../WHITEPAPER.md): white paper público previo.
+- [ARCHITECTURE.md](../ARCHITECTURE.md) y [PLATFORM-ARCHITECTURE.md](../PLATFORM-ARCHITECTURE.md): arquitectura y plataforma.
+- [METRICS.md](../METRICS.md) y [MEDICION-OMEGA.md](../MEDICION-OMEGA.md): métricas y medición.
+- [PRODUCTS.md](../PRODUCTS.md): ecosistema de productos.
+- [integration_manifest.yaml](../integration_manifest.yaml): commits y componentes candidatos.
+- [Registro Maestro de Experimentos y Evidencia](REGISTRO_MAESTRO_EXPERIMENTOS_EVIDENCIA.md): catálogo de evidencia.
+- [Metaintelligence Unification v1](CEUNIA_METAINTELLIGENCE_UNIFICATION_V1.md): unificación de metainteligencia.
+- [Temporal & Offline Continuum Ω v1](CEUNIA_TEMPORAL_OFFLINE_CONTINUUM_V1.md): tiempo y continuidad offline.
+- [Temporal ↔ Learning Bridge Ω v1](CEUNIA_TEMPORAL_LEARNING_BRIDGE_V1.md): puente de eventos offline a memoria de evidencia.
+- [Public Demo Ω v1](CEUNIA_PUBLIC_DEMO_V1.md): demostración pública local.
 - [INTER-IA Ω v1](CEUNIA_INTERIA_UNIVERSAL_ADAPTER_V1.md), [Ω2](CEUNIA_INTERIA_OMEGA2_TRANSPORT_CONFORMANCE.md) y [Ω3](CEUNIA_INTERIA_OMEGA3_READONLY_IDENTITY_AUDIT.md): protocolos por versión, incluidos en la cadena de ramas que precede a esta propuesta.
-- [CEUNIA Public Demo Ω v1](CEUNIA_PUBLIC_DEMO_V1.md): demostración local reproducible de handoff, transporte MCP-shaped y continuidad offline.
 - Documentación del runtime de tríadas: enlazar únicamente cuando se confirme la ruta existente.
 
 ### 14.2 Iteraciones pertinentes y orden de consolidación
