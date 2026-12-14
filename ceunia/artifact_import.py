@@ -154,12 +154,12 @@ def import_evidence_records(
     evaluations = pa_added = assessment_count = 0
     for key, members in sorted(groups.items(), key=lambda item: repr(item[0])):
         baselines = [r for r in members if _baseline_key(r.module)]
-        candidates = [
-            r for r in members
-            if not _baseline_key(r.module)
-            and not (baseline.module.endswith(":Core") and r.module.endswith(":Baseline"))
-        ]
         for baseline in baselines:
+            candidates = [
+                r for r in members
+                if not _baseline_key(r.module)
+                and not (baseline.module.endswith(":Core") and r.module.endswith(":Baseline"))
+            ]
             for candidate in candidates:
                 assessment = assess_pair(baseline, candidate)
                 assessment_count += 1
