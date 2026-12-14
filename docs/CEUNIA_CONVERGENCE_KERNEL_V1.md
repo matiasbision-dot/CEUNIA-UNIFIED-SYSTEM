@@ -41,6 +41,10 @@ The default minimum maturity is TESTED. Maturity is an explicit declaration, not
 5. Add cross-module tests for grant scope, replay, duplicate requests, disabled modules, unknown evidence and failure recovery.
 6. Keep all execution and persistence behind explicit ports and independent security review.
 
+## Adjacent router regression fixed in this integration branch
+
+The universal capability meta-router previously iterated over the supplied capability iterable twice. A one-shot generator was consumed during scoring and then empty during selected-capability lookup. The integration branch materializes the iterable once and adds a regression test. This is a correctness fix in the existing routing contract, not a change to its scoring weights or authority model.
+
 ## Acceptance tests
 
 The accompanying test suite covers pure eligibility, disabled/proposed modules, module/domain/scope mismatch, required grants, principal/module/scope mismatch, expiry, malformed timestamps/commits and distinct evidence states.
