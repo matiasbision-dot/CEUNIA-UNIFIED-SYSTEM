@@ -57,7 +57,7 @@ class TransportRequest:
 
     @classmethod
     def create(
-        cls, *, message_id: str, trace_id: str, correlation_id: str,
+        cls, *, message_id: str, trace_id: str, correlation_id: str, authorized_by: str,
         idempotency_key: str, task_type: str, resource_id: str,
         schema_version: str, payload: Mapping[str, Any],
         created_at: datetime, deadline_at: datetime,
