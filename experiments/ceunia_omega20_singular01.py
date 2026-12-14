@@ -183,5 +183,7 @@ def run_benchmark(seeds: int = 12, episodes: int = 120) -> dict:
 
 if __name__ == "__main__":
     report = run_benchmark()
+    with open("/tmp/ceunia_omega20_singular01_report.json", "w", encoding="utf-8") as handle:
+        json.dump(report, handle, indent=2, sort_keys=True)
     print(json.dumps({k: v for k, v in report.items() if k != "trials"},
                      indent=2, sort_keys=True))
