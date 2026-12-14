@@ -1,0 +1,26 @@
+name: CEUNIA Convergence Kernel
+on:
+  push:
+    branches:
+      - integration/ceunia-convergence-kernel-v1
+  pull_request:
+    branches:
+      - docs/ceunia-master-evolutionary-whitepaper-v1
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  convergence-kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile convergence kernel
+        run: python -m compileall -q ceunia/integration/convergence_kernel.py tests/test_convergence_kernel.py
+      - name: Run contract tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_convergence_kernel.py' -v
