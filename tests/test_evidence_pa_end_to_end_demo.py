@@ -31,7 +31,13 @@ class EvidencePaEndToEndDemoTests(unittest.TestCase):
         self.assertTrue(report["hash_chain_valid"])
         self.assertTrue(report["exported_jsonl_valid"])
         self.assertTrue(verify_exported_jsonl(jsonl))
-        tampered = jsonl.replace('"decision":"wait"', '"decision":"stop"', 1)
+        lines = jsonl.splitlines()
+        first_event = json.loads(lines[0])
+        first_event["content"] += " tampered"
+        lines[0] = json.dumps(
+            first_event, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+        )
+        tampered = "\\n".join(lines)
         self.assertNotEqual(jsonl, tampered)
         self.assertFalse(verify_exported_jsonl(tampered))
 
