@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 import json
+from datetime import datetime
 
 from .neogenesis_runtime import EvidenceLevel, EventKind, NeogenesisRuntime
 from .temporal_offline_continuum import OfflineContinuum, OfflineEvent
@@ -55,7 +56,7 @@ class TemporalLearningBridge:
 
         if target.events:
             last = target.events[-1].occurred_at
-            if event.occurred_at < __import__("datetime").datetime.fromisoformat(
+            if event.occurred_at < datetime.fromisoformat(
                 last.replace("Z", "+00:00")
             ):
                 return ImportResult(
