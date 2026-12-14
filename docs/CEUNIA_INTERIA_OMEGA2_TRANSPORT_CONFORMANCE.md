@@ -10,10 +10,10 @@
 - Canonical JSON payload hashing and digest verification.
 - Explicit schema-version compatibility checks.
 - Separate MCP-shaped and A2A-shaped in-memory adapters using the same dispatch contract.
-- Authorization grant binding to principal, adapter audience, task, resource, scope, issue time and expiry.
+- Authorization grant binding to the request-declared authorizing principal, adapter audience, task, resource, scope, issue time and expiry.
 - Per-adapter nonce replay detection.
 - Idempotency-key caching: an exact retry returns the prior response without re-running the handler; reusing the key with a different payload is rejected.
-- Deadline enforcement and response trace/correlation preservation.
+- Deadline and future-created-request enforcement, plus response trace/correlation preservation.
 
 ## Execution boundary
 
@@ -26,7 +26,7 @@ This does **not** implement:
 - TLS/session establishment, secret vaulting, payload redaction or data-loss prevention;
 - distributed cancellation, retry backoff, streaming or partial-result semantics.
 
-AuthorizationGrantV2 is a reference data structure, not a security credential. Production authorization must validate issuer signatures and identity, bind audience/task/resource/scope, and persist nonce and idempotency state in a trusted shared store. Hashes provide integrity checks for the represented payload; they do not authenticate its author.
+AuthorizationGrantV2 is a reference data structure, not a security credential. Production authorization must validate issuer signatures and identity, bind principal/audience/task/resource/scope, and persist nonce and idempotency state in a trusted shared store. Hashes provide integrity checks for the represented payload; they do not authenticate its author.
 
 ## Validation
 
