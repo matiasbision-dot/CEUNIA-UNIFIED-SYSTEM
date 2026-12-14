@@ -75,3 +75,41 @@ Passing CI establishes only that the covered automated cases pass. It does not e
 - Metalquimia Singular Ω: IMPLEMENTED as a local pairwise value-analysis contract; TESTED only to the extent of the listed automated cases after CI completion.
 - MCR, AR-Ω, SRA-Ω, Neogénesis Axiológica and META-IA Ω remain broader research/architecture proposals. These two modules do not implement those entire systems.
 - No production deployment, persistent memory, network integration, cryptographic identity, or independent scientific validation is claimed.
+
+
+## 5. Metalquimia Singular Ω Multisingular v1.0
+
+Implementation: `ceunia/integration/metalquimia_multisingular.py`  
+Tests: `tests/test_metalquimia_multisingular.py`
+
+### Purpose
+
+Extend pairwise analysis to a network of three or more singular perspectives while preserving each entity's identity and each value dimension. The module accepts explicit pairwise judgements and optional relational observations; it does not infer them.
+
+### Data contract
+
+- `PairwiseValueJudgement`: one explicit judgement for a pair of perspective IDs and one essential value.
+- `RelationalObservation`: a sourced, timestamped observation that may involve two or more network participants, attributed to an observer ID.
+- `MultisingularAssessment`: participant IDs, entity IDs, number of possible pairs, supplied judgement count, global and per-value relation counts, unassessed pair/value slots and relational observations.
+
+### Rules
+
+1. A network requires at least two perspectives; each perspective ID and entity ID must be unique.
+2. Each judgement must refer to two distinct members of the network, with distinct entity identities.
+3. The judged value must be declared by both perspectives. The system does not silently assume that values have identical meanings across entities; the explicit rationale and evidence remain essential.
+4. A pair/value slot may be judged only once, regardless of pair order.
+5. Missing pair/value slots remain listed as unassessed. UNKNOWN remains a judgement, not an inferred value for missing data.
+6. Relational observations require at least two distinct known participants, source references and timezone-aware timestamps.
+7. No aggregate score, centrality ranking, consensus score or universal hierarchy is emitted.
+
+### Complexity and limits
+
+For (n) perspectives, the possible unordered pair count is (n(n-1)/2). The current implementation enumerates pair/value coverage in memory and is intended for bounded research cohorts, not unbounded production networks. It does not estimate causal influence, power, fairness or the truth of a relation. Pairwise relations are explicit inputs, not discovered facts.
+
+### Initial validation coverage
+
+The automated suite covers three-perspective networks, pair-count correctness, missing slots, unknown/tension preservation, reversed duplicate pairs, unknown participants, value declaration constraints, identity uniqueness and multi-party relational observations. CI passing validates only these code paths.
+
+### Next research gate
+
+Before using the network view for consequential decisions, add a preregistered benchmark, independent multi-annotator labels, inter-rater agreement, disagreement analysis, subgroup/fairness review, context sensitivity, temporal change tests and adversarial cases. Keep all value dimensions visible and avoid treating relation counts as moral weights.
