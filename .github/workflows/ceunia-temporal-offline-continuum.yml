@@ -1,0 +1,33 @@
+name: CEUNIA Temporal Offline Continuum
+
+on:
+  pull_request:
+    paths:
+      - "ceunia/integration/temporal_offline_continuum.py"
+      - "tests/test_temporal_offline_continuum.py"
+      - "docs/CEUNIA_TEMPORAL_OFFLINE_CONTINUUM_V1.md"
+      - ".github/workflows/ceunia-temporal-offline-continuum.yml"
+  push:
+    branches:
+      - "integration/ceunia-temporal-offline-continuum-v1"
+    paths:
+      - "ceunia/integration/temporal_offline_continuum.py"
+      - "tests/test_temporal_offline_continuum.py"
+      - "docs/CEUNIA_TEMPORAL_OFFLINE_CONTINUUM_V1.md"
+      - ".github/workflows/ceunia-temporal-offline-continuum.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  temporal-offline-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile temporal continuity module
+        run: python -m py_compile ceunia/integration/temporal_offline_continuum.py
+      - name: Run temporal continuity tests
+        run: python -m unittest discover -s tests -p "test_temporal_offline_continuum.py" -v

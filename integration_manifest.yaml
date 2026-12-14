@@ -48,6 +48,13 @@ components:
     pinned_commit: "3bca856a9fb5b054cca607fc76a7c086e5707fef"
     role: "deterministic-routing-and-approval"
     integration_mode: "adapter-after-contract-review"
+  - id: "temporal-offline-continuum"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "integration/ceunia-temporal-offline-continuum-v1"
+    pinned_commit: "8f6c9e5d6f1e8b0da4f4431ea0d3ddc03a5f58c3"
+    role: "physical-organic-astronomical-informational-time-and-offline-event-continuity"
+    integration_mode: "reference-module-and-tests"
+    status: "candidate_pending_review"
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"
