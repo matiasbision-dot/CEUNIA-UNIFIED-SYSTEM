@@ -163,7 +163,7 @@ def write_artifacts(report: dict) -> dict:
     ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
     report_bytes = json.dumps(
         report, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False,
-    ).encode("utf-8") + b"\\n"
+    ).encode("utf-8") + b"\n"
     jsonl_bytes = report["event_log_jsonl"].encode("utf-8")
     manifest = {
         "schema": "ceunia.evidence_pa_demo.manifest.v1",
@@ -179,7 +179,7 @@ def write_artifacts(report: dict) -> dict:
     }
     manifest_bytes = json.dumps(
         manifest, indent=2, sort_keys=True, ensure_ascii=False,
-    ).encode("utf-8") + b"\\n"
+    ).encode("utf-8") + b"\n"
     (ARTIFACT_DIR / "report.json").write_bytes(report_bytes)
     (ARTIFACT_DIR / "events.jsonl").write_bytes(jsonl_bytes)
     (ARTIFACT_DIR / "manifest.json").write_bytes(manifest_bytes)
