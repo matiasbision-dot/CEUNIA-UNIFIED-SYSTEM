@@ -3,12 +3,16 @@ on:
   pull_request:
     paths:
       - "ceunia/integration/metatiempo_tice.py"
+      - "ceunia/integration/metatiempo_engine.py"
       - "tests/test_metatiempo_tice.py"
+      - "tests/test_metatiempo_engine.py"
       - "docs/CEUNIA_METATIEMPO_TICE_V1.md"
+      - "docs/CEUNIA_METATIEMPO_TICE_V2.md"
       - ".github/workflows/ceunia-metatiempo-tice.yml"
   push:
     branches:
       - "integration/ceunia-metatiempo-tice-v1b"
+      - "feature/ceunia-metatiempo-tice-v2-scalable"
 jobs:
   metatiempo-tice-tests:
     runs-on: ubuntu-latest
@@ -19,3 +23,4 @@ jobs:
           python-version: "3.11"
       - run: python -m compileall -q ceunia
       - run: python -m unittest discover -s tests -p 'test_metatiempo_tice.py'
+      - run: python -m unittest discover -s tests -p 'test_metatiempo_engine.py'
