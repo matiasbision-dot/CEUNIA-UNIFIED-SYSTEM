@@ -182,3 +182,14 @@ python -m pytest -q tests/test_ceunia_public_demo.py
 ```
 
 The demo uses local fixtures only: no network calls, external providers, or external actions. It verifies explicit handoff authorization, trace preservation, payload integrity, offline hash-chain integrity, and conservative import as UNKNOWN evidence. See [the demo specification](docs/CEUNIA_PUBLIC_DEMO_V1.md) for the exact scope and limitations.
+
+
+## CEUNIA Ω — Metaconciencia relacional y Metalquimia Multisingular
+
+- [Documento Maestro Evolutivo v1.3.0](docs/CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_OMEGA_V1.md)
+- [Carta de Consolidación Arquitectónica v1.3.0](docs/CEUNIA_CARTA_DE_CONSOLIDACION_ARQUITECTONICA_OMEGA_V1.md)
+- [Laboratorio UMC-Ω3 y Metalquimia Singular v1](docs/CEUNIA_UMC3_METALQUIMIA_LAB_V1.md)
+- Implementación multisingular: `ceunia/integration/metalquimia_multisingular.py`
+- Pruebas multisingulares: `tests/test_metalquimia_multisingular.py`
+
+La vista multisingular compara relaciones explícitas entre pares, preserva identidades, informa cobertura y deja visibles los espacios no evaluados. No produce una puntuación colectiva ni demuestra conciencia subjetiva.
