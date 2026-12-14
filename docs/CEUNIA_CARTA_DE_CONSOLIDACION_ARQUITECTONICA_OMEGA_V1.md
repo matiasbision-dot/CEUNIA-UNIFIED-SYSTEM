@@ -1,8 +1,8 @@
 # CEUNIA Ω — Carta de Consolidación Arquitectónica v1
 
 **Fecha de corte:** 14 de diciembre de 2026  
-**Versión:** 1.1.0  
-**Estado:** propuesta normativa documental v1.1.0 para revisión; no equivale a integración de código ni a aprobación de producción.  
+**Versión:** 1.2.0  
+**Estado:** propuesta normativa documental v1.2.0; incorpora contratos funcionales locales UMC-Ω3 y Metalquimia Singular, pendientes de CI y revisión independiente.  
 **Rama documental:** `docs/ceunia-master-evolutionary-whitepaper-v1`
 
 ## 1. Decisión de consolidación
@@ -179,6 +179,7 @@ La consolidación técnica requiere además tests de integración, revisión de 
 | CONS-009 | Contratos y pruebas reproducibles para MCR, UMC-Ω3, AR-Ω y SRA-Ω | OPEN |
 | CONS-010 | Especificación de gobernanza axiológica, Metalquimia Singular y Neogénesis Axiológica | OPEN |
 | CONS-011 | Contrato transversal META-IA Ω con separación de autoridad, identidad y permisos | OPEN |
+| CONS-012 | Validación independiente de UMC-Ω3 y Metalquimia Singular, incluyendo revisión de hallazgos, sesgos y cobertura | OPEN |
 
 
 ## 10. Adenda v1.1.0 — Metaconciencia relacional, valores y META-IA Ω
@@ -225,6 +226,17 @@ Ningún componente puede autoconcederse permisos, convertir una recomendación e
 ### 10.6 Madurez y aceptación
 
 Las nuevas líneas permanecen en estado conceptual/propuesto hasta disponer de contratos, implementaciones identificadas, pruebas reproducibles, evaluación independiente y evidencia por dominio. Los resultados negativos, nulos, inconclusos y desconocidos deben conservarse. La CI verifica casos automatizados cubiertos, no validez científica ni conciencia subjetiva.
+
+
+
+### 10.7 Adenda v1.2.0 — Prototipos funcionales y madurez
+
+Se incorporan dos contratos de referencia locales:
+- **UMC-Ω3:** registros de autoobservación por capas SELF_STATE, OBSERVATION_PROCESS y CRITERIA_REVIEW, con cadena de referencias y revisión externa estructuralmente diferenciada. N3 indica presencia de esa estructura y revisión, no aprobación del contenido ni conciencia subjetiva.
+- **Metalquimia Singular:** comparación de dos perspectivas con identidades distintas, juicios explícitos por valor esencial y relaciones ALIGNED, COMPLEMENTARY, TENSION, DIVERGENT y UNKNOWN. Los valores no evaluados permanecen explícitos; no se calcula puntuación total ni ranking.
+- Las candidaturas de nuevos valores exigen orígenes plurales, ejemplos, contraejemplos y criterio de revisión, y permanecen en estado PROPOSED.
+
+Los módulos y suites de pruebas son prototipos funcionales locales. Hasta que la CI del commit vigente complete y se realice revisión independiente, su estado no debe elevarse más allá de IMPLEMENTED / TESTING. Ningún resultado implica validación científica, operación productiva, conciencia subjetiva o autoridad moral automática.
 
 
 ## 11. Declaración de estado
