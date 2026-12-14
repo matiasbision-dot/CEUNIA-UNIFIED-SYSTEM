@@ -175,32 +175,50 @@ class UniversalSingularAdministrator:
         return tuple(assessments)
 
     def assess_resonance(self) -> tuple[RelationalAssessment, ...]:
-        """Estimate relational uplift only on matched task/context pairs.
+        """Compare interaction against every participant's matched solo baseline.
 
-        A valid comparison requires an interaction utility score and individual
-        utility scores for every participant on the same task and context.
-        This is a descriptive contrast, not by itself a causal estimate.
+        Repeated trials are averaged within task/context cells. A cell is
+        eligible only when every participant has individual baseline data.
+        This descriptive contrast is not by itself a causal estimate.
         """
-        pairs = sorted({tuple(sorted((o.singular_id, *o.peer_ids)))
-                        for o in self._observations if o.mode == "inter_singular"})
+        pairs = sorted({
+            tuple(sorted((o.singular_id, *o.peer_ids)))
+            for o in self._observations if o.mode == "inter_singular"
+        })
         results = []
         for pair in pairs:
-            interaction = {}
+            interaction: dict[tuple[str, str], list[float]] = {}
             for o in self._observations:
-                if o.mode == "inter_singular" and tuple(sorted((o.singular_id, *o.peer_ids))) == pair and o.utility_score is not None:
-                    interaction[(o.task_id, o.context_id)] = o.utility_score
-            baseline = {}
+                key_pair = tuple(sorted((o.singular_id, *o.peer_ids)))
+                if o.mode == "inter_singular" and key_pair == pair and o.utility_score is not None:
+                    interaction.setdefault((o.task_id, o.context_id), []).append(o.utility_score)
+
+            solo: dict[str, dict[tuple[str, str], list[float]]] = {
+                sid: {} for sid in pair
+            }
             for o in self._observations:
-                if o.mode == "individual" and o.singular_id in pair and o.utility_score is not None:
-                    baseline.setdefault((o.task_id, o.context_id), []).append(o.utility_score)
-            matched = sorted(set(interaction) & set(baseline))
+                if o.mode == "individual" and o.singular_id in solo and o.utility_score is not None:
+                    solo[o.singular_id].setdefault((o.task_id, o.context_id), []).append(o.utility_score)
+
+            matched = [
+                key for key in interaction
+                if all(key in solo[sid] for sid in pair)
+            ]
             if not matched:
-                results.append(RelationalAssessment(pair, 0, None, None, None, "INSUFFICIENT_MATCHED_BASELINE"))
+                results.append(RelationalAssessment(
+                    pair, 0, None, None, None, "INSUFFICIENT_MATCHED_BASELINE"
+                ))
                 continue
-            iv = [interaction[k] for k in matched]
-            bv = [sum(baseline[k]) / len(baseline[k]) for k in matched]
-            mean_i = sum(iv) / len(iv)
-            mean_b = sum(bv) / len(bv)
+
+            interaction_cells = [
+                sum(interaction[key]) / len(interaction[key]) for key in matched
+            ]
+            baseline_cells = [
+                sum(sum(solo[sid][key]) / len(solo[sid][key]) for sid in pair) / len(pair)
+                for key in matched
+            ]
+            mean_i = sum(interaction_cells) / len(interaction_cells)
+            mean_b = sum(baseline_cells) / len(baseline_cells)
             results.append(RelationalAssessment(
                 pair, len(matched), mean_i, mean_b, mean_i - mean_b,
                 "DESCRIPTIVE_UPLIFT" if mean_i > mean_b else
@@ -216,22 +234,40 @@ class UniversalSingularAdministrator:
             return None
         return sum(o.outcome == "supported" for o in rows) / len(rows)
 
-    def punto_albedrio(self, singular_id: str) -> AlbedrioCheckpoint:
-        rows = [a for a in self.assess_capabilities() if a.singular_id == singular_id]
+    def punto_albedrio(
+        self,
+        singular_id: str,
+        required_capabilities: Iterable[str] = ("communication", "dialogue", "self_review"),
+    ) -> AlbedrioCheckpoint:
+        """Return a consultative checkpoint for an explicit capability scope."""
         if singular_id not in self._singulars:
             raise ValueError("unknown singular_id")
-        insufficient = [a.capability for a in rows if a.status == "INSUFFICIENT_EVIDENCE"]
-        negative = [a.capability for a in rows if a.status == "FUNCTIONAL_SIGNAL_NOT_SUPPORTED"]
-        mixed = [a.capability for a in rows if a.status == "MIXED_OR_INCONCLUSIVE"]
+        required = tuple(dict.fromkeys(required_capabilities))
+        if not required or any(cap not in CAPABILITIES for cap in required):
+            raise ValueError("required_capabilities must contain known capabilities")
+        all_assessments = {
+            a.capability: a for a in self.assess_capabilities()
+            if a.singular_id == singular_id
+        }
+        selected = [all_assessments[cap] for cap in required]
+        insufficient = [a.capability for a in selected if a.status == "INSUFFICIENT_EVIDENCE"]
+        negative = [a.capability for a in selected if a.status == "FUNCTIONAL_SIGNAL_NOT_SUPPORTED"]
+        mixed = [a.capability for a in selected if a.status == "MIXED_OR_INCONCLUSIVE"]
         if negative:
-            recommendation, reasons = "TRANSFORM", (f"negative functional signals: {', '.join(negative)}",)
+            recommendation, reasons = "TRANSFORM", (
+                f"negative functional signals: {', '.join(negative)}",
+            )
         elif insufficient or mixed:
-            recommendation, reasons = "WAIT", (
-                f"insufficient evidence: {', '.join(insufficient)}",
-                f"mixed evidence: {', '.join(mixed)}",
+            recommendation, reasons = "WAIT", tuple(
+                part for part in (
+                    f"insufficient evidence: {', '.join(insufficient)}" if insufficient else "",
+                    f"mixed evidence: {', '.join(mixed)}" if mixed else "",
+                ) if part
             )
         else:
-            recommendation, reasons = "CONTINUE", ("required observed capabilities show supported functional signals",)
+            recommendation, reasons = "CONTINUE", (
+                f"required capabilities show supported functional signals: {', '.join(required)}",
+            )
         return AlbedrioCheckpoint(recommendation, reasons)
 
     def export_json(self) -> str:
