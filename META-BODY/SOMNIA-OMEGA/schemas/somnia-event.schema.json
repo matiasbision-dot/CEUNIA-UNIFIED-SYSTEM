@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ceunia.example/schemas/somnia-event.schema.json",
+  "title": "CEUNIA SOMNIA Ω Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "timestamp",
+    "source",
+    "event_type",
+    "data_status",
+    "consent_scope",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "OBSERVATION",
+        "ESTIMATE",
+        "PROPOSAL",
+        "AUTHORIZATION",
+        "ACTION",
+        "OUTCOME",
+        "INCIDENT"
+      ]
+    },
+    "metric": {
+      "type": "string"
+    },
+    "value": {},
+    "unit": {
+      "type": "string"
+    },
+    "quality": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "low",
+        "medium",
+        "high",
+        "invalid"
+      ]
+    },
+    "data_status": {
+      "type": "string",
+      "enum": [
+        "synthetic",
+        "observed",
+        "user_reported",
+        "imported",
+        "derived"
+      ]
+    },
+    "consent_scope": {
+      "type": "string",
+      "enum": [
+        "local_only",
+        "device_import",
+        "external_transfer"
+      ]
+    },
+    "context": {
+      "type": "object"
+    },
+    "policy_version": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    }
+  }
+}
