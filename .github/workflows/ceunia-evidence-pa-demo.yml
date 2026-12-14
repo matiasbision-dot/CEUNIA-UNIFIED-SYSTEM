@@ -23,3 +23,27 @@ jobs:
         run: python -m unittest tests.test_evidence_pa_end_to_end_demo -v
       - name: Execute end-to-end evidence and PA demonstration
         run: python -m examples.ceunia_evidence_pa_demo
+      - name: Verify persisted artifact manifest and bytes
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path("artifacts/ceunia-evidence-pa-demo")
+          report = json.loads((root / "report.json").read_text())
+          manifest = json.loads((root / "manifest.json").read_text())
+          ledger = (root / "events.jsonl").read_bytes()
+          assert hashlib.sha256(ledger).hexdigest() == manifest["jsonl_sha256"]
+          assert hashlib.sha256(ledger).hexdigest() == report["jsonl_sha256"]
+          assert manifest["event_count"] == len(ledger.decode().splitlines())
+          assert manifest["final_event_head"] == json.loads(ledger.decode().splitlines()[-1])["digest"]
+          assert manifest["report_sha256"] == report["report_sha256"]
+          assert manifest["hash_chain_valid"] and manifest["exported_jsonl_valid"]
+          print("Artifact manifest, JSONL bytes and final event head verified.")
+          PY
+      - name: Upload inspectable evidence package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceunia-evidence-pa-demo
+          path: artifacts/ceunia-evidence-pa-demo/
+          if-no-files-found: error
+          retention-days: 30
