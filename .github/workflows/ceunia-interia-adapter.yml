@@ -1,0 +1,25 @@
+name: CEUNIA INTER-IA Universal Adapter
+on:
+  push:
+    branches:
+      - feature/ceunia-interia-universal-adapter-v1
+  pull_request:
+    branches:
+      - integration/ceunia-metaintelligence-unification-v1
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interia-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile
+        run: python -m compileall -q ceunia/integration tests/test_interia_protocol.py
+      - name: INTER-IA protocol tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_interia_protocol.py' -v
