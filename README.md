@@ -163,3 +163,7 @@ La tesis de producto y arquitectura está documentada en [`docs/ONECLICK-DATA-EC
 - `core/live_data.py` validates source identity, purpose scope, explicit permission status, observation expiry and quality before a supplied observation may be used for a declared resolution purpose. It does not fetch data or establish legal consent.
 - `examples/live_data_economy.py` demonstrates admissibility using a local fixture, not live provider data. CI executes the demonstration.
 - Economic value is attributed to measured improvements in a real resolution, not raw data collection or simulated activity.
+
+## Integraciones del ecosistema
+
+- [Arquitectura de Integraciones CEUNIA Ω v1.0](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md): GitHub, OpenAI, Microsoft, Mercado Pago, adaptadores, seguridad, monetización, visibilidad y hoja de ruta.
