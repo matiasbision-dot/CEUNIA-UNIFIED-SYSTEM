@@ -290,6 +290,22 @@ Los resultados históricos comunicados deben permanecer en el Registro Maestro d
 - No afirmar sincronización offline productiva si almacenamiento y transporte son prototipos.
 - No equiparar hashes con autoría legal o verdad factual.
 
+### 12.2 Evidencia reciente: SINGULAR-01 Ω20 / Ω20.1
+
+El benchmark sintético de la línea Ω19–Ω20 comparó cinco configuraciones con 12 semillas y 120 episodios por condición (7.200 ensayos):
+
+| Condición | Accuracy | Brier | Post-drift | Coste relativo |
+|---|---:|---:|---:|---:|
+| C0 individual | 78,54 % | 0,1552 | 76,11 % | 1,00 |
+| C3 múltiples sin administrador | 89,24 % | 0,1276 | 87,50 % | 2,40 |
+| C4 múltiples + Meta-Administrador + PA | 82,29 % | 0,1490 | 80,28 % | 3,07 |
+
+En la comparación C4 frente a C3, C4 quedó 6,94 puntos porcentuales por debajo en accuracy, 7,22 puntos por debajo post-drift, tuvo peor Brier y mayor coste/latencia. En la ablación Ω20.1, A2 mantuvo el accuracy de A0 (89,24 %) pero empeoró Brier (0,1327 frente a 0,1276) y activó PA en el 54,79 % de los episodios; A3 quedó 6,94 puntos por debajo de A0.
+
+**Conclusión acotada:** en este generador y con estas reglas, la agregación multi-singular sin administrador superó a la condición Meta-Administrador + PA. Esto es evidencia negativa para el beneficio incremental de esa implementación concreta, no una refutación universal del administrador, de PA ni de la arquitectura CEUNIA. No mide conciencia subjetiva ni autonomía real.
+
+**Control documental pendiente:** el encabezado de la ficha Ω20 todavía indica “validación automatizada pendiente”, mientras el propio informe registra ejecuciones CI exitosas para Ω20 y Ω20.1. Conviene corregir ese metadato en la rama fuente, distinguiendo “pruebas automatizadas superadas” de “validación científica externa pendiente”.
+
 ## 13. Gobernanza, autonomía y derechos de decisión
 
 1. La persona conserva control sobre sus datos, consentimiento y acciones que le afectan.
