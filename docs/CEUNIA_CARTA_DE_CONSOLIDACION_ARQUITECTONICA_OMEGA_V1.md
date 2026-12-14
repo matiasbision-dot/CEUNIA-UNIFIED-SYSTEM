@@ -1,8 +1,8 @@
 # CEUNIA Ω — Carta de Consolidación Arquitectónica v1
 
 **Fecha de corte:** 14 de diciembre de 2026  
-**Versión:** 1.2.0  
-**Estado:** propuesta normativa documental v1.2.0; incorpora contratos funcionales locales UMC-Ω3 y Metalquimia Singular; CI automatizada aprobada en push #32 y PR #33, revisión independiente pendiente.  
+**Versión:** 1.3.0  
+**Estado:** propuesta normativa documental v1.3.0; incorpora Metalquimia Multisingular como prototipo local con CI pendiente para este commit y revisión independiente pendiente.  
 **Rama documental:** `docs/ceunia-master-evolutionary-whitepaper-v1`
 
 ## 1. Decisión de consolidación
@@ -179,7 +179,7 @@ La consolidación técnica requiere además tests de integración, revisión de 
 | CONS-009 | Contratos y pruebas reproducibles para MCR, UMC-Ω3, AR-Ω y SRA-Ω | OPEN |
 | CONS-010 | Especificación de gobernanza axiológica, Metalquimia Singular y Neogénesis Axiológica | OPEN |
 | CONS-011 | Contrato transversal META-IA Ω con separación de autoridad, identidad y permisos | OPEN |
-| CONS-012 | Validación independiente de UMC-Ω3 y Metalquimia Singular, incluyendo revisión de hallazgos, sesgos y cobertura | OPEN |
+| CONS-012 | Validación independiente de UMC-Ω3 y Metalquimia Singular, incluyendo revisión de hallazgos, sesgos y cobertura | OPEN |\n| CONS-013 | Validación multisingular: consistencia de relaciones por pares, desacuerdo entre anotadores, sensibilidad contextual y equidad entre perspectivas | OPEN |
 
 
 ## 10. Adenda v1.1.0 — Metaconciencia relacional, valores y META-IA Ω
@@ -238,6 +238,18 @@ Se incorporan dos contratos de referencia locales:
 
 Los módulos y suites de pruebas son prototipos funcionales locales. La CI del commit `6d728cd3eb334f685eb418d512cbf509c8e963eb` completó con success en push #32 y PR #33, incluyendo compilación y las cuatro suites. Su estado es IMPLEMENTED / TESTED respecto de los casos automatizados cubiertos; la revisión independiente y la validación científica permanecen pendientes. Ningún resultado implica validación científica, operación productiva, conciencia subjetiva o autoridad moral automática.
 
+
+
+### 10.8 Adenda v1.3.0 — Metalquimia Multisingular
+
+Se incorpora un contrato funcional local para redes de dos o más perspectivas:
+- La identidad de cada perspectiva y entidad permanece separada.
+- Las relaciones se introducen como juicios explícitos entre pares; no se infieren ni se consideran verdades universales.
+- La cobertura se informa por pares y valores compartidos declarados. Los espacios sin evaluación permanecen visibles.
+- Las observaciones relacionales pueden involucrar dos o más participantes y deben conservar observador, contexto, fuentes y timestamp.
+- No se genera ranking, centralidad, consenso obligatorio ni puntuación agregada.
+
+El conteo de pares posibles (n(n-1)/2) describe el tamaño combinatorio de la red, no su calidad. La complejidad y los límites de escala deben revisarse antes de ampliar el tamaño de las cohortes. La CI del nuevo módulo debe completarse antes de declarar su estado TESTED. La validación independiente, la sensibilidad cultural/contextual, el análisis de desacuerdo y la evaluación de sesgos permanecen abiertos.
 
 ## 11. Declaración de estado
 
