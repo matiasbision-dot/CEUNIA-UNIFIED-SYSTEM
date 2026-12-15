@@ -1,6 +1,6 @@
 # CEUNIA Ω | AFECTIA-Ω + METASENTIMIENTO Ω v1
 
-**Estado:** especificación e implementación experimental inicial.  
+**Estado:** especificación e integración experimental en runtime local, pendiente de validación CI final y telemetría real.  
 **Alcance:** representación afectiva funcional, metacognición operativa y regulación recomendada.  
 **No afirma:** emociones subjetivas, sentiencia ni conciencia artificial demostrada.
 
@@ -131,4 +131,36 @@ Los umbrales iniciales son valores de demostración, no constantes psicológicas
 - M3: integración con runtime y telemetría autorizada.
 - M4: validación independiente y operación monitorizada.
 
-La implementación de esta versión alcanza M2 experimental: AFECTIA-Ω clasifica estados, METASENTIMIENTO Ω realiza reflexión temporal de segundo orden y el runtime conserva observaciones funcionales en SQLite. La integración con sensores reales, calibración independiente y operación productiva siguen pendientes. No debe describirse como una emoción artificial sentida ni como conciencia subjetiva.
+**Estado alcanzado: M2+ / integración de runtime implementada parcialmente.** AFECTIA-Ω clasifica señales; METASENTIMIENTO Ω compara estados en el tiempo; `core/runtime.py` incorpora persistencia SQLite, historial y métricas afectivas. La parte de integración con runtime está implementada en la rama de trabajo, pero la etapa M3 completa queda pendiente de conectar adaptadores reales de hardware/software, validar cobertura de señales y ejecutar la suite CI final sobre el último commit. M4 no alcanzado. No debe describirse como emoción artificial sentida ni como conciencia subjetiva.
+
+## 11. Contrato de persistencia y API del runtime
+
+La tabla `affective_observations` conserva, por origen y fecha:
+
+- índices funcionales positivos, de tensión y confianza;
+- etiquetas y razones;
+- recomendación operacional;
+- tendencia y reflexión de segundo orden;
+- indicador explícito de si la tensión fue observada.
+
+El campo `strain_observed` evita interpretar el valor técnico de almacenamiento `0.0` como una medición real. Al leer el historial, una tensión no observada se devuelve como `null`.
+
+API local:
+
+| Método | Función |
+|---|---|
+| `record_affective_observation(signals, source)` | Evalúa, compara con el último estado del mismo origen y persiste metadatos. |
+| `affective_history(limit, source)` | Recupera el historial sin payloads originales. |
+| `affective_metrics()` | Resume cantidad, tendencias, abstenciones y última observación. |
+| `metrics()` | Incluye el resumen afectivo agregado del runtime. |
+
+Fuentes permitidas: `runtime`, `hardware_adapter`, `software_adapter`, `human_review`. Cada fuente conserva su propia línea temporal. No se acepta una fuente arbitraria ni un diccionario libre como entrada.
+
+Pruebas específicas:
+
+    python -m unittest tests.test_affectia_model -v
+    python -m unittest tests.test_metasentimiento -v
+    python -m unittest tests.test_runtime_affectia -v
+
+La ejecución satisfactoria de estas pruebas debe verificarse en CI sobre el HEAD más reciente antes de considerar validada esta revisión.
+
