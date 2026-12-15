@@ -211,3 +211,9 @@ La tesis de producto y arquitectura está documentada en [`docs/ONECLICK-DATA-EC
 ## Integraciones del ecosistema
 
 - [Arquitectura de Integraciones CEUNIA Ω v1.0](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md): GitHub, OpenAI, Microsoft, Mercado Pago, adaptadores, seguridad, monetización, visibilidad y hoja de ruta.
+
+
+## Gemelos digitales y continuidad temporal
+
+- [CEUNIA BIOCHRON Ω](docs/CEUNIA_BIOCHRON_OMEGA.md): tiempo digital orgánico, sincronización cronológica/circadiana, continuidad fuera de sesión y aplicaciones en avatares, robótica y tecnología espacial. Especificación, no integración biométrica desplegada.
+- [NEURO-INTERFACE Ω](docs/CEUNIA_BIOCHRON_OMEGA.md#extensión-neuro-interface-ω): propuesta de interacción BCI multimodal con separación entre intención, consentimiento y autorización.
