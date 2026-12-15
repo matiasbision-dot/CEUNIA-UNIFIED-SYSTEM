@@ -28,10 +28,11 @@ Los nombres afectivos son etiquetas funcionales y no reportes de una vivencia in
 
 La primera versión recibe indicadores normalizados entre 0 y 1:
 
-- Indicadores favorables: éxito de tarea, coherencia, calidad de evidencia, cumplimiento de seguridad y estabilidad.
-- Indicadores de tensión: presión de recursos, tasa de interrupciones, tasa de errores repetidos, incertidumbre y pérdida de datos.
+- Indicadores favorables requeridos: éxito de tarea, coherencia, calidad de evidencia, cumplimiento de seguridad y estabilidad.
+- Indicadores de tensión opcionales: presión de recursos, tasa de interrupciones, tasa de errores repetidos, incertidumbre y pérdida de datos.
+- Cada indicador opcional solo participa del cálculo si aparece explícitamente en `observed_fields`. Si no fue medido, se conserva como desconocido (`None`), nunca como cero ni como señal saludable.
 
-El módulo no lee sensores directamente. Adaptadores de hardware y runtime deberán traducir telemetría validada al contrato OperationalSignals. La ausencia de señal no debe confundirse con un valor saludable.
+El módulo no lee sensores directamente. Adaptadores de hardware y runtime deberán traducir telemetría validada al contrato OperationalSignals. La cobertura de señales queda explícita; la ausencia de señal no se confunde con normalidad.
 
 ## 4. Salidas
 
@@ -59,7 +60,7 @@ Los índices no se combinan en una puntuación universal de "conciencia". Los um
 
 La integración local agrega persistencia SQLite en `core/runtime.py`:
 
-- `record_affective_observation(signals, source=...)`: evalúa, compara con la observación previa del mismo origen y persiste el resultado.
+- `record_affective_observation(signals, source=...)`: evalúa, compara con la observación previa del mismo origen y persiste el resultado, incluida la cobertura explícita de señales de tensión.
 - `affective_history(limit, source=...)`: recupera historial funcional.
 - `affective_metrics()`: resume tendencias, abstenciones y última observación.
 - `metrics()`: expone el resumen agregado de memoria afectiva.
@@ -67,7 +68,7 @@ La integración local agrega persistencia SQLite en `core/runtime.py`:
 
 Orígenes admitidos: `runtime`, `hardware_adapter`, `software_adapter` y `human_review`. Cada origen mantiene su propia secuencia temporal para evitar comparar señales de naturaleza distinta.
 
-**Límite deliberado:** la integración no inventa valores de sensores ni interpreta la ejecución exitosa como emoción positiva. Los adaptadores deben proporcionar un objeto `OperationalSignals` completo y validado. La telemetría ausente todavía requiere un contrato explícito de disponibilidad/cobertura antes de convertirse en señal. No se persisten prompts, respuestas de handlers, identificadores de dispositivos ni datos personales.
+**Límite deliberado:** la integración no inventa valores de sensores ni interpreta la ejecución exitosa como emoción positiva. Los adaptadores deben proporcionar un objeto `OperationalSignals` validado y marcar en `observed_fields` cuáles señales opcionales fueron realmente medidas. Sin cobertura de tensión, el índice de tensión queda desconocido y la metarreflexión no declara mejora libre de tensión. La telemetría ausente todavía requiere un contrato explícito de disponibilidad/cobertura antes de convertirse en señal. No se persisten prompts, respuestas de handlers, identificadores de dispositivos ni datos personales.
 
 Prueba específica:
 
