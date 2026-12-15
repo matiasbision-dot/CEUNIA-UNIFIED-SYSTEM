@@ -141,8 +141,8 @@ class PostHogTelemetrySink:
                 return NoopTelemetrySink()
             client_factory = Posthog
         try:
-            return cls(client_factory(api_key, host=host, enable_exception_autocapture=False))
-        except Exception as exc:
+            return cls(client_factory(api_key, host=host))
+        except Exception:
             if env.get("CEUNIA_ENVIRONMENT", "local") != "production":
                 warnings.warn("PostHog initialization failed; telemetry disabled.", RuntimeWarning, stacklevel=2)
             return NoopTelemetrySink()
