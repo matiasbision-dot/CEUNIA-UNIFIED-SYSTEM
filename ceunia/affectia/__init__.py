@@ -3,7 +3,8 @@
 These representations describe operational conditions. They do not imply
 subjective emotion, sentience, or consciousness.
 """
-from .metasentimiento import MetaSentimentReflection, reflect_on_assessment\nfrom .model import (
+from .metasentimiento import MetaSentimentReflection, reflect_on_assessment
+from .model import (
     AffectiveAssessment,
     OperationalSignals,
     Recommendation,
@@ -11,7 +12,9 @@ from .metasentimiento import MetaSentimentReflection, reflect_on_assessment\nfro
 )
 
 __all__ = [
-    "MetaSentimentReflection",\n    "reflect_on_assessment",\n    "AffectiveAssessment",
+    "MetaSentimentReflection",
+    "reflect_on_assessment",
+    "AffectiveAssessment",
     "OperationalSignals",
     "Recommendation",
     "evaluate_affective_state",
