@@ -114,7 +114,7 @@ def evaluate_affective_state(
     labels: list[str] = []
     reasons: list[str] = []
 
-    if positive >= positive_threshold and strain < 0.30:
+    if (positive >= positive_threshold and strain < 0.30\n            and signals.safety_compliance >= 0.80\n            and signals.evidence_quality >= 0.80):
         labels.extend(("functional_satisfaction", "harmony"))
         reasons.append("high_verified_quality_and_low_operational_strain")
     if confidence >= 0.80 and signals.uncertainty <= 0.20:
