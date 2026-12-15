@@ -25,12 +25,16 @@ class MetaSentimientoTests(unittest.TestCase):
     def test_improving_state_compares_against_previous(self):
         previous = evaluate_affective_state(OperationalSignals(
             task_success=0.5, coherence=0.6, evidence_quality=0.6,
-            safety_compliance=0.9, stability=0.6, repeated_error_rate=0.3,
+            safety_compliance=0.9, stability=0.6, resource_pressure=0.0,
+            interruption_rate=0.0, repeated_error_rate=0.3,
+            uncertainty=0.0, data_loss=0.0,
             observed_fields=ALL_STRAIN_FIELDS,
         ))
         current = evaluate_affective_state(OperationalSignals(
             task_success=0.95, coherence=0.95, evidence_quality=0.95,
-            safety_compliance=1.0, stability=0.95,
+            safety_compliance=1.0, stability=0.95, resource_pressure=0.0,
+            interruption_rate=0.0, repeated_error_rate=0.0,
+            uncertainty=0.0, data_loss=0.0,
             observed_fields=ALL_STRAIN_FIELDS,
         ))
         result = reflect_on_assessment(current, previous)
