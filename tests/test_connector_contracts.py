@@ -69,6 +69,48 @@ class AuthorizationContractTests(unittest.TestCase):
     def test_checkout_passes_with_matching_domain_product_and_purpose(self):
         validate_execution(self.request(), self.manifest, self.grant, now=self.now)
 
+    def test_payment_operation_is_denied_in_ceunia_platform_domain(self):
+        grant = AuthorizationGrant(
+            provider=Provider.MERCADO_PAGO,
+            tenant_id="tenant-test",
+            scopes=frozenset({"mercadopago.checkout.create"}),
+            environment=Environment.SANDBOX,
+            expires_at=self.now + timedelta(hours=1),
+            domain=IntegrationDomain.CEUNIA_PLATFORM,
+            product_id="ceunia-core",
+            purpose="checkout",
+        )
+        request = self.request(
+            domain=IntegrationDomain.CEUNIA_PLATFORM,
+            product_id="ceunia-core",
+        )
+        with self.assertRaisesRegex(PermissionError, "operation_not_allowed_for_domain"):
+            validate_execution(request, self.manifest, grant, now=self.now)
+
+    def test_github_operation_is_denied_in_oneclick_domain(self):
+        manifest = PROVIDER_MANIFESTS[Provider.GITHUB]
+        grant = AuthorizationGrant(
+            provider=Provider.GITHUB,
+            tenant_id="tenant-test",
+            scopes=frozenset({"github.repository.read"}),
+            environment=Environment.STAGING,
+            expires_at=self.now + timedelta(hours=1),
+            domain=IntegrationDomain.ONECLICK,
+            product_id="oneclick-app",
+            purpose="repository-read",
+        )
+        request = ExecutionRequest(
+            provider=Provider.GITHUB,
+            operation="repository.read",
+            tenant_id="tenant-test",
+            environment=Environment.STAGING,
+            domain=IntegrationDomain.ONECLICK,
+            product_id="oneclick-app",
+            purpose="repository-read",
+        )
+        with self.assertRaisesRegex(PermissionError, "operation_not_allowed_for_domain"):
+            validate_execution(request, manifest, grant, now=self.now)
+
     def test_cross_domain_reuse_fails_closed(self):
         request = self.request(domain=IntegrationDomain.CEUNIA_PLATFORM)
         with self.assertRaisesRegex(PermissionError, "domain_mismatch"):
@@ -168,6 +210,14 @@ class EventEnvelopeTests(unittest.TestCase):
             schema_version="1.0", source_reference="github:pr:1", payload_hash="sha256:abc",
         )
         self.assertEqual(event.domain, IntegrationDomain.CEUNIA_PLATFORM)
+        with self.assertRaisesRegex(ValueError, "invalid integration domain"):
+            EventEnvelope(
+                event_id="evt-invalid", provider=Provider.GITHUB, tenant_id="tenant-1",
+                domain="oneclick", product_id="ceunia-core", purpose="repository-audit",
+                resource_type="pull_request", event_type="opened", occurred_at=now,
+                received_at=now, correlation_id="corr-invalid", schema_version="1.0",
+                source_reference="github:pr:invalid", payload_hash="sha256:ghi",
+            )
         with self.assertRaisesRegex(ValueError, "timezone-aware"):
             EventEnvelope(
                 event_id="evt-2", provider=Provider.GITHUB, tenant_id="tenant-1",
