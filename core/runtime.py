@@ -11,10 +11,19 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import hashlib
+import json
 import os
 from pathlib import Path
 import sqlite3
 from typing import Callable
+
+from ceunia.affectia import (
+    AffectiveAssessment,
+    OperationalSignals,
+    Recommendation,
+    evaluate_affective_state,
+    reflect_on_assessment,
+)
 
 MAX_TASK_CHARS = 4000
 DUPLICATE_WINDOW_SECONDS = 30
@@ -95,6 +104,26 @@ class CEUNIAEngine:
             db.execute(
                 "CREATE INDEX IF NOT EXISTS idx_runtime_created_at "
                 "ON runtime_events(created_at)"
+            )
+
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS affective_observations (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    source TEXT NOT NULL,
+                    observed_at TEXT NOT NULL,
+                    positive_index REAL NOT NULL,
+                    strain_index REAL NOT NULL,
+                    confidence_index REAL NOT NULL,
+                    labels_json TEXT NOT NULL,
+                    recommendation TEXT NOT NULL,
+                    reasons_json TEXT NOT NULL,
+                    trend TEXT NOT NULL,
+                    reflection_json TEXT NOT NULL
+                )
+            """)
+            db.execute(
+                "CREATE INDEX IF NOT EXISTS idx_affective_source_time "
+                "ON affective_observations(source, observed_at)"
             )
 
     @staticmethod
@@ -275,6 +304,144 @@ class CEUNIAEngine:
                              normalized_type, decision, output,
                              observation, self._meta_observe())
 
+    @staticmethod
+    def _validate_affective_source(source: str) -> str:
+        allowed = {"runtime", "hardware_adapter", "software_adapter", "human_review"}
+        if not isinstance(source, str) or source not in allowed:
+            raise ValueError("unsupported_affective_observation_source")
+        return source
+
+    def record_affective_observation(
+        self,
+        signals: OperationalSignals,
+        *,
+        source: str = "runtime",
+    ) -> dict:
+        """Persist a privacy-minimized functional-affect observation.
+
+        Only normalized indicators, labels, reasons, and meta-reflection are
+        stored. Raw prompts, handler output, device identifiers, and personal
+        data are not accepted or persisted by this method.
+        """
+        if not isinstance(signals, OperationalSignals):
+            raise TypeError("signals_must_be_OperationalSignals")
+        source = self._validate_affective_source(source)
+        assessment = evaluate_affective_state(signals)
+        observed_at = datetime.now(timezone.utc).isoformat()
+
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            previous_row = db.execute(
+                """SELECT positive_index, strain_index, confidence_index,
+                labels_json, recommendation, reasons_json
+                FROM affective_observations
+                WHERE source=? ORDER BY id DESC LIMIT 1""",
+                (source,),
+            ).fetchone()
+            previous = None
+            if previous_row is not None:
+                previous = AffectiveAssessment(
+                    labels=tuple(json.loads(previous_row["labels_json"])),
+                    positive_index=previous_row["positive_index"],
+                    strain_index=previous_row["strain_index"],
+                    confidence_index=previous_row["confidence_index"],
+                    recommendation=Recommendation(previous_row["recommendation"]),
+                    reasons=tuple(json.loads(previous_row["reasons_json"])),
+                )
+            reflection = reflect_on_assessment(assessment, previous)
+            reflection_json = json.dumps(
+                reflection.to_dict(), sort_keys=True, separators=(",", ":")
+            )
+            cursor = db.execute(
+                """INSERT INTO affective_observations
+                (source, observed_at, positive_index, strain_index,
+                 confidence_index, labels_json, recommendation,
+                 reasons_json, trend, reflection_json)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    source,
+                    observed_at,
+                    assessment.positive_index,
+                    assessment.strain_index,
+                    assessment.confidence_index,
+                    json.dumps(assessment.labels),
+                    assessment.recommendation.value,
+                    json.dumps(assessment.reasons),
+                    reflection.trend,
+                    reflection_json,
+                ),
+            )
+            observation_id = int(cursor.lastrowid)
+
+        return {
+            "observation_id": observation_id,
+            "source": source,
+            "observed_at": observed_at,
+            "assessment": assessment.to_dict(),
+            "meta_reflection": reflection.to_dict(),
+            "persistence": "metadata_only",
+        }
+
+    def affective_history(self, limit: int = 50, *, source: str | None = None) -> list[dict]:
+        """Return recent affective metadata without raw task or sensor payloads."""
+        if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 500:
+            raise ValueError("invalid_affective_history_limit")
+        if source is not None:
+            source = self._validate_affective_source(source)
+        with self._connect() as db:
+            if source is None:
+                rows = db.execute(
+                    """SELECT id, source, observed_at, positive_index,
+                    strain_index, confidence_index, labels_json,
+                    recommendation, reasons_json, trend, reflection_json
+                    FROM affective_observations ORDER BY id DESC LIMIT ?""",
+                    (limit,),
+                ).fetchall()
+            else:
+                rows = db.execute(
+                    """SELECT id, source, observed_at, positive_index,
+                    strain_index, confidence_index, labels_json,
+                    recommendation, reasons_json, trend, reflection_json
+                    FROM affective_observations WHERE source=?
+                    ORDER BY id DESC LIMIT ?""",
+                    (source, limit),
+                ).fetchall()
+        result = []
+        for row in rows:
+            item = dict(row)
+            item["labels"] = json.loads(item.pop("labels_json"))
+            item["reasons"] = json.loads(item.pop("reasons_json"))
+            item["meta_reflection"] = json.loads(item.pop("reflection_json"))
+            result.append(item)
+        return result
+
+    def affective_metrics(self) -> dict:
+        """Summarize persisted functional-affect observations."""
+        with self._connect() as db:
+            row = db.execute(
+                """SELECT COUNT(*) AS total,
+                SUM(CASE WHEN trend='improving' THEN 1 ELSE 0 END) AS improving,
+                SUM(CASE WHEN trend='stable' THEN 1 ELSE 0 END) AS stable,
+                SUM(CASE WHEN trend='degrading' THEN 1 ELSE 0 END) AS degrading,
+                SUM(CASE WHEN recommendation='abstain' THEN 1 ELSE 0 END) AS abstentions
+                FROM affective_observations"""
+            ).fetchone()
+            latest = db.execute(
+                """SELECT source, observed_at, trend, recommendation
+                FROM affective_observations ORDER BY id DESC LIMIT 1"""
+            ).fetchone()
+        total = int(row["total"] or 0)
+        return {
+            "total_observations": total,
+            "improving": int(row["improving"] or 0),
+            "stable": int(row["stable"] or 0),
+            "degrading": int(row["degrading"] or 0),
+            "abstentions": int(row["abstentions"] or 0),
+            "latest": dict(latest) if latest else None,
+            "raw_payloads_persisted": False,
+            "scope": "functional_affect_metadata_only",
+        }
+
     def history(self, limit: int = 50) -> list[dict]:
         if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 500:
             raise ValueError("invalid_history_limit")
@@ -296,6 +463,7 @@ class CEUNIAEngine:
                 "storage": "sqlite",
                 "external_model_adapters": 0,
                 "external_actions_enabled": False,
+                "affective_memory": "READY",
             }
         except Exception as exc:
             return {
@@ -304,6 +472,7 @@ class CEUNIAEngine:
                 "error_type": type(exc).__name__,
                 "external_model_adapters": 0,
                 "external_actions_enabled": False,
+                "affective_memory": "DEGRADED",
             }
 
     def metrics(self) -> dict:
@@ -328,4 +497,5 @@ class CEUNIAEngine:
             "completion_rate": round((row["completed"] or 0) / total, 4) if total else 0.0,
             "meta_observation": self._meta_observe(),
             "raw_task_text_persisted": False,
+            "affective_memory": self.affective_metrics(),
         }
