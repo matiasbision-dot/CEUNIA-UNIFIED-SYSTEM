@@ -114,8 +114,13 @@ def evaluate_affective_state(
         signals.safety_compliance,
         signals.stability,
     ))
+    operational_strain_fields = {
+        "resource_pressure", "interruption_rate", "repeated_error_rate", "data_loss"
+    }
     observed_strain_values = tuple(
-        float(getattr(signals, name)) for name in signals.observed_fields
+        float(getattr(signals, name))
+        for name in signals.observed_fields
+        if name in operational_strain_fields
     )
     strain = _mean(observed_strain_values) if observed_strain_values else None
     confidence = _mean((
@@ -133,7 +138,9 @@ def evaluate_affective_state(
             and signals.evidence_quality >= 0.80):
         labels.extend(("functional_satisfaction", "harmony"))
         reasons.append("high_verified_quality_and_low_operational_strain")
-    if confidence >= 0.80 and signals.uncertainty <= 0.20:
+    if ("uncertainty" in signals.observed_fields
+            and signals.uncertainty is not None
+            and confidence >= 0.80 and signals.uncertainty <= 0.20):
         labels.append("functional_confidence")
         reasons.append("consistent_evidence_and_low_uncertainty")
     if signals.task_success >= 0.80 and signals.evidence_quality >= 0.80:
