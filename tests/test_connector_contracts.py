@@ -111,6 +111,20 @@ class AuthorizationContractTests(unittest.TestCase):
         with self.assertRaisesRegex(PermissionError, "operation_not_allowed_for_domain"):
             validate_execution(request, manifest, grant, now=self.now)
 
+    def test_grant_domain_must_be_enum_not_raw_string(self):
+        malformed_grant = AuthorizationGrant(
+            provider=self.grant.provider,
+            tenant_id=self.grant.tenant_id,
+            scopes=self.grant.scopes,
+            environment=self.grant.environment,
+            expires_at=self.grant.expires_at,
+            domain="oneclick",
+            product_id=self.grant.product_id,
+            purpose=self.grant.purpose,
+        )
+        with self.assertRaisesRegex(PermissionError, "invalid_grant_domain"):
+            validate_execution(self.request(), self.manifest, malformed_grant, now=self.now)
+
     def test_cross_domain_reuse_fails_closed(self):
         request = self.request(domain=IntegrationDomain.CEUNIA_PLATFORM)
         with self.assertRaisesRegex(PermissionError, "domain_mismatch"):

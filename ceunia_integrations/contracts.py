@@ -174,6 +174,8 @@ def validate_execution(
         raise PermissionError("operation_not_declared")
     if not isinstance(request.domain, IntegrationDomain):
         raise PermissionError("invalid_integration_domain")
+    if not isinstance(grant.domain, IntegrationDomain):
+        raise PermissionError("invalid_grant_domain")
     if request.provider != manifest.provider or grant.provider != request.provider:
         raise PermissionError("provider_mismatch")
     if request.tenant_id != grant.tenant_id:
