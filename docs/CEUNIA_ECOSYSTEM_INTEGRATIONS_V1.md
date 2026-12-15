@@ -2,7 +2,32 @@
 
 **Fecha:** 14 de diciembre de 2026  
 **Estado:** especificación de integración; conectores externos reales pendientes de credenciales, implementación y pruebas de aceptación.  
-**Objetivo:** conectar GitHub, OpenAI, Microsoft y Mercado Pago mediante contratos comunes, sin acoplar el núcleo CEUNIA a un proveedor.
+**Objetivo:** separar dos líneas de integración: (1) las cuatro propuestas para la plataforma CEUNIA: OpenAI, Microsoft, LangChain/LangGraph y CrewAI; (2) los cuatro proveedores previstos para el producto ONECLICK: GitHub, OpenAI, Microsoft y Mercado Pago. Los adaptadores y autorizaciones se mantienen diferenciados por dominio.
+
+
+## 1.1 Separación de dominios de integración (corrección de alcance)
+
+Esta arquitectura común **no significa que todas las integraciones pertenezcan al mismo producto ni que compartan el mismo objetivo operativo**. CEUNIA mantiene tres dominios diferenciados:
+
+### A. Plataforma y ecosistema tecnológico CEUNIA
+
+Es la integración de CEUNIA Ω con plataformas, capacidades y ecosistemas tecnológicos para ampliar su propia arquitectura: coordinación de modelos y agentes, memoria, Metaobservación, Punto Albedrío, trazabilidad, herramientas, investigación, desarrollo y operación. La línea prioritaria de propuestas multi-IA comprende cuatro socios tecnológicos: **OpenAI, Microsoft, LangChain/LangGraph y CrewAI**. La integración con el ecosistema OpenAI que se trabaja desde ChatGPT, Work, Cloud Browser y Dots pertenece a este dominio. Su finalidad es potenciar CEUNIA como plataforma, no ejecutar el flujo comercial de ONECLICK.
+
+Las recomendaciones de alianzas y tecnologías adicionales (por ejemplo, Google Cloud, NVIDIA, Apple u otras) se evalúan desde esta línea estratégica de CEUNIA, con casos de uso, madurez, costo y evidencia propios. No se incorporan automáticamente al paquete de proveedores de ONECLICK.
+
+### B. ONECLICK: integraciones del producto comercial
+
+ONECLICK es una aplicación/producto que utiliza capacidades de CEUNIA, pero conserva su propio mapa de proveedores, contratos, permisos, presupuesto y criterios de aceptación. El paquete de cuatro proveedores que se había priorizado para este desarrollo es **GitHub, OpenAI, Microsoft y Mercado Pago**. Su inclusión aquí refiere a las funciones concretas que ONECLICK necesite, no a la integración general de CEUNIA con esos ecosistemas.
+
+Un proveedor puede aparecer en ambos dominios, pero cada uso debe tener adaptador lógico, finalidad, scopes, configuración, medición y trazabilidad diferenciados. La conexión de CEUNIA con OpenAI no habilita por sí sola operaciones de ONECLICK; tampoco la configuración de un proveedor para ONECLICK representa una integración completa de la plataforma CEUNIA.
+
+### C. Interoperabilidad y alianzas de terceros
+
+Las integraciones recomendadas desde otras líneas de desarrollo de CEUNIA (automatización, canales, nube, observabilidad, comercio, herramientas de investigación y distribución) constituyen un backlog estratégico independiente. Se priorizan según el módulo o producto beneficiario y no deben confundirse con los cuatro proveedores del paquete ONECLICK ni con la integración de plataforma OpenAI.
+
+### Regla de clasificación obligatoria
+
+Cada integración nueva debe declarar: (1) dominio propietario: CEUNIA_PLATFORM, ONECLICK o ECOSYSTEM_PARTNERS; (2) producto/módulo beneficiario; (3) finalidad; (4) operaciones y efectos externos; (5) permisos y consentimiento; (6) entorno y presupuesto; (7) evidencia de implementación. Si un proveedor sirve a más de un dominio, se registran implementaciones y autorizaciones separadas. No se debe inferir que una capacidad compartida implica permisos compartidos.
 
 ## 1. Principio de diseño
 
@@ -37,22 +62,26 @@ No almacenar tokens, secretos, datos completos de tarjetas ni datos personales i
 
 ## 4. Integraciones prioritarias
 
-### 4.1 GitHub — sistema de desarrollo y distribución técnica
+### 4.1 GitHub — proveedor del paquete ONECLICK y soporte de desarrollo
 
-**Usos:** repositorios, issues, pull requests, GitHub Actions, releases, revisión de cambios, SBOM y seguridad.
+**Dominio ONECLICK:** integración del producto con GitHub únicamente para las funciones que se definan y autoricen: repositorios, issues, pull requests, GitHub Actions, releases y automatizaciones pertinentes. El uso de GitHub como alojamiento del repositorio de desarrollo de CEUNIA no convierte esta conexión técnica en una integración comercial de la plataforma.
 
 **Implementación recomendada:**
-1. GitHub App propia para CEUNIA, permisos mínimos por repositorio.
+1. Si ONECLICK requiere operar sobre GitHub, crear una GitHub App propia del producto, con permisos mínimos por repositorio. El uso de GitHub para alojar y mantener el código fuente de CEUNIA sigue siendo una herramienta de desarrollo, no una integración de producto.
 2. Webhooks firmados y deduplicación de eventos.
 3. Actions para pruebas, análisis estático, dependencias, empaquetado y publicación.
 4. Releases versionadas, changelog y evidencia de CI.
 5. Evaluar GitHub Marketplace y MCP Registry cuando exista integración empaquetada, mantenible y apta para usuarios externos.
 
-**Beneficio esperado:** distribución entre desarrolladores, credibilidad técnica, automatización y trazabilidad. La solicitud al programa Technology Partners no equivale a aceptación. GitHub indica que busca un producto comercialmente disponible, una integración de valor claro y capacidad para construirla, protegerla y mantenerla.
+**Beneficio esperado para ONECLICK:** automatización y trazabilidad de las funciones del producto. Cualquier iniciativa de distribución o partnership se evalúa por separado; una solicitud a un programa no equivale a aceptación.
 
-### 4.2 OpenAI — capa de modelos y agentes
+### 4.2 OpenAI — integración diferenciada en plataforma CEUNIA y ONECLICK
 
-**Usos:** Responses API, Agents SDK, herramientas, function calling y servidores MCP remotos.
+**Dominio CEUNIA_PLATFORM:** integración del ecosistema OpenAI con la plataforma CEUNIA para coordinación de modelos/agentes, herramientas y capacidades de plataforma. El trabajo con ChatGPT, Work, Cloud Browser y Dots pertenece a este dominio.
+
+**Dominio ONECLICK:** uso de OpenAI únicamente para las funciones concretas de interpretación, asistencia o resolución que ONECLICK requiera, con configuración, presupuesto, permisos y trazabilidad propios. No hereda automáticamente el contexto ni las autorizaciones de la plataforma CEUNIA.
+
+**Usos API posibles:** Responses API, Agents SDK, herramientas, function calling y servidores MCP remotos, cuando correspondan al caso de uso y al entorno.
 
 **Implementación recomendada:**
 1. Crear proyecto API separado para CEUNIA y credenciales por entorno.
@@ -64,9 +93,13 @@ No almacenar tokens, secretos, datos completos de tarjetas ni datos personales i
 
 **Beneficio esperado:** capacidades de IA componibles y escalables, sin dependencia exclusiva de un único modelo.
 
-### 4.3 Microsoft — productividad, datos y nube
+### 4.3 Microsoft — integración diferenciada en plataforma CEUNIA y ONECLICK
 
-**Conectores de trabajo:** Microsoft Graph mediante Entra ID/OAuth para Outlook, Teams y SharePoint; Power BI para indicadores y reportes.
+**Dominio CEUNIA_PLATFORM:** productividad, datos, nube e interoperabilidad empresarial para la plataforma.
+
+**Dominio ONECLICK:** conectores Microsoft solo para las funciones del producto que se definan y autoricen expresamente. Mantener tenant, scopes, datos y auditoría separados.
+
+**Conectores posibles:** Microsoft Graph mediante Entra ID/OAuth para Outlook, Teams y SharePoint; Power BI para indicadores y reportes.
 
 **Infraestructura candidata:** Azure Functions o Container Apps, Key Vault, Monitor y servicios de identidad, sujeto a costo y necesidades reales.
 
@@ -79,9 +112,9 @@ No almacenar tokens, secretos, datos completos de tarjetas ni datos personales i
 
 **Beneficio esperado:** adopción empresarial, productividad, analítica y posibles recursos de desarrollo y comercialización.
 
-### 4.4 Mercado Pago — pagos y monetización en Argentina
+### 4.4 Mercado Pago — pagos y monetización de ONECLICK en Argentina
 
-**Primer caso:** ONECLICK, servicios digitales CEUNIA y cobros de operaciones autorizadas.
+**Dominio principal:** ONECLICK. La integración de pagos se implementa como capacidad del producto comercial, separada de la integración de plataforma CEUNIA. Cualquier otro caso de cobro de servicios CEUNIA requiere definición y autorización independiente.
 
 **Ruta técnica recomendada:**
 1. Empezar por Checkout Pro vía Orders API en sandbox.
@@ -95,6 +128,53 @@ No almacenar tokens, secretos, datos completos de tarjetas ni datos personales i
 **Beneficio esperado:** cobro local, menor fricción de compra, suscripciones y monetización trazable.
 
 La integración de pagos no autoriza automáticamente la ejecución de una compra, pedido o contratación. El consentimiento, presupuesto, confirmación y política de devolución deben quedar explícitos.
+
+
+### 4.5 LangChain / LangGraph — arquitectura de procesos y estados CEUNIA
+
+**Dominio CEUNIA_PLATFORM. Estado: propuesta de integración, no implementación confirmada.**
+
+Evaluar LangChain y especialmente LangGraph como herramientas para modelar flujos con estado, ciclos, memoria de ejecución, enrutamiento, checkpoints y recuperación. Su función propuesta es aportar infraestructura de orquestación para los procesos CEUNIA, manteniendo la política de decisión, el Punto Albedrío, la Metaobservación y la trazabilidad bajo gobierno del núcleo CEUNIA.
+
+**Validación pendiente:** prototipo reproducible de un flujo CEUNIA con estado; comparación con una implementación propia; evaluación de persistencia, recuperación, latencia, costo, observabilidad, seguridad y dependencia tecnológica.
+
+### 4.6 CrewAI — colaboración y coordinación multiagente CEUNIA
+
+**Dominio CEUNIA_PLATFORM. Estado: propuesta de integración, no implementación confirmada.**
+
+Evaluar CrewAI como marco para organizar equipos de agentes, roles, tareas y colaboración multiagente en escenarios CEUNIA. La propuesta es experimentar con coordinación especializada y contrastar su desempeño con otros esquemas, sin transferirle autoridad sobre permisos, Punto Albedrío ni decisiones con efectos externos.
+
+**Validación pendiente:** piloto acotado con tareas medibles; comparación de calidad, coordinación, costo, latencia, repetición de trabajo, trazabilidad y control humano.
+
+
+## 4.7 Matriz de interoperabilidad y evaluación de las cuatro propuestas CEUNIA
+
+La matriz siguiente convierte las propuestas en hipótesis comparables. No declara integraciones activas ni presupone que un proveedor deba controlar el núcleo CEUNIA.
+
+| Propuesta | Aporte que se evaluará | Límite de autoridad CEUNIA | Prueba mínima de aceptación |
+|---|---|---|---|
+| OpenAI | Capacidades de modelos, herramientas y asistencia para tareas de plataforma | No recibe autoridad autónoma sobre permisos, PA ni acciones externas | Ejecutar un conjunto fijo de tareas; medir calidad, latencia, costo, errores, trazas y cumplimiento de políticas |
+| Microsoft | Infraestructura, identidad e interoperabilidad empresarial | Los tenants, datos y scopes quedan aislados por dominio y producto | Prototipo en tenant de prueba; verificar autenticación, mínimo privilegio, auditoría, disponibilidad y costo |
+| LangChain / LangGraph | Modelado de flujos con estado, checkpoints, recuperación y enrutamiento | La política CEUNIA, PA y la decisión final permanecen fuera del framework | Reproducir un flujo con interrupción y recuperación; comparar con implementación propia en exactitud, recuperación, latencia y costo |
+| CrewAI | Coordinación de agentes con roles y tareas especializadas | Los agentes no conceden permisos ni ejecutan acciones sensibles sin autorización y PA | Resolver un caso acotado; medir calidad, coordinación, duplicación de trabajo, costo, latencia y escalamiento humano |
+
+### Protocolo común de comparación
+
+1. Definir el mismo caso de uso, entradas, restricciones y conjunto de evaluación para todas las alternativas aplicables.
+2. Registrar una línea base sin el componente evaluado.
+3. Ejecutar pruebas repetibles en entorno aislado, con datos sintéticos o anonimizados.
+4. Medir calidad de salida, cumplimiento de restricciones, latencia p50/p95, costo por tarea, tasa de error, recuperación y necesidad de intervención humana.
+5. Registrar versión, configuración, fecha, dataset, semillas cuando correspondan, resultados y limitaciones.
+6. Conservar resultados negativos y fallidos en el clúster interno de aprendizaje; no eliminarlos ni presentarlos como éxitos.
+7. Recomendar adopción, repetición o descarte según evidencia. La decisión de adopción permanece bajo gobierno CEUNIA.
+
+### Contrato de interoperabilidad CEUNIA
+
+Todo adaptador de plataforma debe exponer una interfaz común y declarar, como mínimo: identidad del proveedor y versión; capacidades; entradas y salidas tipadas; scopes requeridos; tratamiento de datos; límites de uso y costo; timeout y reintentos; errores normalizados; trazabilidad; revocación; y comportamiento ante indisponibilidad.
+
+El adaptador no modifica por sí mismo el estado normativo del núcleo ni elude Metaobservación o Punto Albedrío. Las operaciones de solo lectura se distinguen de las operaciones con efectos externos. Estas últimas requieren autorización explícita, evaluación PA y verificación posterior.
+
+**Criterio de decisión:** CEUNIA no seleccionará una tecnología por notoriedad o promesa. La seleccionará cuando demuestre una mejora neta frente a la línea base, con costos, riesgos y dependencias aceptables.
 
 ## 5. Integraciones adicionales para evaluar
 
@@ -143,9 +223,11 @@ No declarar ROI, ingresos o visibilidad ganada antes de medirlos.
 
 **Fase 0 — Base común:** contratos, identidad, configuración por entorno, secretos, logs, idempotencia y simuladores.
 
-**Fase 1 — GitHub + OpenAI:** automatización CI, agente de auditoría en modo lectura, trazas y evaluación reproducible.
+**Fase 1A — Plataforma CEUNIA multi-IA:** comenzar por OpenAI (ChatGPT/Work/Cloud Browser/Dots y capacidades de coordinación); definir pruebas comparables para Microsoft, LangChain/LangGraph y CrewAI. Las cuatro son propuestas de plataforma con evaluación, permisos y trazabilidad independientes. No se declara ninguna integración externa completa hasta verificarla.
 
-**Fase 2 — Microsoft:** Graph/Teams/SharePoint/Outlook y Power BI con tenant de prueba.
+**Fase 1B — ONECLICK:** implementar por separado los conectores GitHub, OpenAI, Microsoft y Mercado Pago que requiera el producto, empezando en lectura/sandbox y con contratos, credenciales, presupuestos y autorizaciones propios.
+
+**Fase 2 — Microsoft:** evaluar Microsoft como propuesta de infraestructura e integración empresarial para CEUNIA y, en paralelo pero separadamente, los conectores Microsoft que ONECLICK requiera. Mantener tenant, permisos, datos y pruebas separados.
 
 **Fase 3 — Mercado Pago:** Checkout Pro Orders API sandbox, webhooks, conciliación y pruebas de reintento.
 
