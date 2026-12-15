@@ -20,7 +20,7 @@ class IntegrationQualityGateTests(unittest.TestCase):
                 success_rate=0.970, p95_latency_ms=200, cost_per_1000_operations_usd=1.00
             ),
             candidate=IntegrationMetrics(
-                success_rate=0.975, p95_latency_ms=170, cost_per_1000_operations_usd=0.90
+                success_rate=0.985, p95_latency_ms=170, cost_per_1000_operations_usd=0.90
             ),
         )
         values.update(overrides)
