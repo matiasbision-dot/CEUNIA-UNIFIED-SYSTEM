@@ -55,6 +55,24 @@ Los índices no se combinan en una puntuación universal de "conciencia". Los um
 6. Punto Albedrío recomienda continuar, revisar, recuperar o abstenerse.
 7. La capa autorizada decide si se ejecuta una acción. El módulo no realiza cambios externos.
 
+## 5A. Integración implementada con el runtime
+
+La integración local agrega persistencia SQLite en `core/runtime.py`:
+
+- `record_affective_observation(signals, source=...)`: evalúa, compara con la observación previa del mismo origen y persiste el resultado.
+- `affective_history(limit, source=...)`: recupera historial funcional.
+- `affective_metrics()`: resume tendencias, abstenciones y última observación.
+- `metrics()`: expone el resumen agregado de memoria afectiva.
+- `health()`: informa disponibilidad de la memoria afectiva.
+
+Orígenes admitidos: `runtime`, `hardware_adapter`, `software_adapter` y `human_review`. Cada origen mantiene su propia secuencia temporal para evitar comparar señales de naturaleza distinta.
+
+**Límite deliberado:** la integración no inventa valores de sensores ni interpreta la ejecución exitosa como emoción positiva. Los adaptadores deben proporcionar un objeto `OperationalSignals` completo y validado. La telemetría ausente todavía requiere un contrato explícito de disponibilidad/cobertura antes de convertirse en señal. No se persisten prompts, respuestas de handlers, identificadores de dispositivos ni datos personales.
+
+Prueba específica:
+
+    python -m unittest tests.test_runtime_affectia -v
+
 ## 6. Reglas de seguridad y rigor
 
 - No inferir bienestar subjetivo a partir de rendimiento, temperatura, fluidez o latencia.
@@ -111,4 +129,4 @@ Los umbrales iniciales son valores de demostración, no constantes psicológicas
 - M3: integración con runtime y telemetría autorizada.
 - M4: validación independiente y operación monitorizada.
 
-La implementación de esta versión apunta a M1: AFECTIA-Ω clasifica estados y METASENTIMIENTO Ω realiza reflexión temporal de segundo orden. No debe describirse como una emoción artificial sentida ni como conciencia subjetiva.
+La implementación de esta versión alcanza M2 experimental: AFECTIA-Ω clasifica estados, METASENTIMIENTO Ω realiza reflexión temporal de segundo orden y el runtime conserva observaciones funcionales en SQLite. La integración con sensores reales, calibración independiente y operación productiva siguen pendientes. No debe describirse como una emoción artificial sentida ni como conciencia subjetiva.
