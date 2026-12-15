@@ -44,6 +44,7 @@ class OperationCapability:
     required_scopes: tuple[str, ...] = ()
     external_effects: bool = False
     idempotency_required: bool = False
+    allowed_domains: tuple[IntegrationDomain, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -117,6 +118,8 @@ class EventEnvelope:
     sensitivity: str = "internal"
 
     def __post_init__(self) -> None:
+        if not isinstance(self.domain, IntegrationDomain):
+            raise ValueError("invalid integration domain")
         required = (
             self.event_id, self.tenant_id, self.product_id, self.purpose,
             self.resource_type, self.event_type, self.correlation_id,
@@ -169,6 +172,8 @@ def validate_execution(
     capability = manifest.operation(request.operation)
     if capability is None:
         raise PermissionError("operation_not_declared")
+    if not isinstance(request.domain, IntegrationDomain):
+        raise PermissionError("invalid_integration_domain")
     if request.provider != manifest.provider or grant.provider != request.provider:
         raise PermissionError("provider_mismatch")
     if request.tenant_id != grant.tenant_id:
@@ -177,6 +182,8 @@ def validate_execution(
         raise PermissionError("environment_mismatch")
     if request.domain != grant.domain:
         raise PermissionError("domain_mismatch")
+    if request.domain not in capability.allowed_domains:
+        raise PermissionError("operation_not_allowed_for_domain")
     if request.product_id != grant.product_id:
         raise PermissionError("product_mismatch")
     if request.purpose != grant.purpose:
