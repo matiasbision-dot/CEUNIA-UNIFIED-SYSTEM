@@ -67,13 +67,10 @@ class MetaAutonomyTests(unittest.TestCase):
         )
         self.assertEqual(result.status, DecisionStatus.HUMAN_REVIEW.value)
 
-    def test_third_order_requires_explicit_self_model(self):
-        weak = ObservationFrame("workflow", "stable", "sensor", (), frame().self_model,
-                                " ", "test")
+    def test_third_order_requires_explicit_meta_observation(self):
         with self.assertRaises(ValueError):
-            # Empty meta-observation is rejected at frame construction.
-            evaluate_trajectories(weak, [alt("keep", ActionKind.CONTINUE, .5, .5, .5)],
-                                 current_alternative_id="keep")
+            ObservationFrame("workflow", "stable", "sensor", (), frame().self_model,
+                             " ", "test")
 
     def test_invalid_weights_rejected(self):
         with self.assertRaises(ValueError):
