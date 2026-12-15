@@ -1,9 +1,14 @@
 import unittest
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 
 from ceunia_integrations import (
     AuthorizationGrant, Environment, EventEnvelope, ExecutionRequest,
-    Provider, PROVIDER_MANIFESTS, build_default_registry, validate_execution,
+    IntegrationDomain, Provider, PROVIDER_MANIFESTS, build_default_registry,
+    validate_execution,
+)
+from ceunia_integrations.cost_controls import (
+    BudgetPolicy, CostDecision, evaluate_cost, validate_budgeted_execution,
 )
 
 
@@ -14,8 +19,7 @@ class ConnectorManifestTests(unittest.TestCase):
         })
 
     def test_manifests_are_not_live_adapters(self):
-        registry = build_default_registry()
-        self.assertEqual(registry.configured_providers(), ())
+        self.assertEqual(build_default_registry().configured_providers(), ())
 
     def test_each_provider_has_operations(self):
         for manifest in PROVIDER_MANIFESTS.values():
@@ -33,6 +37,9 @@ class AuthorizationContractTests(unittest.TestCase):
             scopes=frozenset({"mercadopago.checkout.create"}),
             environment=Environment.SANDBOX,
             expires_at=self.now + timedelta(hours=1),
+            domain=IntegrationDomain.ONECLICK,
+            product_id="oneclick-app",
+            purpose="checkout",
         )
 
     def request(self, **overrides):
@@ -41,6 +48,9 @@ class AuthorizationContractTests(unittest.TestCase):
             operation="checkout.create",
             tenant_id="tenant-test",
             environment=Environment.SANDBOX,
+            domain=IntegrationDomain.ONECLICK,
+            product_id="oneclick-app",
+            purpose="checkout",
             payload={"order_ref": "test-order-001"},
             idempotency_key="idem-test-001",
             user_confirmed=True,
@@ -56,8 +66,23 @@ class AuthorizationContractTests(unittest.TestCase):
         with self.assertRaisesRegex(PermissionError, "idempotency_key_required"):
             validate_execution(self.request(idempotency_key=None), self.manifest, self.grant, now=self.now)
 
-    def test_checkout_passes_only_with_matching_scope_tenant_and_environment(self):
+    def test_checkout_passes_with_matching_domain_product_and_purpose(self):
         validate_execution(self.request(), self.manifest, self.grant, now=self.now)
+
+    def test_cross_domain_reuse_fails_closed(self):
+        request = self.request(domain=IntegrationDomain.CEUNIA_PLATFORM)
+        with self.assertRaisesRegex(PermissionError, "domain_mismatch"):
+            validate_execution(request, self.manifest, self.grant, now=self.now)
+
+    def test_cross_product_reuse_fails_closed(self):
+        request = self.request(product_id="ceunia-core")
+        with self.assertRaisesRegex(PermissionError, "product_mismatch"):
+            validate_execution(request, self.manifest, self.grant, now=self.now)
+
+    def test_cross_purpose_reuse_fails_closed(self):
+        request = self.request(purpose="refund")
+        with self.assertRaisesRegex(PermissionError, "purpose_mismatch"):
+            validate_execution(request, self.manifest, self.grant, now=self.now)
 
     def test_wrong_tenant_fails_closed(self):
         with self.assertRaisesRegex(PermissionError, "tenant_mismatch"):
@@ -70,28 +95,86 @@ class AuthorizationContractTests(unittest.TestCase):
             scopes=frozenset({"mercadopago.checkout.create"}),
             environment=Environment.SANDBOX,
             expires_at=self.now - timedelta(seconds=1),
+            domain=IntegrationDomain.ONECLICK,
+            product_id="oneclick-app",
+            purpose="checkout",
         )
         with self.assertRaisesRegex(PermissionError, "grant_expired"):
             validate_execution(self.request(), self.manifest, expired, now=self.now)
 
 
+class BudgetControlTests(unittest.TestCase):
+    def test_default_policy_blocks_paid_usage(self):
+        result = evaluate_cost(BudgetPolicy(), "0.01", user_confirmed=True)
+        self.assertEqual(result.decision, CostDecision.BLOCK_PAID_DISABLED)
+
+    def test_zero_cost_operation_is_allowed(self):
+        self.assertEqual(evaluate_cost(BudgetPolicy(), "0").decision, CostDecision.ALLOW_FREE)
+
+    def test_paid_usage_requires_confirmation(self):
+        policy = BudgetPolicy(monthly_limit_usd=Decimal("10"), paid_operations_enabled=True)
+        self.assertEqual(evaluate_cost(policy, "1.25").decision, CostDecision.BLOCK_CONFIRMATION_REQUIRED)
+
+    def test_operation_cannot_exceed_monthly_limit(self):
+        policy = BudgetPolicy(
+            monthly_limit_usd=Decimal("10"),
+            spent_this_month_usd=Decimal("9.50"),
+            paid_operations_enabled=True,
+        )
+        self.assertEqual(evaluate_cost(policy, "0.51", user_confirmed=True).decision, CostDecision.BLOCK_BUDGET_EXCEEDED)
+
+    def test_budget_gate_is_composed_with_authorization_gate(self):
+        now = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
+        manifest = PROVIDER_MANIFESTS[Provider.MERCADO_PAGO]
+        grant = AuthorizationGrant(
+            provider=Provider.MERCADO_PAGO,
+            tenant_id="tenant-test",
+            scopes=frozenset({"mercadopago.checkout.create"}),
+            environment=Environment.SANDBOX,
+            expires_at=now + timedelta(hours=1),
+            domain=IntegrationDomain.ONECLICK,
+            product_id="oneclick-app",
+            purpose="checkout",
+        )
+        request = ExecutionRequest(
+            provider=Provider.MERCADO_PAGO,
+            operation="checkout.create",
+            tenant_id="tenant-test",
+            environment=Environment.SANDBOX,
+            domain=IntegrationDomain.ONECLICK,
+            product_id="oneclick-app",
+            purpose="checkout",
+            idempotency_key="idem-1",
+            user_confirmed=True,
+        )
+        with self.assertRaisesRegex(PermissionError, "paid_operations_disabled_by_default"):
+            validate_budgeted_execution(
+                request, manifest, grant, BudgetPolicy(), "0.50", now=now,
+            )
+        result = validate_budgeted_execution(
+            request, manifest, grant, BudgetPolicy(), "0", now=now,
+        )
+        self.assertEqual(result.decision, CostDecision.ALLOW_FREE)
+
+
 class EventEnvelopeTests(unittest.TestCase):
-    def test_event_requires_timezone_and_provenance_fields(self):
+    def test_event_requires_domain_product_purpose_and_timezone(self):
         now = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
         event = EventEnvelope(
             event_id="evt-1", provider=Provider.GITHUB, tenant_id="tenant-1",
-            resource_type="pull_request", event_type="opened", occurred_at=now,
-            received_at=now, correlation_id="corr-1", schema_version="1.0",
-            source_reference="github:pr:1", payload_hash="sha256:abc",
+            domain=IntegrationDomain.CEUNIA_PLATFORM, product_id="ceunia-core",
+            purpose="repository-audit", resource_type="pull_request", event_type="opened",
+            occurred_at=now, received_at=now, correlation_id="corr-1",
+            schema_version="1.0", source_reference="github:pr:1", payload_hash="sha256:abc",
         )
-        self.assertEqual(event.schema_version, "1.0")
+        self.assertEqual(event.domain, IntegrationDomain.CEUNIA_PLATFORM)
         with self.assertRaisesRegex(ValueError, "timezone-aware"):
             EventEnvelope(
                 event_id="evt-2", provider=Provider.GITHUB, tenant_id="tenant-1",
-                resource_type="pull_request", event_type="opened",
-                occurred_at=datetime(2026, 12, 15), received_at=now,
-                correlation_id="corr-2", schema_version="1.0",
-                source_reference="github:pr:2", payload_hash="sha256:def",
+                domain=IntegrationDomain.CEUNIA_PLATFORM, product_id="ceunia-core",
+                purpose="repository-audit", resource_type="pull_request", event_type="opened",
+                occurred_at=datetime(2026, 12, 15), received_at=now, correlation_id="corr-2",
+                schema_version="1.0", source_reference="github:pr:2", payload_hash="sha256:def",
             )
 
 
