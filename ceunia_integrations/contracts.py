@@ -1,14 +1,13 @@
 """Provider-neutral contracts for CEUNIA ecosystem integrations.
 
-This module is deliberately transport-free: it defines policy and data shapes,
-not live API clients or credentials.
+This module defines policy and data shapes, not live API clients or credentials.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import Enum
-from typing import Any, Mapping, Protocol, Sequence
+from typing import Any, Mapping, Protocol
 
 
 class Provider(str, Enum):
@@ -16,6 +15,12 @@ class Provider(str, Enum):
     OPENAI = "openai"
     MICROSOFT = "microsoft"
     MERCADO_PAGO = "mercado_pago"
+
+
+class IntegrationDomain(str, Enum):
+    CEUNIA_PLATFORM = "ceunia_platform"
+    ONECLICK = "oneclick"
+    ECOSYSTEM_PARTNERS = "ecosystem_partners"
 
 
 class Environment(str, Enum):
@@ -62,6 +67,9 @@ class AuthorizationGrant:
     scopes: frozenset[str]
     environment: Environment
     expires_at: datetime
+    domain: IntegrationDomain
+    product_id: str
+    purpose: str
     # Store a secret-manager reference here, never an access token.
     credential_reference: str = ""
 
@@ -72,6 +80,9 @@ class ExecutionRequest:
     operation: str
     tenant_id: str
     environment: Environment
+    domain: IntegrationDomain
+    product_id: str
+    purpose: str
     payload: Mapping[str, Any] = field(default_factory=dict)
     idempotency_key: str | None = None
     user_confirmed: bool = False
@@ -92,6 +103,9 @@ class EventEnvelope:
     event_id: str
     provider: Provider
     tenant_id: str
+    domain: IntegrationDomain
+    product_id: str
+    purpose: str
     resource_type: str
     event_type: str
     occurred_at: datetime
@@ -103,10 +117,12 @@ class EventEnvelope:
     sensitivity: str = "internal"
 
     def __post_init__(self) -> None:
-        required = (self.event_id, self.tenant_id, self.resource_type,
-                    self.event_type, self.correlation_id, self.schema_version,
-                    self.source_reference, self.payload_hash)
-        if any(not value.strip() for value in required):
+        required = (
+            self.event_id, self.tenant_id, self.product_id, self.purpose,
+            self.resource_type, self.event_type, self.correlation_id,
+            self.schema_version, self.source_reference, self.payload_hash,
+        )
+        if any(not isinstance(value, str) or not value.strip() for value in required):
             raise ValueError("event envelope fields cannot be empty")
         if self.occurred_at.tzinfo is None or self.received_at.tzinfo is None:
             raise ValueError("event timestamps must be timezone-aware")
@@ -159,6 +175,19 @@ def validate_execution(
         raise PermissionError("tenant_mismatch")
     if request.environment != grant.environment:
         raise PermissionError("environment_mismatch")
+    if request.domain != grant.domain:
+        raise PermissionError("domain_mismatch")
+    if request.product_id != grant.product_id:
+        raise PermissionError("product_mismatch")
+    if request.purpose != grant.purpose:
+        raise PermissionError("purpose_mismatch")
+    for name, value in (
+        ("tenant_id", request.tenant_id),
+        ("product_id", request.product_id),
+        ("purpose", request.purpose),
+    ):
+        if not isinstance(value, str) or not value.strip():
+            raise PermissionError(f"{name}_required")
     if request.environment not in manifest.environments:
         raise PermissionError("environment_not_supported")
     if grant.expires_at.tzinfo is None or grant.expires_at <= now:
