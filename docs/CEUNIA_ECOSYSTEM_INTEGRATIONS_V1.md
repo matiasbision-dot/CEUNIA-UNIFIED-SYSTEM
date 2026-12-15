@@ -2,7 +2,7 @@
 
 **Fecha:** 14 de diciembre de 2026  
 **Estado:** especificación de integración; conectores externos reales pendientes de credenciales, implementación y pruebas de aceptación.  
-**Objetivo:** separar dos líneas de integración: (1) las cuatro propuestas para la plataforma CEUNIA: OpenAI, Microsoft, Anthropic y Google DeepMind; (2) los cuatro proveedores previstos para el producto ONECLICK: GitHub, OpenAI, Microsoft y Mercado Pago. Los adaptadores y autorizaciones se mantienen diferenciados por dominio.
+**Objetivo:** separar dos líneas de integración: (1) las cuatro propuestas para la plataforma CEUNIA: OpenAI, Microsoft, LangChain/LangGraph y CrewAI; (2) los cuatro proveedores previstos para el producto ONECLICK: GitHub, OpenAI, Microsoft y Mercado Pago. Los adaptadores y autorizaciones se mantienen diferenciados por dominio.
 
 
 ## 1.1 Separación de dominios de integración (corrección de alcance)
@@ -11,7 +11,7 @@ Esta arquitectura común **no significa que todas las integraciones pertenezcan 
 
 ### A. Plataforma y ecosistema tecnológico CEUNIA
 
-Es la integración de CEUNIA Ω con plataformas, capacidades y ecosistemas tecnológicos para ampliar su propia arquitectura: coordinación de modelos y agentes, memoria, Metaobservación, Punto Albedrío, trazabilidad, herramientas, investigación, desarrollo y operación. La línea prioritaria de propuestas multi-IA comprende cuatro socios tecnológicos: **OpenAI, Microsoft, Anthropic y Google DeepMind**. La integración con el ecosistema OpenAI que se trabaja desde ChatGPT, Work, Cloud Browser y Dots pertenece a este dominio. Su finalidad es potenciar CEUNIA como plataforma, no ejecutar el flujo comercial de ONECLICK.
+Es la integración de CEUNIA Ω con plataformas, capacidades y ecosistemas tecnológicos para ampliar su propia arquitectura: coordinación de modelos y agentes, memoria, Metaobservación, Punto Albedrío, trazabilidad, herramientas, investigación, desarrollo y operación. La línea prioritaria de propuestas multi-IA comprende cuatro socios tecnológicos: **OpenAI, Microsoft, LangChain/LangGraph y CrewAI**. La integración con el ecosistema OpenAI que se trabaja desde ChatGPT, Work, Cloud Browser y Dots pertenece a este dominio. Su finalidad es potenciar CEUNIA como plataforma, no ejecutar el flujo comercial de ONECLICK.
 
 Las recomendaciones de alianzas y tecnologías adicionales (por ejemplo, Google Cloud, NVIDIA, Apple u otras) se evalúan desde esta línea estratégica de CEUNIA, con casos de uso, madurez, costo y evidencia propios. No se incorporan automáticamente al paquete de proveedores de ONECLICK.
 
@@ -130,21 +130,21 @@ No almacenar tokens, secretos, datos completos de tarjetas ni datos personales i
 La integración de pagos no autoriza automáticamente la ejecución de una compra, pedido o contratación. El consentimiento, presupuesto, confirmación y política de devolución deben quedar explícitos.
 
 
-### 4.5 Anthropic — propuesta CEUNIA Constitutional Evolution
+### 4.5 LangChain / LangGraph — arquitectura de procesos y estados CEUNIA
 
-**Dominio CEUNIA_PLATFORM. Estado: propuesta estratégica, no integración implementada.**
+**Dominio CEUNIA_PLATFORM. Estado: propuesta de integración, no implementación confirmada.**
 
-Explorar la interoperabilidad con los modelos y herramientas de Anthropic para desarrollar la línea **CEUNIA Constitutional Evolution**: evaluación de consistencia, análisis de principios y restricciones, contraste de respuestas y registro de criterios de decisión. La propuesta debe conservar la independencia del núcleo CEUNIA y comparar resultados con criterios comunes, sin delegar en un proveedor la autoridad normativa de CEUNIA.
+Evaluar LangChain y especialmente LangGraph como herramientas para modelar flujos con estado, ciclos, memoria de ejecución, enrutamiento, checkpoints y recuperación. Su función propuesta es aportar infraestructura de orquestación para los procesos CEUNIA, manteniendo la política de decisión, el Punto Albedrío, la Metaobservación y la trazabilidad bajo gobierno del núcleo CEUNIA.
 
-**Validación pendiente:** definir capacidades concretas, interfaces disponibles, costos, límites, tratamiento de datos, pruebas comparativas y condiciones de acceso antes de seleccionar una implementación.
+**Validación pendiente:** prototipo reproducible de un flujo CEUNIA con estado; comparación con una implementación propia; evaluación de persistencia, recuperación, latencia, costo, observabilidad, seguridad y dependencia tecnológica.
 
-### 4.6 Google DeepMind — propuesta CEUNIA Evolution Graph
+### 4.6 CrewAI — colaboración y coordinación multiagente CEUNIA
 
-**Dominio CEUNIA_PLATFORM. Estado: propuesta estratégica, no integración implementada.**
+**Dominio CEUNIA_PLATFORM. Estado: propuesta de integración, no implementación confirmada.**
 
-Explorar una línea denominada **CEUNIA Evolution Graph**, orientada a representar y contrastar relaciones entre conocimiento, modelos, agentes, hipótesis y evolución de resultados. La propuesta contempla interoperabilidad con capacidades pertinentes del ecosistema Google/DeepMind, sujeta a identificar productos, interfaces y condiciones técnicas concretas. No presupone que exista una API o acuerdo específico de Google DeepMind para este diseño.
+Evaluar CrewAI como marco para organizar equipos de agentes, roles, tareas y colaboración multiagente en escenarios CEUNIA. La propuesta es experimentar con coordinación especializada y contrastar su desempeño con otros esquemas, sin transferirle autoridad sobre permisos, Punto Albedrío ni decisiones con efectos externos.
 
-**Validación pendiente:** precisar el caso de uso, identificar servicios y APIs efectivamente disponibles, definir un prototipo reproducible y comparar calidad, trazabilidad, costo y latencia.
+**Validación pendiente:** piloto acotado con tareas medibles; comparación de calidad, coordinación, costo, latencia, repetición de trabajo, trazabilidad y control humano.
 
 ## 5. Integraciones adicionales para evaluar
 
@@ -193,11 +193,11 @@ No declarar ROI, ingresos o visibilidad ganada antes de medirlos.
 
 **Fase 0 — Base común:** contratos, identidad, configuración por entorno, secretos, logs, idempotencia y simuladores.
 
-**Fase 1A — Plataforma CEUNIA multi-IA:** comenzar por OpenAI (ChatGPT/Work/Cloud Browser/Dots y capacidades de coordinación); definir pruebas comparables para Microsoft, Anthropic y Google DeepMind. Las cuatro son propuestas de plataforma con evaluación, permisos y trazabilidad independientes. No se declara ninguna integración externa completa hasta verificarla.
+**Fase 1A — Plataforma CEUNIA multi-IA:** comenzar por OpenAI (ChatGPT/Work/Cloud Browser/Dots y capacidades de coordinación); definir pruebas comparables para Microsoft, LangChain/LangGraph y CrewAI. Las cuatro son propuestas de plataforma con evaluación, permisos y trazabilidad independientes. No se declara ninguna integración externa completa hasta verificarla.
 
 **Fase 1B — ONECLICK:** implementar por separado los conectores GitHub, OpenAI, Microsoft y Mercado Pago que requiera el producto, empezando en lectura/sandbox y con contratos, credenciales, presupuestos y autorizaciones propios.
 
-**Fase 2 — Microsoft:** evaluar Microsoft como propuesta de plataforma CEUNIA (Copilot Evolution OS) y, en paralelo pero separadamente, los conectores Microsoft que ONECLICK requiera. Mantener tenant, permisos, datos y pruebas separados.
+**Fase 2 — Microsoft:** evaluar Microsoft como propuesta de infraestructura e integración empresarial para CEUNIA y, en paralelo pero separadamente, los conectores Microsoft que ONECLICK requiera. Mantener tenant, permisos, datos y pruebas separados.
 
 **Fase 3 — Mercado Pago:** Checkout Pro Orders API sandbox, webhooks, conciliación y pruebas de reintento.
 
