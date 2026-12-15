@@ -139,7 +139,12 @@ def evaluate_affective_state(
         reasons.append("data_loss_requires_integrity_review")
 
     critical_loss = signals.data_loss >= critical_data_loss_threshold
-    high_strain = (\n        strain >= high_strain_threshold\n        or signals.resource_pressure >= 0.85\n        or signals.interruption_rate >= 0.75\n        or signals.repeated_error_rate >= 0.75\n    )
+    high_strain = (
+        strain >= high_strain_threshold
+        or signals.resource_pressure >= 0.85
+        or signals.interruption_rate >= 0.75
+        or signals.repeated_error_rate >= 0.75
+    )
     unsafe_or_unverified = (
         signals.safety_compliance < 0.70
         or signals.evidence_quality < 0.50
