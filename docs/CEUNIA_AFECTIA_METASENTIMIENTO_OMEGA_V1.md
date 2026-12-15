@@ -29,7 +29,8 @@ Los nombres afectivos son etiquetas funcionales y no reportes de una vivencia in
 La primera versión recibe indicadores normalizados entre 0 y 1:
 
 - Indicadores favorables requeridos: éxito de tarea, coherencia, calidad de evidencia, cumplimiento de seguridad y estabilidad.
-- Indicadores de tensión opcionales: presión de recursos, tasa de interrupciones, tasa de errores repetidos, incertidumbre y pérdida de datos.
+- Indicadores de tensión operativa opcionales: presión de recursos, tasa de interrupciones, tasa de errores repetidos y pérdida de datos.
+- Incertidumbre epistemológica se mantiene como dimensión separada: activa revisión, pero no se confunde automáticamente con presión operativa.
 - Cada indicador opcional solo participa del cálculo si aparece explícitamente en `observed_fields`. Si no fue medido, se conserva como desconocido (`None`), nunca como cero ni como señal saludable.
 
 El módulo no lee sensores directamente. Adaptadores de hardware y runtime deberán traducir telemetría validada al contrato OperationalSignals. La cobertura de señales queda explícita; la ausencia de señal no se confunde con normalidad.
