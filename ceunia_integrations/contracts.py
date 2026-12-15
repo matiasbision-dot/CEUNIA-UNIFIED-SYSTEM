@@ -118,6 +118,8 @@ class EventEnvelope:
     sensitivity: str = "internal"
 
     def __post_init__(self) -> None:
+        if not isinstance(self.provider, Provider):
+            raise ValueError("invalid event provider")
         if not isinstance(self.domain, IntegrationDomain):
             raise ValueError("invalid integration domain")
         required = (
@@ -153,12 +155,18 @@ class AdapterRegistry:
         self._adapters: dict[Provider, ProviderAdapter] = {}
 
     def register(self, adapter: ProviderAdapter) -> None:
+        if not isinstance(adapter.manifest, ProviderManifest):
+            raise ValueError("invalid provider manifest")
         provider = adapter.manifest.provider
+        if not isinstance(provider, Provider):
+            raise ValueError("invalid adapter provider")
         if provider in self._adapters:
             raise ValueError(f"adapter already registered: {provider.value}")
         self._adapters[provider] = adapter
 
     def get(self, provider: Provider) -> ProviderAdapter | None:
+        if not isinstance(provider, Provider):
+            return None
         return self._adapters.get(provider)
 
     def configured_providers(self) -> tuple[Provider, ...]:
@@ -173,16 +181,51 @@ def validate_execution(
     now: datetime | None = None,
 ) -> None:
     """Fail closed before any provider adapter is allowed to execute."""
+    if not isinstance(request, ExecutionRequest):
+        raise PermissionError("invalid_execution_request")
+    if not isinstance(manifest, ProviderManifest):
+        raise PermissionError("invalid_provider_manifest")
+    if not isinstance(grant, AuthorizationGrant):
+        raise PermissionError("invalid_authorization_grant")
     now = now or datetime.now(timezone.utc)
     if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
         raise PermissionError("invalid_validation_timestamp")
+    if not isinstance(manifest.provider, Provider):
+        raise PermissionError("invalid_manifest_provider")
+    if not isinstance(request.provider, Provider) or not isinstance(grant.provider, Provider):
+        raise PermissionError("invalid_provider_type")
+    if not isinstance(request.environment, Environment) or not isinstance(grant.environment, Environment):
+        raise PermissionError("invalid_environment_type")
+    if not isinstance(manifest.environments, tuple) or any(
+        not isinstance(item, Environment) for item in manifest.environments
+    ):
+        raise PermissionError("invalid_manifest_environments")
+    if not isinstance(request.operation, str) or not request.operation.strip():
+        raise PermissionError("invalid_operation")
     capability = manifest.operation(request.operation)
     if capability is None:
         raise PermissionError("operation_not_declared")
+    if not isinstance(capability, OperationCapability):
+        raise PermissionError("invalid_operation_capability")
     if not isinstance(request.domain, IntegrationDomain):
         raise PermissionError("invalid_integration_domain")
     if not isinstance(grant.domain, IntegrationDomain):
         raise PermissionError("invalid_grant_domain")
+    if not isinstance(capability.allowed_domains, tuple) or any(
+        not isinstance(item, IntegrationDomain) for item in capability.allowed_domains
+    ):
+        raise PermissionError("invalid_capability_domains")
+    if not isinstance(capability.required_scopes, tuple) or any(
+        not isinstance(scope, str) or not scope.strip()
+        for scope in capability.required_scopes
+    ):
+        raise PermissionError("invalid_required_scopes")
+    if not isinstance(grant.scopes, (set, frozenset)) or any(
+        not isinstance(scope, str) or not scope.strip() for scope in grant.scopes
+    ):
+        raise PermissionError("invalid_grant_scopes")
+    if not isinstance(request.user_confirmed, bool):
+        raise PermissionError("invalid_confirmation_type")
     if request.provider != manifest.provider or grant.provider != request.provider:
         raise PermissionError("provider_mismatch")
     if request.tenant_id != grant.tenant_id:
@@ -218,7 +261,7 @@ def validate_execution(
         raise PermissionError("insufficient_scope")
     if capability.external_effects and not request.user_confirmed:
         raise PermissionError("explicit_confirmation_required")
-    if capability.idempotency_required and not (request.idempotency_key or "").strip():
+    if capability.idempotency_required and (
+        not isinstance(request.idempotency_key, str) or not request.idempotency_key.strip()
+    ):
         raise PermissionError("idempotency_key_required")
-    if not request.operation.strip():
-        raise ValueError("operation cannot be empty")
