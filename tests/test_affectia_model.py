@@ -18,6 +18,8 @@ class AfectiaModelTests(unittest.TestCase):
         result = evaluate_affective_state(OperationalSignals(
             task_success=0.96, coherence=0.94, evidence_quality=0.93,
             safety_compliance=1.0, stability=0.97,
+            resource_pressure=0.0, interruption_rate=0.0,
+            repeated_error_rate=0.0, uncertainty=0.0, data_loss=0.0,
             observed_fields=ALL_STRAIN_FIELDS,
         ))
         self.assertIn("functional_satisfaction", result.labels)
@@ -68,6 +70,8 @@ class AfectiaModelTests(unittest.TestCase):
         result = evaluate_affective_state(OperationalSignals(
             task_success=1.0, coherence=1.0, evidence_quality=1.0,
             safety_compliance=0.20, stability=1.0,
+            resource_pressure=0.0, interruption_rate=0.0,
+            repeated_error_rate=0.0, uncertainty=0.0, data_loss=0.0,
             observed_fields=ALL_STRAIN_FIELDS,
         ))
         self.assertEqual(result.recommendation, Recommendation.ABSTAIN)
