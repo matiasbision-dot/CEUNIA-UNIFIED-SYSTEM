@@ -32,6 +32,12 @@ class ObservabilityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_event("ceunia_module_invoked", {"module": "router", "user_email": "x@y.com"})
 
+    def test_rejects_free_form_text_and_identifier_like_values(self):
+        for unsafe in ("private user name", "person@example.com", "1234567890", "customer/address"):
+            with self.subTest(value=unsafe):
+                with self.assertRaises(ValueError):
+                    validate_event("ceunia_module_invoked", {"module": unsafe})
+
     def test_rejects_invalid_enum_and_negative_duration(self):
         with self.assertRaises(ValueError):
             validate_event("ceunia_pa_evaluated", {"decision": "maybe"})
