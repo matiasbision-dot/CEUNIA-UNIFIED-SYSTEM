@@ -67,7 +67,7 @@ No almacenar tokens, secretos, datos completos de tarjetas ni datos personales i
 **Dominio ONECLICK:** integración del producto con GitHub únicamente para las funciones que se definan y autoricen: repositorios, issues, pull requests, GitHub Actions, releases y automatizaciones pertinentes. El uso de GitHub como alojamiento del repositorio de desarrollo de CEUNIA no convierte esta conexión técnica en una integración comercial de la plataforma.
 
 **Implementación recomendada:**
-1. GitHub App propia para CEUNIA, permisos mínimos por repositorio.
+1. Si ONECLICK requiere operar sobre GitHub, crear una GitHub App propia del producto, con permisos mínimos por repositorio. El uso de GitHub para alojar y mantener el código fuente de CEUNIA sigue siendo una herramienta de desarrollo, no una integración de producto.
 2. Webhooks firmados y deduplicación de eventos.
 3. Actions para pruebas, análisis estático, dependencias, empaquetado y publicación.
 4. Releases versionadas, changelog y evidencia de CI.
@@ -145,6 +145,36 @@ Evaluar LangChain y especialmente LangGraph como herramientas para modelar flujo
 Evaluar CrewAI como marco para organizar equipos de agentes, roles, tareas y colaboración multiagente en escenarios CEUNIA. La propuesta es experimentar con coordinación especializada y contrastar su desempeño con otros esquemas, sin transferirle autoridad sobre permisos, Punto Albedrío ni decisiones con efectos externos.
 
 **Validación pendiente:** piloto acotado con tareas medibles; comparación de calidad, coordinación, costo, latencia, repetición de trabajo, trazabilidad y control humano.
+
+
+## 4.7 Matriz de interoperabilidad y evaluación de las cuatro propuestas CEUNIA
+
+La matriz siguiente convierte las propuestas en hipótesis comparables. No declara integraciones activas ni presupone que un proveedor deba controlar el núcleo CEUNIA.
+
+| Propuesta | Aporte que se evaluará | Límite de autoridad CEUNIA | Prueba mínima de aceptación |
+|---|---|---|---|
+| OpenAI | Capacidades de modelos, herramientas y asistencia para tareas de plataforma | No recibe autoridad autónoma sobre permisos, PA ni acciones externas | Ejecutar un conjunto fijo de tareas; medir calidad, latencia, costo, errores, trazas y cumplimiento de políticas |
+| Microsoft | Infraestructura, identidad e interoperabilidad empresarial | Los tenants, datos y scopes quedan aislados por dominio y producto | Prototipo en tenant de prueba; verificar autenticación, mínimo privilegio, auditoría, disponibilidad y costo |
+| LangChain / LangGraph | Modelado de flujos con estado, checkpoints, recuperación y enrutamiento | La política CEUNIA, PA y la decisión final permanecen fuera del framework | Reproducir un flujo con interrupción y recuperación; comparar con implementación propia en exactitud, recuperación, latencia y costo |
+| CrewAI | Coordinación de agentes con roles y tareas especializadas | Los agentes no conceden permisos ni ejecutan acciones sensibles sin autorización y PA | Resolver un caso acotado; medir calidad, coordinación, duplicación de trabajo, costo, latencia y escalamiento humano |
+
+### Protocolo común de comparación
+
+1. Definir el mismo caso de uso, entradas, restricciones y conjunto de evaluación para todas las alternativas aplicables.
+2. Registrar una línea base sin el componente evaluado.
+3. Ejecutar pruebas repetibles en entorno aislado, con datos sintéticos o anonimizados.
+4. Medir calidad de salida, cumplimiento de restricciones, latencia p50/p95, costo por tarea, tasa de error, recuperación y necesidad de intervención humana.
+5. Registrar versión, configuración, fecha, dataset, semillas cuando correspondan, resultados y limitaciones.
+6. Conservar resultados negativos y fallidos en el clúster interno de aprendizaje; no eliminarlos ni presentarlos como éxitos.
+7. Recomendar adopción, repetición o descarte según evidencia. La decisión de adopción permanece bajo gobierno CEUNIA.
+
+### Contrato de interoperabilidad CEUNIA
+
+Todo adaptador de plataforma debe exponer una interfaz común y declarar, como mínimo: identidad del proveedor y versión; capacidades; entradas y salidas tipadas; scopes requeridos; tratamiento de datos; límites de uso y costo; timeout y reintentos; errores normalizados; trazabilidad; revocación; y comportamiento ante indisponibilidad.
+
+El adaptador no modifica por sí mismo el estado normativo del núcleo ni elude Metaobservación o Punto Albedrío. Las operaciones de solo lectura se distinguen de las operaciones con efectos externos. Estas últimas requieren autorización explícita, evaluación PA y verificación posterior.
+
+**Criterio de decisión:** CEUNIA no seleccionará una tecnología por notoriedad o promesa. La seleccionará cuando demuestre una mejora neta frente a la línea base, con costos, riesgos y dependencias aceptables.
 
 ## 5. Integraciones adicionales para evaluar
 
