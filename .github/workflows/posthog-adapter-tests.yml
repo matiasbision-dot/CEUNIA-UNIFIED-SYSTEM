@@ -3,7 +3,7 @@ name: CEUNIA PostHog adapter tests
 on:
   push:
     branches:
-      - integration/posthog-telemetry-adapter-v1
+      - integration/advanced-twins-biochron-quality-intent-observability-v1
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
