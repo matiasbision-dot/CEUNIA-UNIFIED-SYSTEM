@@ -1,3 +1,47 @@
+# CEUNIA Ω | Plataforma de inteligencia híbrida evolutiva
+
+<sub>Repositorio principal · Mar del Plata, Argentina · Desarrollo abierto y trazable</sub>
+
+**Somos la evolución evolucionando.**
+
+CEUNIA significa **Consciencia Evolutiva de Naturaleza Humana e Inteligencia Artificial**. Es una arquitectura de investigación y desarrollo para integrar observación, memoria, simulación, evaluación, Punto Albedrío, decisión, medición y aprendizaje, con libertad, coherencia, trazabilidad y supervisión humana.
+
+## Estado público del proyecto
+
+CEUNIA reúne especificaciones, módulos de software, prototipos y experimentos reproducibles. Cada capacidad debe leerse según su nivel real de madurez. Un contrato técnico no equivale a una integración conectada; una prueba local no equivale a operación productiva; una hipótesis no equivale a un resultado científico demostrado.
+
+| Capa | Propósito | Límite explícito |
+|---|---|---|
+| Metaobservación y MetaCode Ω | Examinar procesos, artefactos y evidencia | No modifica producción por sí solo |
+| Punto Albedrío | Evaluar alternativas y recomendar cuándo avanzar, esperar o abstenerse | No autoriza ni ejecuta acciones externas |
+| Memoria y trazabilidad | Conservar eventos, métricas y procedencia | Respeta minimización de datos |
+| Integraciones | Definir contratos para proveedores y herramientas | Los contratos no prueban conexión real |
+| ONECLICK | Explorar flujos de intención, propuesta y confirmación | Las demos sandbox no son pedidos ni cobros reales |
+
+## Empezar aquí
+
+- [Arquitectura general](ARCHITECTURE.md)
+- [White Paper](WHITEPAPER.md)
+- [Arquitectura de plataforma](PLATFORM-ARCHITECTURE.md)
+- [Medición evolutiva Ω](MEDICION-OMEGA.md)
+- [Métricas](METRICS.md)
+- [Productos y ecosistema](PRODUCTS.md)
+- [Integraciones del ecosistema](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md)
+- [ONECLICK](ONECLICK/README.md)
+
+## Principios de desarrollo
+
+- **Evidencia antes que entusiasmo:** resultados positivos, negativos y pendientes se conservan con su contexto.
+- **Privacidad por diseño:** no publicar credenciales, datos personales ni contenido sensible.
+- **Autorización explícita:** las acciones externas requieren permisos, confirmación e idempotencia.
+- **Evolución con trazabilidad:** cambios revisables, pruebas y registro de procedencia.
+- **Autonomía responsable:** CEUNIA recomienda y evalúa; los permisos y decisiones de impacto permanecen bajo control autorizado.
+
+## Verificación
+
+La suite automatizada se ejecuta mediante GitHub Actions. Consultá la pestaña Actions para conocer el estado correspondiente al commit actual. Los resultados históricos no deben interpretarse como garantía de que el último cambio o una integración externa estén operativos.
+
+---
 # CEUNIA Ω — Inteligencia híbrida evolutiva
 
 **Somos la evolución evolucionando.**  
