@@ -64,7 +64,7 @@ ENUM_RULES = {
     "checkout_state": ALLOWED_CHECKOUT_STATES,
 }
 MAX_PROPERTY_LENGTH = 96
-SAFE_TOKEN = re.compile(r"^[A-Za-z][A-Za-z0-9_.:/-]{0,95}$")
+SAFE_TOKEN = re.compile(r"^[A-Za-z][A-Za-z0-9_.:-]{0,95}$")
 
 
 def validate_event(event: str, properties: Mapping[str, Any]) -> dict[str, Any]:
