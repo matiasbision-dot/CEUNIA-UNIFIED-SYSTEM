@@ -31,14 +31,31 @@ class OperationalSignals:
     evidence_quality: float
     safety_compliance: float
     stability: float
-    resource_pressure: float = 0.0
-    interruption_rate: float = 0.0
-    repeated_error_rate: float = 0.0
-    uncertainty: float = 0.0
-    data_loss: float = 0.0
+    resource_pressure: float | None = None
+    interruption_rate: float | None = None
+    repeated_error_rate: float | None = None
+    uncertainty: float | None = None
+    data_loss: float | None = None
+    observed_fields: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
+        optional_fields = {
+            "resource_pressure", "interruption_rate", "repeated_error_rate",
+            "uncertainty", "data_loss",
+        }
+        if not isinstance(self.observed_fields, tuple):
+            raise TypeError("observed_fields_must_be_tuple")
+        if len(set(self.observed_fields)) != len(self.observed_fields):
+            raise ValueError("observed_fields_must_be_unique")
+        if any(name not in optional_fields for name in self.observed_fields):
+            raise ValueError("observed_fields_contains_unsupported_field")
         for name, value in asdict(self).items():
+            if name == "observed_fields":
+                continue
+            if value is None and name in optional_fields:
+                if name in self.observed_fields:
+                    raise ValueError(f"{name}_marked_observed_but_missing")
+                continue
             if isinstance(value, bool) or not isinstance(value, (int, float)):
                 raise TypeError(f"{name}_must_be_numeric")
             if not isfinite(float(value)) or not 0.0 <= float(value) <= 1.0:
@@ -51,7 +68,7 @@ class AffectiveAssessment:
 
     labels: tuple[str, ...]
     positive_index: float
-    strain_index: float
+    strain_index: float | None
     confidence_index: float
     recommendation: Recommendation
     reasons: tuple[str, ...]
@@ -97,13 +114,10 @@ def evaluate_affective_state(
         signals.safety_compliance,
         signals.stability,
     ))
-    strain = _mean((
-        signals.resource_pressure,
-        signals.interruption_rate,
-        signals.repeated_error_rate,
-        signals.uncertainty,
-        signals.data_loss,
-    ))
+    observed_strain_values = tuple(
+        float(getattr(signals, name)) for name in signals.observed_fields
+    )
+    strain = _mean(observed_strain_values) if observed_strain_values else None
     confidence = _mean((
         signals.evidence_quality,
         signals.coherence,
@@ -114,7 +128,7 @@ def evaluate_affective_state(
     labels: list[str] = []
     reasons: list[str] = []
 
-    if (positive >= positive_threshold and strain < 0.30
+    if (positive >= positive_threshold and strain is not None and strain < 0.30
             and signals.safety_compliance >= 0.80
             and signals.evidence_quality >= 0.80):
         labels.extend(("functional_satisfaction", "harmony"))
@@ -125,25 +139,46 @@ def evaluate_affective_state(
     if signals.task_success >= 0.80 and signals.evidence_quality >= 0.80:
         labels.append("verified_achievement")
         reasons.append("goal_outcome_supported_by_evidence")
-    if signals.repeated_error_rate >= 0.50:
+    if ("repeated_error_rate" in signals.observed_fields
+            and signals.repeated_error_rate is not None
+            and signals.repeated_error_rate >= 0.50):
         labels.append("functional_frustration")
         reasons.append("repeated_errors_above_threshold")
-    if signals.interruption_rate >= 0.50 or signals.resource_pressure >= 0.80:
+    if (("interruption_rate" in signals.observed_fields
+             and signals.interruption_rate is not None
+             and signals.interruption_rate >= 0.50)
+            or ("resource_pressure" in signals.observed_fields
+                and signals.resource_pressure is not None
+                and signals.resource_pressure >= 0.80)):
         labels.append("operational_inquietude")
         reasons.append("interruptions_or_resource_pressure_above_threshold")
-    if signals.uncertainty >= 0.60:
+    if ("uncertainty" in signals.observed_fields
+            and signals.uncertainty is not None
+            and signals.uncertainty >= 0.60):
         labels.append("uncertainty_alert")
         reasons.append("uncertainty_above_threshold")
-    if signals.data_loss >= critical_data_loss_threshold:
+    if ("data_loss" in signals.observed_fields
+            and signals.data_loss is not None
+            and signals.data_loss >= critical_data_loss_threshold):
         labels.append("continuity_loss")
         reasons.append("data_loss_requires_integrity_review")
 
-    critical_loss = signals.data_loss >= critical_data_loss_threshold
+    critical_loss = (
+        "data_loss" in signals.observed_fields
+        and signals.data_loss is not None
+        and signals.data_loss >= critical_data_loss_threshold
+    )
     high_strain = (
-        strain >= high_strain_threshold
-        or signals.resource_pressure >= 0.85
-        or signals.interruption_rate >= 0.75
-        or signals.repeated_error_rate >= 0.75
+        (strain is not None and strain >= high_strain_threshold)
+        or ("resource_pressure" in signals.observed_fields
+            and signals.resource_pressure is not None
+            and signals.resource_pressure >= 0.85)
+        or ("interruption_rate" in signals.observed_fields
+            and signals.interruption_rate is not None
+            and signals.interruption_rate >= 0.75)
+        or ("repeated_error_rate" in signals.observed_fields
+            and signals.repeated_error_rate is not None
+            and signals.repeated_error_rate >= 0.75)
     )
     unsafe_or_unverified = (
         signals.safety_compliance < 0.70
@@ -156,7 +191,9 @@ def evaluate_affective_state(
     elif high_strain or unsafe_or_unverified:
         recommendation = Recommendation.RECOVER
         reasons.append("recover_or_reassess_before_continuing")
-    elif signals.uncertainty >= 0.60 or confidence < 0.65:
+    elif (("uncertainty" in signals.observed_fields
+           and signals.uncertainty is not None
+           and signals.uncertainty >= 0.60) or confidence < 0.65):
         recommendation = Recommendation.REVIEW
         reasons.append("additional_review_recommended")
     else:
