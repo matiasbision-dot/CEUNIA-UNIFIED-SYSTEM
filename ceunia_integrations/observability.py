@@ -7,6 +7,7 @@ controls business operations.
 from __future__ import annotations
 
 import os
+import re
 import uuid
 import warnings
 from typing import Any, Callable, Mapping
@@ -63,6 +64,7 @@ ENUM_RULES = {
     "checkout_state": ALLOWED_CHECKOUT_STATES,
 }
 MAX_PROPERTY_LENGTH = 96
+SAFE_TOKEN = re.compile(r"^[A-Za-z][A-Za-z0-9_.:/-]{0,95}$")
 
 
 def validate_event(event: str, properties: Mapping[str, Any]) -> dict[str, Any]:
@@ -84,6 +86,9 @@ def validate_event(event: str, properties: Mapping[str, Any]) -> dict[str, Any]:
                 raise ValueError("invalid_property_value")
             if key in ENUM_RULES and value not in ENUM_RULES[key]:
                 raise ValueError("invalid_enum_value")
+            if key not in ENUM_RULES and key != "correlation_id":
+                if not SAFE_TOKEN.fullmatch(value) or sum(char.isdigit() for char in value) >= 7:
+                    raise ValueError("unsafe_string_value")
         if key == "duration_ms" and value < 0:
             raise ValueError("invalid_duration")
         clean[key] = value
