@@ -40,28 +40,19 @@ class AuthorizationContractTests(unittest.TestCase):
         self.now = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
         self.manifest = PROVIDER_MANIFESTS[Provider.MERCADO_PAGO]
         self.grant = AuthorizationGrant(
-            provider=Provider.MERCADO_PAGO,
-            tenant_id="tenant-test",
+            provider=Provider.MERCADO_PAGO, tenant_id="tenant-test",
             scopes=frozenset({"mercadopago.checkout.create"}),
-            environment=Environment.SANDBOX,
-            expires_at=self.now + timedelta(hours=1),
-            domain=IntegrationDomain.ONECLICK,
-            product_id="oneclick-app",
-            purpose="checkout",
+            environment=Environment.SANDBOX, expires_at=self.now + timedelta(hours=1),
+            domain=IntegrationDomain.ONECLICK, product_id="oneclick-app", purpose="checkout",
         )
 
     def request(self, **overrides):
         values = dict(
-            provider=Provider.MERCADO_PAGO,
-            operation="checkout.create",
-            tenant_id="tenant-test",
-            environment=Environment.SANDBOX,
-            domain=IntegrationDomain.ONECLICK,
-            product_id="oneclick-app",
-            purpose="checkout",
-            payload={"order_ref": "test-order-001"},
-            idempotency_key="idem-test-001",
-            user_confirmed=True,
+            provider=Provider.MERCADO_PAGO, operation="checkout.create",
+            tenant_id="tenant-test", environment=Environment.SANDBOX,
+            domain=IntegrationDomain.ONECLICK, product_id="oneclick-app",
+            purpose="checkout", payload={"order_ref": "test-order-001"},
+            idempotency_key="idem-test-001", user_confirmed=True,
         )
         values.update(overrides)
         return ExecutionRequest(**values)
@@ -105,14 +96,14 @@ class AuthorizationContractTests(unittest.TestCase):
             validate_execution(request, manifest, grant, now=self.now)
 
     def test_grant_domain_must_be_enum_not_raw_string(self):
-        malformed_grant = AuthorizationGrant(
+        malformed = AuthorizationGrant(
             provider=self.grant.provider, tenant_id=self.grant.tenant_id,
             scopes=self.grant.scopes, environment=self.grant.environment,
             expires_at=self.grant.expires_at, domain="oneclick",
             product_id=self.grant.product_id, purpose=self.grant.purpose,
         )
         with self.assertRaisesRegex(PermissionError, "invalid_grant_domain"):
-            validate_execution(self.request(), self.manifest, malformed_grant, now=self.now)
+            validate_execution(self.request(), self.manifest, malformed, now=self.now)
 
     def test_grant_expiration_requires_real_utc_offset(self):
         malformed = AuthorizationGrant(
@@ -157,11 +148,41 @@ class AuthorizationContractTests(unittest.TestCase):
         with self.assertRaisesRegex(PermissionError, "grant_expired"):
             validate_execution(self.request(), self.manifest, expired, now=self.now)
 
+    def test_request_provider_must_be_enum(self):
+        with self.assertRaisesRegex(PermissionError, "invalid_provider_type"):
+            validate_execution(self.request(provider="mercado_pago"), self.manifest, self.grant, now=self.now)
+
+    def test_grant_provider_must_be_enum(self):
+        malformed = AuthorizationGrant(
+            provider="mercado_pago", tenant_id=self.grant.tenant_id, scopes=self.grant.scopes,
+            environment=self.grant.environment, expires_at=self.grant.expires_at,
+            domain=self.grant.domain, product_id=self.grant.product_id, purpose=self.grant.purpose,
+        )
+        with self.assertRaisesRegex(PermissionError, "invalid_provider_type"):
+            validate_execution(self.request(), self.manifest, malformed, now=self.now)
+
+    def test_environment_values_must_be_enum(self):
+        with self.assertRaisesRegex(PermissionError, "invalid_environment_type"):
+            validate_execution(self.request(environment="sandbox"), self.manifest, self.grant, now=self.now)
+
+    def test_grant_scopes_must_be_a_valid_collection(self):
+        malformed = AuthorizationGrant(
+            provider=self.grant.provider, tenant_id=self.grant.tenant_id,
+            scopes="mercadopago.checkout.create", environment=self.grant.environment,
+            expires_at=self.grant.expires_at, domain=self.grant.domain,
+            product_id=self.grant.product_id, purpose=self.grant.purpose,
+        )
+        with self.assertRaisesRegex(PermissionError, "invalid_grant_scopes"):
+            validate_execution(self.request(), self.manifest, malformed, now=self.now)
+
+    def test_confirmation_must_be_boolean(self):
+        with self.assertRaisesRegex(PermissionError, "invalid_confirmation_type"):
+            validate_execution(self.request(user_confirmed="yes"), self.manifest, self.grant, now=self.now)
+
 
 class BudgetControlTests(unittest.TestCase):
     def test_default_policy_blocks_paid_usage(self):
-        result = evaluate_cost(BudgetPolicy(), "0.01", user_confirmed=True)
-        self.assertEqual(result.decision, CostDecision.BLOCK_PAID_DISABLED)
+        self.assertEqual(evaluate_cost(BudgetPolicy(), "0.01", user_confirmed=True).decision, CostDecision.BLOCK_PAID_DISABLED)
 
     def test_zero_cost_operation_is_allowed(self):
         self.assertEqual(evaluate_cost(BudgetPolicy(), "0").decision, CostDecision.ALLOW_FREE)
@@ -171,10 +192,7 @@ class BudgetControlTests(unittest.TestCase):
         self.assertEqual(evaluate_cost(policy, "1.25").decision, CostDecision.BLOCK_CONFIRMATION_REQUIRED)
 
     def test_operation_cannot_exceed_monthly_limit(self):
-        policy = BudgetPolicy(
-            monthly_limit_usd=Decimal("10"), spent_this_month_usd=Decimal("9.50"),
-            paid_operations_enabled=True,
-        )
+        policy = BudgetPolicy(monthly_limit_usd=Decimal("10"), spent_this_month_usd=Decimal("9.50"), paid_operations_enabled=True)
         self.assertEqual(evaluate_cost(policy, "0.51", user_confirmed=True).decision, CostDecision.BLOCK_BUDGET_EXCEEDED)
 
     def test_budget_gate_is_composed_with_authorization_gate(self):
@@ -189,8 +207,7 @@ class BudgetControlTests(unittest.TestCase):
         request = ExecutionRequest(
             provider=Provider.MERCADO_PAGO, operation="checkout.create", tenant_id="tenant-test",
             environment=Environment.SANDBOX, domain=IntegrationDomain.ONECLICK,
-            product_id="oneclick-app", purpose="checkout", idempotency_key="idem-1",
-            user_confirmed=True,
+            product_id="oneclick-app", purpose="checkout", idempotency_key="idem-1", user_confirmed=True,
         )
         with self.assertRaisesRegex(PermissionError, "paid_operations_disabled_by_default"):
             validate_budgeted_execution(request, manifest, grant, BudgetPolicy(), "0.50", now=now)
@@ -209,15 +226,14 @@ class EventEnvelopeTests(unittest.TestCase):
             schema_version="1.0", source_reference="github:pr:1", payload_hash="sha256:abc",
         )
         self.assertEqual(EventEnvelope(**base).domain, IntegrationDomain.CEUNIA_PLATFORM)
-        invalid_domain = dict(base, event_id="evt-invalid", domain="oneclick")
         with self.assertRaisesRegex(ValueError, "invalid integration domain"):
-            EventEnvelope(**invalid_domain)
-        naive_timestamp = dict(base, event_id="evt-2", occurred_at=datetime(2026, 12, 15))
+            EventEnvelope(**dict(base, event_id="evt-invalid", domain="oneclick"))
         with self.assertRaisesRegex(ValueError, "timezone-aware"):
-            EventEnvelope(**naive_timestamp)
-        null_offset = dict(base, event_id="evt-3", received_at=datetime(2026, 12, 15, 12, 0, tzinfo=NullOffsetTZ()))
+            EventEnvelope(**dict(base, event_id="evt-2", occurred_at=datetime(2026, 12, 15)))
         with self.assertRaisesRegex(ValueError, "timezone-aware"):
-            EventEnvelope(**null_offset)
+            EventEnvelope(**dict(base, event_id="evt-3", received_at=datetime(2026, 12, 15, 12, 0, tzinfo=NullOffsetTZ())))
+        with self.assertRaisesRegex(ValueError, "invalid event provider"):
+            EventEnvelope(**dict(base, event_id="evt-4", provider="github"))
 
 
 if __name__ == "__main__":
