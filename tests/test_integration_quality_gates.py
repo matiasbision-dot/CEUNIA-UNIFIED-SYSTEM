@@ -67,6 +67,32 @@ class IntegrationQualityGateTests(unittest.TestCase):
         self.assertFalse(result.eligible)
         self.assertIn("operational_regression_above_5_percent", result.blockers)
 
+    def test_exactly_five_percent_regression_is_not_over_limit(self):
+        result = evaluate_integration_quality(
+            self.evidence(
+                candidate=IntegrationMetrics(
+                    success_rate=0.970,
+                    p95_latency_ms=210,
+                    cost_per_1000_operations_usd=0.90,
+                )
+            )
+        )
+        self.assertTrue(result.eligible)
+        self.assertNotIn("operational_regression_above_5_percent", result.blockers)
+
+    def test_exactly_one_percent_improvement_does_not_meet_strict_gate(self):
+        baseline = IntegrationMetrics(
+            success_rate=0.50, p95_latency_ms=100, cost_per_1000_operations_usd=100
+        )
+        candidate = IntegrationMetrics(
+            success_rate=0.50, p95_latency_ms=99, cost_per_1000_operations_usd=100
+        )
+        result = evaluate_integration_quality(
+            self.evidence(baseline=baseline, candidate=candidate)
+        )
+        self.assertFalse(result.eligible)
+        self.assertIn("no_observable_improvement_above_1_percent", result.blockers)
+
     def test_no_observable_improvement_blocks_candidate(self):
         same = IntegrationMetrics(
             success_rate=0.970, p95_latency_ms=200, cost_per_1000_operations_usd=1.00
@@ -90,6 +116,19 @@ class IntegrationQualityGateTests(unittest.TestCase):
         self.assertTrue(result.eligible)
         self.assertIn("cost_per_1000_operations_usd", result.improvements)
 
+    def test_zero_baseline_cost_does_not_claim_cost_improvement(self):
+        baseline = IntegrationMetrics(
+            success_rate=0.970, p95_latency_ms=200, cost_per_1000_operations_usd=0
+        )
+        candidate = IntegrationMetrics(
+            success_rate=0.970, p95_latency_ms=170, cost_per_1000_operations_usd=0
+        )
+        result = evaluate_integration_quality(
+            self.evidence(baseline=baseline, candidate=candidate)
+        )
+        self.assertTrue(result.eligible)
+        self.assertNotIn("cost_per_1000_operations_usd", result.improvements)
+
     def test_non_finite_rate_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "compatibility_must_be_between_zero_and_one"):
             evaluate_integration_quality(self.evidence(compatibility=float("nan")))
@@ -109,6 +148,10 @@ class IntegrationQualityGateTests(unittest.TestCase):
     def test_boolean_is_not_accepted_as_numeric_rate(self):
         with self.assertRaisesRegex(ValueError, "reliability_must_be_numeric"):
             evaluate_integration_quality(self.evidence(reliability=True))
+
+    def test_boolean_security_flag_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "security_review_passed_must_be_boolean"):
+            evaluate_integration_quality(self.evidence(security_review_passed=1))
 
 
 if __name__ == "__main__":
