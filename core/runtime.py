@@ -112,7 +112,8 @@ class CEUNIAEngine:
                     source TEXT NOT NULL,
                     observed_at TEXT NOT NULL,
                     positive_index REAL NOT NULL,
-                    strain_index REAL NOT NULL,
+                    strain_index REAL NOT NULL DEFAULT 0.0,
+                    strain_observed INTEGER NOT NULL DEFAULT 0,
                     confidence_index REAL NOT NULL,
                     labels_json TEXT NOT NULL,
                     recommendation TEXT NOT NULL,
@@ -125,6 +126,16 @@ class CEUNIAEngine:
                 "CREATE INDEX IF NOT EXISTS idx_affective_source_time "
                 "ON affective_observations(source, observed_at)"
             )
+            affective_columns = {
+                row["name"] for row in db.execute(
+                    "PRAGMA table_info(affective_observations)"
+                ).fetchall()
+            }
+            if "strain_observed" not in affective_columns:
+                db.execute(
+                    "ALTER TABLE affective_observations "
+                    "ADD COLUMN strain_observed INTEGER NOT NULL DEFAULT 0"
+                )
 
     @staticmethod
     def fingerprint(task: str) -> str:
@@ -333,7 +344,7 @@ class CEUNIAEngine:
             db.execute("BEGIN IMMEDIATE")
             previous_row = db.execute(
                 """SELECT positive_index, strain_index, confidence_index,
-                labels_json, recommendation, reasons_json
+                labels_json, recommendation, reasons_json, strain_observed
                 FROM affective_observations
                 WHERE source=? ORDER BY id DESC LIMIT 1""",
                 (source,),
@@ -343,7 +354,10 @@ class CEUNIAEngine:
                 previous = AffectiveAssessment(
                     labels=tuple(json.loads(previous_row["labels_json"])),
                     positive_index=previous_row["positive_index"],
-                    strain_index=previous_row["strain_index"],
+                    strain_index=(
+                        previous_row["strain_index"]
+                        if previous_row["strain_observed"] else None
+                    ),
                     confidence_index=previous_row["confidence_index"],
                     recommendation=Recommendation(previous_row["recommendation"]),
                     reasons=tuple(json.loads(previous_row["reasons_json"])),
@@ -356,19 +370,20 @@ class CEUNIAEngine:
                 """INSERT INTO affective_observations
                 (source, observed_at, positive_index, strain_index,
                  confidence_index, labels_json, recommendation,
-                 reasons_json, trend, reflection_json)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                 reasons_json, trend, reflection_json, strain_observed)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
                     source,
                     observed_at,
                     assessment.positive_index,
-                    assessment.strain_index,
+                    assessment.strain_index if assessment.strain_index is not None else 0.0,
                     assessment.confidence_index,
                     json.dumps(assessment.labels),
                     assessment.recommendation.value,
                     json.dumps(assessment.reasons),
                     reflection.trend,
                     reflection_json,
+                    int(assessment.strain_index is not None),
                 ),
             )
             observation_id = int(cursor.lastrowid)
@@ -392,7 +407,7 @@ class CEUNIAEngine:
             if source is None:
                 rows = db.execute(
                     """SELECT id, source, observed_at, positive_index,
-                    strain_index, confidence_index, labels_json,
+                    strain_index, strain_observed, confidence_index, labels_json,
                     recommendation, reasons_json, trend, reflection_json
                     FROM affective_observations ORDER BY id DESC LIMIT ?""",
                     (limit,),
@@ -400,7 +415,7 @@ class CEUNIAEngine:
             else:
                 rows = db.execute(
                     """SELECT id, source, observed_at, positive_index,
-                    strain_index, confidence_index, labels_json,
+                    strain_index, strain_observed, confidence_index, labels_json,
                     recommendation, reasons_json, trend, reflection_json
                     FROM affective_observations WHERE source=?
                     ORDER BY id DESC LIMIT ?""",
@@ -409,6 +424,9 @@ class CEUNIAEngine:
         result = []
         for row in rows:
             item = dict(row)
+            item["strain_index"] = (
+                item["strain_index"] if item.pop("strain_observed") else None
+            )
             item["labels"] = json.loads(item.pop("labels_json"))
             item["reasons"] = json.loads(item.pop("reasons_json"))
             item["meta_reflection"] = json.loads(item.pop("reflection_json"))
