@@ -1,13 +1,15 @@
 """Fail-closed budget controls for CEUNIA provider operations.
 
-This module performs local policy checks only. It does not contact providers,
-enable billing, store credentials, or execute paid operations.
+Local policy checks only. No provider calls, billing changes, secrets or execution.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from enum import Enum
+from datetime import datetime
+
+from .contracts import AuthorizationGrant, ExecutionRequest, ProviderManifest, validate_execution
 
 
 class CostDecision(str, Enum):
@@ -90,3 +92,24 @@ def evaluate_cost(
         CostDecision.ALLOW_PAID, estimate, remaining,
         "within_budget_and_explicitly_authorized",
     )
+
+
+def validate_budgeted_execution(
+    request: ExecutionRequest,
+    manifest: ProviderManifest,
+    grant: AuthorizationGrant,
+    policy: BudgetPolicy,
+    estimated_cost_usd: Decimal | str | int | float,
+    *,
+    now: datetime | None = None,
+) -> BudgetEvaluation:
+    """Run authorization and budget gates together before an adapter executes."""
+    validate_execution(request, manifest, grant, now=now)
+    result = evaluate_cost(
+        policy,
+        estimated_cost_usd,
+        user_confirmed=request.user_confirmed,
+    )
+    if result.decision not in {CostDecision.ALLOW_FREE, CostDecision.ALLOW_PAID}:
+        raise PermissionError(result.reason)
+    return result
