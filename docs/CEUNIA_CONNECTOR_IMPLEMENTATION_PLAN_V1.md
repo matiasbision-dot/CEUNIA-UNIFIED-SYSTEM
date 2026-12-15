@@ -10,6 +10,7 @@ Convertir la arquitectura de integraciones en contratos ejecutables y verificabl
 ## Qué incorpora esta fase
 - Tipos comunes para proveedores, entornos, capacidades, grants, solicitudes, resultados y eventos.
 - Validación fail-closed de proveedor, tenant, entorno, expiración, scopes, confirmación e idempotencia.
+- Lista explícita de dominios autorizados por operación; las capacidades sin dominios permitidos se rechazan por defecto.
 - Manifiestos de capacidades declaradas para los cuatro proveedores.
 - Registro vacío por defecto: declarar un proveedor no significa que esté conectado.
 - Pruebas automatizadas sin red, sin secretos y sin efectos externos.
@@ -42,6 +43,8 @@ Los sufijos `_REF` indican referencias a un gestor de secretos. No se guardan to
 - Todos los contratos y pruebas corren sin red.
 - Ningún manifiesto se interpreta como conexión activa.
 - Ninguna operación con efectos externos pasa sin confirmación.
+- Cada operación solo puede ejecutarse en los dominios declarados en su manifiesto; CEUNIA_PLATFORM no puede ejecutar operaciones de pago de ONECLICK.
+- Los eventos deben usar un valor válido de `IntegrationDomain`, no una cadena arbitraria.
 - Mercado Pago exige idempotencia para checkout y reembolso.
 - Eventos exigen timestamps con zona horaria, procedencia, hash y correlación.
 - Credenciales nunca aparecen en código, commits o logs.
