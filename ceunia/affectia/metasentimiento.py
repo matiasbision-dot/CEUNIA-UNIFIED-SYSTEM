@@ -78,16 +78,7 @@ def reflect_on_assessment(
     if resolved:
         explanation += ("previous_functional_labels_no_longer_present",)
 
-    attention_rank = {
-        Recommendation.CONTINUE: 0,
-        Recommendation.REVIEW: 1,
-        Recommendation.RECOVER: 2,
-        Recommendation.ABSTAIN: 3,
-    }
-    attention = max(
-        (current.recommendation, previous.recommendation),
-        key=lambda item: attention_rank[item],
-    )
+    attention = current.recommendation
 
     if attention == Recommendation.ABSTAIN:
         explanation += ("integrity_or_safety_abstention_requires_priority",)
