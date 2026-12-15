@@ -1,0 +1,31 @@
+name: CEUNIA connector contract tests
+
+on:
+  pull_request:
+    branches:
+      - fix/connector-domain-budget-guards-v1
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ceunia-connector-contracts-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  connector-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile connector package
+        run: python -m compileall -q ceunia_integrations
+      - name: Test connector authorization contracts
+        run: python -m unittest discover -s tests -p 'test_connector_contracts.py' -v
+      - name: Test connector cost controls
+        run: python -m unittest discover -s tests -p 'test_cost_controls.py' -v
