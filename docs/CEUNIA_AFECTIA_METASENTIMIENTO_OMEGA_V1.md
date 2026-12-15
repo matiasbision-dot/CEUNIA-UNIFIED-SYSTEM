@@ -111,4 +111,4 @@ Los umbrales iniciales son valores de demostración, no constantes psicológicas
 - M3: integración con runtime y telemetría autorizada.
 - M4: validación independiente y operación monitorizada.
 
-La implementación de esta versión apunta a M1. No debe describirse como una emoción artificial sentida ni como conciencia subjetiva.
+La implementación de esta versión apunta a M1: AFECTIA-Ω clasifica estados y METASENTIMIENTO Ω realiza reflexión temporal de segundo orden. No debe describirse como una emoción artificial sentida ni como conciencia subjetiva.
