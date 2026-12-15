@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone, tzinfo
 from decimal import Decimal
 
 from ceunia_integrations import (
@@ -10,6 +10,14 @@ from ceunia_integrations import (
 from ceunia_integrations.cost_controls import (
     BudgetPolicy, CostDecision, evaluate_cost, validate_budgeted_execution,
 )
+
+
+class NullOffsetTZ(tzinfo):
+    def utcoffset(self, dt):
+        return None
+
+    def dst(self, dt):
+        return None
 
 
 class ConnectorManifestTests(unittest.TestCase):
@@ -71,74 +79,69 @@ class AuthorizationContractTests(unittest.TestCase):
 
     def test_payment_operation_is_denied_in_ceunia_platform_domain(self):
         grant = AuthorizationGrant(
-            provider=Provider.MERCADO_PAGO,
-            tenant_id="tenant-test",
+            provider=Provider.MERCADO_PAGO, tenant_id="tenant-test",
             scopes=frozenset({"mercadopago.checkout.create"}),
-            environment=Environment.SANDBOX,
-            expires_at=self.now + timedelta(hours=1),
-            domain=IntegrationDomain.CEUNIA_PLATFORM,
-            product_id="ceunia-core",
-            purpose="checkout",
+            environment=Environment.SANDBOX, expires_at=self.now + timedelta(hours=1),
+            domain=IntegrationDomain.CEUNIA_PLATFORM, product_id="ceunia-core", purpose="checkout",
         )
-        request = self.request(
-            domain=IntegrationDomain.CEUNIA_PLATFORM,
-            product_id="ceunia-core",
-        )
+        request = self.request(domain=IntegrationDomain.CEUNIA_PLATFORM, product_id="ceunia-core")
         with self.assertRaisesRegex(PermissionError, "operation_not_allowed_for_domain"):
             validate_execution(request, self.manifest, grant, now=self.now)
 
     def test_github_operation_is_denied_in_oneclick_domain(self):
         manifest = PROVIDER_MANIFESTS[Provider.GITHUB]
         grant = AuthorizationGrant(
-            provider=Provider.GITHUB,
-            tenant_id="tenant-test",
-            scopes=frozenset({"github.repository.read"}),
-            environment=Environment.STAGING,
-            expires_at=self.now + timedelta(hours=1),
-            domain=IntegrationDomain.ONECLICK,
-            product_id="oneclick-app",
-            purpose="repository-read",
+            provider=Provider.GITHUB, tenant_id="tenant-test",
+            scopes=frozenset({"github.repository.read"}), environment=Environment.STAGING,
+            expires_at=self.now + timedelta(hours=1), domain=IntegrationDomain.ONECLICK,
+            product_id="oneclick-app", purpose="repository-read",
         )
         request = ExecutionRequest(
-            provider=Provider.GITHUB,
-            operation="repository.read",
-            tenant_id="tenant-test",
-            environment=Environment.STAGING,
-            domain=IntegrationDomain.ONECLICK,
-            product_id="oneclick-app",
-            purpose="repository-read",
+            provider=Provider.GITHUB, operation="repository.read", tenant_id="tenant-test",
+            environment=Environment.STAGING, domain=IntegrationDomain.ONECLICK,
+            product_id="oneclick-app", purpose="repository-read",
         )
         with self.assertRaisesRegex(PermissionError, "operation_not_allowed_for_domain"):
             validate_execution(request, manifest, grant, now=self.now)
 
     def test_grant_domain_must_be_enum_not_raw_string(self):
         malformed_grant = AuthorizationGrant(
-            provider=self.grant.provider,
-            tenant_id=self.grant.tenant_id,
-            scopes=self.grant.scopes,
-            environment=self.grant.environment,
-            expires_at=self.grant.expires_at,
-            domain="oneclick",
-            product_id=self.grant.product_id,
-            purpose=self.grant.purpose,
+            provider=self.grant.provider, tenant_id=self.grant.tenant_id,
+            scopes=self.grant.scopes, environment=self.grant.environment,
+            expires_at=self.grant.expires_at, domain="oneclick",
+            product_id=self.grant.product_id, purpose=self.grant.purpose,
         )
         with self.assertRaisesRegex(PermissionError, "invalid_grant_domain"):
             validate_execution(self.request(), self.manifest, malformed_grant, now=self.now)
 
+    def test_grant_expiration_requires_real_utc_offset(self):
+        malformed = AuthorizationGrant(
+            provider=self.grant.provider, tenant_id=self.grant.tenant_id,
+            scopes=self.grant.scopes, environment=self.grant.environment,
+            expires_at=datetime(2026, 12, 15, 13, 0, tzinfo=NullOffsetTZ()),
+            domain=self.grant.domain, product_id=self.grant.product_id, purpose=self.grant.purpose,
+        )
+        with self.assertRaisesRegex(PermissionError, "invalid_grant_expiration"):
+            validate_execution(self.request(), self.manifest, malformed, now=self.now)
+
+    def test_validation_clock_requires_real_utc_offset(self):
+        with self.assertRaisesRegex(PermissionError, "invalid_validation_timestamp"):
+            validate_execution(
+                self.request(), self.manifest, self.grant,
+                now=datetime(2026, 12, 15, 12, 0, tzinfo=NullOffsetTZ()),
+            )
+
     def test_cross_domain_reuse_fails_closed(self):
-        request = self.request(domain=IntegrationDomain.CEUNIA_PLATFORM)
         with self.assertRaisesRegex(PermissionError, "domain_mismatch"):
-            validate_execution(request, self.manifest, self.grant, now=self.now)
+            validate_execution(self.request(domain=IntegrationDomain.CEUNIA_PLATFORM), self.manifest, self.grant, now=self.now)
 
     def test_cross_product_reuse_fails_closed(self):
-        request = self.request(product_id="ceunia-core")
         with self.assertRaisesRegex(PermissionError, "product_mismatch"):
-            validate_execution(request, self.manifest, self.grant, now=self.now)
+            validate_execution(self.request(product_id="ceunia-core"), self.manifest, self.grant, now=self.now)
 
     def test_cross_purpose_reuse_fails_closed(self):
-        request = self.request(purpose="refund")
         with self.assertRaisesRegex(PermissionError, "purpose_mismatch"):
-            validate_execution(request, self.manifest, self.grant, now=self.now)
+            validate_execution(self.request(purpose="refund"), self.manifest, self.grant, now=self.now)
 
     def test_wrong_tenant_fails_closed(self):
         with self.assertRaisesRegex(PermissionError, "tenant_mismatch"):
@@ -146,14 +149,10 @@ class AuthorizationContractTests(unittest.TestCase):
 
     def test_expired_grant_fails_closed(self):
         expired = AuthorizationGrant(
-            provider=Provider.MERCADO_PAGO,
-            tenant_id="tenant-test",
-            scopes=frozenset({"mercadopago.checkout.create"}),
-            environment=Environment.SANDBOX,
-            expires_at=self.now - timedelta(seconds=1),
-            domain=IntegrationDomain.ONECLICK,
-            product_id="oneclick-app",
-            purpose="checkout",
+            provider=Provider.MERCADO_PAGO, tenant_id="tenant-test",
+            scopes=frozenset({"mercadopago.checkout.create"}), environment=Environment.SANDBOX,
+            expires_at=self.now - timedelta(seconds=1), domain=IntegrationDomain.ONECLICK,
+            product_id="oneclick-app", purpose="checkout",
         )
         with self.assertRaisesRegex(PermissionError, "grant_expired"):
             validate_execution(self.request(), self.manifest, expired, now=self.now)
@@ -173,8 +172,7 @@ class BudgetControlTests(unittest.TestCase):
 
     def test_operation_cannot_exceed_monthly_limit(self):
         policy = BudgetPolicy(
-            monthly_limit_usd=Decimal("10"),
-            spent_this_month_usd=Decimal("9.50"),
+            monthly_limit_usd=Decimal("10"), spent_this_month_usd=Decimal("9.50"),
             paid_operations_enabled=True,
         )
         self.assertEqual(evaluate_cost(policy, "0.51", user_confirmed=True).decision, CostDecision.BLOCK_BUDGET_EXCEEDED)
@@ -183,63 +181,43 @@ class BudgetControlTests(unittest.TestCase):
         now = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
         manifest = PROVIDER_MANIFESTS[Provider.MERCADO_PAGO]
         grant = AuthorizationGrant(
-            provider=Provider.MERCADO_PAGO,
-            tenant_id="tenant-test",
-            scopes=frozenset({"mercadopago.checkout.create"}),
-            environment=Environment.SANDBOX,
-            expires_at=now + timedelta(hours=1),
-            domain=IntegrationDomain.ONECLICK,
-            product_id="oneclick-app",
-            purpose="checkout",
+            provider=Provider.MERCADO_PAGO, tenant_id="tenant-test",
+            scopes=frozenset({"mercadopago.checkout.create"}), environment=Environment.SANDBOX,
+            expires_at=now + timedelta(hours=1), domain=IntegrationDomain.ONECLICK,
+            product_id="oneclick-app", purpose="checkout",
         )
         request = ExecutionRequest(
-            provider=Provider.MERCADO_PAGO,
-            operation="checkout.create",
-            tenant_id="tenant-test",
-            environment=Environment.SANDBOX,
-            domain=IntegrationDomain.ONECLICK,
-            product_id="oneclick-app",
-            purpose="checkout",
-            idempotency_key="idem-1",
+            provider=Provider.MERCADO_PAGO, operation="checkout.create", tenant_id="tenant-test",
+            environment=Environment.SANDBOX, domain=IntegrationDomain.ONECLICK,
+            product_id="oneclick-app", purpose="checkout", idempotency_key="idem-1",
             user_confirmed=True,
         )
         with self.assertRaisesRegex(PermissionError, "paid_operations_disabled_by_default"):
-            validate_budgeted_execution(
-                request, manifest, grant, BudgetPolicy(), "0.50", now=now,
-            )
-        result = validate_budgeted_execution(
-            request, manifest, grant, BudgetPolicy(), "0", now=now,
-        )
+            validate_budgeted_execution(request, manifest, grant, BudgetPolicy(), "0.50", now=now)
+        result = validate_budgeted_execution(request, manifest, grant, BudgetPolicy(), "0", now=now)
         self.assertEqual(result.decision, CostDecision.ALLOW_FREE)
 
 
 class EventEnvelopeTests(unittest.TestCase):
     def test_event_requires_domain_product_purpose_and_timezone(self):
         now = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
-        event = EventEnvelope(
+        base = dict(
             event_id="evt-1", provider=Provider.GITHUB, tenant_id="tenant-1",
             domain=IntegrationDomain.CEUNIA_PLATFORM, product_id="ceunia-core",
             purpose="repository-audit", resource_type="pull_request", event_type="opened",
             occurred_at=now, received_at=now, correlation_id="corr-1",
             schema_version="1.0", source_reference="github:pr:1", payload_hash="sha256:abc",
         )
-        self.assertEqual(event.domain, IntegrationDomain.CEUNIA_PLATFORM)
+        self.assertEqual(EventEnvelope(**base).domain, IntegrationDomain.CEUNIA_PLATFORM)
+        invalid_domain = dict(base, event_id="evt-invalid", domain="oneclick")
         with self.assertRaisesRegex(ValueError, "invalid integration domain"):
-            EventEnvelope(
-                event_id="evt-invalid", provider=Provider.GITHUB, tenant_id="tenant-1",
-                domain="oneclick", product_id="ceunia-core", purpose="repository-audit",
-                resource_type="pull_request", event_type="opened", occurred_at=now,
-                received_at=now, correlation_id="corr-invalid", schema_version="1.0",
-                source_reference="github:pr:invalid", payload_hash="sha256:ghi",
-            )
+            EventEnvelope(**invalid_domain)
+        naive_timestamp = dict(base, event_id="evt-2", occurred_at=datetime(2026, 12, 15))
         with self.assertRaisesRegex(ValueError, "timezone-aware"):
-            EventEnvelope(
-                event_id="evt-2", provider=Provider.GITHUB, tenant_id="tenant-1",
-                domain=IntegrationDomain.CEUNIA_PLATFORM, product_id="ceunia-core",
-                purpose="repository-audit", resource_type="pull_request", event_type="opened",
-                occurred_at=datetime(2026, 12, 15), received_at=now, correlation_id="corr-2",
-                schema_version="1.0", source_reference="github:pr:2", payload_hash="sha256:def",
-            )
+            EventEnvelope(**naive_timestamp)
+        null_offset = dict(base, event_id="evt-3", received_at=datetime(2026, 12, 15, 12, 0, tzinfo=NullOffsetTZ()))
+        with self.assertRaisesRegex(ValueError, "timezone-aware"):
+            EventEnvelope(**null_offset)
 
 
 if __name__ == "__main__":
