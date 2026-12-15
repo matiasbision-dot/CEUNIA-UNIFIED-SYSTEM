@@ -1,6 +1,6 @@
 # CEUNIA Ω — PostHog telemetry adapter v1.0
 
-**Estado:** adaptador Python implementado con modo seguro desactivado por defecto. La conexión externa queda pendiente de seleccionar/confirmar el proyecto, configurar secretos y verificar eventos recibidos.
+**Estado:** documentación de la integración. El código del adaptador está en la rama de revisión `integration/posthog-telemetry-adapter-v1`; todavía no forma parte de `main` ni existe conexión externa activa.
 
 ## Activación
 
