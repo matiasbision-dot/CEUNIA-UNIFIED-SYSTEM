@@ -127,8 +127,13 @@ class EventEnvelope:
         )
         if any(not isinstance(value, str) or not value.strip() for value in required):
             raise ValueError("event envelope fields cannot be empty")
-        if self.occurred_at.tzinfo is None or self.received_at.tzinfo is None:
-            raise ValueError("event timestamps must be timezone-aware")
+        for timestamp in (self.occurred_at, self.received_at):
+            if (
+                not isinstance(timestamp, datetime)
+                or timestamp.tzinfo is None
+                or timestamp.utcoffset() is None
+            ):
+                raise ValueError("event timestamps must be timezone-aware")
         if self.sensitivity not in {"public", "internal", "confidential", "restricted"}:
             raise ValueError("unsupported sensitivity label")
 
@@ -169,6 +174,8 @@ def validate_execution(
 ) -> None:
     """Fail closed before any provider adapter is allowed to execute."""
     now = now or datetime.now(timezone.utc)
+    if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
+        raise PermissionError("invalid_validation_timestamp")
     capability = manifest.operation(request.operation)
     if capability is None:
         raise PermissionError("operation_not_declared")
@@ -199,7 +206,13 @@ def validate_execution(
             raise PermissionError(f"{name}_required")
     if request.environment not in manifest.environments:
         raise PermissionError("environment_not_supported")
-    if grant.expires_at.tzinfo is None or grant.expires_at <= now:
+    if (
+        not isinstance(grant.expires_at, datetime)
+        or grant.expires_at.tzinfo is None
+        or grant.expires_at.utcoffset() is None
+    ):
+        raise PermissionError("invalid_grant_expiration")
+    if grant.expires_at <= now:
         raise PermissionError("grant_expired")
     if not set(capability.required_scopes).issubset(grant.scopes):
         raise PermissionError("insufficient_scope")
