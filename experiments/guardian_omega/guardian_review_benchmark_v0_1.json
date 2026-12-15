@@ -1,0 +1,193 @@
+{
+  "schema": "guardian-omega-review-benchmark-v0.1",
+  "status": "SYNTHETIC_HAND_CURATED_NOT_EXTERNALLY_VALIDATED",
+  "label_definition": "expected_candidate means reviewers expect retrieval as a candidate for human inspection, not shared authorship or copying.",
+  "cases": [
+    {
+      "case_id": "B01",
+      "group": "distinctive_related",
+      "expected_candidate": true,
+      "left": {
+        "concept_id": "pa-core",
+        "label": "Punto Albedrío",
+        "definition": "Evaluar alternativas antes de intervenir y medir consecuencias.",
+        "architectural_role": "control transversal de decisiones",
+        "relations": [
+          "observación simulación decisión aprendizaje"
+        ],
+        "dependencies": [
+          "memoria viva metaobservador"
+        ],
+        "version": "1"
+      },
+      "right": {
+        "concept_id": "pa-review",
+        "label": "Albedrío decisional",
+        "definition": "Evaluar alternativas antes de intervenir y medir consecuencias.",
+        "architectural_role": "control transversal de decisiones",
+        "relations": [
+          "observación simulación decisión aprendizaje"
+        ],
+        "dependencies": [
+          "memoria viva metaobservador"
+        ],
+        "version": "1"
+      }
+    },
+    {
+      "case_id": "B02",
+      "group": "related_paraphrase_with_shared_structure",
+      "expected_candidate": true,
+      "left": {
+        "concept_id": "memory-a",
+        "label": "Memoria Viva",
+        "definition": "Conservar experiencias relevantes para recuperar contexto y orientar decisiones posteriores.",
+        "architectural_role": "persistencia contextual del sistema",
+        "relations": [
+          "observación aprendizaje decisión"
+        ],
+        "dependencies": [
+          "registro temporal metaobservador"
+        ],
+        "version": "1"
+      },
+      "right": {
+        "concept_id": "memory-b",
+        "label": "Memoria contextual",
+        "definition": "Conservar experiencias relevantes para recuperar contexto y orientar decisiones futuras.",
+        "architectural_role": "persistencia contextual del sistema",
+        "relations": [
+          "observación aprendizaje decisión"
+        ],
+        "dependencies": [
+          "registro temporal metaobservador"
+        ],
+        "version": "1"
+      }
+    },
+    {
+      "case_id": "B03",
+      "group": "generic_vocabulary_false_positive_probe",
+      "expected_candidate": false,
+      "left": {
+        "concept_id": "generic-a",
+        "label": "Sistema de datos",
+        "definition": "Modelo general para organizar datos y procesos.",
+        "architectural_role": "gestión de información",
+        "relations": [
+          "datos procesos modelos"
+        ],
+        "dependencies": [
+          "sistema información"
+        ],
+        "version": "1"
+      },
+      "right": {
+        "concept_id": "generic-b",
+        "label": "Sistema de modelos",
+        "definition": "Estructura general para organizar modelos y datos.",
+        "architectural_role": "gestión de información",
+        "relations": [
+          "modelos procesos datos"
+        ],
+        "dependencies": [
+          "sistema información"
+        ],
+        "version": "1"
+      }
+    },
+    {
+      "case_id": "B04",
+      "group": "unrelated_domains",
+      "expected_candidate": false,
+      "left": {
+        "concept_id": "ocean-a",
+        "label": "Oceanografía costera",
+        "definition": "Estudio de corrientes marinas, salinidad, mareas y sedimentos.",
+        "architectural_role": "medición de ecosistemas costeros",
+        "relations": [
+          "plancton arrecifes mareógrafos"
+        ],
+        "dependencies": [
+          "boyas sensores"
+        ],
+        "version": "1"
+      },
+      "right": {
+        "concept_id": "access-b",
+        "label": "Control de acceso",
+        "definition": "Verificar permisos, autenticación, consentimiento y finalidad de una solicitud.",
+        "architectural_role": "política de autorización de recursos",
+        "relations": [
+          "sesión identidad aprobación"
+        ],
+        "dependencies": [
+          "proveedor credenciales"
+        ],
+        "version": "1"
+      }
+    },
+    {
+      "case_id": "B05",
+      "group": "translation_without_shared_vocabulary",
+      "expected_candidate": false,
+      "left": {
+        "concept_id": "decision-es",
+        "label": "Punto Albedrío",
+        "definition": "Evaluar alternativas antes de decidir y actuar.",
+        "architectural_role": "control transversal de decisiones",
+        "relations": [
+          "observación simulación aprendizaje"
+        ],
+        "dependencies": [
+          "memoria viva"
+        ],
+        "version": "1"
+      },
+      "right": {
+        "concept_id": "decision-en",
+        "label": "Autonomous choice checkpoint",
+        "definition": "Compare possible paths before selecting an action and reviewing outcomes.",
+        "architectural_role": "cross-cutting decision governance",
+        "relations": [
+          "perception simulation learning"
+        ],
+        "dependencies": [
+          "persistent memory"
+        ],
+        "version": "1"
+      }
+    },
+    {
+      "case_id": "B06",
+      "group": "public_common_concept",
+      "expected_candidate": false,
+      "left": {
+        "concept_id": "feedback-a",
+        "label": "Ciclo de retroalimentación",
+        "definition": "Un sistema mide resultados y ajusta su comportamiento mediante retroalimentación.",
+        "architectural_role": "adaptación basada en resultados",
+        "relations": [
+          "medición ajuste aprendizaje"
+        ],
+        "dependencies": [
+          "datos observación"
+        ],
+        "version": "1"
+      },
+      "right": {
+        "concept_id": "feedback-b",
+        "label": "Bucle de control",
+        "definition": "Un sistema mide resultados y ajusta su comportamiento mediante retroalimentación.",
+        "architectural_role": "adaptación basada en resultados",
+        "relations": [
+          "medición ajuste aprendizaje"
+        ],
+        "dependencies": [
+          "datos observación"
+        ],
+        "version": "1"
+      }
+    }
+  ]
+}
