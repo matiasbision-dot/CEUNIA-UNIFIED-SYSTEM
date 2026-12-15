@@ -51,3 +51,8 @@ Los sufijos `_REF` indican referencias a un gestor de secretos. No se guardan to
 
 ## Próxima fase
 Implementar primero el adaptador de lectura de GitHub y la llamada mínima a OpenAI, cada uno con credenciales configuradas en el entorno del usuario. Microsoft Graph y Mercado Pago sandbox siguen inmediatamente después, sin bloquear el diseño común.
+
+
+## Validación automatizada de conectores
+
+El workflow `.github/workflows/connector-contract-tests.yml` ejecuta compilación del paquete y las suites `test_connector_contracts.py` y `test_cost_controls.py` para PR dirigidas a `fix/connector-domain-budget-guards-v1`. Esta cobertura es local y sin red: no valida credenciales, disponibilidad de proveedores ni operaciones externas. La PR debe permanecer en borrador hasta que GitHub Actions complete con éxito y se revise el resultado.
