@@ -6,6 +6,12 @@ from core.runtime import CEUNIAEngine
 from ceunia.affectia import OperationalSignals
 
 
+ALL_STRAIN_FIELDS = (
+    "resource_pressure", "interruption_rate", "repeated_error_rate",
+    "uncertainty", "data_loss",
+)
+
+
 class RuntimeAffectiaIntegrationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -28,6 +34,8 @@ class RuntimeAffectiaIntegrationTests(unittest.TestCase):
             interruption_rate=interruptions,
             uncertainty=uncertainty,
             data_loss=data_loss,
+            resource_pressure=0.0,
+            observed_fields=ALL_STRAIN_FIELDS,
         )
 
     def test_first_observation_is_persisted_as_initial(self):
@@ -35,6 +43,16 @@ class RuntimeAffectiaIntegrationTests(unittest.TestCase):
         self.assertEqual(result["meta_reflection"]["trend"], "initial")
         self.assertEqual(result["persistence"], "metadata_only")
         self.assertEqual(len(self.engine.affective_history()), 1)
+
+    def test_unobserved_strain_is_persisted_as_unknown(self):
+        signals = OperationalSignals(
+            task_success=0.9, coherence=0.9, evidence_quality=0.9,
+            safety_compliance=1.0, stability=0.9,
+        )
+        result = self.engine.record_affective_observation(signals)
+        self.assertIsNone(result["assessment"]["strain_index"])
+        self.assertIsNone(self.engine.affective_history()[0]["strain_index"])
+        self.assertIn("strain_unobserved", result["meta_reflection"]["explanation"])
 
     def test_second_observation_compares_with_previous_source_state(self):
         self.engine.record_affective_observation(
