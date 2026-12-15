@@ -3,7 +3,7 @@ name: CEUNIA integration quality gates
 on:
   push:
     branches:
-      - feature/omega-integration-quality-gates-v1
+      - integration/advanced-twins-biochron-quality-intent-observability-v1
   pull_request:
     branches:
       - main
