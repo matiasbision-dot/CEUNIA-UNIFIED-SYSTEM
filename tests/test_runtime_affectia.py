@@ -1,4 +1,5 @@
 import os
+import sqlite3
 import tempfile
 import unittest
 
@@ -120,6 +121,45 @@ class RuntimeAffectiaIntegrationTests(unittest.TestCase):
             self.engine.affective_history(0)
         with self.assertRaises(ValueError):
             self.engine.affective_history(1, source="unknown")
+
+    def test_legacy_affective_rows_migrate_with_unknown_strain_coverage(self):
+        legacy_db = os.path.join(self.temp.name, "legacy.sqlite3")
+        with sqlite3.connect(legacy_db) as db:
+            db.execute("""
+                CREATE TABLE affective_observations (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    source TEXT NOT NULL,
+                    observed_at TEXT NOT NULL,
+                    positive_index REAL NOT NULL,
+                    strain_index REAL NOT NULL,
+                    confidence_index REAL NOT NULL,
+                    labels_json TEXT NOT NULL,
+                    recommendation TEXT NOT NULL,
+                    reasons_json TEXT NOT NULL,
+                    trend TEXT NOT NULL,
+                    reflection_json TEXT NOT NULL
+                )
+            """)
+            db.execute("""
+                INSERT INTO affective_observations
+                (source, observed_at, positive_index, strain_index,
+                 confidence_index, labels_json, recommendation,
+                 reasons_json, trend, reflection_json)
+                VALUES ('runtime', '2026-01-01T00:00:00+00:00', 0.8, 0.0,
+                        0.8, '[]', 'continue', '[]', 'stable', '{}')
+            """)
+        migrated = CEUNIAEngine(legacy_db)
+        self.assertIsNone(migrated.affective_history()[0]["strain_index"])
+        next_state = migrated.record_affective_observation(
+            OperationalSignals(
+                task_success=0.95, coherence=0.95, evidence_quality=0.95,
+                safety_compliance=1.0, stability=0.95,
+            )
+        )
+        self.assertEqual(
+            next_state["meta_reflection"]["trend"],
+            "quality_improving_strain_unknown",
+        )
 
     def test_runtime_metrics_expose_affective_memory_summary(self):
         metrics = self.engine.metrics()
