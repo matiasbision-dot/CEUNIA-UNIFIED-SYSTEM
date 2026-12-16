@@ -81,5 +81,15 @@ class UniversalCapabilityContractTests(unittest.TestCase):
         self.assertIsNone(result.selected_capability_id)
 
 
+    def test_generator_candidates_are_materialized_once(self):
+        result = recommend_route(self.task, (item for item in [self.good]))
+        self.assertEqual(result.selected_capability_id, "researcher-a")
+        self.assertEqual(result.recommendation, PARecommendation.CONTINUE)
+
+    def test_duplicate_capability_ids_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "duplicate_capability_id"):
+            recommend_route(self.task, [self.good, self.good])
+
+
 if __name__ == "__main__":
     unittest.main()
