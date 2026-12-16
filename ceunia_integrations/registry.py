@@ -71,10 +71,12 @@ PROVIDER_MANIFESTS = {
         display_name="NVIDIA",
         api_family="NVIDIA NIM inference microservices",
         operations=(
-            OperationCapability("nim.inference", ("nvidia.nim.invoke",), allowed_domains=(IntegrationDomain.CEUNIA_PLATFORM,)),
+            # Inference transmits caller data and may incur cost; require explicit confirmation.
+            OperationCapability("nim.inference", ("nvidia.nim.invoke",), True, allowed_domains=(IntegrationDomain.CEUNIA_PLATFORM,)),
             OperationCapability("nim.health", ("nvidia.nim.health",), allowed_domains=(IntegrationDomain.CEUNIA_PLATFORM,)),
         ),
-        environments=(Environment.SANDBOX, Environment.STAGING, Environment.PRODUCTION),
+        environments=(Environment.SANDBOX,),
+        implementation_status="client_implemented_local_not_sandbox_connected",
         documentation_url="https://docs.api.nvidia.com/nim/docs/introduction",
     ),
     Provider.DEEPSEEK: ProviderManifest(
