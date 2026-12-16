@@ -11,7 +11,7 @@ PR #147 added an opt-in NVIDIA NIM HTTP client with bounded timeouts and HTTPS e
 
 ## Contract behavior
 
-- Reuses ProviderManifest, AuthorizationGrant, ExecutionRequest, ExecutionResult, EventEnvelope, and AdapterRegistry.
+- Reuses ProviderManifest, AuthorizationGrant, ExecutionRequest, ExecutionResult, EventEnvelope, and AdapterRegistry. The static provider catalogue remains a specification inventory; registering this concrete adapter is a separate runtime action.
 - Restricts this adapter manifest to SANDBOX.
 - Requires tenant, product, purpose, provider, domain, environment, scope and expiry checks through validate_execution.
 - Marks inference as an externally consequential operation requiring explicit request confirmation.
