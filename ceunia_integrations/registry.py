@@ -76,7 +76,6 @@ PROVIDER_MANIFESTS = {
             OperationCapability("nim.health", ("nvidia.nim.health",), allowed_domains=(IntegrationDomain.CEUNIA_PLATFORM,)),
         ),
         environments=(Environment.SANDBOX,),
-        implementation_status="client_implemented_local_not_sandbox_connected",
         documentation_url="https://docs.api.nvidia.com/nim/docs/introduction",
     ),
     Provider.DEEPSEEK: ProviderManifest(
