@@ -212,6 +212,8 @@ La tesis de producto y arquitectura está documentada en [`docs/ONECLICK-DATA-EC
 
 ## Integraciones y propuesta comercial
 
+- [Propuesta de contribución recíproca CEUNIA ↔ OpenAI](docs/CEUNIA_OPENAI_RECIPROCAL_CONTRIBUTIONS_PROPOSAL_V1.md): líneas de aporte, piloto, artefactos, canales de colaboración, evidencia y condiciones de propiedad intelectual.
+
 - [Arquitectura de Integraciones CEUNIA Ω v1.0](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md): GitHub, OpenAI, Microsoft, Mercado Pago, adaptadores, seguridad, monetización, visibilidad y hoja de ruta.
 - [Catálogo comercial CEUNIA Ω v1.0](docs/CEUNIA_CATALOGO_COMERCIAL_OMEGA_V1.md): inteligencia, coherencia, metaobservación, portafolio, paquetes, ingresos e indicadores. Propuesta, no SLA ni servicios productivos declarados.
 
