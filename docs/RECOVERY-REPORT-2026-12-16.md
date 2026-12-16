@@ -51,3 +51,18 @@ The report update itself does not change application code or workflow definition
 - CEUNIA Studio currently uses browser-local storage; this does not provide server persistence, authentication, or cross-device synchronization.
 - A local SHA-256 chain detects content alteration but does not independently prove identity, authorship, truth, or trusted time.
 - ONECLICK remains a demonstration until its provider, payment, operational and human-confirmation boundaries are implemented and separately validated.
+
+
+## Actualización posterior al merge y despliegue — 16-12-2026
+
+Este informe conserva el estado de la etapa de pull request descrita arriba. **La frase “deployment remains gated and unexecuted” corresponde al momento de esa revisión y no representa el estado final posterior.**
+
+Actualización verificada:
+- PR #165 fue fusionado en `main`.
+- Commit resultante: `1fee0deb4a6ea52a33a1729371d22983c293e207`.
+- Workflow de publicación: [run 49879796431](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/actions/runs/49879796431).
+- Jobs `validate-site` y `deploy`: ambos `success`.
+
+La publicación queda confirmada por GitHub Actions. La apertura desde navegadores y redes independientes, la experiencia móvil/desktop, el service worker y el comportamiento offline siguen requiriendo prueba externa. Ver `docs/CEUNIA_PUBLIC_RELEASE_AUDIT_2026-12-16.md`.
+
+La oferta comercial inicial de CEUNIA Studio se limita a un piloto asistido, local y de un solo operador/dispositivo. No declara un SaaS multiusuario ni integraciones productivas. Ver `docs/CEUNIA_STUDIO_PILOT_OFFER_V1.md`.
