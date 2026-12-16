@@ -2,11 +2,30 @@
 Synthetic prototype integrating selected EV7/AFTERLIGHTS concepts.
 No human biometric data, external actions, or claim of subjective AI consciousness.
 """
-import json, hashlib, platform
+import hashlib
+import json
+import platform
 from datetime import datetime, timezone
 import numpy as np
 
 SEED = 369
+
+
+def to_jsonable(value):
+    """Normalize NumPy scalars and arrays for deterministic JSON/CER serialization."""
+    if isinstance(value, dict):
+        return {str(key): to_jsonable(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [to_jsonable(item) for item in value]
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, (np.bool_, bool)):
+        return bool(value)
+    if isinstance(value, (np.integer,)):
+        return int(value)
+    if isinstance(value, (np.floating,)):
+        return float(value)
+    return value
 
 def simulate(seed=SEED, participants=96, steps=640):
     rng=np.random.default_rng(seed); t=np.arange(steps); rows=[]
@@ -40,7 +59,7 @@ def views(v):
 def cer_chain(events):
     chain=[]; previous="0"*64
     for n,event in enumerate(events):
-        body={"sequence":n,"previous_hash":previous,"event":event}
+        body={"sequence":n,"previous_hash":previous,"event":to_jsonable(event)}
         digest=hashlib.sha256(json.dumps(body,sort_keys=True,separators=(",",":")).encode()).hexdigest()
         chain.append({**body,"hash":digest}); previous=digest
     return chain
@@ -48,7 +67,7 @@ def cer_chain(events):
 def verify_cer(chain):
     previous="0"*64
     for item in chain:
-        body={"sequence":item["sequence"],"previous_hash":previous,"event":item["event"]}
+        body={"sequence":item["sequence"],"previous_hash":previous,"event":to_jsonable(item["event"])}
         digest=hashlib.sha256(json.dumps(body,sort_keys=True,separators=(",",":")).encode()).hexdigest()
         if item["previous_hash"]!=previous or item["hash"]!=digest: return False
         previous=digest
@@ -68,12 +87,12 @@ def run():
     # Six transparent smoke tests, not independent scientific validation.
     toy=np.sin(np.linspace(0,8,256)); target=toy+(np.linspace(0,1,256)>.55)*.35
     tests={
-      "variety_effective":len({tuple(np.round(v,6)) for v in stack})==5 and np.mean(pair)>1e-6,
-      "cooperation":np.isfinite(consensus).all(),
-      "single_module_dropout":np.isfinite(stack[:-1].mean(0)).all(),
-      "adaptation_shift_detected":np.max(np.abs(np.gradient(np.convolve(np.r_[np.zeros(256),np.ones(256)],np.ones(32)/32,mode="same"))))>.005,
-      "evolution_toy_benchmark":np.mean(np.abs(target-(toy+(np.linspace(0,1,256)>.5)*.30)))<=np.mean(np.abs(target-toy)),
-      "ev7_non_regression":len(thi64(x[-64:]))==7 and len(consensus)==7}
+      "variety_effective":bool(len({tuple(np.round(v,6)) for v in stack})==5 and np.mean(pair)>1e-6),
+      "cooperation":bool(np.isfinite(consensus).all()),
+      "single_module_dropout":bool(np.isfinite(stack[:-1].mean(0)).all()),
+      "adaptation_shift_detected":bool(np.max(np.abs(np.gradient(np.convolve(np.r_[np.zeros(256),np.ones(256)],np.ones(32)/32,mode="same"))))>.005),
+      "evolution_toy_benchmark":bool(np.mean(np.abs(target-(toy+(np.linspace(0,1,256)>.5)*.30)))<=np.mean(np.abs(target-toy))),
+      "ev7_non_regression":bool(len(thi64(x[-64:]))==7 and len(consensus)==7)}
     events=[
       {"type":"run","version":"1.0.0","timestamp_utc":datetime.now(timezone.utc).isoformat(),"seed":SEED},
       {"type":"synthetic_afterlights","participants":96,"steps":640},
