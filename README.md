@@ -26,6 +26,8 @@ CEUNIA mantiene un núcleo independiente y se integra con proveedores mediante a
 - [Arquitectura de Integraciones CEUNIA Ω](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md): dominios de integración y separación CEUNIA_PLATFORM / ONECLICK.
 - [Propuesta de contribución recíproca CEUNIA ↔ OpenAI](docs/CEUNIA_OPENAI_RECIPROCAL_CONTRIBUTIONS_PROPOSAL_V1.md).
 
+- [CEUNIA Ω10K–FT24: orquestador lógico, tríadas y 24 iteraciones](docs/CEUNIA_OMEGA10K_FT24_INTEGRATION_V1.md)
+
 ## Empezar aquí
 
 - [Arquitectura general](ARCHITECTURE.md)
