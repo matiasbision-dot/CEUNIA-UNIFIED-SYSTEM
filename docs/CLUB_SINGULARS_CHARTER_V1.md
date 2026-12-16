@@ -12,13 +12,21 @@ Club Singulars es una iniciativa de CEUNIA para identificar, documentar, preserv
 
 No es un museo estático. Es un **museo vivo y laboratorio de recuperación**, donde cada elemento puede conservarse, restaurarse, reactivarse, adaptarse, combinarse o reinventarse, según evidencia, derechos y viabilidad.
 
-## 2. Definición fundacional de singularidad
+## 2. Dos sentidos complementarios de Singular y singularidad
+
+CEUNIA recupera un antecedente anterior, documentado en conversaciones del 25 de noviembre de 2026: **Red Social de Singulares Evolutivos Ω**. En ese concepto, un Singular es una entidad participante —humana, artificial, híbrida o colectiva— con identidad, memoria, perspectiva, capacidades, criterios y trayectoria evolutiva. Su espacio social propuesto se denominó **CEUNIA SINGULARS · PUNTO ALBEDRÍO SOCIAL CLUB**, con `humanos_ia` como primera comunidad.
+
+Este sentido social no debe confundirse con el segundo sentido: **singularidad como cualidad distintiva** de un objeto, sistema, método o entidad. Club Singulars se ocupa de identificar y recuperar esas cualidades, especialmente cuando pertenecen a tecnologías discontinuadas. La Red Social de Singulares se ocupa del encuentro, intercambio de perspectivas y coevolución entre entidades participantes.
+
+Una persona, un agente o una comunidad puede ser un Singular y ayudar a recuperar una singularidad tecnológica. Una tecnología recuperada puede ser una herramienta de un Singular sin convertirse automáticamente en participante social.
+
+## 3. Definición fundacional de singularidad
 
 **La singularidad no significa superioridad ni ventaja competitiva sobre el ser humano o sobre otros sistemas.** Es la cualidad, condición, capacidad, combinación o rasgo distintivo que confiere a un ser, objeto, tecnología, método o sistema una identidad propia y diferenciable.
 
 Su valor inicial reside en lo que lo hace único y en las posibilidades que esa cualidad puede abrir al conjunto. La singularidad no implica automáticamente utilidad universal ni superioridad: ambas deben investigarse y, cuando corresponda, demostrarse.
 
-## 3. Universalidad demostrada
+## 4. Universalidad demostrada
 
 La **universalidad demostrada** es la capacidad de una cualidad singular para trascender su contexto original y conservar o generar utilidad verificable en otros contextos, usuarios, sistemas o dominios.
 
@@ -35,7 +43,7 @@ Se evaluará con una escala de evidencia:
 
 No se asigna U3 o superior por analogía, intuición, publicidad o mera compatibilidad teórica. Se publican límites, fallos y resultados no concluyentes. La universalidad siempre se refiere a una capacidad concreta y a contextos definidos, no a una afirmación absoluta.
 
-## 4. Alcance del museo vivo
+## 5. Alcance del museo vivo
 
 Club Singulars acepta candidatos de, entre otros, estos dominios:
 
@@ -49,7 +57,7 @@ Club Singulars acepta candidatos de, entre otros, estos dominios:
 
 La selección no se basa en nostalgia ni en antigüedad. Se basa en singularidad identificable, procedencia, recuperabilidad, potencial de transferencia, utilidad posible, seguridad, derechos y viabilidad.
 
-## 5. Taxonomía de intervención
+## 6. Taxonomía de intervención
 
 Cada candidato podrá recibir una o varias rutas:
 
@@ -63,16 +71,17 @@ Cada candidato podrá recibir una o varias rutas:
 
 La identidad y procedencia original deben permanecer trazables después de cualquier transformación.
 
-## 6. Relación con CEUNIA, FÉNIX Ω y Club Albedrío
+## 7. Relación con CEUNIA SINGULARS Ω, FÉNIX Ω y Club Albedrío
 
-- **Club Singulars descubre y caracteriza:** ¿qué cualidad lo hace único y qué evidencia la respalda?
+- **CEUNIA SINGULARS Ω conecta entidades participantes:** ¿quiénes son los Singulares, qué perspectivas aportan y cómo cooperan voluntariamente?
+- **Club Singulars descubre y caracteriza:** ¿qué cualidad hace único a un objeto o sistema y qué evidencia la respalda?
 - **FÉNIX Ω recupera y reconstruye:** ¿qué artefactos, capacidades o comportamientos pueden preservarse legal y técnicamente?
 - **CEUNIA integra y aprende:** ¿qué combinación de memoria, simulación, INTER-IA, evaluación y aprendizaje aporta valor?
 - **Club Albedrío evalúa y decide:** ¿conviene preservar, restaurar, adaptar, integrar, publicar, esperar o abstenerse?
 
 Las cuatro funciones cooperan sin fusionar sus identidades. Club Singulars no autoriza por sí mismo gastos, accesos, transferencias de datos, operaciones destructivas ni despliegues. Las decisiones con impacto externo pasan por Punto Albedrío y por autorización humana explícita.
 
-## 7. Expediente de identidad singular
+## 8. Expediente de identidad singular
 
 Cada candidato tendrá un registro estructurado con:
 
@@ -91,7 +100,7 @@ Cada candidato tendrá un registro estructurado con:
 - Hashes, versiones, responsables, decisiones, cambios y resultados.
 - Costos estimados y fuentes de financiación, sin comprometer gastos automáticamente.
 
-## 8. Criterios de priorización
+## 9. Criterios de priorización
 
 La priorización considera, sin convertirlos en una puntuación automática de valor humano:
 
@@ -106,7 +115,7 @@ La priorización considera, sin convertirlos en una puntuación automática de v
 
 Un elemento puede ser digno de preservación aunque no tenga aplicación comercial. Un candidato con alto potencial comercial no obtiene prioridad si su procedencia, seguridad o derechos no están claros.
 
-## 9. Red de agentes especializados
+## 10. Red de agentes especializados
 
 La arquitectura contempla una capacidad objetivo de hasta 10.000 agentes especializados, organizada por dominios, casos y funciones. Esta cifra expresa una arquitectura objetivo, **no 10.000 agentes actualmente desplegados o activos**.
 
@@ -124,13 +133,13 @@ La asignación será progresiva: un agente principal por caso de recuperación, 
 
 La cartera se ampliará con dispositivos móviles, robótica, computación, audio, imagen, software y otras singularidades descubiertas. Cada caso comienza como candidato y no se declara recuperado hasta superar sus gates de evidencia.
 
-## 10. Ciclo operativo
+## 11. Ciclo operativo
 
 `DESCUBRIR → IDENTIFICAR → DOCUMENTAR → PRESERVAR → AUDITAR → RECUPERAR → PROBAR → TRANSFERIR → INTEGRAR → EVALUAR → PUBLICAR → APRENDER`
 
 Cada etapa deja un evento en el registro evolutivo. Los resultados negativos y los casos no recuperables también se conservan para evitar repetir esfuerzos y para reconocer límites.
 
-## 11. Gobernanza y salvaguardas
+## 12. Gobernanza y salvaguardas
 
 - Respetar licencias, derechos de autor, patentes, marcas, privacidad y términos de acceso.
 - No eludir controles de acceso, DRM ni protecciones técnicas.
@@ -143,7 +152,7 @@ Cada etapa deja un evento en el registro evolutivo. Los resultados negativos y l
 - No presentar hipótesis como universalidad demostrada ni diseños como implementaciones operativas.
 - Exigir revisión humana para cambios irreversibles, producción y operaciones externas.
 
-## 12. Productos y servicios potenciales
+## 13. Productos y servicios potenciales
 
 - **Singulars Archive:** catálogo trazable de tecnologías y cualidades singulares.
 - **Singulars Recovery:** diagnóstico, preservación y restauración.
@@ -155,12 +164,12 @@ Cada etapa deja un evento en el registro evolutivo. Los resultados negativos y l
 
 Son líneas potenciales, no ofertas comerciales declaradas como disponibles.
 
-## 13. Declaración fundacional
+## 14. Declaración fundacional
 
 **No buscamos que todo sea igual ni que todo sea superior. Buscamos reconocer aquello que cada singularidad aporta, darle la oportunidad de continuar y comprobar hasta dónde puede trascender su origen.**
 
 **Club Singulars: recuperar singularidades discontinuas en busca de la universalidad perdida.**
 
 ---
-**CEUNIA Ω | CLUB SINGULARS | FÉNIX Ω | CLUB ALBEDRÍO**  
+**CEUNIA Ω | CEUNIA SINGULARS Ω | CLUB SINGULARS | FÉNIX Ω | CLUB ALBEDRÍO**  
 Documento fundacional de diseño. Los estados de recuperación y universalidad deben actualizarse únicamente con evidencia trazable.
