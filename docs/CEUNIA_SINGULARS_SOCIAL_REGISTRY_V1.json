@@ -57,7 +57,7 @@
     "scope": "synthetic_protocol_simulation",
     "seeds_default": 32,
     "singulars_per_seed": 4,
-    "status": "SOURCE_RECOVERED_REPOSITORY_COPY_PENDING_REPRODUCIBILITY_CHECK",
+    "status": "REPRODUCED_BASELINE_WITH_LIMITS",
     "claims_consciousness": false,
     "limitations": [
       "synthetic data",
@@ -65,7 +65,28 @@
       "possible pooled-data-volume confound",
       "not independently replicated",
       "not evidence of general intelligence"
-    ]
+    ],
+    "execution_date": "2026-12-16",
+    "internal_tests": {
+      "passed": 6,
+      "total": 6
+    },
+    "results": {
+      "seeds": 32,
+      "isolated_mean_accuracy": 0.8137890625,
+      "best_individual_accuracy": 0.8603125,
+      "shared_mean_accuracy": 0.966640625,
+      "central_pooled_accuracy": 0.966640625,
+      "placebo_accuracy": 0.51203125,
+      "secondary_domain_accuracy": 0.923125,
+      "shared_gain_vs_isolated": 0.1528515625,
+      "shared_gain_vs_central": 0,
+      "wins_shared_vs_isolated": 32
+    },
+    "source_sha256": "72c9fceb7c6ccd8a38fd130d77ba6a2d6eea204106d87a8595814dc9f0481e69",
+    "results_sha256": "fb2f46c0ed8dc8ab0d253349d0499f3bf24e99a207da915be99618068196d515",
+    "results_report": "docs/CEUNIA_MULTI_SINGULAR_V1_RESULTS.md",
+    "next_iteration": "MULTI_SINGULAR_v2: operational perspective specialization, matched pooled baseline, communication/privacy/robustness metrics"
   },
   "implementation_status": "SPECIFICATION_AND_EXPERIMENTAL_ARTIFACT_ONLY_NOT_A_DEPLOYED_SOCIAL_NETWORK"
 }
