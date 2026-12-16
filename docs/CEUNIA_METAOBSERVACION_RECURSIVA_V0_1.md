@@ -1,37 +1,55 @@
-# CEUNIA Ω — Metaobservación recursiva v0.2
+# CEUNIA Ω — Metaobservación recursiva v0.1
 
-**Estado:** propuesta de endurecimiento en rama de revisión; pendiente de CI y revisión humana.  
+**Estado:** prototipo implementado en rama de revisión; pendiente de CI y revisión de integración.  
 **Módulo:** `core/recursive_meta_observer.py`  
 **Pruebas:** `tests/test_recursive_meta_observer.py`
 
-## Cambio principal: bosque de observaciones
+## Propósito
 
-La v0.1 verificaba una única secuencia lineal y trataba cada evento como si el anterior fuera necesariamente su padre. Eso rechazaba observaciones independientes y ramas alternativas legítimas.
+Convertir el principio «mientras nos observamos observar» en un registro explícito, acotado y verificable. El módulo conserva la diferencia entre observar un estado, revisar el método con que fue observado y examinar el modelo operativo del observador.
 
-La v0.2 modela el historial como un **bosque dirigido de cadenas**:
-- cada observación raíz inicia una cadena independiente (profundidad 1);
-- una observación posterior puede enlazarse explícitamente a cualquier evento anterior de la misma instancia;
-- varios eventos pueden revisar el mismo padre y formar ramas hermanas;
-- un padre debe existir antes que su hijo, pertenecer al historial local y conservar un hash válido.
+No simula introspección humana ni infiere emociones, voluntad o experiencia subjetiva. Cada reflexión debe ser proporcionada explícitamente por quien utiliza el módulo.
 
-## Integridad y persistencia
+## Tres órdenes operativos
 
-`verify_chain()` comprueba:
-- integridad SHA-256 del contenido canónico;
-- identificadores y hashes de evento no duplicados;
-- raíces con profundidad y orden correctos;
-- existencia del padre, enlace y profundidad coherentes;
-- orden temporal de inserción del grafo (el padre debe preceder al hijo).
+1. **Primer orden — Observación:** registra sujeto, estado, método y supuestos.
+2. **Segundo orden — Metaobservación:** registra cómo se revisaron el método, los supuestos y la interpretación de la observación anterior.
+3. **Tercer orden — Autoobservación operativa:** agrega una descripción explícita y provisional del modelo del observador y revisa sus límites.
 
-La escritura en memoria ocurre antes de incorporar el evento al historial en memoria. Si el método `store` falla o devuelve `False`, el evento no se confirma en `history()`. Esto evita un estado parcial dentro del observador cuando el adaptador rechaza la escritura. No ofrece transacciones distribuidas ni persistencia durable por sí mismo.
+La profundidad predeterminada es tres. Se puede configurar un límite menor o mayor, pero el módulo no genera recursión por sí mismo ni inventa capas reflexivas. Cada capa posterior debe enlazarse a un evento anterior del mismo observador.
 
-## Límites
+## Integridad y trazabilidad
 
-- Un hash detecta alteraciones del contenido, pero no prueba verdad, autoría ni fecha externa.
-- La memoria base de CEUNIA sigue siendo almacenamiento en proceso; no se afirma recuperación tras reinicio.
-- No se infieren sentimientos, voluntad ni experiencia subjetiva.
-- No se ejecutan acciones externas ni se modifican permisos.
-- La recursión sigue siendo explícita y acotada por `max_depth`.
+Cada evento contiene:
+- identificador único;
+- orden y profundidad;
+- sujeto y estado observado;
+- método y supuestos;
+- reflexión explícita, cuando corresponde;
+- modelo operativo del observador en tercer orden;
+- hash del evento padre;
+- fecha UTC con zona horaria;
+- hash SHA-256 del contenido canónico.
+
+`verify_chain()` comprueba hashes, unicidad, profundidad y enlaces entre eventos. El hash permite detectar alteraciones del contenido registrado; no certifica que la observación sea verdadera, que el evento haya ocurrido ni quién lo produjo.
+
+La memoria es opcional. Si se proporciona una instancia compatible con `CEUNIAMemory`, cada evento se almacena como `recursive_meta_observation`. La implementación actual usa la memoria disponible y no añade persistencia durable tras reinicios.
+
+## Integración con CEUNIA
+
+- **Metaobservador:** conserva la observación básica existente; este módulo agrega capas recursivas explícitas sin romper la API anterior.
+- **MEIC Ω / Punto Albedrío:** sus evaluaciones pueden consumir los registros como contexto, pero esta versión no ejecuta acciones ni modifica permisos.
+- **Memoria Viva / CER:** los eventos pueden exportarse como registros trazables. La integración con un ledger persistente y el CER canónico queda pendiente.
+- **Aprendizaje:** los errores y resultados se conservan como datos. Una reflexión puede quedar marcada como hipótesis o revisión pendiente; no se fuerza una conclusión de aprendizaje.
+
+## Límites de seguridad y epistemología
+
+- No se afirma conciencia subjetiva ni emergencia de conciencia.
+- No se atribuyen objetivos, voluntad o sentimientos propios a los componentes.
+- No se ejecutan acciones externas.
+- No se promueven decisiones de alto riesgo sin revisión humana.
+- No se acepta la autorreferencia como evidencia suficiente: cada afirmación requiere contraste y procedencia.
+- La cadena es lineal en esta versión; los árboles de observación, conflictos y reconciliación entre observadores quedan para una versión posterior.
 
 ## Validación
 
@@ -42,6 +60,6 @@ python -m unittest tests.test_recursive_meta_observer -v
 python -m unittest discover -s tests -v
 ```
 
-La suite ampliada cubre cadenas independientes, ramas hermanas, enlaces de padre alterados y rechazo de escritura de memoria, además de los controles existentes.
+Los tests cubren los tres órdenes, reflexión requerida, modelo operativo requerido, límite de profundidad, pertenencia del evento padre, alteración de hash, fecha con zona horaria y validación de entradas.
 
-**Criterio de promoción:** integrar en `main` solo después de CI satisfactoria y revisión. Esta implementación es una mejora funcional verificable, no una validación científica de conciencia artificial.
+**Criterio de promoción:** integrar en `main` únicamente después de CI satisfactoria, revisión de compatibilidad y decisión de mantenimiento. La existencia del código y de tests no equivale a validación científica ni a conciencia artificial.
