@@ -581,3 +581,101 @@ La evolución necesita libertad, pero también criterio. Necesita creatividad, p
 
 **Control de versión:** v1.0 · 2026-12-15.  
 **Mantenimiento:** actualizar estados, referencias y métricas cuando cambien las ramas, pruebas o niveles de evidencia. No sobrescribir antecedentes históricos: publicar nuevas versiones y conservar la trazabilidad.
+
+
+# PARTE IV · MODELO COMERCIAL
+## 25. Inteligencia, coherencia y metaobservación
+
+La propuesta comercial de CEUNIA se organiza alrededor de tres capacidades complementarias:
+
+1. **Inteligencia:** investigar, interpretar, generar conocimiento, resolver tareas y coordinar modelos, agentes y herramientas.
+2. **Coherencia:** contrastar objetivos, información, restricciones, decisiones y resultados; detectar contradicciones, omisiones y desviaciones.
+3. **Metaobservación:** observar cómo funciona el proceso de resolución, qué decisiones toma, dónde aparecen fallos o incertidumbres y qué puede mejorar.
+
+**Propuesta de valor:** CEUNIA no comercializa únicamente respuestas generadas por IA. Comercializa procesos de resolución que pueden incorporar evidencia, coherencia, incertidumbre explícita, alternativas, recomendación de Punto Albedrío, trazabilidad y seguimiento de resultados.
+
+**Lema comercial:** *Inteligencia que resuelve. Coherencia que orienta. Metaobservación que evoluciona.*
+
+Estas capacidades describen una oferta y una arquitectura de servicio. Su disponibilidad comercial debe declararse por producto, integración, nivel de evidencia y capacidad operativa. No implican que todos los módulos estén conectados o desplegados.
+
+## 26. Líneas de producto y servicio
+
+- **CEUNIA Intelligence:** investigación, análisis, síntesis y resolución asistida para personas y organizaciones.
+- **CEUNIA Coherence:** revisión de consistencia entre objetivos, datos, políticas, decisiones y resultados.
+- **CEUNIA MetaObserver:** supervisión y evaluación de procesos de IA, con indicadores, eventos, incertidumbre y recomendaciones.
+- **CEUNIA INTER-IA:** coordinación de modelos y agentes especializados, comparación de resultados y síntesis de desacuerdos.
+- **CEUNIA Evolution Audit:** evaluación periódica de evolución, calidad, trazabilidad, riesgos y oportunidades de mejora.
+- **CEUNIA ONECLICK:** interfaz orientada a transformar una intención explícita en una propuesta verificable y, cuando exista integración productiva y autorización, en una operación.
+
+## 27. Paquetes comerciales de referencia
+
+| Paquete | Alcance propuesto | Entregable principal |
+|---|---|---|
+| **Essential** | Inteligencia y resolución asistida para un caso de uso delimitado | Respuesta estructurada, fuentes disponibles, incertidumbres y resultado |
+| **Advanced** | Essential + revisión de coherencia y contraste de alternativas | Informe de consistencia, brechas, contradicciones y recomendación |
+| **Evolution** | Advanced + metaobservación, Punto Albedrío, trazabilidad y revisión continua | Tablero o informe evolutivo, eventos, recomendaciones y seguimiento |
+
+Los paquetes son una estructura comercial inicial, no planes ya contratables ni niveles de servicio vigentes. El alcance, volumen, tiempos, disponibilidad, soporte, retención y precio deben acordarse por contrato y medirse antes de prometerse.
+
+## 28. Clientes y casos de uso prioritarios
+
+- **PYMES y comercios:** análisis de consultas, procesos, catálogo, atención, oportunidades y resolución operativa.
+- **Equipos profesionales:** investigación, preparación de decisiones, análisis documental y control de consistencia.
+- **Organizaciones con IA:** evaluación de agentes, calidad de respuestas, observabilidad, seguridad funcional y trazabilidad.
+- **Integradores y desarrolladores:** orquestación interoperable, contratos de adaptadores y evaluación de sistemas multiagente.
+
+La selección de un segmento debe partir de un problema concreto, acceso autorizado a datos, línea base y un resultado medible. No se debe vender una plataforma general cuando el cliente necesita primero resolver un caso acotado.
+
+## 29. Modelo de ingresos
+
+Fuentes de ingreso que pueden combinarse según el servicio:
+
+- **Suscripción:** acceso periódico a capacidades y límites acordados.
+- **Uso:** cobro por volumen de tareas, análisis, ejecuciones o consumo medible.
+- **Auditoría:** precio por evaluación puntual, diagnóstico o informe de evolución.
+- **Integración:** implementación, adaptación y conexión de sistemas autorizados.
+- **Licencia:** uso de componentes, especificaciones o tecnología bajo términos definidos.
+- **Proyecto:** desarrollo y acompañamiento con entregables, hitos y aceptación.
+
+La unidad de valor no debe ser solamente el número de tokens o respuestas. Cuando sea posible, debe relacionarse con resoluciones completadas, tiempo ahorrado, errores evitados, coherencia mejorada, calidad de evidencia y resultados obtenidos. No atribuir ahorros o mejoras sin una medición comparativa.
+
+## 30. Indicadores de valor y desempeño
+
+Cada implementación debe acordar una línea base, una ventana de medición y un método reproducible. Indicadores posibles:
+
+- tasa de resolución correcta y aceptada;
+- fidelidad a la intención inicial;
+- tasa de contradicciones detectadas y resueltas;
+- cobertura y calidad de evidencia;
+- proporción de incertidumbre declarada correctamente;
+- tiempo de resolución y tiempo humano requerido;
+- costo por resolución aceptada;
+- tasa de escalamiento, abstención y solicitud de autorización;
+- incidentes, errores y retrabajo;
+- trazabilidad de decisiones y resultados;
+- mejora frente a la línea base del cliente.
+
+Los indicadores no deben combinarse en un índice único sin justificar ponderaciones y efectos. Una mejora en velocidad no compensa automáticamente una caída en seguridad, calidad o autonomía.
+
+## 31. Niveles de servicio y compromisos
+
+Los niveles de servicio se definen por contrato y solo después de comprobar la capacidad técnica y operativa. Como marco de negociación:
+
+- **Nivel A · Asistido:** uso bajo demanda, revisión humana del resultado y soporte acordado.
+- **Nivel B · Integrado:** conexión con sistemas autorizados, métricas de funcionamiento y gestión de incidencias.
+- **Nivel C · Supervisado:** metaobservación periódica, revisión de calidad, registro de cambios y proceso de mejora.
+
+No se publican porcentajes de disponibilidad, tiempos de respuesta, soporte 24/7 ni garantías de resultado hasta disponer de infraestructura, monitoreo, responsables, pruebas de carga y compromisos verificables.
+
+## 32. Principios de comercialización y límites
+
+- Comercializar resultados y capacidades demostrables, no promesas de conciencia artificial.
+- Delimitar alcance, fuentes, permisos, retención, responsabilidades y propiedad de entregables.
+- Mantener separadas la plataforma CEUNIA, sus productos y las propuestas de integración de terceros.
+- No asumir acuerdos, credenciales, acceso a datos o autorización de ejecución por la mera mención de un proveedor.
+- Ofrecer Punto Albedrío como control de decisión y recomendación; las operaciones externas requieren autorización explícita.
+- Conservar evidencia positiva, negativa, neutra e inconclusa en su contexto.
+- No convertir una prueba, demo o piloto en una afirmación de operación productiva.
+- Establecer una revisión de valor con el cliente antes de renovar, ampliar o automatizar un proceso.
+
+**Estado de esta parte:** modelo comercial propuesto y documentado. Los paquetes, precios, SLA, casos de éxito y resultados comerciales requieren validación con clientes y evidencia operativa antes de anunciarse como oferta vigente.
