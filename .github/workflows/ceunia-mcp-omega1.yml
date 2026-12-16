@@ -1,10 +1,10 @@
-name: CEUNIA MCP Omega1
+name: CEUNIA MCP Omega2
 
 on:
   push:
     branches:
       - "feature/ceunia-global-integration-mcp-omega1-*"
-      - "feature/ceunia-global-integration-mcp-omega2-*"
+      - "feature/ceunia-global-integration-omega2-*"
   pull_request:
     branches:
       - main
