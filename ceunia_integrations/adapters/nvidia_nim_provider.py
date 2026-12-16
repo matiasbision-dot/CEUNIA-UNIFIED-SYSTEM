@@ -125,10 +125,9 @@ class NvidiaNimProviderAdapter:
             raise PermissionError("invalid_execution_request")
         if not isinstance(grant, AuthorizationGrant):
             raise PermissionError("invalid_authorization_grant")
+        validate_execution(request, self.manifest, grant)
         if _grant_fingerprint(grant) in self._revoked_grants:
             raise PermissionError("grant_revoked_locally")
-
-        validate_execution(request, self.manifest, grant)
         correlation_id = _correlation_id(request)
 
         if request.operation == "nim.health":
