@@ -102,6 +102,8 @@ class ExecutionResult:
     correlation_id: str
     provider_reference: str | None = None
     reason: str = ""
+    # Returned to the caller only; adapters must not persist provider output by default.
+    output: Mapping[str, Any] | None = None
 
 
 @dataclass(frozen=True)
