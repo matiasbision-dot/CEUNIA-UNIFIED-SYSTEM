@@ -18,6 +18,14 @@ CEUNIA reúne especificaciones, módulos de software, prototipos y experimentos 
 | Integraciones | Definir contratos para proveedores y herramientas | Los contratos no prueban conexión real |
 | ONECLICK | Explorar flujos de intención, propuesta y confirmación | Las demos sandbox no son pedidos ni cobros reales |
 
+## Hub de integración y desarrollo
+
+CEUNIA mantiene un núcleo independiente y se integra con proveedores mediante adaptadores reemplazables. La consolidación de repositorios se realiza con auditoría de código, licencias, procedencia y pruebas, no mediante fusiones indiscriminadas.
+
+- [Hub de repositorios e integraciones de IA](docs/CEUNIA_REPOSITORY_CONSOLIDATION_AI_PARTNERS_2026-12-16.md): inventario interno, matriz OpenAI/Microsoft/Anthropic/Google/AWS/Mistral/Ollama, frameworks, contratos y secuencia de consolidación.
+- [Arquitectura de Integraciones CEUNIA Ω](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md): dominios de integración y separación CEUNIA_PLATFORM / ONECLICK.
+- [Propuesta de contribución recíproca CEUNIA ↔ OpenAI](docs/CEUNIA_OPENAI_RECIPROCAL_CONTRIBUTIONS_PROPOSAL_V1.md).
+
 ## Empezar aquí
 
 - [Arquitectura general](ARCHITECTURE.md)
