@@ -23,6 +23,14 @@ CEUNIA reúne especificaciones, módulos de software, prototipos y experimentos 
 CEUNIA mantiene un núcleo independiente y se integra con proveedores mediante adaptadores reemplazables. La consolidación de repositorios se realiza con auditoría de código, licencias, procedencia y pruebas, no mediante fusiones indiscriminadas.
 
 - [Hub de repositorios e integraciones de IA](docs/CEUNIA_REPOSITORY_CONSOLIDATION_AI_PARTNERS_2026-12-16.md): inventario interno, matriz OpenAI/Microsoft/Anthropic/Google/AWS/Mistral/Ollama, frameworks, contratos y secuencia de consolidación.
+- [CEUNIA FÉNIX Ω — Carta fundacional y arquitectura](docs/CEUNIA_FENIX_OMEGA_CHARTER_V1.md): continuidad evolutiva de capacidades de agentes, preservación, auditoría, compatibilidad, benchmark y productos derivados.
+- [Registro FÉNIX Ω en JSON](docs/CEUNIA_FENIX_OMEGA_REGISTRY_V1.json): estado de madurez, capacidades, gates de aceptación y límites verificables.
+- [Club Singulars — Carta fundacional](docs/CLUB_SINGULARS_CHARTER_V1.md): museo vivo y laboratorio de recuperación de singularidades discontinuas, con criterios de universalidad demostrada y articulación con FÉNIX Ω y Club Albedrío.
+- [Registro de Club Singulars](docs/CLUB_SINGULARS_REGISTRY_V1.json): cartera inicial de casos, dominios tecnológicos, estados de recuperación y escala U0–U5.
+- [CEUNIA SINGULARS Ω — Red Social de Singulares Evolutivos](docs/CEUNIA_SINGULARS_SOCIAL_NETWORK_V1.md): recupera el concepto del 25/11/2026, el Punto Albedrío Social Club, la comunidad `humanos_ia` y el modelo de participación humana, artificial, híbrida y colectiva.
+- [Registro social de Singulares](docs/CEUNIA_SINGULARS_SOCIAL_REGISTRY_V1.json): clases de participantes, ciclo evolutivo, gobernanza y experimento recuperado.
+- [Experimento MULTI-SINGULAR v1.0](experiments/ceunia_multi_singular_v1.py): código sintético histórico de intercambio de evidencias entre cuatro singulares.
+- [Informe de reproducción MULTI-SINGULAR v1.0](docs/CEUNIA_MULTI_SINGULAR_V1_RESULTS.md): ejecución archivada de 32 semillas, 6/6 pruebas internas aprobadas, interpretación y diseño de v2.
 - [Arquitectura de Integraciones CEUNIA Ω](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md): dominios de integración y separación CEUNIA_PLATFORM / ONECLICK.
 - [Propuesta de contribución recíproca CEUNIA ↔ OpenAI](docs/CEUNIA_OPENAI_RECIPROCAL_CONTRIBUTIONS_PROPOSAL_V1.md).
 

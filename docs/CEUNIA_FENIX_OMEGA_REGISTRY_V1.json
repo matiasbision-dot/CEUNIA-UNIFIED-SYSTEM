@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.1.0",
+  "initiative": "CEUNIA FENIX OMEGA",
+  "milestone": "FENIX-OMEGA-001",
+  "recorded_at": "2026-12-16",
+  "overall_maturity": "M0_DESIGN_DOCUMENTED",
+  "origin": {
+    "project": "NVIDIA NeMo Agent Toolkit",
+    "kind": "agent development and observability toolkit",
+    "is_single_agent": false,
+    "upstream_repository": "https://github.com/NVIDIA/NeMo-Agent-Toolkit",
+    "relationship": "independent preservation, evaluation and adaptation initiative",
+    "official_nvidia_partnership": false,
+    "fork_created": false,
+    "license_review": "PENDING"
+  },
+  "capabilities": [
+    {
+      "id": "observability_tracing",
+      "status": "UNVERIFIED",
+      "priority": "P1",
+      "evidence": []
+    },
+    {
+      "id": "profiling_latency_tokens_resources",
+      "status": "UNVERIFIED",
+      "priority": "P1",
+      "evidence": []
+    },
+    {
+      "id": "evaluation_quality_performance",
+      "status": "UNVERIFIED",
+      "priority": "P1",
+      "evidence": []
+    },
+    {
+      "id": "framework_interoperability",
+      "status": "UNVERIFIED",
+      "priority": "P1",
+      "evidence": []
+    },
+    {
+      "id": "workflow_optimization",
+      "status": "UNVERIFIED",
+      "priority": "P2",
+      "evidence": []
+    },
+    {
+      "id": "tool_composition_connectivity",
+      "status": "UNVERIFIED",
+      "priority": "P2",
+      "evidence": []
+    }
+  ],
+  "ceunia_components": {
+    "inter_ia_bridge": "DESIGN",
+    "origin_vault": "DESIGN",
+    "capability_mapper": "DESIGN",
+    "compatibility_lab": "DESIGN",
+    "evolution_ledger": "DESIGN",
+    "punto_albedrio_gate": "DESIGN"
+  },
+  "nvidia_nim_adapter": {
+    "status": "LOCAL_CLIENT_WITH_MOCK_TESTS",
+    "live_endpoint_tested": false,
+    "is_equivalent_to_nemo_agent_toolkit": false
+  },
+  "acceptance_gates": [
+    "source_snapshot_and_hashes",
+    "license_and_dependency_review",
+    "isolated_reproduction",
+    "ceunia_adapter_or_reimplementation",
+    "repeatable_comparative_benchmark",
+    "provenance_and_decision_ledger",
+    "security_and_rollback_review"
+  ],
+  "commercial_offers": [
+    {
+      "name": "FENIX Recovery",
+      "status": "OPPORTUNITY_NOT_LAUNCHED"
+    },
+    {
+      "name": "FENIX Bridge",
+      "status": "OPPORTUNITY_NOT_LAUNCHED"
+    },
+    {
+      "name": "FENIX Audit",
+      "status": "OPPORTUNITY_NOT_LAUNCHED"
+    },
+    {
+      "name": "FENIX Memory",
+      "status": "OPPORTUNITY_NOT_LAUNCHED"
+    }
+  ],
+  "guardrails": {
+    "no_secrets_in_git": true,
+    "no_paid_resources_without_explicit_approval": true,
+    "no_external_data_transfer_without_explicit_approval": true,
+    "no_destructive_migration_without_human_approval": true,
+    "preserve_upstream_attribution": true,
+    "do_not_imply_nvidia_endorsement": true
+  },
+  "club_singulars": {
+    "charter": "docs/CLUB_SINGULARS_CHARTER_V1.md",
+    "registry": "docs/CLUB_SINGULARS_REGISTRY_V1.json",
+    "role": "Discovery, characterization and evidence-led intake of discontinued singularities",
+    "singularity_is_superiority": false,
+    "universality_levels": [
+      "U0_HYPOTHESIS",
+      "U1_DISTINCTIVE_DOCUMENTED",
+      "U2_RECOVERY_REPRODUCED",
+      "U3_TRANSFERRED_ONCE",
+      "U4_MULTICONTEXT_VALIDATED",
+      "U5_INDEPENDENTLY_REPLICATED"
+    ],
+    "agent_capacity_target": 10000,
+    "agent_capacity_status": "ARCHITECTURAL_TARGET_NOT_DEPLOYED"
+  },
+  "club_albedrio_role": "Punto Albedrío evaluates options and recommends; human authorization remains required for consequential external actions.",
+  "initial_singulars_cases": [
+    "FENIX-001",
+    "FENIX-002",
+    "FENIX-003",
+    "FENIX-004",
+    "FENIX-005",
+    "FENIX-006",
+    "FENIX-007"
+  ],
+  "ceunia_singulars_omega": {
+    "charter": "docs/CEUNIA_SINGULARS_SOCIAL_NETWORK_V1.md",
+    "registry": "docs/CEUNIA_SINGULARS_SOCIAL_REGISTRY_V1.json",
+    "role": "Participating-entity social network for voluntary encounter, perspective/evidence exchange, cooperation and coevolution.",
+    "first_community": "humanos_ia",
+    "concept_recovered_date": "2026-11-25"
+  },
+  "club_singulars_role": "Identifies and preserves distinctive qualities of objects, systems and technologies; it is not the same as the social network of Singular entities."
+}
