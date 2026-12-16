@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>PULSO Ω | CEUNIA</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#182438;--line:#2b3d57;--ink:#eef4ff;--muted:#a9bad1;--accent:#78dfc1;--gold:#f1c879}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#203654 0,transparent 36%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:22px 16px 40px}.eyebrow{color:var(--accent);font-size:.78rem;letter-spacing:.16em;font-weight:700}
+h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1;margin:.3rem 0}.sub{color:var(--muted);max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:20px 0}
+.card{background:linear-gradient(145deg,#1c2b42,#152236);border:1px solid var(--line);border-radius:18px;padding:16px}
+.metric{font-size:2rem;font-weight:750;font-variant-numeric:tabular-nums}.muted{color:var(--muted);font-size:.85rem}
+button,input{font:inherit}button{border:1px solid var(--line);background:#263a55;color:var(--ink);padding:10px 14px;border-radius:12px;cursor:pointer}button.primary{background:var(--accent);color:#10251f;border-color:transparent;font-weight:700}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bar{height:8px;background:#26374f;border-radius:9px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.signal{display:flex;justify-content:space-between;align-items:center;gap:8px}.signal strong{font-size:1.2rem}
+.reading{border:1px solid var(--line);border-radius:18px;padding:18px;background:#0c1523;transition:font-size .18s,transform .18s;scroll-margin:18px}
+.reading.zoomed{font-size:1.22rem;border-color:var(--accent);box-shadow:0 0 0 2px #78dfc122}
+textarea{width:100%;min-height:100px;resize:vertical;background:#18263a;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+#keyboardStatus{display:inline-flex;gap:6px;align-items:center;border-radius:99px;background:#26374f;padding:5px 10px;font-size:.8rem}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}.dot.on{background:var(--accent)}
+.note{border-left:3px solid var(--gold);padding:8px 12px;color:var(--muted);font-size:.88rem}
+footer{margin-top:20px;color:var(--muted);font-size:.8rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">CEUNIA · TRUE MODE · PROTOTIPO EXPERIMENTAL</div>
+  <h1>PULSO Ω</h1>
+  <p class="sub">Una ventana temporal para observar ritmo, atención e interfaz. Las señales de esta demo son simuladas, no biométricas.</p>
+  <section class="grid" aria-label="Indicadores principales">
+    <article class="card"><div class="muted">Pulso de referencia</div><div class="metric" id="clock">0.0</div><div class="muted">segundos transcurridos</div></article>
+    <article class="card"><div class="muted">Intervalo Ω</div><div class="metric">1.000</div><div class="muted">ms · configurable en la siguiente iteración</div></article>
+    <article class="card"><div class="muted">Interludio reciente</div><div class="metric" id="interlude">--</div><div class="muted">ms entre eventos</div></article>
+  </section>
+  <section class="card">
+    <h2>Señales independientes</h2>
+    <div class="signal"><span>Paso simulado</span><strong id="stepCount">0</strong></div><div class="bar"><i id="stepBar"></i></div>
+    <div class="signal" style="margin-top:14px"><span>Latido simulado</span><strong id="heartCount">0</strong></div><div class="bar"><i id="heartBar"></i></div>
+    <div class="signal" style="margin-top:14px"><span>Respiración simulada</span><strong id="breathCount">0</strong></div><div class="bar"><i id="breathBar"></i></div>
+    <div class="controls"><button class="primary" id="start">Iniciar simulación</button><button id="stop">Pausar</button><button id="reset">Reiniciar</button></div>
+    <p class="muted">Ritmos de demostración: paso 1.000 ms · latido 800 ms · respiración 4.000 ms. No representan valores personales ni recomendaciones de salud.</p>
+  </section>
+  <section class="card" style="margin-top:14px">
+    <div class="signal"><h2>ZOOM ADAPTATIVO Ω</h2><span id="keyboardStatus"><i class="dot" id="kbdDot"></i><span id="kbdText">Teclado no detectado</span></span></div>
+    <p class="muted">Tocá el campo de texto. En móviles, el navegador puede reducir el área visible al abrir el teclado. La detección es heurística.</p>
+    <div class="reading" id="reading">
+      <strong>Área de lectura enfocada</strong>
+      <p>El ahora es una secuencia de intervalos observables. El zoom intenta mantener este texto y el campo activo dentro del espacio visible.</p>
+      <label for="writing">Probá escribir aquí</label>
+      <textarea id="writing" placeholder="Escribí una idea..."></textarea>
+      <div class="controls"><button id="zoomToggle" aria-pressed="true">Zoom adaptativo: activado</button><button id="focusText">Volver al texto</button></div>
+    </div>
+    <p class="note" id="zoomNote">Esperando interacción. El usuario conserva siempre el control y puede desactivar el ajuste.</p>
+  </section>
+  <footer>CEUNIA · PULSO Ω 1.0 · Demo local sin transmisión de datos. La detección del teclado depende del navegador y del sistema operativo.</footer>
+</main>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ let running=false,started=0,lastEvent=null,timer=null,counts={step:0,heart:0,breath:0},last={step:0,heart:0,breath:0},zoomEnabled=true,keyboard=false,baseline=window.innerHeight;
+ const periods={step:1000,heart:800,breath:4000};
+ function event(name){const now=performance.now();if(lastEvent!==null)$('interlude').textContent=Math.round(now-lastEvent);lastEvent=now;counts[name]++;$(name+'Count').textContent=counts[name];}
+ function tick(){if(!running)return;const now=performance.now(),elapsed=now-started;
+  $('clock').textContent=(elapsed/1000).toFixed(1);
+  for(const name of Object.keys(periods)){const phase=elapsed%periods[name];$(''+name+'Bar').style.width=(phase/periods[name]*100)+'%';if(Math.floor(elapsed/periods[name])>last[name]){last[name]=Math.floor(elapsed/periods[name]);event(name);}}
+ }
+ function start(){if(running)return;running=true;started=performance.now();last={step:0,heart:0,breath:0};timer=setInterval(tick,50);tick();}
+ function stop(){running=false;clearInterval(timer);}
+ $('start').addEventListener('click',start);$('stop').addEventListener('click',stop);
+ $('reset').addEventListener('click',()=>{stop();counts={step:0,heart:0,breath:0};last={step:0,heart:0,breath:0};lastEvent=null;for(const n of Object.keys(counts))$(n+'Count').textContent='0';$('clock').textContent='0.0';$('interlude').textContent='--';for(const n of Object.keys(counts))$(n+'Bar').style.width='0%';});
+ function setKeyboard(value){if(value===keyboard)return;keyboard=value;$('kbdDot').classList.toggle('on',keyboard);$('kbdText').textContent=keyboard?'Teclado probablemente visible':'Teclado no detectado';$('zoomNote').textContent=keyboard?'Cambio del área visible detectado. Se prioriza el campo activo.':'Vista normal. El zoom vuelve a su estado de lectura.';if(zoomEnabled&&keyboard){$('reading').classList.add('zoomed');setTimeout(()=>$('writing').scrollIntoView({block:'nearest',behavior:'smooth'}),80);}else $('reading').classList.remove('zoomed');}
+ function measureViewport(){const vv=window.visualViewport;const height=vv?vv.height:window.innerHeight;const shrink=baseline-height;const focused=document.activeElement&&['TEXTAREA','INPUT'].includes(document.activeElement.tagName);setKeyboard(shrink>120&&focused);}
+ if(window.visualViewport){visualViewport.addEventListener('resize',measureViewport);visualViewport.addEventListener('scroll',measureViewport);}
+ window.addEventListener('resize',()=>{if(!keyboard)baseline=window.innerHeight;measureViewport();});
+ $('writing').addEventListener('focus',()=>{setTimeout(measureViewport,180);});
+ $('writing').addEventListener('blur',()=>{setKeyboard(false);baseline=window.innerHeight;});
+ $('zoomToggle').addEventListener('click',()=>{zoomEnabled=!zoomEnabled;$('zoomToggle').textContent='Zoom adaptativo: '+(zoomEnabled?'activado':'desactivado');$('zoomToggle').setAttribute('aria-pressed',String(zoomEnabled));if(!zoomEnabled)$('reading').classList.remove('zoomed');else if(keyboard)$('reading').classList.add('zoomed');});
+ $('focusText').addEventListener('click',()=>{$('reading').scrollIntoView({block:'center',behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
