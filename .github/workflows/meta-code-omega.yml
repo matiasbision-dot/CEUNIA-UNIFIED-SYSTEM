@@ -1,0 +1,45 @@
+name: CEUNIA META-CODE Omega validation
+
+on:
+  pull_request:
+    paths:
+      - "ceunia_meta_code_omega.py"
+      - ".github/workflows/meta-code-omega.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ceunia_meta_code_omega.py"
+      - ".github/workflows/meta-code-omega.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  meta-code-omega:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependency
+        run: python -m pip install --upgrade pip numpy
+      - name: Compile source
+        run: python -m py_compile ceunia_meta_code_omega.py
+      - name: Execute prototype
+        run: python ceunia_meta_code_omega.py
+      - name: Verify report and CER chain
+        run: |
+          python - <<'PY'
+          import json
+          with open("CEUNIA_META_CODE_OMEGA_report.json", encoding="utf-8") as f:
+              report = json.load(f)
+          assert report["tests"]["all_passed"], report["tests"]
+          assert report["tests"]["passed"] == report["tests"]["total"]
+          assert report["cer_valid"] is True
+          assert len(report["cer"]) == 6
+          print("META-CODE Ω validation passed:", report["tests"]["passed"], "smoke tests; CER valid")
+          PY
