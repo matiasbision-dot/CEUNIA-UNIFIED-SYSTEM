@@ -18,6 +18,8 @@ Conseguir el primer cliente pago de CEUNIA y convertir el aprendizaje de esa ent
 
 **Compradores internos:** dirección, operaciones, tecnología, innovación, compliance o responsable de IA.
 
+**Prioridad de mercado:** organizaciones medianas y grandes, integradores, plataformas y áreas corporativas que ya operan sistemas de IA y necesitan trazabilidad, evaluación y control. La estrategia no está orientada a PYMEs ni depende de ese segmento; el criterio de encaje es la criticidad y madurez del proceso, no el tamaño por sí solo.
+
 **Problema que resuelve:** la organización no puede explicar con suficiente claridad qué hizo el sistema, con qué evidencia, cuánto cuesta cada resultado aceptado, dónde falla y si los cambios realmente mejoran el proceso.
 
 **Promesa defendible:** entregar una evaluación acotada y documentada del proceso seleccionado, con línea base, hallazgos, riesgos, trazas disponibles y un plan priorizado de mejora. No prometer certificación regulatoria, seguridad absoluta, conciencia artificial ni ROI antes de medirlo.
