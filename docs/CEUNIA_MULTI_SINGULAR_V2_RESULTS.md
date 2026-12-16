@@ -38,4 +38,6 @@ Ejecutar:
 
 El JSON conserva resultados por condición, intervalos bootstrap, pruebas y hash del payload. La ejecución ampliada debe generar un nuevo artefacto, no sobrescribir esta línea base.
 
+La workflow CI ejecuta además una corrida ampliada de 16 semillas como control de regresión y valida el JSON resultante en el runner. Esa corrida CI no reemplaza ni sobrescribe el artefacto exploratorio de 8 semillas versionado aquí.
+
 **Conclusión:** v2 corrige una debilidad conceptual de v1 al introducir perspectivas diferenciadas y un control centralizado con presupuesto comparable. La colaboración aporta frente al aislamiento, pero todavía no demuestra que distribuir sea mejor que centralizar.
