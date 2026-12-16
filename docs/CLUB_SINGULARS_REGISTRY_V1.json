@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "initiative": "CEUNIA CLUB SINGULARS",
   "recorded_at": "2026-12-16",
   "maturity": "DESIGN_DOCUMENTED",
@@ -138,5 +138,23 @@
       "transfer_hypothesis",
       "evidence_plan"
     ]
+  },
+  "related_concepts": {
+    "ceunia_singulars_omega": {
+      "charter": "docs/CEUNIA_SINGULARS_SOCIAL_NETWORK_V1.md",
+      "registry": "docs/CEUNIA_SINGULARS_SOCIAL_REGISTRY_V1.json",
+      "role": "Connect human, artificial, hybrid and collective Singular entities for voluntary encounter, evidence exchange, cooperation and coevolution.",
+      "first_community": "humanos_ia",
+      "recovered_concept_date": "2026-11-25"
+    },
+    "distinction": "A Singular is a participating entity; a singularity is a distinctive quality. The social network and the living museum are related but not interchangeable."
+  },
+  "experiment_recovered": {
+    "source": "ceunia_multi_singular_v1.py",
+    "date": "2026-11-25",
+    "repository_copy": "experiments/ceunia_multi_singular_v1.py",
+    "status": "SYNTHETIC_EXPERIMENT_REQUIRES_REPRODUCIBILITY_CHECK",
+    "seeds_default": 32,
+    "consciousness_claim": false
   }
 }
