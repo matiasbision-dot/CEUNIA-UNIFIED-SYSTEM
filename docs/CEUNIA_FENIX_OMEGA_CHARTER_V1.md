@@ -147,12 +147,20 @@ Ejecutar baseline y adaptación bajo condiciones equivalentes; publicar resultad
 ### Sprint 5 — producto
 Validar demanda con potenciales usuarios antes de convertir Recovery, Bridge o Audit en ofertas comerciales.
 
-## 12. Declaración fundacional
+## 12. Articulación con Club Singulars y Club Albedrío
+
+Club Singulars funciona como puerta de descubrimiento y caracterización de singularidades discontinuadas. FÉNIX Ω toma los casos aceptados para preservar y reconstruir capacidades. CEUNIA aporta memoria, simulación, INTER-IA, evaluación y aprendizaje. Club Albedrío, mediante Punto Albedrío, evalúa alternativas y recomienda preservar, restaurar, adaptar, integrar, publicar, esperar o abstenerse. Las identidades y responsabilidades permanecen diferenciadas.
+
+La singularidad se entiende como cualidad distintiva, no como superioridad. La universalidad solo se declara para una capacidad concreta cuando su transferencia a otros contextos está demostrada mediante pruebas reproducibles. El expediente de cada caso conserva procedencia, derechos, evidencia, resultados negativos y decisiones.
+
+La arquitectura contempla hasta 10.000 agentes especializados como objetivo de diseño. No implica que esa cantidad esté desplegada. La primera cartera de siete casos se detalla en el registro de Club Singulars; cada caso requiere asignación, pruebas y autorización antes de cualquier integración externa o acción con costo.
+
+## 13. Declaración fundacional
 
 **FÉNIX Ω no pretende devolver a la vida un producto ni apropiarse de una obra ajena. Preserva capacidades, reconoce su origen y las transforma mediante evidencia en nuevas posibilidades.**
 
 **No heredamos una dependencia. Preservamos una posibilidad y construimos continuidad.**
 
 ---
-**CEUNIA Ω | INTER-IA | FÉNIX Ω 001**  
+**CEUNIA Ω | INTER-IA | FÉNIX Ω | CLUB SINGULARS | CLUB ALBEDRÍO**  
 Documento de diseño. La madurez técnica debe actualizarse únicamente con pruebas y evidencias verificables.
