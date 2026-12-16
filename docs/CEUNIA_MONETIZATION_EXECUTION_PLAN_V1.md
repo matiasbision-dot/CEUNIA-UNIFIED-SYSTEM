@@ -70,6 +70,7 @@ Para Argentina: cotizar en moneda y modalidad de pago expresamente acordadas, de
 - Studio multiusuario con backend, autenticación y sincronización.
 - Conectores productivos con proveedores de modelos o agentes del cliente.
 - Auditoría automatizada de extremo a extremo.
+- Puente de metaobservación recursiva → MEIC/Punto Albedrío → CER: integrado localmente, pero usa memoria en proceso; no ofrece todavía recuperación tras reinicio ni atomicidad distribuida.
 - Certificación acreditada o validación independiente.
 - SLA, disponibilidad o soporte continuo.
 - Ahorros, mejoras de calidad o ROI no medidos en un piloto real.
