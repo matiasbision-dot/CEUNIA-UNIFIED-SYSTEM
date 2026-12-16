@@ -75,6 +75,9 @@ class RecursiveEvolutionBridge:
         if not assessment.persisted:
             raise RuntimeError("meic_assessment_memory_store_rejected")
 
+        decision_status = getattr(
+            assessment.decision.status, "value", assessment.decision.status
+        )
         payload = {
             "schema": "CEUNIA-RECURSIVE-EVOLUTION-CER-1.0",
             "observation_event_ids": [first.event_id, second.event_id, third.event_id],
@@ -82,10 +85,7 @@ class RecursiveEvolutionBridge:
             "meic_observation_hash": sha256_json(assessment.observation),
             "decision": asdict(assessment.decision),
             "execution_performed": False,
-            "human_review_required": (
-                assessment.decision.status.value == "human_review"
-                or assessment.decision.status.value == "abstain"
-            ),
+            "human_review_required": decision_status in {"human_review", "abstain"},
             "evidence_boundary": (
                 "hashes_prove_content_integrity_only_not_truth_authorship_or_external_time"
             ),
