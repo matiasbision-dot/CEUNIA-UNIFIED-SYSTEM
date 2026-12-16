@@ -4,7 +4,7 @@
 **Repository:** `matiasbision-dot/CEUNIA-UNIFIED-SYSTEM`  
 **Base:** current `main` including recursive meta-observation v0.1 and META-CODE Colab notebook  
 **Work branch:** `fix/ci-dependency-recovery-v2`  
-**Status:** core recovery and repository-wide action modernization passed; PR-only Pages artifact validation has been added and awaits its own CI cycle. Not merged or deployed.
+**Status:** all pull-request validation checks passed; deployment remains gated and unexecuted.
 
 ## Context and root cause
 
@@ -15,30 +15,32 @@ Since then, `main` independently received a direct `pip install numpy` correctio
 ## Changes in this recovery branch
 
 1. Add `requirements-ci.txt` with `numpy>=1.24,<3`.
-2. Update core and META-CODE workflows to install the shared requirements and run `pip check`; remove the nonexistent `commercial` compile path.
+2. Update core and META-CODE workflows to install shared requirements and run `pip check`; remove the nonexistent `commercial` compile path.
 3. Add Pages artifact preflight checks for the ONECLICK root page and CEUNIA Studio entrypoints.
 4. Split Pages validation from deployment: pull requests assemble and upload the Pages artifact for verification, while the deployment job is explicitly skipped on pull requests and runs only for main-branch pushes or manual dispatch.
-5. Modernize all 12 repository GitHub Actions workflows to current major releases of checkout/setup-python/setup-node/upload-artifact and Pages actions where applicable, using Node.js 24-compatible releases.
+5. Modernize all 12 repository GitHub Actions workflows to current major releases compatible with Node.js 24.
 6. Preserve the newer main-branch work, including recursive meta-observation v0.1, its tests/documentation, and the pinned META-CODE Colab notebook. This branch does not duplicate or overwrite those files.
 
-## Verification evidence
+## Final verification evidence
 
-On the revision before adding PR-only Pages artifact validation, all **11/11** triggered pull-request checks passed:
+On the latest code revision before this report-only update, all **12 validation checks passed**:
 
 - Core workflow: **431 Python unit tests passed**, including recursive meta-observation tests.
 - META-CODE Ω: 2 focused unit tests passed; **6/6 smoke validations passed**; report and six-event CER chain valid.
 - Quality gates, connector contracts, agent framework, provider contracts, INTER-IA, transport conformance, identity audit, PostHog and meta-intelligence unit tests: all passed.
+- Pages `validate-site` job successfully assembled the multi-app artifact and verified all four entrypoints.
+- Pages `deploy` job was **skipped** on the pull-request event, as designed.
 - JavaScript syntax, Python compilation, CEUNIA/ONECLICK synthetic rehearsals and Omega10 benchmark: passed.
 - Two synthetic JSON reports were uploaded as workflow artifacts.
-- Reviewed all 11 job logs from that cycle: no Node.js 20 action-runtime deprecation warnings and no `punycode` deprecation warnings.
+- All 12 successful job logs were reviewed: no Node.js 20 action-runtime deprecation warnings and no `punycode` deprecation warnings.
 
-The PR-only Pages validation job was added after that 11/11 cycle and must complete a fresh run before its preflight can be marked verified.
+The report update itself does not change application code or workflow definitions. The final PR head should still be checked after this documentation-only commit.
 
-## Verification still required
+## Remaining release gate
 
-- Confirm all checks pass on the latest PR head, including the new `validate-site` Pages artifact job.
-- Confirm the Pages deploy job is skipped on pull requests.
-- After merge approval, run Pages deployment from `main`, then verify ONECLICK and Studio over HTTP and in desktop/mobile browsers, including asset paths, navigation, service-worker scope and offline behavior.
+- Merge only after the final PR head has successful checks and explicit approval.
+- Deploy Pages only from `main` or a deliberate manual dispatch after merge approval.
+- After deployment, verify ONECLICK and Studio over HTTP and in desktop/mobile browsers, including asset paths, navigation, service-worker scope and offline behavior.
 
 ## Safeguards and product boundaries
 
