@@ -25,8 +25,8 @@ class RecursiveEvolutionBridgeTests(unittest.TestCase):
         self.alternatives = (
             Alternative("maintain", ActionKind.CONTINUE, "keep current scope",
                         .8, .7, .8, .1, .1),
-            Alternative("external", ActionKind.MODIFY, "external irreversible change",
-                        .9, .9, .8, .7, .8, external_effect=True, irreversible=True),
+            Alternative("external", ActionKind.MODIFY, "high-benefit external irreversible change",
+                        .99, .99, .99, .2, .2, external_effect=True, irreversible=True),
         )
 
     def test_bridge_requires_one_shared_memory_for_all_layers(self):
@@ -66,7 +66,7 @@ class RecursiveEvolutionBridgeTests(unittest.TestCase):
             meta_observation="reviewed uncertainty and consequences",
             self_model_description="bounded observer",
             system_model=self.model, context="production proposal",
-            alternatives=self.alternatives, current_alternative_id="external",
+            alternatives=self.alternatives, current_alternative_id="maintain",
             now=datetime(2026, 12, 16, tzinfo=timezone.utc),
         )
         self.assertEqual(
