@@ -1,0 +1,52 @@
+name: CEUNIA MCP Omega1
+
+on:
+  push:
+    branches:
+      - "feature/ceunia-global-integration-mcp-omega1-*"
+      - "feature/ceunia-global-integration-mcp-omega2-*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mcp-interia-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install core and optional MCP dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-ci.txt
+          python -m pip install -r requirements-mcp.txt
+          python -m pip check
+      - name: Compile CEUNIA MCP and INTER-IA
+        run: python -m compileall -q ceunia ceunia_mcp tests
+      - name: Run opportunity evaluator tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_opportunity.py' -v
+      - name: Run MCP runtime tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_ceunia_mcp_runtime.py' -v
+      - name: Run provider ranking policy tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_ceunia_mcp_provider_ranking.py' -v
+      - name: Construct MCP server without opening transport
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_ceunia_mcp_server.py' -v
+      - name: Verify real MCP stdio handshake and tool discovery
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_ceunia_mcp_protocol.py' -v
