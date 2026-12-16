@@ -34,6 +34,13 @@ CEUNIA mantiene un núcleo independiente y se integra con proveedores mediante a
 - [Arquitectura de Integraciones CEUNIA Ω](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md): dominios de integración y separación CEUNIA_PLATFORM / ONECLICK.
 - [Propuesta de contribución recíproca CEUNIA ↔ OpenAI](docs/CEUNIA_OPENAI_RECIPROCAL_CONTRIBUTIONS_PROPOSAL_V1.md).
 
+## Observabilidad e integraciones verificables
+
+- [Kernel de preparación y estado real de integraciones](docs/INTEGRATION-READINESS-KERNEL.md): separa catálogo, configuración, autorización, healthcheck y operación comprobada.
+- El adaptador PostHog opcional está implementado en `ceunia_integrations/observability.py`; permanece desactivado por defecto y no transmite datos hasta habilitarlo con configuración segura.
+- La recepción de eventos externos debe demostrarse en staging. Las pruebas con mocks verifican el contrato local, no la conexión al servicio.
+- PostHog ofrece además una fuente de Data Warehouse para sincronizar GitHub mediante OAuth o token, separada de la telemetría SDK: [documentación oficial](https://posthog.com/docs/data-pipelines/sources/github).
+
 ## Empezar aquí
 
 - [Arquitectura general](ARCHITECTURE.md)
