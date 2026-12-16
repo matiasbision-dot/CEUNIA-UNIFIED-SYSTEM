@@ -23,7 +23,7 @@ jobs:
           python-version: "3.11"
       - name: Run self-tests and reproducible benchmark
         run: |
-          python experiments/ceunia_multi_singular_v2.py --seeds 8 --train 120 --test 160 --output /tmp/ceunia-v2-results.json
+          python experiments/ceunia_multi_singular_v2.py --seeds 16 --train 160 --test 200 --output /tmp/ceunia-v2-results.json
       - name: Validate JSON artifact
         run: |
           python -c "import json; d=json.load(open('/tmp/ceunia-v2-results.json')); assert d['tests']['status']=='PASS'; assert len(d['conditions'])==4; print('JSON artifact: PASS')"
