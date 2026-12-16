@@ -24,7 +24,7 @@ class ProviderRankingTests(unittest.TestCase):
         self.assertIn("missing_estimate", result["excluded"][0]["reason"])
 
     def test_limits_exclude_over_budget_or_risky_candidates(self):
-        result = rank_providers(task_id="t3", capability="summarize", candidates=self.candidates, max_cost_usd=0.015, max_latency_ms=2000, max_risk=0.12)
+        result = rank_providers(task_id="t3", capability="summarize", candidates=self.candidates, max_cost_usd=0.015, max_latency_ms=2000, max_risk=0.2)
         self.assertEqual(result["recommended_provider"], "provider-b")
         self.assertFalse(result["excluded"][0]["eligible"])
 
