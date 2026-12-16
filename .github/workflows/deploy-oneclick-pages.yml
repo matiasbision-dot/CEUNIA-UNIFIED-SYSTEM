@@ -1,6 +1,12 @@
 name: Deploy CEUNIA web apps to GitHub Pages
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "ONECLICK/**"
+      - "apps/ceunia-studio/**"
+      - ".github/workflows/deploy-oneclick-pages.yml"
   workflow_dispatch:
   push:
     branches: [main]
@@ -11,26 +17,20 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "ceunia-pages"
+  group: "ceunia-pages-${{ github.event.pull_request.number || 'production' }}"
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  validate-site:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
-        with:
-          enablement: true
       - name: Assemble multi-app site
         run: |
           mkdir -p _site/studio
@@ -47,6 +47,24 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: "_site"
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: validate-site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5.0.1
