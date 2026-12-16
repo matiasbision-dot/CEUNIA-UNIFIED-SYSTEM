@@ -69,7 +69,7 @@ class CEUNIAMCPRuntime:
     @staticmethod
     def capabilities() -> dict[str, Any]:
         return {
-            "service": "CEUNIA MCP Ω1",
+            "service": "CEUNIA MCP Ω2",
             "protocol": "MCP",
             "version": "0.1.0",
             "interia_schema": "ceunia.interia.opportunity.v1",
@@ -77,6 +77,7 @@ class CEUNIAMCPRuntime:
                 "observe_structured_state",
                 "meta_observe",
                 "evaluate_opportunity",
+                "rank_providers",
                 "audit_tail",
                 "verify_audit_chain",
             ],
