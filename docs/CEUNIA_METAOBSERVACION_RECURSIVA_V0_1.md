@@ -12,7 +12,7 @@ No simula introspección humana ni infiere emociones, voluntad o experiencia sub
 
 ## Tres órdenes operativos
 
-1. **Primer orden — Observación:** registra sujeto, estado observado, método y supuestos.
+1. **Primer orden — Observación:** registra sujeto, estado, método y supuestos.
 2. **Segundo orden — Metaobservación:** registra cómo se revisaron el método, los supuestos y la interpretación de la observación anterior.
 3. **Tercer orden — Autoobservación operativa:** agrega una descripción explícita y provisional del modelo del observador y revisa sus límites.
 
