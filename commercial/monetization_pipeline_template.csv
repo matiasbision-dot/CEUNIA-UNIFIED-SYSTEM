@@ -1,0 +1,2 @@
+opportunity_id,stage,currency,quoted_amount,invoiced_amount,collected_amount,direct_cost,proposal_date,first_cash_date,recurring
+OP-001,lead,ARS,0,0,0,0,,,false
