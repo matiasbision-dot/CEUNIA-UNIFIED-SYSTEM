@@ -1,0 +1,25 @@
+name: CEUNIA Meta Provider Federation
+on:
+  pull_request:
+    paths:
+      - "ceunia_integrations/**"
+      - "tests/test_federated_provider_catalogue.py"
+      - ".github/workflows/meta-provider-federation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  provider-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile provider contracts
+        run: python -m compileall -q ceunia_integrations
+      - name: Test provider catalogue
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p "test_federated_provider_catalogue.py" -v
