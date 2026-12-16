@@ -50,7 +50,11 @@ La optimización debe minimizar datos, recursos, tiempo y costo, y maximizar pre
 
 Se exploró como hipótesis un modelo de monetización por uso y/o acuerdos con proveedores. La idea de cobrar USD 1 por clic es una propuesta comercial no validada: debe probarse con usuarios, costes operativos, conversión, acuerdos con proveedores y obligaciones legales antes de considerarse viable.
 
-### 6. Estado y próximos hitos
+### 6. Optimización multi categoría
+
+- [Plan de optimización multi categoría v1.0](OPTIMIZATION_MULTI_CATEGORY_V1.md): arquitectura común, contratos de solicitud/oferta, categorías, flujo de usuario, economía de datos, ranking, controles y hoja de ruta.
+
+### 7. Estado y próximos hitos
 
 Este archivo documenta el concepto y el alcance propuesto. El prototipo de interfaz permite abrir un pedido, escribirlo o dictarlo cuando el navegador admite reconocimiento de voz, y mostrar una respuesta demostrativa local. **No consulta proveedores, no confirma disponibilidad y no realiza compras ni reservas.**
 
@@ -64,7 +68,7 @@ Próximos hitos:
 4. Medir tasa de pedidos completados, tiempo, precio total, satisfacción y coste por operación.
 5. Revisar marca, contratos, privacidad y propiedad intelectual con asesoramiento profesional antes de divulgar información confidencial o comprometer inversión.
 
-### 7. Registro de autoría y límites de esta publicación
+### 8. Registro de autoría y límites de esta publicación
 
 Esta versión se publica en el repositorio público de CEUNIA como registro fechado por el historial de commits de GitHub. Ese historial puede ayudar a documentar que este texto existía en una fecha determinada, pero por sí solo no prueba de manera concluyente la autoría original ni sustituye un registro legal, una búsqueda de anterioridades o asesoramiento jurídico.
 
