@@ -17,7 +17,7 @@
 - Acciones externas, irreversibles, de riesgo o incertidumbre elevados continúan bajo revisión humana según las reglas de MEIC Ω.
 - `human_authorized` es un dato explícito de entrada y no concede permisos técnicos ni activa ejecución.
 - El registro de hashes aporta integridad del contenido, no prueba verdad, autoría ni sello temporal externo.
-- La memoria usada es la implementación existente de CEUNIAMemory, en proceso. No se afirma recuperación tras reinicio ni transacción distribuida entre todos los registros.
+- La memoria usada es la implementación existente de CEUNIAMemory, en proceso. La secuencia de eventos no es una transacción distribuida y puede conservar observaciones parciales si una etapa posterior falla. No se afirma recuperación tras reinicio.
 
 ## Validación
 
