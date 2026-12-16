@@ -31,6 +31,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install shared CI dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-ci.txt
+          python -m pip check
       - name: Compile Python sources
         run: python -m compileall -q core ceunia examples experiments mvp tests commercial
       - name: Run platform core tests
