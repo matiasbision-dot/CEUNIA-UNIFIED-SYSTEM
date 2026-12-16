@@ -1,0 +1,38 @@
+name: CEUNIA Omega Agent Watch
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'core/agents/**'
+      - 'tests/test_enterprise_watch_agents.py'
+      - '.github/workflows/ceunia-agent-watch.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ceunia-omega-agent-watch-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-agent-framework:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate agent contracts
+        run: python -m unittest tests.test_enterprise_watch_agents -v
+      - name: Compile agent package
+        run: python -m compileall -q core/agents
+      - name: Report scope
+        run: |
+          echo "Agent framework and roster validated."
+          echo "External provider polling is not enabled by this workflow."
+          echo "TICE is used only when its adapter is explicitly configured."
