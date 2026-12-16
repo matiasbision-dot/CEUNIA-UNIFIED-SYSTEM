@@ -20,7 +20,7 @@ Cada agente debe observar modelos, APIs, SDK, agentes y protocolos; cambios de p
 
 SynchronizedClock es el punto de integración con TICE. Acepta un proveedor de tiempo inyectado que devuelve una fecha con zona horaria o un SynchronizedInstant con secuencia. Cuando no hay proveedor TICE conectado, informa explícitamente UTC_FALLBACK; nunca simula sincronización TICE.
 
-Pendiente: localizar el módulo TICE existente, verificar su contrato real (fuente, secuencia, deriva, sincronización y manejo offline) y conectar el adaptador. No se debe afirmar sincronización TICE hasta superar esa prueba.
+Se localizaron las ramas TICE feature/ceunia-metatiempo-tice-v2-scalable, integration/ceunia-metatiempo-tice-v1b y integration/ceunia-metatiempo-tice-v1. La rama v2 contiene generación y alineación de secuencias, anclas astronómicas con timestamp y métricas de ventanas temporales. Sin embargo, el módulo inspeccionado no expone una función de reloj actual sincronizado (now), ni contrato de deriva/consenso/offline. Por eso el adaptador de reloj permanece inyectable y declara UTC_FALLBACK hasta definir y verificar esa interfaz. La integración con las ramas TICE debe hacerse mediante una PR coordinada, no copiando código a ciegas.
 
 ## Memoria y trazabilidad
 
