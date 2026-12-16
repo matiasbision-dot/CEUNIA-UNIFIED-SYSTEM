@@ -1,0 +1,46 @@
+name: CEUNIA MCP Omega1 and INTER-IA consolidation
+
+on:
+  pull_request:
+    paths:
+      - "ceunia/integration/mcp_server_omega1.py"
+      - "ceunia/integration/interia_transport.py"
+      - "tests/test_mcp_server_omega1.py"
+      - "requirements-mcp.txt"
+      - "docs/CEUNIA_MCP_OMEGA1_INTERIA_CONSOLIDATION_V1.md"
+      - ".github/workflows/ceunia-mcp-omega1.yml"
+  push:
+    branches:
+      - "main"
+    paths:
+      - "ceunia/integration/mcp_server_omega1.py"
+      - "ceunia/integration/interia_transport.py"
+      - "tests/test_mcp_server_omega1.py"
+      - "requirements-mcp.txt"
+      - "docs/CEUNIA_MCP_OMEGA1_INTERIA_CONSOLIDATION_V1.md"
+      - ".github/workflows/ceunia-mcp-omega1.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  mcp-omega1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements-ci.txt
+            requirements-mcp.txt
+      - name: Install CI and optional MCP runtime dependencies
+        run: python -m pip install -r requirements-ci.txt -r requirements-mcp.txt
+      - name: Compile MCP and INTER-IA modules
+        run: python -m compileall -q ceunia/integration tests/test_mcp_server_omega1.py
+      - name: Run MCP and INTER-IA tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p "test_mcp_server_omega1.py" -v
