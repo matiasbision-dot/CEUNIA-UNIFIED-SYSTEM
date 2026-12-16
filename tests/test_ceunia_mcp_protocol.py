@@ -1,11 +1,15 @@
 """End-to-end MCP stdio handshake against a real local server process."""
 import asyncio
+import importlib.util
 import os
 import sys
 import unittest
 
-from mcp import ClientSession, StdioServerParameters
-from mcp.client.stdio import stdio_client
+MCP_AVAILABLE = importlib.util.find_spec("mcp") is not None
+
+if MCP_AVAILABLE:
+    from mcp import ClientSession, StdioServerParameters
+    from mcp.client.stdio import stdio_client
 
 
 async def _handshake():
@@ -39,6 +43,7 @@ async def _handshake():
             return names
 
 
+@unittest.skipUnless(MCP_AVAILABLE, "optional MCP SDK is not installed in the core test environment")
 class CEUNIAMCPProtocolTests(unittest.TestCase):
     def test_stdio_handshake_and_tool_discovery(self):
         names = asyncio.run(_handshake())
