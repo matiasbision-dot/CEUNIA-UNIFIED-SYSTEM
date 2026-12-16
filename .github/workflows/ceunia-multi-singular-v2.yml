@@ -1,0 +1,29 @@
+name: CEUNIA MULTI-SINGULAR v2
+on:
+  pull_request:
+    paths:
+      - "experiments/ceunia_multi_singular_v2.py"
+      - "experiments/CEUNIA_MULTI_SINGULAR_v2_results.json"
+      - "docs/CEUNIA_MULTI_SINGULAR_V2_RESULTS.md"
+      - ".github/workflows/ceunia-multi-singular-v2.yml"
+  push:
+    branches: [main]
+    paths:
+      - "experiments/ceunia_multi_singular_v2.py"
+      - ".github/workflows/ceunia-multi-singular-v2.yml"
+  workflow_dispatch:
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Run self-tests and reproducible benchmark
+        run: |
+          python experiments/ceunia_multi_singular_v2.py --seeds 16 --train 160 --test 200 --output /tmp/ceunia-v2-results.json
+      - name: Validate JSON artifact
+        run: |
+          python -c "import json; d=json.load(open('/tmp/ceunia-v2-results.json')); assert d['tests']['status']=='PASS'; assert len(d['conditions'])==4; print('JSON artifact: PASS')"
