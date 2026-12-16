@@ -5,7 +5,9 @@ Transport is stdio only in this release. No remote HTTP listener is opened.
 """
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Mapping, Sequence
+
+from .provider_ranking import rank_providers
 
 from .runtime import CEUNIAMCPRuntime
 
@@ -62,6 +64,39 @@ def create_server(runtime: CEUNIAMCPRuntime | None = None):
             risk=risk,
             reversible=reversible,
         )
+
+    @server.tool()
+    def ceunia_rank_providers(
+        task_id: str,
+        capability: str,
+        candidates: list[dict[str, Any]],
+        max_cost_usd: float,
+        max_latency_ms: int,
+        max_risk: float = 0.5,
+    ) -> dict[str, Any]:
+        """Rank provider estimates; never calls providers or authorizes execution."""
+        result = rank_providers(
+            task_id=task_id,
+            capability=capability,
+            candidates=candidates,
+            max_cost_usd=max_cost_usd,
+            max_latency_ms=max_latency_ms,
+            max_risk=max_risk,
+        )
+        # Store only a hash and minimal decision metadata in the existing audit chain.
+        import hashlib
+        import json
+        encoded = json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+        audit = service.observe({
+            "event_type": "provider_ranking",
+            "task_id": task_id,
+            "capability": capability,
+            "recommended_provider": result["recommended_provider"],
+            "ranking_sha256": hashlib.sha256(encoded).hexdigest(),
+        })
+        result["audit_sequence"] = audit["audit_sequence"]
+        result["audit_event_sha256"] = audit["audit_event_sha256"]
+        return result
 
     @server.tool()
     def ceunia_audit_tail(limit: int = 20) -> dict[str, Any]:
