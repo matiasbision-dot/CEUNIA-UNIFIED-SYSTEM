@@ -1,0 +1,58 @@
+schema_version: "1.0"
+integration_name: "CEUNIA Metaintelligence Unification"
+status: "candidate_manifest"
+policy:
+  main_is_immutable_during_integration: true
+  merge_requires_human_approval: true
+  execute_actions_by_default: false
+  subjective_consciousness_claims: false
+  preserve_negative_and_unknown_evidence: true
+components:
+  - id: "synergy-omega"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "feature/ceunia-synergy-omega-mainline"
+    pinned_commit: "6919feb602f9d1b0a0446a6a83a589867b518c5a"
+    role: "interoperability-contracts-and-agent-coordination"
+    integration_mode: "selective-cherry-pick-after-review"
+    pr: 62
+  - id: "integration-hub"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "feat/ceunia-integration-hub-omega"
+    pinned_commit: "13e7bf7da923d12fe62afc3771cf3f3b0e9b0545"
+    role: "repository-inventory-and-integration-governance"
+    integration_mode: "selective-cherry-pick-after-review"
+    pr: 69
+  - id: "learning-continuum"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "integration/ceunia-learning-continuum-v1"
+    pinned_commit: "8f43fff3a8741c75c04bfc6a0bad31c4fdc8c8dd"
+    role: "evidence-memory-and-replay"
+    integration_mode: "selective-cherry-pick-after-review"
+    pr: 74
+  - id: "singular-admin-and-benchmarks"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "experiment/ceunia-omega20-singular01-benchmark-v1"
+    pinned_commit: "9e66cffd6b73ef5e6094dbb18ba1696b9dec3804"
+    role: "singularity-coordination-and-synthetic-evaluation"
+    integration_mode: "keep-as-independent-experiment"
+    prs: [77, 78]
+  - id: "metaobserver-federated"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "protocol/ceunia-omega16-federated-metaobserver"
+    pinned_commit: "0613ac6b0e2d67d4a159cb003adaefe4f64aa4a4"
+    role: "metaobservation-research"
+    integration_mode: "adapter-after-contract-review"
+  - id: "meta-integration-protocol"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "integration/ceunia-omega-mip-v0.2"
+    pinned_commit: "3bca856a9fb5b054cca607fc76a7c086e5707fef"
+    role: "deterministic-routing-and-approval"
+    integration_mode: "adapter-after-contract-review"
+quality_gates:
+  - "source_commit_is_pinned"
+  - "license_and_provenance_reviewed"
+  - "contracts_and_permissions_are_compatible"
+  - "unit_and_integration_tests_pass"
+  - "negative_results_remain_visible"
+  - "no_component_can_self_grant_permissions"
+  - "no_unverified_learning_updates"

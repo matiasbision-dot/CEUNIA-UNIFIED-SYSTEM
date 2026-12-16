@@ -1,0 +1,26 @@
+name: CEUNIA Metaintelligence Unification
+on:
+  push:
+    branches:
+      - integration/ceunia-metaintelligence-unification-v1
+  pull_request:
+    branches:
+      - main
+      - integration/ceunia-metaintelligence-unification-v1
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile
+        run: python -m compileall -q ceunia/integration tests/test_universal_capability_contract.py
+      - name: Unit tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_universal_capability_contract.py' -v
