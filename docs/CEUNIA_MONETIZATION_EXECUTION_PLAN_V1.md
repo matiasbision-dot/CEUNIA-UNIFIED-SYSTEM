@@ -10,6 +10,8 @@ Conseguir el primer cliente pago de CEUNIA y convertir el aprendizaje de esa ent
 
 **Métrica norte:** ingresos cobrados por pilotos aceptados y contratos recurrentes, con margen y resultado verificables.
 
+**Límite de evidencia comercial:** este plan no constituye evidencia de clientes, ventas, facturas cobradas, demanda ni precios validados. Registrar cada hito únicamente cuando exista soporte documental; mantener hipótesis y resultados observados separados.
+
 ## 2. Producto de entrada: CEUNIA E-Audit
 
 **Nombre comercial:** CEUNIA E-Audit — Auditoría evolutiva de agentes y procesos de IA.
