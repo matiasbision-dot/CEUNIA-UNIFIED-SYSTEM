@@ -16,16 +16,19 @@ Principio de experiencia: **máxima resolución con mínima expresión**.
 
 Ejemplos de categorías futuras: transporte, comida, alojamiento, reservas, entregas y entradas.
 
-### 2. Primera fase propuesta: transporte
+### 2. Primera fase piloto: categoría y proveedor verificables
+
+ONECLICK se diseña desde el inicio como experiencia multi categoría. El primer piloto operativo no queda atado a transporte: se seleccionará la categoría para la que exista un proveedor dispuesto, una API o sandbox autorizado y condiciones suficientes para probar lectura/cotización de forma segura.
 
 Flujo previsto:
 
-1. La persona activa ONECLICK.
-2. Con permiso explícito, se obtiene la ubicación necesaria para el pedido.
-3. Se identifican proveedores compatibles y disponibles en la zona.
-4. Se comparan alternativas según precio, tiempo estimado y relación precio-calidad, con criterios transparentes.
-5. Se confirma proveedor, importe, condiciones y forma de pago antes de realizar una contratación.
-6. Se entrega la confirmación y la información del viaje.
+1. La persona activa ONECLICK y expresa una necesidad.
+2. El sistema identifica la categoría y solicita solo los datos imprescindibles.
+3. Con permiso explícito, obtiene ubicación u otros datos necesarios para esa solicitud.
+4. Consulta proveedores compatibles y normaliza las ofertas con fuente, moneda, precio total y vigencia.
+5. Compara alternativas y explica la recomendación.
+6. La persona elige y confirma el handoff o la operación permitida.
+7. Se verifica el resultado con el proveedor.
 
 La disponibilidad en tiempo real, los precios y la contratación requieren integraciones reales con proveedores. Este documento no afirma que esas integraciones ya existan.
 
