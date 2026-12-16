@@ -125,5 +125,13 @@
     "FENIX-005",
     "FENIX-006",
     "FENIX-007"
-  ]
+  ],
+  "ceunia_singulars_omega": {
+    "charter": "docs/CEUNIA_SINGULARS_SOCIAL_NETWORK_V1.md",
+    "registry": "docs/CEUNIA_SINGULARS_SOCIAL_REGISTRY_V1.json",
+    "role": "Participating-entity social network for voluntary encounter, perspective/evidence exchange, cooperation and coevolution.",
+    "first_community": "humanos_ia",
+    "concept_recovered_date": "2026-11-25"
+  },
+  "club_singulars_role": "Identifies and preserves distinctive qualities of objects, systems and technologies; it is not the same as the social network of Singular entities."
 }
