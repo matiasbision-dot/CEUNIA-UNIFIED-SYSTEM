@@ -210,9 +210,10 @@ La tesis de producto y arquitectura está documentada en [`docs/ONECLICK-DATA-EC
 - `examples/live_data_economy.py` demonstrates admissibility using a local fixture, not live provider data. CI executes the demonstration.
 - Economic value is attributed to measured improvements in a real resolution, not raw data collection or simulated activity.
 
-## Integraciones del ecosistema
+## Integraciones y propuesta comercial
 
 - [Arquitectura de Integraciones CEUNIA Ω v1.0](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md): GitHub, OpenAI, Microsoft, Mercado Pago, adaptadores, seguridad, monetización, visibilidad y hoja de ruta.
+- [Catálogo comercial CEUNIA Ω v1.0](docs/CEUNIA_CATALOGO_COMERCIAL_OMEGA_V1.md): inteligencia, coherencia, metaobservación, portafolio, paquetes, ingresos e indicadores. Propuesta, no SLA ni servicios productivos declarados.
 
 
 ## Gemelos digitales y continuidad temporal
