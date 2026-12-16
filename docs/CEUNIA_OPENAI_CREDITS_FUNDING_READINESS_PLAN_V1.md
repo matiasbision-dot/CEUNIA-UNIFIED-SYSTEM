@@ -12,7 +12,7 @@ Priorizar las contribuciones de CEUNIA que aumenten de manera verificable la ele
 
 ### A. Codex for Open Source / Codex Open Source Fund
 
-**Prioridad: alta.** OpenAI publica apoyo a mantenedores open source elegibles, incluyendo seis meses de ChatGPT Pro con Codex, acceso condicional a Codex Security y créditos API mediante el fondo. El formulario del fondo indica subvenciones de hasta USD 25.000 en créditos API, con revisión continua y decisión discrecional.
+**Prioridad: primera vía a preparar.** OpenAI permite que mantenedores de proyectos open source activos soliciten seis meses de ChatGPT Pro con Codex, créditos API para tareas centrales de mantenimiento y acceso condicional a Codex Security. La selección considera uso significativo, adopción, importancia para el ecosistema y evidencia de mantenimiento activo. El formulario específico del Codex Open Source Fund anuncia hasta USD 25.000 en créditos API; es un máximo anunciado, no una concesión esperable ni garantizada.
 
 **Qué debe demostrar CEUNIA:**
 - repositorio público, mantenido y con actividad verificable;
@@ -29,11 +29,11 @@ Priorizar las contribuciones de CEUNIA que aumenten de manera verificable la ele
 4. MetaObserver: trazabilidad de herramientas, handoffs, errores, costos y resultados.
 5. Automatización de mantenimiento del repositorio con Codex: tests, revisión de PR, changelog, documentación y releases, siempre con revisión humana.
 
-**Riesgo de elegibilidad:** la publicación del repositorio por sí sola no garantiza que sea considerado un proyecto open source de impacto o un mantenedor elegible. La solicitud debe explicar su importancia, uso real y plan de mantenimiento.
+**Riesgo de elegibilidad actual de CEUNIA:** el repositorio público y los documentos no demuestran por sí solos adopción significativa ni importancia para el ecosistema. Antes de aplicar, necesitamos una versión instalable, releases, documentación de contribución, uso externo verificable, issues atendidos, PRs revisados y un flujo real de mantenimiento asistido por Codex. Podemos aplicar explicando honestamente el valor emergente del proyecto, pero la probabilidad mejora con evidencia de uso y comunidad.
 
 ### B. Researcher Access Program
 
-**Prioridad: alta para un piloto de investigación.** OpenAI indica que investigadores pueden solicitar hasta USD 1.000 en créditos API, válidos por 12 meses. El programa considera investigación sobre alineación, interacción humano-IA, evaluación, impacto social y económico, multimodalidad, generalización y seguridad. Las solicitudes se revisan trimestralmente.
+**Prioridad: alta solo si CEUNIA puede acreditar una afiliación elegible.** La información oficial vigente indica que los solicitantes deben mantener una vinculación activa con una institución académica, organización de investigación o entidad sin fines de lucro que realice investigación. OpenAI indica hasta USD 1.000 en créditos API, válidos por 12 meses, para proyectos aprobados. Las solicitudes se revisan en marzo, junio, septiembre y diciembre. Argentina debe verificarse en la lista vigente de países admitidos para la API antes de presentar.
 
 **Pregunta de investigación recomendada:**
 ¿Puede un protocolo explícito de metaobservación y evaluación previa a la acción mejorar la selección de acciones, la calibración de incertidumbre y la trazabilidad de agentes, sin reducir indebidamente la utilidad ni aumentar rechazos innecesarios?
@@ -52,11 +52,11 @@ Priorizar las contribuciones de CEUNIA que aumenten de manera verificable la ele
 - informe con resultados y limitaciones;
 - declaración de datos, privacidad y ética.
 
-**Precaución:** describirlo como investigación aplicada independiente. No afirmar afiliación académica, aval institucional ni resultados no obtenidos. Confirmar elegibilidad geográfica y requisitos en el formulario vigente.
+**Condición crítica:** no presentar una solicitud individual como si cumpliera la afiliación requerida. Primero confirmar si CEUNIA tiene una entidad jurídica sin fines de lucro u organización de investigación elegible, o establecer una colaboración real con una institución académica/de investigación que asuma el rol correspondiente. No inventar afiliaciones, avales ni co-investigadores. Confirmar elegibilidad geográfica y requisitos en el formulario vigente.
 
 ### C. OpenAI for Startups
 
-**Prioridad: condicionada.** La página oficial indica que startups respaldadas por determinados fondos VC asociados pueden acceder a créditos API, límites superiores y apoyo técnico. La solicitud requiere código de referencia de un VC participante, descripción del producto y uso de API, empresa, contactos y datos básicos de financiación.
+**Prioridad: condicionada a respaldo VC.** Startups respaldadas por determinados fondos VC asociados pueden acceder a créditos API, límites superiores y apoyo técnico. Se requiere código de referencia de un VC participante, descripción del producto y uso de API, empresa, contactos y datos básicos de financiación. Sin un VC participante que emita el código, esta ruta no está lista.
 
 **Qué debe preparar CEUNIA:**
 - producto identificable y caso de uso;
