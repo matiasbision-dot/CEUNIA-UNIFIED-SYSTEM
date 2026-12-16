@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "feature/ceunia-global-integration-mcp-omega1-*"
+      - "feature/ceunia-global-integration-mcp-omega2-*"
   pull_request:
     branches:
       - main
@@ -37,6 +38,10 @@ jobs:
         env:
           PYTHONPATH: .
         run: python -m unittest discover -s tests -p 'test_ceunia_mcp_runtime.py' -v
+      - name: Run provider ranking policy tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p 'test_ceunia_mcp_provider_ranking.py' -v
       - name: Construct MCP server without opening transport
         env:
           PYTHONPATH: .
