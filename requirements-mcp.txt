@@ -1,0 +1,3 @@
+# Optional runtime dependency for the CEUNIA MCP Ω1 stdio server.
+# Core CEUNIA tests and INTER-IA contract harnesses do not require this package.
+mcp>=1.9,<2
