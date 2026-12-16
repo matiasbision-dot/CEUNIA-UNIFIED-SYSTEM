@@ -12,6 +12,7 @@ ALCANCE:
 RECUPERACIÓN:
 - Fuente archivada: ceunia_multi_singular_v1.py
 - Fecha de creación/registro en biblioteca: 2026-11-25
+- SHA-256 del original archivado: 72c9fceb7c6ccd8a38fd130d77ba6a2d6eea204106d87a8595814dc9f0481e69
 - Esta copia se incorpora para preservación y versionado; mantener atribución y
   comparar hashes con el original archivado cuando esté disponible.
 """
