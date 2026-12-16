@@ -31,6 +31,9 @@ CEUNIA mantiene un núcleo independiente y se integra con proveedores mediante a
 - [Registro social de Singulares](docs/CEUNIA_SINGULARS_SOCIAL_REGISTRY_V1.json): clases de participantes, ciclo evolutivo, gobernanza y experimento recuperado.
 - [Experimento MULTI-SINGULAR v1.0](experiments/ceunia_multi_singular_v1.py): código sintético histórico de intercambio de evidencias entre cuatro singulares.
 - [Informe de reproducción MULTI-SINGULAR v1.0](docs/CEUNIA_MULTI_SINGULAR_V1_RESULTS.md): ejecución archivada de 32 semillas, 6/6 pruebas internas aprobadas, interpretación y diseño de v2.
+- [Experimento MULTI-SINGULAR v2.0](experiments/ceunia_multi_singular_v2.py): perspectivas diferenciadas, control centralizado y presupuesto comparable.
+- [Resultados MULTI-SINGULAR v2.0](experiments/CEUNIA_MULTI_SINGULAR_v2_results.json): cuatro condiciones exploratorias, intervalos bootstrap y límites.
+- [Informe de ejecución y diagnóstico v2.0](docs/CEUNIA_MULTI_SINGULAR_V2_RESULTS.md): reproducción, comparación y correcciones metodológicas.
 - [Arquitectura de Integraciones CEUNIA Ω](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md): dominios de integración y separación CEUNIA_PLATFORM / ONECLICK.
 - [Propuesta de contribución recíproca CEUNIA ↔ OpenAI](docs/CEUNIA_OPENAI_RECIPROCAL_CONTRIBUTIONS_PROPOSAL_V1.md).
 
