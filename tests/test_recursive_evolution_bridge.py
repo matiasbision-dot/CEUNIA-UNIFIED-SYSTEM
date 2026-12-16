@@ -69,7 +69,10 @@ class RecursiveEvolutionBridgeTests(unittest.TestCase):
             alternatives=self.alternatives, current_alternative_id="external",
             now=datetime(2026, 12, 16, tzinfo=timezone.utc),
         )
-        self.assertEqual(result["assessment"].decision.status.value, "human_review")
+        self.assertEqual(
+            getattr(result["assessment"].decision.status, "value", result["assessment"].decision.status),
+            "human_review",
+        )
         self.assertFalse(result["execution_performed"])
         self.assertTrue(result["cer"]["human_review_required"])
 
