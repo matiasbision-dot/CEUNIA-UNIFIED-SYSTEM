@@ -113,7 +113,7 @@ Limitaciones expresas del propio código:
 - No demuestra conciencia, subjetividad ni inteligencia general.
 - No sustituye experimentos con tareas reales ni replicación independiente.
 
-El archivo de código se conserva como experimento exploratorio reproducible, no como prueba concluyente de una inteligencia colectiva.
+El original archivado se ejecutó el 16/12/2026 con 32 semillas y sus seis pruebas internas aprobaron. La memoria compartida obtuvo 96,66%, frente a 81,38% de los singulares aislados, 51,20% del placebo y 92,31% en la tarea sintética secundaria. La memoria compartida igualó exactamente la referencia centralizada agrupada (96,66%); esto respalda que el intercambio permite alcanzar el rendimiento del conjunto de evidencias, pero no demuestra una ventaja emergente. Las métricas, hashes, límites y rediseño v2 están en `docs/CEUNIA_MULTI_SINGULAR_V1_RESULTS.md`.
 
 ## 9. Métricas y validación futura
 
