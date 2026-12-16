@@ -1,0 +1,28 @@
+{
+  "system": "CEUNIA META-CODE Ω",
+  "version": "1.0.0",
+  "release_status": "prototype publication candidate",
+  "source_basis": [
+    "CEUNIA_EV7_Afterlights_Colab.ipynb",
+    "CEUNIA_AFTERLIGHTS_EV7_Colab.ipynb"
+  ],
+  "scope": "synthetic prototype; no biometric data; no subjective-consciousness validation",
+  "components": [
+    "AFTERLIGHTS-style synthetic signals",
+    "THI-64 feature summary",
+    "five specialist vector perspectives",
+    "diversity and cooperative integration metrics",
+    "risk-aware regime routing",
+    "Punto Albedrío recommendation gate",
+    "six internal smoke tests",
+    "SHA-256 chained CER event log"
+  ],
+  "validation_interpretation": "Internal smoke tests only; not independent scientific validation. Toy benchmark is illustrative, not evidence of generalized learning.",
+  "limitations": [
+    "Specialists are deterministic transformations, not independent trained agents.",
+    "CER is not an external timestamp, digital signature, blockchain transaction, or certification.",
+    "No external actions or autonomy are granted.",
+    "No physical material simulation or subjective consciousness claim."
+  ],
+  "reproducibility": "Fixed simulation seed 369; Python 3.10+ and NumPy required. Runtime report is generated locally."
+}
