@@ -1,11 +1,11 @@
 # CEUNIA Global Integration Readiness
 **Evidence snapshot:** 2026-12-16  
 **Repository:** `matiasbision-dot/CEUNIA-UNIFIED-SYSTEM`  
-**Main snapshot:** `c913b6c44cdd5303d37aa33b12304a688054bf88`
+**Main snapshot:** `3d910c2b14a664a0281494df3f9cb50e4d25e350`
 
 ## Executive status
 
-CEUNIA now has a merged local MCP runtime and provider-ranking layer, plus a concrete NVIDIA NIM adapter implementing the shared provider contract. This is a meaningful interoperability foundation, but it is **not yet a live multi-provider control plane**. No external provider endpoint, API credential, GPU workload, paid inference, or production deployment was used as part of this implementation and validation cycle.
+CEUNIA now has a merged local MCP runtime and provider-ranking layer, a sandbox-gated NVIDIA NIM adapter, recursive meta-observation linked to MEIC/Punto Albedrío/CER, the Codex-to-MetaCode evidence layer, a reproducible MULTI-SINGULAR v2 benchmark, and a commercial metrics/execution plan. This is a broader integration foundation, but it is **not yet a live multi-provider control plane or a validated commercial service**. No external provider endpoint, API credential, GPU workload, paid inference, or production deployment was used as part of this implementation and validation cycle.
 
 ## Merged and locally validated
 
@@ -17,6 +17,17 @@ CEUNIA now has a merged local MCP runtime and provider-ranking layer, plus a con
 | NVIDIA NIM adapter | `ceunia_integrations/adapters/nvidia_nim_provider.py` | Implements the shared ProviderAdapter contract; sandbox-only manifest; explicit grant and confirmation gates |
 | Cost gate for NIM inference | `ceunia_integrations/cost_controls.py` plus NIM adapter tests | Paid use disabled by default; inference requires a positive finite estimate and explicit confirmation; zero/invalid estimates fail closed |
 | Integration readiness / PostHog | `docs/INTEGRATION-READINESS-KERNEL.md`, `ceunia_integrations/observability.py` | Optional telemetry remains off by default; mocks do not prove external event receipt |
+| Recursive meta-observation + PA/CER bridge | `core/recursive_meta_observer.py`, `core/recursive_evolution_bridge.py`, PRs #162/#163 | Independent roots and branches are hash-checked; MEIC, observer and bridge share one in-process memory. No distributed atomicity, durable restart recovery or action execution |
+| CEUNIA Codex + MetaCode Ω 2.0 | `ceunia/metacode/codex.py`, PR #153 | Typed code units, lineage, relations and conservative evidence notes; somatic units require restricted scope and parent lineage is acyclic. Hashes do not validate truth or authorship |
+| MULTI-SINGULAR v2 research | `experiments/ceunia_multi_singular_v2.py`, results JSON and PR #150 | 8-seed exploratory baseline, 6/6 internal tests; collaboration beats isolated agents but no conclusive advantage over budget-matched centralized control. CI also runs an expanded 16-seed smoke benchmark |
+| Monetization execution and metrics | `commercial/monetization_metrics.py`, PR #152 | Separates quotes, invoices, collected cash and direct costs by currency; enterprise/global offer is a hypothesis, not validated pricing, demand, revenue or a live service |
+
+
+## Recent mainline consolidation (2026-12-16)
+
+The following PRs are merged into the main snapshot above: #150 (MULTI-SINGULAR v2), #152 (monetization metrics and enterprise plan), #153 (Codex/MetaCode), #162 (recursive multi-chain verification), #163 (recursive PA/CER bridge), #169 (MCP Ω2), #172 (Android UX), #173 (NVIDIA NIM ProviderAdapter), #174 (PostHog readiness docs) and #175 (this readiness document's first version). The current document refresh is a documentation-only update.
+
+The monetization plan explicitly targets organizations with mature AI processes, integrators, platforms and corporate teams; it is not a PyME-focused strategy. Pricing remains hypothetical until real commercial validation is recorded.
 
 ## Security and evidence limits
 
