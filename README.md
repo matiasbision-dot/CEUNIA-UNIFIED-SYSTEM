@@ -23,6 +23,8 @@ CEUNIA reúne especificaciones, módulos de software, prototipos y experimentos 
 CEUNIA mantiene un núcleo independiente y se integra con proveedores mediante adaptadores reemplazables. La consolidación de repositorios se realiza con auditoría de código, licencias, procedencia y pruebas, no mediante fusiones indiscriminadas.
 
 - [Hub de repositorios e integraciones de IA](docs/CEUNIA_REPOSITORY_CONSOLIDATION_AI_PARTNERS_2026-12-16.md): inventario interno, matriz OpenAI/Microsoft/Anthropic/Google/AWS/Mistral/Ollama, frameworks, contratos y secuencia de consolidación.
+- [CEUNIA FÉNIX Ω — Carta fundacional y arquitectura](docs/CEUNIA_FENIX_OMEGA_CHARTER_V1.md): continuidad evolutiva de capacidades de agentes, preservación, auditoría, compatibilidad, benchmark y productos derivados.
+- [Registro FÉNIX Ω en JSON](docs/CEUNIA_FENIX_OMEGA_REGISTRY_V1.json): estado de madurez, capacidades, gates de aceptación y límites verificables.
 - [Arquitectura de Integraciones CEUNIA Ω](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md): dominios de integración y separación CEUNIA_PLATFORM / ONECLICK.
 - [Propuesta de contribución recíproca CEUNIA ↔ OpenAI](docs/CEUNIA_OPENAI_RECIPROCAL_CONTRIBUTIONS_PROPOSAL_V1.md).
 
