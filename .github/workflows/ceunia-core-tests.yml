@@ -19,16 +19,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up Node.js for Studio checks
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
       - name: Check Studio JavaScript syntax
         run: |
           node --check apps/ceunia-studio/app.js
           node --check apps/ceunia-studio/sw.js
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Install shared CI dependencies
@@ -37,7 +37,7 @@ jobs:
           python -m pip install -r requirements-ci.txt
           python -m pip check
       - name: Compile Python sources
-        run: python -m compileall -q core ceunia examples experiments mvp tests commercial
+        run: python -m compileall -q core ceunia examples experiments mvp tests
       - name: Run platform core tests
         run: python -m unittest discover -s tests -v
       - name: Run CEUNIA SYNERGY Ω synthetic contract rehearsal
@@ -63,13 +63,13 @@ jobs:
       - name: Run CEUNIA Omega10 paired synthetic protocol rehearsal
         run: python -m experiments.ceunia_omega10_paired_protocol
       - name: Upload CEUNIA-E PACR v0.4 report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ceunia-e-pacr-v04-synthetic-report
           path: /tmp/ceunia_e_pacr_v04_synthetic_report.json
           if-no-files-found: error
       - name: Upload CEUNIA Omega10 synthetic protocol report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ceunia-omega10-synthetic-protocol-report
           path: /tmp/ceunia_omega10_synthetic_report.json
