@@ -70,11 +70,17 @@ class CodeUnit:
             raise ValueError("unsupported_claim_domain")
         if self.privacy_scope not in PRIVACY_SCOPES:
             raise ValueError("unsupported_privacy_scope")
+        if self.code_type == "somatic" and self.privacy_scope != "restricted":
+            raise ValueError("somatic_code_requires_restricted_privacy_scope")
         if not isinstance(self.visual, VisualModifiers):
             raise TypeError("visual_must_be_VisualModifiers")
         if not isinstance(self.context, Mapping) or not isinstance(self.metadata, Mapping):
             raise TypeError("context_and_metadata_must_be_mappings")
-        if not isinstance(self.parent_code_ids, tuple) or len(set(self.parent_code_ids)) != len(self.parent_code_ids):
+        if not isinstance(self.parent_code_ids, tuple):
+            raise ValueError("parent_code_ids_must_be_unique_tuple")
+        if any(not isinstance(item, str) or not item.strip() for item in self.parent_code_ids):
+            raise ValueError("parent_code_ids_must_be_nonempty_strings")
+        if len(set(self.parent_code_ids)) != len(self.parent_code_ids):
             raise ValueError("parent_code_ids_must_be_unique_tuple")
         if self.code_id in self.parent_code_ids:
             raise ValueError("code_cannot_be_its_own_parent")
@@ -105,8 +111,14 @@ class CodeRelation:
     evidence_code_id: str | None = None
 
     def __post_init__(self) -> None:
-        if not self.source_code_id or not self.target_code_id:
+        if any(not isinstance(value, str) or not value.strip() for value in (
+            self.source_code_id, self.target_code_id
+        )):
             raise ValueError("relation_endpoints_required")
+        if self.evidence_code_id is not None and (
+            not isinstance(self.evidence_code_id, str) or not self.evidence_code_id.strip()
+        ):
+            raise ValueError("relation_evidence_code_id_invalid")
         if self.relation_type not in RELATION_TYPES:
             raise ValueError("unsupported_relation_type")
         if self.source_code_id == self.target_code_id and self.relation_type != "contains":
@@ -173,6 +185,26 @@ def validate_relation_graph(codes: list[CodeUnit], relations: list[CodeRelation]
     for code in codes:
         if set(code.parent_code_ids) - known:
             raise ValueError("unknown_parent_code_ids")
+
+    # Parent lineage is a directed acyclic graph even when semantic relations
+    # elsewhere in the Codex graph are allowed to be cyclic.
+    visiting: set[str] = set()
+    visited: set[str] = set()
+
+    def visit(code_id: str) -> None:
+        if code_id in visiting:
+            raise ValueError("parent_lineage_cycle")
+        if code_id in visited:
+            return
+        visiting.add(code_id)
+        for parent_id in next(code for code in codes if code.code_id == code_id).parent_code_ids:
+            visit(parent_id)
+        visiting.remove(code_id)
+        visited.add(code_id)
+
+    for code in codes:
+        visit(code.code_id)
+
     for relation in relations:
         if relation.source_code_id not in known or relation.target_code_id not in known:
             raise ValueError("relation_references_unknown_code")
