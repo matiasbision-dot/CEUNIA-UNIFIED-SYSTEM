@@ -29,6 +29,7 @@ CEUNIA reúne especificaciones, módulos de software, prototipos y experimentos 
 - [Métricas](METRICS.md)
 - [Productos y ecosistema](PRODUCTS.md)
 - [Integraciones del ecosistema](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md)
+- [Plan de preparación para créditos y recursos de desarrollo de IA](docs/CEUNIA_OPENAI_CREDITS_FUNDING_READINESS_PLAN_V1.md): vías oficiales, requisitos, evidencias, presupuesto y hoja de ruta.
 - [ONECLICK](ONECLICK/README.md)
 
 ## Principios de desarrollo
