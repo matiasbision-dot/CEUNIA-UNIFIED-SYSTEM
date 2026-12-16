@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import replace
 
 from ceunia.metacode.codex import (
     CodeUnit, CodeRelation, VisualModifiers, assess_claim, translate_code,
@@ -13,10 +14,16 @@ class CodexIntegrationTests(unittest.TestCase):
             code_id="signal-01", code_type="somatic",
             representation={"signal": "breath"}, source="user-described",
             evidence_class="subjective_report", claim_domain="subjective",
-            context={"origin": "test"},
+            context={"origin": "test"}, privacy_scope="restricted",
         )
         data.update(overrides)
         return CodeUnit(**data)
+
+    def test_somatic_code_requires_restricted_privacy_scope(self):
+        with self.assertRaisesRegex(ValueError, "somatic_code_requires_restricted_privacy_scope"):
+            self.make_code(privacy_scope="internal")
+        with self.assertRaisesRegex(ValueError, "somatic_code_requires_restricted_privacy_scope"):
+            self.make_code(privacy_scope="public")
 
     def test_codex_reuses_evolution_hash(self):
         code = self.make_code()
@@ -75,6 +82,20 @@ class CodexIntegrationTests(unittest.TestCase):
     def test_nonfinite_values_are_rejected(self):
         with self.assertRaises(ValueError):
             self.make_code(representation={"value": float("nan")})
+
+    def test_parent_lineage_cycles_are_rejected(self):
+        source = self.make_code(code_id="source", code_type="linguistic")
+        derived = translate_code(
+            source, new_code_id="derived", target_type="semantic",
+            representation="derived", translator="test",
+        )
+        cyclic_source = replace(source, parent_code_ids=("derived",))
+        with self.assertRaisesRegex(ValueError, "parent_lineage_cycle"):
+            validate_relation_graph([cyclic_source, derived], [])
+
+    def test_parent_ids_must_be_nonempty_strings(self):
+        with self.assertRaisesRegex(ValueError, "parent_code_ids_must_be_nonempty_strings"):
+            self.make_code(parent_code_ids=(1,))
 
     def test_invalid_self_parent_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "own_parent"):
