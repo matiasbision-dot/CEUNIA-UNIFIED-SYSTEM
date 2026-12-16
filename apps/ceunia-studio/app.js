@@ -83,11 +83,35 @@ async function submitEvent(form,type){
   try{await addEvent(type,Object.fromEntries(new FormData(form)));form.reset();}
   catch(error){showSaveError(error);}
 }
-document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{
-  document.querySelectorAll(".tab,.view").forEach(element=>element.classList.remove("active"));
-  button.classList.add("active");
-  document.querySelector("#view-"+button.dataset.view).classList.add("active");
-}));
+function activateTab(button,moveFocus=false){
+  document.querySelectorAll(".tab").forEach(tab=>{
+    const selected=tab===button;
+    tab.classList.toggle("active",selected);
+    tab.setAttribute("aria-selected",String(selected));
+    tab.tabIndex=selected?0:-1;
+  });
+  document.querySelectorAll(".view").forEach(view=>{
+    const selected=view.id==="view-"+button.dataset.view;
+    view.classList.toggle("active",selected);
+    view.hidden=!selected;
+  });
+  if(moveFocus)button.focus();
+}
+document.querySelectorAll(".tab").forEach(button=>{
+  button.addEventListener("click",()=>activateTab(button));
+  button.addEventListener("keydown",event=>{
+    const tabs=[...document.querySelectorAll(".tab")];
+    const index=tabs.indexOf(button);
+    let next=index;
+    if(event.key==="ArrowRight")next=(index+1)%tabs.length;
+    else if(event.key==="ArrowLeft")next=(index-1+tabs.length)%tabs.length;
+    else if(event.key==="Home")next=0;
+    else if(event.key==="End")next=tabs.length-1;
+    else return;
+    event.preventDefault();
+    activateTab(tabs[next],true);
+  });
+});
 document.querySelector("#observationForm").addEventListener("submit",event=>{event.preventDefault();submitEvent(event.target,"observation");});
 document.querySelector("#paForm").addEventListener("submit",event=>{event.preventDefault();submitEvent(event.target,"punto_albedrio");});
 document.querySelector("#agentForm").addEventListener("submit",event=>{event.preventDefault();submitEvent(event.target,"agent_trial");});
