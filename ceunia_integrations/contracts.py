@@ -15,6 +15,11 @@ class Provider(str, Enum):
     OPENAI = "openai"
     MICROSOFT = "microsoft"
     MERCADO_PAGO = "mercado_pago"
+    NVIDIA = "nvidia"
+    ANTHROPIC = "anthropic"
+    DEEPSEEK = "deepseek"
+    GOOGLE = "google"
+    AWS = "aws"
 
 
 class IntegrationDomain(str, Enum):
