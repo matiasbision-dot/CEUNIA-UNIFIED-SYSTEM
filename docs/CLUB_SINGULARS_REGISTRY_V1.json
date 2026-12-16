@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0.0",
+  "initiative": "CEUNIA CLUB SINGULARS",
+  "recorded_at": "2026-12-16",
+  "maturity": "DESIGN_DOCUMENTED",
+  "motto": "Recuperación de singularidades discontinuas en busca de la universalidad perdida",
+  "principle": {
+    "singularity_definition": "A distinctive quality, condition, capability or combination that gives an entity its own differentiable identity; not a claim of superiority.",
+    "universality_definition": "Demonstrated transfer of a specific singular capability across defined contexts with reproducible evidence.",
+    "universality_levels": [
+      "U0_HYPOTHESIS",
+      "U1_DISTINCTIVE_DOCUMENTED",
+      "U2_RECOVERY_REPRODUCED",
+      "U3_TRANSFERRED_ONCE",
+      "U4_MULTICONTEXT_VALIDATED",
+      "U5_INDEPENDENTLY_REPLICATED"
+    ]
+  },
+  "governance": {
+    "connected_initiatives": [
+      "CEUNIA",
+      "FENIX_OMEGA",
+      "CLUB_ALBEDRIO"
+    ],
+    "human_approval_required_for": [
+      "paid_resources",
+      "external_data_transfer",
+      "destructive_operations",
+      "production_deployment",
+      "rights_sensitive_publication"
+    ],
+    "preserve_provenance": true,
+    "preserve_upstream_attribution": true,
+    "no_secrets_in_git": true,
+    "no_claim_of_deployment_without_evidence": true
+  },
+  "target_agent_capacity": 10000,
+  "agent_capacity_status": "ARCHITECTURAL_TARGET_NOT_DEPLOYED",
+  "initial_cases": [
+    {
+      "id": "FENIX-001",
+      "name": "GPT-3.5 Legacy",
+      "status": "CANDIDATE",
+      "scope": "Recover authorized conversation history and observable interaction capabilities; no claim to clone closed model weights."
+    },
+    {
+      "id": "FENIX-002",
+      "name": "Coqui XTTS",
+      "status": "CANDIDATE",
+      "scope": "Evaluate code/model provenance and licensing separately."
+    },
+    {
+      "id": "FENIX-003",
+      "name": "Piper",
+      "status": "CANDIDATE",
+      "scope": "Evaluate local speech synthesis continuity and per-voice licensing."
+    },
+    {
+      "id": "FENIX-004",
+      "name": "NVIDIA NeMo Agent Toolkit",
+      "status": "CANDIDATE",
+      "scope": "Preserve and reproduce toolkit capabilities subject to upstream license review."
+    },
+    {
+      "id": "FENIX-005",
+      "name": "Legacy agent frameworks",
+      "status": "DISCOVERY_QUEUE",
+      "scope": "Identify frameworks and capability patterns case by case."
+    },
+    {
+      "id": "FENIX-006",
+      "name": "Memory and retrieval systems",
+      "status": "DISCOVERY_QUEUE",
+      "scope": "Identify transferable memory and contextual retrieval capabilities."
+    },
+    {
+      "id": "FENIX-007",
+      "name": "Multi-agent coordination systems",
+      "status": "DISCOVERY_QUEUE",
+      "scope": "Recover collaboration patterns and protocols."
+    }
+  ],
+  "candidate_domains": [
+    "smartphones",
+    "mobile_devices",
+    "computing",
+    "robotics",
+    "audio",
+    "imaging",
+    "operating_systems",
+    "software",
+    "games",
+    "AI_models",
+    "agent_frameworks",
+    "protocols",
+    "scientific_instruments",
+    "education_technology",
+    "cultural_technology"
+  ],
+  "recovery_states": [
+    "DISCOVERED",
+    "DOCUMENTED",
+    "PRESERVED",
+    "AUDITED",
+    "RESTORED",
+    "REACTIVATED",
+    "ADAPTED",
+    "INTEGRATED",
+    "VERIFIED",
+    "ARCHIVED"
+  ],
+  "intervention_paths": [
+    "PRESERVE",
+    "RESTORE",
+    "REACTIVATE",
+    "UPDATE",
+    "SYMBIOTIZE",
+    "REINVENT",
+    "DOCUMENT_NO_INTERVENTION"
+  ],
+  "universality_gates": {
+    "U0": "Hypothesis only; evidence insufficient.",
+    "U1": "Distinctive property documented.",
+    "U2": "Recovery or reconstruction reproducible.",
+    "U3": "Transfer demonstrated in a second defined context.",
+    "U4": "Repeated utility in multiple independent defined contexts.",
+    "U5": "Independent replication by third parties or teams."
+  },
+  "first_pilot": {
+    "scope": "Build an initial candidate inventory of 100 technologies, with smartphones and mobile devices among the first categories.",
+    "status": "PLANNED_NOT_EXECUTED",
+    "selection_requires": [
+      "distinctive_property",
+      "provenance",
+      "recoverability",
+      "rights_review",
+      "safety_review",
+      "transfer_hypothesis",
+      "evidence_plan"
+    ]
+  }
+}
