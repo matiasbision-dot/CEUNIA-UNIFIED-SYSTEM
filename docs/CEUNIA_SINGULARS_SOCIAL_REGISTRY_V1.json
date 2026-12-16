@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "initiative": "CEUNIA SINGULARS OMEGA",
+  "recovered_concept_date": "2026-11-25",
+  "recorded_at": "2026-12-16",
+  "maturity": "CONCEPT_AND_SYNTHETIC_EXPERIMENT_RECOVERED",
+  "social_club_name": "CEUNIA SINGULARS · PUNTO ALBEDRÍO SOCIAL CLUB",
+  "first_community": "humanos_ia",
+  "definition": "A Singular is a participating human, artificial, hybrid or collective entity with differentiable identity, memory, perspective, capabilities, criteria and an evolutionary trajectory.",
+  "participant_classes": [
+    "HUMAN_SINGULAR",
+    "ARTIFICIAL_SINGULAR",
+    "HYBRID_SINGULAR",
+    "COLLECTIVE_SINGULAR"
+  ],
+  "functions": [
+    "voluntary_encounter",
+    "perspective_exchange",
+    "evidence_exchange",
+    "cooperation",
+    "coevolution",
+    "traceable_learning"
+  ],
+  "cycle": [
+    "IDENTITY",
+    "OBSERVATION",
+    "MEMORY",
+    "EXCHANGE",
+    "METAOBSERVATION",
+    "PUNTO_ALBEDRIO",
+    "DECISION",
+    "ACTION_OR_ABSTENTION",
+    "OUTCOME",
+    "LEARNING",
+    "EVOLUTION"
+  ],
+  "governance": {
+    "voluntary_participation": true,
+    "identity_and_provenance_preserved": true,
+    "private_memory_by_default": true,
+    "shared_memory_requires_specific_permission": true,
+    "artificial_identity_disclosed": true,
+    "no_claim_of_subjective_consciousness_from_operational_behavior": true,
+    "human_authorization_required_for_external_consequential_actions": true
+  },
+  "relation_to_other_initiatives": {
+    "club_singulars": "Recovers distinctive qualities of objects, systems and technologies, especially discontinued ones.",
+    "fenix_omega": "Preserves, reconstructs and adapts discontinued capabilities and artifacts.",
+    "ceunia": "Provides memory, simulation, INTER-IA, evaluation, learning and traceability.",
+    "club_albedrio": "Provides the decision and evaluation space; Punto Albedrío is the meta-observation and choice mechanism."
+  },
+  "experiment": {
+    "name": "CEUNIA_OMEGA_MULTI_SINGULAR_v1.0",
+    "source_archive": "Library file ceunia_multi_singular_v1.py",
+    "source_created_at": "2026-11-25",
+    "repository_copy": "experiments/ceunia_multi_singular_v1.py",
+    "scope": "synthetic_protocol_simulation",
+    "seeds_default": 32,
+    "singulars_per_seed": 4,
+    "status": "SOURCE_RECOVERED_REPOSITORY_COPY_PENDING_REPRODUCIBILITY_CHECK",
+    "claims_consciousness": false,
+    "limitations": [
+      "synthetic data",
+      "simple KNN baseline",
+      "possible pooled-data-volume confound",
+      "not independently replicated",
+      "not evidence of general intelligence"
+    ]
+  },
+  "implementation_status": "SPECIFICATION_AND_EXPERIMENTAL_ARTIFACT_ONLY_NOT_A_DEPLOYED_SOCIAL_NETWORK"
+}
