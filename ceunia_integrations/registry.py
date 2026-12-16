@@ -36,6 +36,8 @@ PROVIDER_MANIFESTS = {
             OperationCapability("graph.read", ("microsoft.graph.read",), allowed_domains=(IntegrationDomain.CEUNIA_PLATFORM,)),
             OperationCapability("powerbi.read", ("microsoft.powerbi.read",), allowed_domains=(IntegrationDomain.CEUNIA_PLATFORM,)),
             OperationCapability("graph.write", ("microsoft.graph.write",), True, allowed_domains=(IntegrationDomain.CEUNIA_PLATFORM,)),
+            OperationCapability("foundry.models.invoke", ("microsoft.foundry.models.invoke",), allowed_domains=(IntegrationDomain.CEUNIA_PLATFORM,)),
+            OperationCapability("foundry.agents.run", ("microsoft.foundry.agents.run",), allowed_domains=(IntegrationDomain.CEUNIA_PLATFORM,)),
         ),
         environments=(Environment.SANDBOX, Environment.STAGING, Environment.PRODUCTION),
         documentation_url="https://learn.microsoft.com/graph/overview",
