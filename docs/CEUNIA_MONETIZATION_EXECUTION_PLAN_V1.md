@@ -62,6 +62,7 @@ Para Argentina: cotizar en moneda y modalidad de pago expresamente acordadas, de
 - Repositorio público CEUNIA-UNIFIED-SYSTEM.
 - CEUNIA Studio como prototipo local de observación, Punto Albedrío, Evolution Audit, INTER-IA y CER.
 - Especificaciones de arquitectura, métricas, privacidad y trazabilidad.
+- Códice CEUNIA integrado con MetaCode Ω 2.0 para organizar representaciones, relaciones y notas de evidencia; no valida verdad, autoría ni calidad de proveedores.
 - Contratos y módulos experimentales para registro/evaluación.
 - Catálogo comercial conceptual ya publicado.
 
