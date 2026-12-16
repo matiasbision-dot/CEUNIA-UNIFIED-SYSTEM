@@ -1,8 +1,8 @@
 """CEUNIA recursive meta-observation (bounded, explicit and auditable).
 
-This module records successive observation layers. It does not infer feelings,
-subjective experience, consciousness, or autonomous authority. Every reflective
-layer must be supplied explicitly by the caller.
+This module records successive observation layers as a forest of independently
+rooted chains. It does not infer feelings, subjective experience, consciousness,
+or autonomous authority. Every reflective layer is supplied explicitly.
 """
 from __future__ import annotations
 
@@ -51,12 +51,10 @@ class RecursiveObservation:
 
 
 class RecursiveMetaObserver:
-    """Bounded chain of first-, second- and third-order observations.
+    """Bounded forest of first-, second- and third-order observations.
 
-    Depth 1 observes a state.
-    Depth 2 explicitly reviews how the first observation was made.
-    Depth 3 explicitly reviews the observer's operational self-model.
-    The default ceiling is three layers to prevent unbounded self-reference.
+    Each root starts an independent chain at depth 1. A chain may branch:
+    multiple observations may explicitly review the same parent event.
     """
 
     def __init__(
@@ -99,6 +97,12 @@ class RecursiveMetaObserver:
         if parent is not None and not isinstance(parent, RecursiveObservation):
             raise ValueError("invalid_parent_observation")
 
+        if parent is not None:
+            if parent not in self._events:
+                raise ValueError("parent_observation_not_in_this_observer_history")
+            if not self._valid_single(parent):
+                raise ValueError("parent_observation_hash_invalid")
+
         depth = 1 if parent is None else parent.depth + 1
         if depth > self.max_depth:
             raise ValueError("maximum_observation_depth_reached")
@@ -106,10 +110,6 @@ class RecursiveMetaObserver:
             raise ValueError("meta_observation_required_after_first_order")
         if depth >= 3 and (not isinstance(self_model, str) or not self_model.strip()):
             raise ValueError("operational_self_model_required_at_third_order")
-        if parent is not None and not self._valid_single(parent):
-            raise ValueError("parent_observation_hash_invalid")
-        if parent is not None and parent not in self._events:
-            raise ValueError("parent_observation_not_in_this_observer_history")
 
         timestamp = self.clock()
         if not isinstance(timestamp, datetime) or timestamp.tzinfo is None or timestamp.utcoffset() is None:
@@ -130,32 +130,65 @@ class RecursiveMetaObserver:
             "created_at": timestamp.astimezone(timezone.utc).isoformat(),
         }
         event = RecursiveObservation(**payload, content_hash=_digest(payload))
-        self._events.append(event)
+
+        # Persist first. A failed store must not leave an in-memory event that
+        # appears committed when the configured memory rejected the write.
         if self.memory is not None:
-            self.memory.store({
+            store = getattr(self.memory, "store", None)
+            if not callable(store):
+                raise TypeError("memory_store_method_required")
+            stored = store({
                 "record_type": "recursive_meta_observation",
                 **event.to_dict(),
             })
+            if stored is False:
+                raise RuntimeError("memory_store_rejected_observation")
+
+        self._events.append(event)
         return event
 
     @staticmethod
     def _valid_single(event: RecursiveObservation) -> bool:
-        return event.content_hash == _digest(event.payload())
+        try:
+            return event.content_hash == _digest(event.payload())
+        except (TypeError, ValueError):
+            return False
 
     def history(self) -> tuple[RecursiveObservation, ...]:
         return tuple(self._events)
 
     def verify_chain(self) -> bool:
-        """Verify payload hashes, parent links, depth order and event uniqueness."""
+        """Verify every root and branch in the observation forest.
+
+        Parent links must point to an earlier event in this observer's history;
+        depth must increase by one and every event payload must match its hash.
+        Independent roots and sibling branches are valid.
+        """
+        by_hash: dict[str, RecursiveObservation] = {}
         seen_ids: set[str] = set()
-        previous: RecursiveObservation | None = None
+
         for event in self._events:
             if event.event_id in seen_ids or not self._valid_single(event):
                 return False
-            seen_ids.add(event.event_id)
-            expected_depth = 1 if previous is None else previous.depth + 1
-            expected_parent = None if previous is None else previous.content_hash
-            if event.depth != expected_depth or event.parent_hash != expected_parent:
+            if event.content_hash in by_hash:
                 return False
-            previous = event
+            seen_ids.add(event.event_id)
+
+            if event.parent_hash is None:
+                if event.depth != 1 or event.order != "first_order":
+                    return False
+            else:
+                parent = by_hash.get(event.parent_hash)
+                if parent is None:
+                    return False
+                expected_depth = parent.depth + 1
+                expected_order = (
+                    ("first_order", "second_order", "third_order")[expected_depth - 1]
+                    if expected_depth <= 3 else f"bounded_order_{expected_depth}"
+                )
+                if event.depth != expected_depth or event.order != expected_order:
+                    return False
+
+            by_hash[event.content_hash] = event
+
         return True
