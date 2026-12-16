@@ -1,6 +1,12 @@
 name: CEUNIA Omega Agent Watch
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'core/agents/**'
+      - 'tests/test_enterprise_watch_agents.py'
+      - '.github/workflows/ceunia-agent-watch.yml'
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
@@ -9,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ceunia-omega-agent-watch
+  group: ceunia-omega-agent-watch-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
