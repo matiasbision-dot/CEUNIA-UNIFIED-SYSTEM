@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""CEUNIA MULTI-SINGULAR v2.0. Synthetic, reproducible benchmark only."""
+"""CEUNIA MULTI-SINGULAR v2.0. Synthetic, reproducible benchmark only.
+
+Audit note: CI runs the self-tests and all four benchmark conditions.
+"""
 from __future__ import annotations
 import argparse, hashlib, json, random, statistics
 from collections import Counter
