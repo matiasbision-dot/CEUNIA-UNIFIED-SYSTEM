@@ -27,6 +27,10 @@ class RecursiveEvolutionBridge:
             raise TypeError("meic_staff_required")
         if not callable(getattr(memory, "store", None)):
             raise TypeError("memory_store_method_required")
+        if observer.memory is not memory:
+            raise ValueError("observer_memory_must_match_bridge_memory")
+        if getattr(meic, "memory", None) is not memory:
+            raise ValueError("meic_memory_must_match_bridge_memory")
         self.observer = observer
         self.meic = meic
         self.memory = memory
@@ -67,6 +71,9 @@ class RecursiveEvolutionBridge:
             current_alternative_id=current_alternative_id,
             human_authorized=human_authorized, now=now,
         )
+
+        if not assessment.persisted:
+            raise RuntimeError("meic_assessment_memory_store_rejected")
 
         payload = {
             "schema": "CEUNIA-RECURSIVE-EVOLUTION-CER-1.0",
