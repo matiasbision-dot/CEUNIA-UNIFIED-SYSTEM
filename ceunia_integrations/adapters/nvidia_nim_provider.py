@@ -7,6 +7,7 @@ I/O. Credentials are injected into the underlying client by the caller.
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 import json
 from typing import Any, Mapping
@@ -153,8 +154,16 @@ class NvidiaNimProviderAdapter:
             raise PermissionError("operation_not_supported_by_nvidia_nim_adapter")
 
         estimated_cost = request.payload.get("estimated_cost_usd")
+        # Inference is potentially billable. Never let a caller label it free
+        # by supplying zero or a non-finite/invalid estimate.
+        try:
+            positive_estimate = Decimal(str(estimated_cost))
+        except (InvalidOperation, TypeError, ValueError):
+            raise PermissionError("positive_cost_estimate_required") from None
+        if not positive_estimate.is_finite() or positive_estimate <= 0:
+            raise PermissionError("positive_cost_estimate_required")
         validate_budgeted_execution(
-            request, self.manifest, grant, self._budget_policy, estimated_cost,
+            request, self.manifest, grant, self._budget_policy, positive_estimate,
         )
 
         model = request.payload.get("model")
