@@ -2,7 +2,7 @@
 
 CEUNIA evalúa inteligencia no solo por rendimiento, sino también por coherencia, adaptabilidad, seguridad, autonomía y capacidad de corregir su trayectoria con evidencia.
 
-La especificación transversal y operativa está en [MEDICION-OMEGA.md](MEDICION-OMEGA.md).
+La especificación transversal y operativa está en [MEDICION-OMEGA.md](MEDICION-OMEGA.md). El catálogo de indicadores propios, resultados históricos, niveles de evidencia y contratos de cálculo está en [CEUNIA_METRICAS_NATIVAS_REGISTRO_V1.md](docs/CEUNIA_METRICAS_NATIVAS_REGISTRO_V1.md).
 
 ## Ciclo de medición
 
