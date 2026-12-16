@@ -38,6 +38,8 @@ Ninguna etiqueta ni hash convierte una afirmación en verdad validada. La integr
 
 El Códice organiza la representación; MetaCode evalúa el reporte experimental. MCP puede transportar los objetos, pero no valida su contenido.
 
+El puente recursivo MEIC/Punto Albedrío/CER está integrado en un módulo separado. La nota del Códice puede incorporarse a su contexto de evidencia, pero no hereda ni demuestra persistencia durable, autoría verificada o aprobación de ejecución.
+
 ## Verificación requerida
 
 Ejecutar `python -m unittest discover -s tests -v` y `python -m py_compile ceunia/metacode/codex.py tests/test_metacode_codex_integration.py`. La integración no se considera terminada hasta que CI pase y se revise el diff contra `main`.
