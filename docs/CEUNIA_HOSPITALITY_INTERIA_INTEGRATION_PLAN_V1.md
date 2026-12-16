@@ -7,16 +7,16 @@
 
 ## 1. Decisión ejecutiva
 
-**ONECLICK es una plataforma comercial integral: “All in One Click”.** No se limita a hotelería ni a una vertical. Reúne hoteles, pizzas, bebidas, helados, gastronomía, comercios, servicios y nuevas categorías que se incorporen. La experiencia se organiza desde un único punto de entrada para descubrir, comparar, solicitar y contratar ofertas.
+**ONECLICK es “All in One Click”: un único punto de acceso a múltiples bienes y servicios.** Su novedad no consiste en ejecutar por sí mismo todas las actividades, sino en facilitar al usuario el acceso a lo que necesita desde una sola experiencia y con la menor fricción posible. Hoteles, pizzerías, comercios, transporte y demás proveedores conservan la ejecución especializada, su inventario y su operación. ONECLICK conecta la demanda con esa oferta distribuida.
 
 La separación arquitectónica es funcional, no por rubro:
 
-- **ONECLICK:** producto y experiencia comercial integral, catálogo multi categoría, descubrimiento, selección, carrito/solicitud y operaciones del usuario.
-- **CEUNIA Ω:** núcleo inteligente que coordina agentes, proveedores y flujos mediante INTER-IA; aporta contexto, Metaobservación, evaluación, Punto Albedrío, permisos, trazabilidad CER y aprendizaje.
+- **ONECLICK:** interfaz y punto único de acceso, descubrimiento, selección y derivación/gestión de solicitudes. No necesita producir, alojar, transportar ni prestar directamente cada servicio.
+- **CEUNIA Ω:** capa inteligente que facilita el acceso y la **economía de datos**: reduce la fragmentación, la repetición de búsquedas y la recarga de información; coordina agentes y proveedores mediante INTER-IA, con contexto, Metaobservación, evaluación, Punto Albedrío, permisos, trazabilidad CER y aprendizaje.
 - **CEUNIA Hospitality:** módulo especializado en hotelería. Sus capacidades se exponen mediante contratos/adaptadores y quedan disponibles para ONECLICK, sin convertir Hospitality en un producto comercial separado obligatorio.
 - **Proveedores externos:** fuentes de inventario, tarifas, reservas, pagos, voz, mensajería y logística. Son conectores reemplazables, no la autoridad central del ecosistema.
 
-Por lo tanto, la integración de proveedores hoteleros habilita la categoría **Hoteles** dentro de ONECLICK. No crea una frontera de producto entre ONECLICK y CEUNIA Hospitality. La misma arquitectura permitirá sumar otras categorías sin rediseñar el núcleo.
+Por lo tanto, integrar proveedores hoteleros habilita el acceso a **Hoteles** desde ONECLICK, del mismo modo que los conectores gastronómicos habilitan pizzas, bebidas y helados. Los proveedores realizan la prestación; ONECLICK facilita el acceso y CEUNIA optimiza la coordinación y el uso autorizado de datos. CEUNIA Hospitality aporta conocimiento y conectores especializados, sin constituir una frontera comercial obligatoria.
 
 La integración prioriza interoperabilidad por API/MCP y extracción selectiva de componentes. No se recomienda importar repositorios completos ni mezclar sus bases de datos, credenciales o modelos de autorización. Cada proveedor mantiene scopes, contratos, presupuestos, límites y autorizaciones propios.
 
@@ -61,8 +61,8 @@ La integración prioriza interoperabilidad por API/MCP y extracción selectiva d
 
 ### Responsabilidad por componente
 
-- **ONECLICK:** interfaz y producto comercial multi categoría; presenta ofertas y coordina el recorrido del usuario desde una experiencia única.
-- **CEUNIA Ω:** intención, contexto, selección de agente/proveedor, evaluación, límites, trazabilidad y aprendizaje.
+- **ONECLICK:** punto único de acceso multi categoría; presenta opciones y facilita el recorrido del usuario hacia proveedores externos.
+- **CEUNIA Ω:** intención, contexto, selección de agente/proveedor, reducción de fricción y duplicación de datos, evaluación, límites, trazabilidad y aprendizaje. No sustituye la operación especializada del proveedor.
 - **CEUNIA Hospitality:** capacidades especializadas de hotelería expuestas como módulo consumible por ONECLICK y por otros canales autorizados.
 - **AWS sample:** patrón de voz/chat y herramientas MCP; no es requisito adoptar toda su infraestructura AWS.
 - **TourMind:** proveedor candidato para búsqueda y flujo de reserva/pago. Mantenerlo como servicio externo hasta evaluar API, términos, SLA, tratamiento de datos y portabilidad.
@@ -86,7 +86,7 @@ Cada adaptador debe exponer:
 
 Sobre de evento recomendado: `event_id`, `tenant_id`, `provider_id`, `adapter_version`, `vertical_id`, `event_type`, `occurred_at`, `correlation_id`, `idempotency_key`, `source_reference`, `payload_hash`, `sensitivity`, `approval_reference`, `schema_version`.
 
-El catálogo ONECLICK normaliza atributos comunes (categoría, ubicación, disponibilidad, precio, moneda, condiciones, proveedor y vigencia) y conserva extensiones específicas de cada vertical. No se deben forzar los campos hoteleros sobre productos gastronómicos ni viceversa.
+El índice/catálogo de acceso ONECLICK normaliza atributos comunes (categoría, ubicación, disponibilidad declarada, precio, moneda, condiciones, proveedor y vigencia) y conserva extensiones específicas de cada vertical. La fuente de verdad sigue siendo el proveedor. La economía de datos significa pedir una vez lo que pueda reutilizarse legítimamente, evitar recapturas y transferir solo los datos necesarios, con consentimiento, finalidad, minimización, seguridad y posibilidad de revocación. No significa apropiarse ni comercializar datos personales sin autorización.
 
 No guardar claves, tokens, datos completos de tarjetas ni información personal innecesaria en logs. Los secretos se gestionan fuera del repositorio.
 
@@ -182,4 +182,4 @@ Una migración solo se propone mediante PR cuando:
 - [ ] Piloto sandbox aprobado.
 - [ ] PR de integración de código aprobado.
 
-**Conclusión:** ONECLICK es la experiencia comercial integral multi categoría. Hotelería se incorpora como una categoría más, habilitada por CEUNIA Hospitality y conectores reemplazables coordinados por INTER-IA. Comenzar por búsqueda/cotización y conversación; habilitar reservas y pagos únicamente después de validación contractual, técnica y transaccional. CEUNIA sigue siendo el plano de orquestación, gobierno y trazabilidad.
+**Conclusión:** ONECLICK ofrece un único punto de acceso; los proveedores externos realizan los servicios. CEUNIA facilita ese acceso y aporta economía de datos mediante INTER-IA: menos fragmentación, menos pasos repetidos y reutilización autorizada y segura de la información necesaria. Hotelería es una categoría más. Comenzar por búsqueda/derivación/cotización; habilitar compromisos transaccionales solo después de validación contractual, técnica y operativa. CEUNIA conserva el plano de inteligencia, coordinación, gobierno y trazabilidad.
