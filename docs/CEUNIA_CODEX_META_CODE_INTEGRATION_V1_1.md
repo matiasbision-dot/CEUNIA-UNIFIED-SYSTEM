@@ -29,8 +29,8 @@ Ninguna etiqueta ni hash convierte una afirmación en verdad validada. La integr
 2. Una traducción crea una unidad derivada y conserva el identificador/hash de origen.
 3. La traducción hereda clase de evidencia y dominio; no puede elevarlos.
 4. Tamaño, color, forma, posición y resaltado afectan la presentación, no la evidencia.
-5. Las relaciones con referencias desconocidas fallan de forma cerrada.
-6. Los datos somáticos sensibles se mantienen restringidos por defecto.
+5. Las relaciones con referencias desconocidas fallan de forma cerrada; la genealogía `parent_code_ids` debe ser acíclica.
+6. Toda unidad de tipo somático debe marcarse explícitamente como `restricted`; `public` e `internal` se rechazan.
 
 ## Flujo integrado
 
