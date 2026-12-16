@@ -121,6 +121,17 @@ class NvidiaNimProviderAdapterTests(unittest.TestCase):
             self.adapter.execute(make_request(payload=payload), make_grant())
         self.assertEqual(self.client.inference_calls, 0)
 
+    def test_zero_cost_estimate_cannot_bypass_paid_inference_budget(self):
+        payload = {
+            "model": "test-model",
+            "messages": [{"role": "user", "content": "ping"}],
+            "max_tokens": 32,
+            "estimated_cost_usd": "0",
+        }
+        with self.assertRaisesRegex(PermissionError, "positive_cost_estimate_required"):
+            self.adapter.execute(make_request(payload=payload), make_grant())
+        self.assertEqual(self.client.inference_calls, 0)
+
     def test_monthly_budget_limit_blocks_request(self):
         adapter = NvidiaNimProviderAdapter(
             self.client,
