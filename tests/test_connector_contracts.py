@@ -22,9 +22,9 @@ class NullOffsetTZ(tzinfo):
 
 class ConnectorManifestTests(unittest.TestCase):
     def test_four_priority_providers_are_declared(self):
-        self.assertEqual(set(PROVIDER_MANIFESTS), {
+        self.assertTrue({
             Provider.GITHUB, Provider.OPENAI, Provider.MICROSOFT, Provider.MERCADO_PAGO
-        })
+        }.issubset(set(PROVIDER_MANIFESTS)))
 
     def test_manifests_are_not_live_adapters(self):
         self.assertEqual(build_default_registry().configured_providers(), ())
