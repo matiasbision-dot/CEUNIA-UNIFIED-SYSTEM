@@ -1,0 +1,54 @@
+name: CEUNIA NVIDIA NIM ProviderAdapter
+
+on:
+  pull_request:
+    paths:
+      - "ceunia_integrations/contracts.py"
+      - "ceunia_integrations/registry.py"
+      - "ceunia_integrations/adapters/**"
+      - "ceunia_integrations/cost_controls.py"
+      - "tests/test_nvidia_nim_adapter.py"
+      - "tests/test_nvidia_nim_provider_adapter.py"
+      - ".github/workflows/ceunia-nvidia-nim-provider-adapter.yml"
+  push:
+    branches:
+      - "main"
+    paths:
+      - "ceunia_integrations/contracts.py"
+      - "ceunia_integrations/registry.py"
+      - "ceunia_integrations/adapters/**"
+      - "ceunia_integrations/cost_controls.py"
+      - "tests/test_nvidia_nim_adapter.py"
+      - "tests/test_nvidia_nim_provider_adapter.py"
+      - ".github/workflows/ceunia-nvidia-nim-provider-adapter.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  nvidia-nim-provider-adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install bounded CI dependencies
+        run: python -m pip install -r requirements-ci.txt
+      - name: Compile provider adapter and contracts
+        run: python -m compileall -q ceunia_integrations tests
+      - name: Run NVIDIA NIM client tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p "test_nvidia_nim_adapter.py" -v
+      - name: Run provider-neutral NIM adapter tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p "test_nvidia_nim_provider_adapter.py" -v
+      - name: Run shared connector contract tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p "test_connector_contracts.py" -v
