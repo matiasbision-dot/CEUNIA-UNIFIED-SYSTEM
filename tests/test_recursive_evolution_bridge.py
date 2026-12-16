@@ -29,6 +29,17 @@ class RecursiveEvolutionBridgeTests(unittest.TestCase):
                         .9, .9, .8, .7, .8, external_effect=True, irreversible=True),
         )
 
+    def test_bridge_requires_one_shared_memory_for_all_layers(self):
+        with self.assertRaisesRegex(ValueError, "observer_memory_must_match_bridge_memory"):
+            RecursiveEvolutionBridge(
+                observer=RecursiveMetaObserver(), meic=self.meic, memory=self.memory
+            )
+        other_meic = MEICStaff(memory=CEUNIAMemory())
+        with self.assertRaisesRegex(ValueError, "meic_memory_must_match_bridge_memory"):
+            RecursiveEvolutionBridge(
+                observer=self.observer, meic=other_meic, memory=self.memory
+            )
+
     def test_links_three_orders_to_pa_decision_and_cer(self):
         result = self.bridge.assess_cycle(
             subject="test workflow", observed_state="unexpected outcome",
