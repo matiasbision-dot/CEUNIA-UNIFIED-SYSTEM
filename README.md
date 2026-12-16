@@ -232,6 +232,7 @@ La tesis de producto y arquitectura está documentada en [`docs/ONECLICK-DATA-EC
 - [INTER-IA Ω: migración NVIDIA, interoperabilidad y productos](docs/CEUNIA_INTERIA_NVIDIA_MIGRATION_AND_PRODUCTS_2026-12-16.md): actualización de ciclo de vida NeMo Agent Toolkit y evaluación de NeMo Relay, Fabric y Helix; cartera de productos y piloto PYMEs.
 - [Orquestador provider-neutral con Punto Albedrío](ceunia_integrations/meta_orchestrator.py): prototipo sin red por defecto, selección por capacidad/costo/latencia, aprobación explícita y huella de ejecución.
 - [Pruebas del orquestador](tests/test_meta_orchestrator.py): pruebas de selección, límites y bloqueo de ejecución sin aprobación.
+- [Registro de ejecución AFTERLIGHTS EV7 + METALEXICON Ω](experiments/CEUNIA_AFTERLIGHTS_EV7_METALEXICON_OMEGA_EXECUTION_2026-12-16.md): métricas reproducidas, candidatos conceptuales, límites y SHA-256 del notebook ejecutado.
 
 
 - [Propuesta de contribución recíproca CEUNIA ↔ OpenAI](docs/CEUNIA_OPENAI_RECIPROCAL_CONTRIBUTIONS_PROPOSAL_V1.md): líneas de aporte, piloto, artefactos, canales de colaboración, evidencia y condiciones de propiedad intelectual.
