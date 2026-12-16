@@ -56,6 +56,40 @@ class IntegrationSpec:
 
 
 @dataclass(frozen=True)
+class HealthcheckEvidence:
+    """Structured adapter evidence; structure is validated, authenticity is not.
+
+    evidence_ref should point to an independently retained adapter log or receipt.
+    This record is not a cryptographic signature and must not be treated as proof
+    of provider identity unless the adapter verifies that separately.
+    """
+    provider: str
+    domain: IntegrationDomain
+    verifier: str
+    evidence_ref: str
+    checked_at: datetime
+    expires_at: datetime
+    passed: bool = True
+
+    def validate(self, *, provider: str, domain: IntegrationDomain,
+                  now: datetime | None = None) -> None:
+        if self.provider != provider or self.domain is not domain:
+            raise ValueError("healthcheck_evidence_subject_mismatch")
+        if not self.verifier.strip() or not self.evidence_ref.strip():
+            raise ValueError("healthcheck_evidence_reference_required")
+        if not self.passed:
+            raise ValueError("healthcheck_evidence_not_passed")
+        if (self.checked_at.tzinfo is None or self.checked_at.utcoffset() is None
+                or self.expires_at.tzinfo is None or self.expires_at.utcoffset() is None):
+            raise ValueError("timezone_aware_healthcheck_timestamps_required")
+        current = now or datetime.now(timezone.utc)
+        if self.checked_at > current:
+            raise ValueError("healthcheck_evidence_from_future")
+        if self.expires_at <= current or self.expires_at <= self.checked_at:
+            raise ValueError("healthcheck_evidence_expired_or_invalid")
+
+
+@dataclass(frozen=True)
 class IntegrationReadiness:
     provider: str
     domain: str
@@ -102,6 +136,7 @@ class IntegrationRegistry:
         authorized_scopes: Iterable[str] = (),
         required_capabilities: Iterable[str] = (),
         healthcheck_passed: bool = False,
+        healthcheck_evidence: HealthcheckEvidence | None = None,
     ) -> IntegrationReadiness:
         spec = self.get(provider)
         if domain not in spec.domains:
@@ -114,9 +149,13 @@ class IntegrationRegistry:
         unknown_caps = set(caps) - set(spec.capabilities)
         if unknown_caps:
             raise ValueError("requested_capability_not_declared")
+        if healthcheck_passed and healthcheck_evidence is None:
+            raise ValueError("healthcheck_evidence_required")
+        if healthcheck_evidence is not None:
+            healthcheck_evidence.validate(provider=provider, domain=domain)
         if missing:
             status = ReadinessStatus.NOT_CONFIGURED
-        elif healthcheck_passed and scopes:
+        elif healthcheck_evidence is not None and scopes:
             status = ReadinessStatus.HEALTHCHECK_PASSED
         elif scopes:
             status = ReadinessStatus.AUTHORIZED_UNVERIFIED
