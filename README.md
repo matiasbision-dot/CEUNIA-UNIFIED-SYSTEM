@@ -21,7 +21,9 @@ CEUNIA reúne especificaciones, módulos de software, prototipos y experimentos 
 ## Empezar aquí
 
 - [Arquitectura general](ARCHITECTURE.md)
-- [White Paper](WHITEPAPER.md)
+- [Documento Maestro: Whitepaper + Manifiesto + Evolución](docs/CEUNIA_WHITEPAPER_MANIFIESTO_DOCUMENTO_MAESTRO_OMEGA_V1.md)
+- [Manifiesto CEUNIA Ω](MANIFIESTO.md)
+- [White Paper base](WHITEPAPER.md)
 - [Arquitectura de plataforma](PLATFORM-ARCHITECTURE.md)
 - [Medición evolutiva Ω](MEDICION-OMEGA.md)
 - [Métricas](METRICS.md)
