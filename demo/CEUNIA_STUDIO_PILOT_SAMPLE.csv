@@ -1,0 +1,6 @@
+subject,domain,detail,confidence,evidence
+Pedido con información incompleta,Comercio,"Caso ficticio DEMO-001: el pedido interno llegó sin una especificación de producto. No se atribuye a un cliente real.",media,Simulación
+Diferencia entre stock registrado y conteo,Operaciones,"Caso ficticio DEMO-002: el registro muestra 18 unidades y el conteo de muestra muestra 15. Requiere revisión antes de corregir.",alta,Dato importado sintético
+Consulta de entrega sin estado actualizado,Comercio,"Caso ficticio DEMO-003: una consulta de seguimiento no tiene actualización visible en la planilla de ejemplo.",media,Simulación
+Reclamo por producto alternativo,Atención,"Caso ficticio DEMO-004: se ofreció una alternativa, pero no quedó registrado el criterio de equivalencia.",baja,Hipótesis
+Revisión de excepción antes de cerrar,Operaciones,"Caso ficticio DEMO-005: el equipo necesita decidir si continuar, esperar o escalar una excepción.",media,Observación de demostración

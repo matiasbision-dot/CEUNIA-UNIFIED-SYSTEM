@@ -46,6 +46,9 @@ CEUNIA mantiene un núcleo independiente y se integra con proveedores mediante a
 - [Productos y ecosistema](PRODUCTS.md)
 - [Auditoría de publicación y madurez pública (16-12-2026)](docs/CEUNIA_PUBLIC_RELEASE_AUDIT_2026-12-16.md)
 - [Oferta piloto asistido CEUNIA Studio v1.0](docs/CEUNIA_STUDIO_PILOT_OFFER_V1.md)
+- [Guion de demo CEUNIA Studio v1.0](docs/CEUNIA_STUDIO_DEMO_RUNBOOK_V1.md)
+- [Prospección piloto Mar del Plata v1.0](docs/CEUNIA_MDP_PILOT_PROSPECTING_V1.md)
+- [CSV sintético para demostración](demo/CEUNIA_STUDIO_PILOT_SAMPLE.csv)
 - [Integraciones del ecosistema](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md)
 - [Plan de preparación para créditos y recursos de desarrollo de IA](docs/CEUNIA_OPENAI_CREDITS_FUNDING_READINESS_PLAN_V1.md): vías oficiales, requisitos, evidencias, presupuesto y hoja de ruta.
 - [ONECLICK](ONECLICK/README.md)
