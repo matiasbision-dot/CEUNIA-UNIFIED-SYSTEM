@@ -24,6 +24,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '20'
+      - name: Test Evolution Audit metrics
+        run: node --test apps/ceunia-studio/tests/*.test.cjs
       - name: Check Studio JavaScript syntax
         run: |
           node --check apps/ceunia-studio/app.js
