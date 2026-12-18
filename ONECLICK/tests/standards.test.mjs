@@ -1,0 +1,11 @@
+import { strict as assert } from "node:assert";
+import { readFile } from "node:fs/promises";
+const source = await readFile(new URL("../app.js", import.meta.url), "utf8");
+assert.match(source, /combo cuatro/);
+assert.match(source, /Big Mac/);
+assert.match(source, /Coca-Cola/);
+assert.match(source, /Papas fritas/);
+assert.match(source, /Pizza estándar/);
+assert.match(source, /geolocation/);
+assert.match(source, /no se envió a ningún proveedor/);
+console.log("ONECLICK voice MVP static contract checks passed.");
