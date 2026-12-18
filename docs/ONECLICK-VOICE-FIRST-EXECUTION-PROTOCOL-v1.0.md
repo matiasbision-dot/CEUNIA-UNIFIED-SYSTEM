@@ -70,6 +70,16 @@ This is **semantic economy**: extract the maximum actionable meaning from the mi
 The user may correct a default at any time. Corrections update the current request immediately; persistent preference learning requires an appropriate user-controlled setting or permission. CER records the applied default and any correction so the team can measure whether the convention is working.
 
 
+
+### 2.4 Founder-defined local standard: McDonald's Combo 4
+
+For the initial CEUNIA pilot, the spoken expression **“combo cuatro”** or **“combo 4”** resolves to the following user-defined standard:
+- 1 Big Mac;
+- 1 large Coca-Cola;
+- 1 medium fries.
+
+This is a pilot convention supplied by the founder, not a claim that Combo 4 has the same composition in every country, menu revision or restaurant. Before any paid order, the local provider catalog must confirm item identity, availability, substitutions, final price and applicable terms. If the current catalog does not match this convention, ONECLICK must not silently substitute a different meal; it should show the mismatch and ask only for the decision needed to proceed.
+
 ## 3. Standing preferences and delegated authority
 
 The user may configure reusable preferences once:

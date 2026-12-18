@@ -1,57 +1,47 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10131b">
-<meta name="description" content="ONECLICK. All in one click. Una necesidad, una entrada simple y una mejor decisión.">
-<title>ONECLICK — All in one click.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11151d">
+<meta name="description" content="ONECLICK de CEUNIA. Una intención, máxima resolución útil.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>ONECLICK · CEUNIA</title>
 <style>
-:root{color-scheme:dark;--bg:#10131b;--panel:#191e29;--line:#30394b;--text:#f4f6fb;--muted:#aab4c7;--accent:#b7f36b}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#202a3a 0,var(--bg) 60%);color:var(--text);font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;padding:22px}
-main{width:min(100%,650px);text-align:center}.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--accent);font-weight:800}.title{font-size:clamp(38px,9vw,66px);line-height:.98;letter-spacing:-.055em;margin:18px 0}.subtitle{color:var(--muted);margin:0 auto 28px;max-width:440px}
-.launch{width:142px;height:142px;border-radius:50%;border:1px solid #d8ff9a;background:linear-gradient(145deg,#d4ff91,#9bd64c);color:#172011;font-size:19px;font-weight:900;box-shadow:0 0 0 12px #b7f36b12,0 18px 65px #b7f36b25;cursor:pointer}.launch:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid white;outline-offset:4px}
-.panel{display:none;text-align:left;background:rgba(25,30,41,.96);border:1px solid var(--line);border-radius:22px;padding:20px;margin:28px 0 0}.panel.open{display:block}.label{display:block;font-weight:750;margin-bottom:10px}textarea{width:100%;min-height:84px;resize:vertical;background:#10141d;border:1px solid #465168;border-radius:13px;color:var(--text);padding:14px;font:inherit}.actions{display:flex;gap:10px;margin-top:12px}.action{flex:1;border:1px solid #465168;border-radius:12px;padding:12px;background:#283244;color:var(--text);font:inherit;font-weight:750;cursor:pointer}.action.primary{background:var(--accent);color:#172011;border:0}.hint,.status{font-size:13px;color:var(--muted)}.status{margin:14px 0 0}.foot{margin-top:28px;color:#8792a7;font-size:12px}.result{display:none;text-align:left;margin-top:16px;padding:14px;border-left:3px solid var(--accent);background:#10141d;border-radius:0 12px 12px 0}.result.show{display:block}
+:root{color-scheme:dark;--bg:#0e1219;--panel:#171e29;--line:#344153;--ink:#f5f7fb;--muted:#aab5c5;--lime:#c8f27a;--cyan:#8be0d1}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 0,#263346 0,transparent 55%),var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(100%,560px);text-align:center}.brand{font-size:12px;letter-spacing:.24em;font-weight:850;color:var(--lime)}h1{font-size:clamp(42px,10vw,68px);letter-spacing:-.065em;line-height:.92;margin:20px 0 12px}.tagline{max-width:380px;margin:0 auto 30px;color:var(--muted)}
+.voice{width:174px;height:174px;border:1px solid #e4ffb5;border-radius:50%;background:radial-gradient(circle at 35% 25%,#e6ffb8,#b9e86a 65%,#83b83f);color:#17220e;font-size:19px;font-weight:950;box-shadow:0 0 0 12px #c8f27a12,0 18px 70px #b8e96830;cursor:pointer;touch-action:manipulation;transition:transform .15s,box-shadow .15s}.voice:active{transform:scale(.97)}.voice.listening{animation:pulse 1.15s infinite;box-shadow:0 0 0 18px #c8f27a1c,0 0 55px #c8f27a55}@keyframes pulse{50%{box-shadow:0 0 0 25px #c8f27a08,0 0 75px #c8f27a70}}
+button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:4px}.secondary{display:inline-block;margin-top:24px;border:0;background:none;color:var(--cyan);text-decoration:underline;text-underline-offset:4px;font:inherit;cursor:pointer}
+.status{min-height:28px;margin:22px 0 0;color:var(--muted);font-size:14px}.heard{color:var(--cyan);font-size:13px;min-height:20px}
+.card{margin-top:20px;text-align:left;background:#171e29eF;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 18px 50px #0003}.card[hidden],form[hidden]{display:none}.card h2{font-size:20px;margin:0 0 8px}.summary{font-size:18px;font-weight:800;margin:8px 0}.card ul{padding-left:20px;color:#d7dfeb}.note{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:12px}.location{color:var(--cyan);font-size:13px}.manual{margin:18px auto 0;display:flex;gap:8px}.manual[hidden]{display:none}.manual input{min-width:0;flex:1;background:#101722;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--ink);font:inherit}.manual button{background:var(--lime);color:#17220e;border:0;border-radius:12px;padding:0 16px;font-weight:850}.foot{margin:30px 0 0;color:#8592a6;font-size:12px}.foot strong{color:#c8d2df}.pill{display:inline-block;border:1px solid #41536a;border-radius:99px;padding:4px 9px;color:var(--cyan);font-size:11px;letter-spacing:.08em}
+@media(max-width:380px){.voice{width:150px;height:150px}.card{padding:16px}}
 </style>
 </head>
 <body>
 <main>
-  <div class="eyebrow">ONECLICK · ALL IN ONE CLICK</div>
-  <h1 class="title">Todo en<br>un clic.</h1>
-  <p class="subtitle">Una necesidad. La mejor opción posible. Sin tener que explicar de más.</p>
-  <button class="launch" id="launch" aria-expanded="false" aria-controls="requestPanel">ONE<br>CLICK</button>
-  <section class="panel" id="requestPanel">
-    <label class="label" for="request">¿Qué necesitás?</label>
-    <textarea id="request" placeholder="Decilo o escribilo. Ej.: una muzarella"></textarea>
-    <div class="actions">
-      <button class="action" id="speak" type="button">🎙 Hablar</button>
-      <button class="action primary" id="send" type="button">Enviar pedido →</button>
-    </div>
-    <p class="hint">Podés dar un solo dato. Si querés agregar detalles, también podés.</p>
-    <p class="status" id="status" aria-live="polite">La ubicación se solicita solo cuando hace falta y con tu permiso.</p>
-    <div class="result" id="result" aria-live="polite"></div>
+  <div class="brand">CEUNIA PRESENTA</div>
+  <h1>ONE<br>CLICK.</h1>
+  <p class="tagline">Decí qué necesitás. CEUNIA interpreta el estándar y prepara el recorrido.</p>
+  <button class="voice" id="voiceButton" type="button" aria-label="Pulsar para hablar">
+    <span aria-hidden="true">●</span><br>HABLAR
+  </button>
+  <p class="status" id="status" role="status" aria-live="polite">Un toque. Una palabra. Sin explicaciones de más.</p>
+  <p class="heard" id="heard"></p>
+  <button class="secondary" id="manualToggle" type="button">Escribir en su lugar</button>
+  <form class="manual" id="manualForm" hidden>
+    <input id="manualInput" type="text" autocomplete="off" placeholder="Ej.: pizza, combo cuatro">
+    <button type="submit">Resolver</button>
+  </form>
+  <section class="card" id="result" hidden aria-live="polite">
+    <span class="pill">INTERPRETACIÓN CEUNIA</span>
+    <h2 id="resultTitle"></h2>
+    <div id="resultBody"></div>
   </section>
-  <p class="foot">Prototipo de experiencia · Todavía no realiza compras ni reservas.</p>
+  <p class="foot"><strong>Prototipo funcional de voz e interpretación.</strong><br>Esta versión no realiza pedidos ni cobra. Las compras requieren proveedores, precios y pagos autorizados.</p>
+  <p class="foot" id="standardsNote"></p>
 </main>
-<script>
-const launch=document.querySelector('#launch'), panel=document.querySelector('#requestPanel');
-const input=document.querySelector('#request'), status=document.querySelector('#status'), result=document.querySelector('#result');
-launch.addEventListener('click',()=>{panel.classList.toggle('open');launch.setAttribute('aria-expanded',panel.classList.contains('open'));if(panel.classList.contains('open'))input.focus()});
-document.querySelector('#speak').addEventListener('click',()=>{
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){status.textContent='El reconocimiento de voz no está disponible en este navegador. Podés escribir tu pedido.';return;}
- const rec=new SR();rec.lang='es-AR';rec.interimResults=false;
- status.textContent='Te escucho…';rec.onresult=e=>{input.value=e.results[0][0].transcript;status.textContent='Pedido reconocido. Podés enviarlo.'};
- rec.onerror=()=>status.textContent='No pude reconocer la voz. Probá otra vez o escribí el pedido.';
- rec.onend=()=>{if(status.textContent==='Te escucho…')status.textContent='No se recibió voz. Podés intentarlo de nuevo.'};
- rec.start();
-});
-document.querySelector('#send').addEventListener('click',()=>{
- const request=input.value.trim();if(!request){status.textContent='Decime una sola cosa para empezar.';input.focus();return;}
- result.classList.add('show');
- result.textContent='Pedido recibido: “'+request+'”. En la versión operativa, ONECLICK comparará opciones disponibles por precio-calidad y cercanía, y mostrará una recomendación para confirmar. Esta demo todavía no consulta proveedores ni ejecuta pedidos.';
- status.textContent='Demostración local completada. No se compartió tu pedido ni tu ubicación.';
-});
-</script>
+<script type="module" src="./app.js"></script>
 </body>
 </html>
