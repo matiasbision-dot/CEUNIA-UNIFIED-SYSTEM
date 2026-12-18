@@ -66,7 +66,15 @@ function render(){
   document.querySelector("#decisionCount").textContent=pa;
   document.querySelector("#obsMetric").textContent=obs;
   document.querySelector("#paMetric").textContent=pa;
-  document.querySelector("#evidenceMetric").textContent=events.filter(event=>event.data&&(event.data.evidence||event.data.quality)).length;
+  const auditSummary=window.CEUNIAAudit.summarize(events);
+  document.querySelector("#evidenceMetric").textContent=auditSummary.evidenceComplete;
+  document.querySelector("#auditDistinctSubjects").textContent=auditSummary.uniqueSubjects;
+  document.querySelector("#auditLowConfidence").textContent=auditSummary.lowConfidence;
+  document.querySelector("#auditMissingFields").textContent=auditSummary.missingFields;
+  document.querySelector("#auditDuplicateSubjects").textContent=auditSummary.duplicateSubjects;
+  const renderBreakdown=(selector,items)=>{document.querySelector(selector).innerHTML=items.length?items.map(item=>'<li><span>'+esc(item.label)+'</span><strong>'+item.count+'</strong></li>').join(""):"<li>Sin datos</li>";};
+  renderBreakdown("#auditDomainBreakdown",auditSummary.domainBreakdown);
+  renderBreakdown("#auditEvidenceBreakdown",auditSummary.evidenceBreakdown);
   const lastHash=events.at(-1)?.hash||"";
   document.querySelector("#lastHash").textContent=lastHash?lastHash.slice(0,12)+"…":"—";
   document.querySelector("#fullHash").textContent=lastHash||"Sin eventos todavía";
@@ -135,6 +143,16 @@ function download(name,content,type){
 }
 document.querySelector("#exportBtn").addEventListener("click",()=>{
   download("ceunia-studio-events.json",JSON.stringify({schema:"ceunia.cer.v1",exported_at:new Date().toISOString(),event_count:events.length,events},null,2),"application/json");
+});
+document.querySelector("#auditReportBtn").addEventListener("click",()=>{
+  const summary=window.CEUNIAAudit.summarize(events);
+  download("ceunia-evolution-audit-summary.json",JSON.stringify({
+    schema:summary.schema,
+    generated_at:new Date().toISOString(),
+    scope:summary.scope,
+    summary,
+    source_event_count:events.length
+  },null,2),"application/json");
 });
 document.querySelector("#downloadCer").addEventListener("click",()=>{
   download("ceunia-cer-package.json",JSON.stringify({schema:"ceunia.cer.v1",generated_at:new Date().toISOString(),algorithm:"SHA-256",limitations:"Local hash chain; not a trusted timestamp or proof of authorship.",event_count:events.length,events},null,2),"application/json");
