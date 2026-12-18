@@ -28,6 +28,12 @@ La cadena SHA-256 permite detectar alteraciones dentro del paquete verificado. P
 
 Cabeceras admitidas: subject, domain, detail, confidence, evidence. Se requiere subject o detail. Se admiten campos entre comillas y saltos de línea dentro de campos entrecomillados.
 
+## Evolution Audit: resumen descriptivo v0.3
+
+El módulo calcula localmente conteos de observaciones, asuntos únicos/repetidos, completitud de evidencia y detalle, niveles de confianza y distribución por dominio/tipo de evidencia. Permite exportar un resumen JSON sin incluir el texto de las observaciones. Los indicadores son descriptivos: no constituyen un score de calidad, no infieren causalidad y no verifican la verdad de las fuentes.
+
+Pruebas automatizadas: `node --test apps/ceunia-studio/tests/*.test.cjs`.
+
 ## Próximas etapas
 
 1. Pruebas funcionales automatizadas de la PWA y revisión de accesibilidad.
