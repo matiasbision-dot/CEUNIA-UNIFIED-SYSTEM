@@ -1,0 +1,19 @@
+{
+  "name": "ONECLICK · CEUNIA",
+  "short_name": "ONECLICK",
+  "description": "Una intención. Máxima resolución útil.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1219",
+  "theme_color": "#11151d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
