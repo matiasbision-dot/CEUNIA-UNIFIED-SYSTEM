@@ -1,7 +1,7 @@
 # CEUNIA Ω — Auditoría de consolidación y fusiones óptimas
 
 **Fecha de revisión:** 16 de diciembre de 2026  
-**Base examinada:** ramas `main` de los repositorios propios visibles y PR #137.  
+**Base examinada:** ramas `main` de los repositorios propios visibles y PR #137/#138, ambos fusionados en `main` el 16 de diciembre de 2026.  
 **Alcance:** inspección documental y de estructura publicada. No equivale a auditoría de seguridad, ejecución de tests ni revisión completa de cada historial.
 
 ## 1. Decisión ejecutiva
