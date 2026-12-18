@@ -1,5 +1,5 @@
-const CACHE="ceunia-studio-v3";
-const ASSETS=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest"];
+const CACHE="ceunia-studio-v4";
+const ASSETS=["./","./index.html","./styles.css","./audit-metrics.js","./app.js","./manifest.webmanifest"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });
