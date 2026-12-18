@@ -17,6 +17,7 @@ Why:
 Official sources:
 - Checkout Pro Orders API overview: https://www.mercadopago.com.ar/developers/es/reference/online-payments/checkout-pro-orders/overview
 - Create a Checkout Pro order: https://www.mercadopago.com.ar/developers/es/docs/checkout-pro-orders/create-order
+- Webhook signature verification for Checkout Pro Orders: https://www.mercadopago.com.ar/developers/es/docs/checkout-pro-orders/notifications
 - Payment costs and settlement options: https://www.mercadopago.com.ar/herramientas-para-vender/check-out
 
 ## 2. Charge model
