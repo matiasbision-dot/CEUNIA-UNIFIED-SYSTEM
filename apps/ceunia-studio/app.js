@@ -54,7 +54,7 @@ function render(){
   if(storageLoadError){
     status.textContent="No se pudieron leer los registros locales. No se modificaron; las acciones de escritura y exportación están deshabilitadas para protegerlos.";
     status.classList.remove("hidden");
-    document.querySelectorAll("form button[type=submit],#exportBtn,#downloadCer,#verifyBtn,#csvFile").forEach(control=>control.disabled=true);
+    document.querySelectorAll("form button[type=submit],#exportBtn,#downloadCer,#verifyBtn,#csvFile,#auditReportBtn").forEach(control=>control.disabled=true);
     ["#eventCount","#decisionCount","#obsMetric","#paMetric","#evidenceMetric","#lastHash"].forEach(selector=>document.querySelector(selector).textContent="—");
     document.querySelector("#fullHash").textContent="Registros no disponibles";
     document.querySelector("#activity").textContent="No se puede mostrar la actividad local.";
