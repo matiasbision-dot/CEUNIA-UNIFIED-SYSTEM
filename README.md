@@ -46,6 +46,11 @@ CEUNIA mantiene un núcleo independiente y se integra con proveedores mediante a
 
 ## Empezar aquí
 
+- [ZEUNIA BIOGENESIS Ω + INSECTA Ω](docs/ZEUNIA_BIOGENESIS_INSECTA_OMEGA_V0_1.md): programa mineral-orgánico, biohíbrido, sensor, metaobservación y hoja de ruta experimental segura.
+- [ZEUNIA META-MATERIAL Ω: estado del arte grafito-silicona](docs/ZEUNIA_META_MATERIAL_GRAPHITE_SILICONE_STATE_OF_ART_V0_1.md): revisión narrativa, brecha de investigación, hipótesis y plan experimental para sensado adaptativo.
+- [ZEUNIA META-MATERIAL Ω1: protocolo experimental](docs/ZEUNIA_META_MATERIAL_OMEGA1_TEST_PROTOCOL_V0_1.md): controles, seguridad, esquema CSV, métricas y criterios de avance.
+- [Analizador CSV Ω1](experiments/meta_material_omega1/analyze_sensor_csv.py): análisis descriptivo reproducible, SHA-256 de entrada y resumen JSON; no controla hardware.
+- [Visualizador ZEUNIA BIOGENESIS en CEUNIA Studio](apps/ceunia-studio/biogenesis.html): página interactiva de lectura para la nueva línea de investigación.
 - [Arquitectura general](ARCHITECTURE.md)
 - [Documento Maestro: Whitepaper + Manifiesto + Evolución](docs/CEUNIA_WHITEPAPER_MANIFIESTO_DOCUMENTO_MAESTRO_OMEGA_V1.md)
 - [Manifiesto CEUNIA Ω](MANIFIESTO.md)
