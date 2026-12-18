@@ -1,0 +1,45 @@
+name: ZEUNIA Meta-Material Omega1 Analyzer Tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "experiments/meta_material_omega1/**"
+      - "tests/test_meta_material_omega1_analyzer.py"
+      - ".github/workflows/zeunia-meta-material-omega1-tests.yml"
+  push:
+    branches:
+      - "feature/zeunia-biogenesis-insecta-omega1"
+    paths:
+      - "experiments/meta_material_omega1/**"
+      - "tests/test_meta_material_omega1_analyzer.py"
+      - ".github/workflows/zeunia-meta-material-omega1-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyzer-regression:
+    name: Analyzer regression tests (5 cases)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile analyzer and tests
+        run: |
+          python -m py_compile experiments/meta_material_omega1/analyze_sensor_csv.py
+          python -m py_compile tests/test_meta_material_omega1_analyzer.py
+
+      - name: Run ZEUNIA Omega1 analyzer regression tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          python -m unittest discover -s tests -p "test_meta_material_omega1_analyzer.py" -v
