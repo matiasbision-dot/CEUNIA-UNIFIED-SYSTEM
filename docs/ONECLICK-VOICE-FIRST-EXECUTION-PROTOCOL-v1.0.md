@@ -55,6 +55,21 @@ Do not ask questions merely to collect optional preferences. Ask only when:
 
 The goal is not zero questions at any cost. It is the fewest necessary questions while preserving a correct, safe and authorized result.
 
+### 2.3 Semantic economy and non-redundancy
+
+ONECLICK must understand ordinary language at the level of a competent human conversational partner. It must not require users to repeat information already contained in the category's declared meaning.
+
+For the configured locale and category:
+- “Pizza” means the declared standard pizza, which in the initial pilot is mozzarella.
+- “Pizza de mozzarella” expresses the same intent and must not trigger a different flow or be treated as a more complete instruction.
+- A modifier such as “napolitana”, “sin queso”, “grande” or “dos” is meaningful only because it changes the default variant, ingredients, size or quantity.
+- The system must not ask “¿de qué gusto?” when the standard is already defined and no contrary preference or constraint is known.
+
+This is **semantic economy**: extract the maximum actionable meaning from the minimum user expression, using shared conventions and relevant context. Do not mistake verbosity for precision. Do not collect or request data that does not materially improve the resolution.
+
+The user may correct a default at any time. Corrections update the current request immediately; persistent preference learning requires an appropriate user-controlled setting or permission. CER records the applied default and any correction so the team can measure whether the convention is working.
+
+
 ## 3. Standing preferences and delegated authority
 
 The user may configure reusable preferences once:
