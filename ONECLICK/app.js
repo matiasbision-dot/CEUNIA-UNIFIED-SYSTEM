@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  import { resolveStandard } from "./standards.js";
   const $ = (selector) => document.querySelector(selector);
   const mic = $("#voiceButton");
   const status = $("#status");
@@ -12,50 +13,6 @@
   const standardsNote = $("#standardsNote");
   let recognition = null;
   let busy = false;
-
-  const normalize = (value) => value
-    .toLocaleLowerCase("es-AR")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[’']/g, "")
-    .replace(/[^a-z0-9\s]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  const standards = [
-    {
-      id: "food.pizza.standard",
-      aliases: ["pizza", "una pizza", "pizza comun", "muzarella", "muzzarella"],
-      title: "Pizza estándar",
-      summary: "1 pizza mozzarella estándar",
-      details: ["Cantidad: 1", "Variedad: mozzarella", "Entrega: ubicación actual, si autorizás el acceso"],
-      note: "Estándar inicial del piloto CEUNIA. El proveedor debe confirmar precio, tamaño y disponibilidad."
-    },
-    {
-      id: "mcdonalds.combo.4.ar",
-      aliases: ["combo cuatro", "combo 4", "el cuatro", "mcdonalds combo cuatro", "combo cuatro mcdonalds", "combo 4 mcdonalds", "combo 4 mc donalds"],
-      title: "McDonald's · Combo 4",
-      summary: "1 Big Mac + 1 Coca-Cola grande + 1 papas medianas",
-      details: ["Big Mac: 1", "Coca-Cola: grande, 1", "Papas fritas: medianas, 1", "Entrega: ubicación actual, si autorizás el acceso"],
-      note: "Estándar definido para el piloto por el fundador. La sucursal debe confirmar menú, precio y disponibilidad."
-    }
-  ];
-
-  function resolve(text) {
-    const normalized = normalize(text);
-    for (const standard of standards) {
-      if (standard.aliases.some(alias => normalized === normalize(alias))) {
-        return { kind: "standard", standard, normalized };
-      }
-    }
-    if (/\b(combo|big mac|mcdonalds|mc donalds)\b/.test(normalized)) {
-      return { kind: "needs_one_detail", question: "¿Qué combo o producto de McDonald's querés?", normalized };
-    }
-    if (/\b(pizza|muzarella|muzzarella)\b/.test(normalized)) {
-      return { kind: "standard", standard: standards[0], normalized };
-    }
-    return { kind: "unmapped", normalized };
-  }
 
   function showResult(title, summary, details, note, statusText) {
     resultTitle.textContent = title;
@@ -80,7 +37,7 @@
   }
 
   function locateAndResolve(text) {
-    const resolution = resolve(text);
+    const resolution = resolveStandard(text);
     if (resolution.kind === "needs_one_detail") {
       showResult("Falta un dato esencial", resolution.question, [], "ONECLICK pregunta solo cuando no existe un estándar definido para esa expresión.", "Necesitamos una precisión para continuar.");
       return;
@@ -99,18 +56,13 @@
       return;
     }
     navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const lat = position.coords.latitude;
-        const lon = position.coords.longitude;
-        // Keep coordinates in memory only. Do not send them to a server in this prototype.
+      () => {
         status.textContent = "Ubicación autorizada y obtenida. Solicitud preparada en modo demostración; todavía no se envió a ningún proveedor.";
         const location = document.createElement("p");
         location.className = "location";
         location.textContent = "Ubicación del dispositivo: disponible (coordenadas protegidas en esta demo).";
         resultBody.append(location);
         result.dataset.locationAvailable = "true";
-        result.dataset.locationLat = String(lat);
-        result.dataset.locationLon = String(lon);
       },
       (error) => {
         const messages = {
