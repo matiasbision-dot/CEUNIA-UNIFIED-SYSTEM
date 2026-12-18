@@ -24,6 +24,10 @@ The McDonald's Combo 4 definition is the founder's pilot convention, not a claim
 ## Run locally
 Serve this folder over HTTPS or localhost, then open `index.html`. Microphone and geolocation permissions require a secure context in supported browsers.
 
+## Payment path
+
+See [PAYMENT-AND-FIRST-DOLLAR.md](PAYMENT-AND-FIRST-DOLLAR.md) for the proposed Mercado Pago Checkout Pro Orders API path, server-side security, webhook reconciliation and the first-dollar acceptance criteria.
+
 ## Next gate to first paid resolution
 1. Select a provider that authorizes consumer-side catalog/order integration in Argentina.
 2. Obtain a live menu and availability feed with documented source and freshness.
