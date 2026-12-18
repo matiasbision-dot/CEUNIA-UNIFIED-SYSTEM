@@ -1,6 +1,7 @@
+import { resolveStandard } from "./standards.js";
+
 (() => {
   "use strict";
-  import { resolveStandard } from "./standards.js";
   const $ = (selector) => document.querySelector(selector);
   const mic = $("#voiceButton");
   const status = $("#status");
