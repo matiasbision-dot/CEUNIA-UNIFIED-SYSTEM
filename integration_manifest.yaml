@@ -69,6 +69,13 @@ components:
     role: "scalable-sequence-pairing-sourced-equinox-anchors-and-observable-interaction-metrics"
     integration_mode: "selective-local-reference-implementation"
     pr: 222
+  - id: "public-interia-offline-demo"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/public-interia-offline-demo-v1-final"
+    pinned_commit: "8dd9f8ce6c6e6b470ada844707db18f914fceadf"
+    role: "local-fixture-demonstration-of-authorized-handoff-and-offline-unknown-evidence-import"
+    integration_mode: "local-demonstration-no-external-effects"
+    pr: 224
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"
