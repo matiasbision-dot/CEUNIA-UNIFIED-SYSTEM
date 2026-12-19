@@ -58,7 +58,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Catálogo comercial](docs/CEUNIA_CATALOGO_COMERCIAL_OMEGA_V1.md)
 
 **Para colaborar**
-- [Plan de optimización e integración global Ω1](docs/CEUNIA_GLOBAL_INTEGRATION_OMEGA1_PLAN.md)
+- [Plan de optimización e integración global Ω1](docs/CEUNIA_GLOBAL_INTEGRATION_OMEGA1_OPTIMIZATION_PLAN.md)
 - [Hub de repositorios e integraciones de IA](docs/CEUNIA_REPOSITORY_CONSOLIDATION_AI_PARTNERS_2026-12-16.md)
 - [Propuesta de contribución recíproca CEUNIA ↔ OpenAI](docs/CEUNIA_OPENAI_RECIPROCAL_CONTRIBUTIONS_PROPOSAL_V1.md)
 - [Issues](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/issues) · [Pull requests](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pulls)
