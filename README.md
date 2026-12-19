@@ -34,6 +34,11 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 
 ## Rutas de lectura
 
+## Mapa documental
+
+- [Índice de documentación CEUNIA](docs/INDEX.md): navegación por arquitectura, integraciones, productos, investigación, evidencia y registros.
+
+
 **Para entender CEUNIA**
 - [Documento Maestro: Whitepaper + Manifiesto + Evolución](docs/CEUNIA_WHITEPAPER_MANIFIESTO_DOCUMENTO_MAESTRO_OMEGA_V1.md)
 - [Arquitectura general](ARCHITECTURE.md)
