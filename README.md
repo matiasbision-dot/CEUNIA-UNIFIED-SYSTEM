@@ -32,12 +32,18 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 | Evolution Audit | Permite revisar la cadena de eventos y su integridad | Integridad de hash no prueba por sí sola autoría u origen |
 | ONECLICK | Explora flujos de intención, propuesta y confirmación | Las demos sandbox no son transacciones reales |
 
+## Observabilidad e integraciones verificables
+
+- El [Kernel de preparación de integraciones](docs/INTEGRATION-READINESS-KERNEL.md) separa catálogo, configuración, autorización declarada, healthcheck y operación comprobada.
+- El adaptador PostHog opcional está implementado en `ceunia_integrations/observability.py`; permanece desactivado por defecto y usa un destino nulo cuando falta configuración.
+- Las pruebas con mocks verifican el contrato local, no la recepción de eventos en un proyecto PostHog. La conexión real debe demostrarse en staging con un evento sintético y evidencia sin secretos ni datos personales.
+- La sincronización GitHub → PostHog Data Warehouse es distinta de la telemetría SDK y no equivale a CI/CD.
+
 ## Rutas de lectura
 
 ## Mapa documental
 
 - [Índice de documentación CEUNIA](docs/INDEX.md): navegación por arquitectura, integraciones, productos, investigación, evidencia y registros.
-
 
 **Para entender CEUNIA**
 - [Documento Maestro: Whitepaper + Manifiesto + Evolución](docs/CEUNIA_WHITEPAPER_MANIFIESTO_DOCUMENTO_MAESTRO_OMEGA_V1.md)
