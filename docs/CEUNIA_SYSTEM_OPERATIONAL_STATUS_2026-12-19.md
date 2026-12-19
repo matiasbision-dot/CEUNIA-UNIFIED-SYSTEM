@@ -187,3 +187,53 @@ Después de generar la fotografía inicial en `9053739b2a39cce0c8e0073f2f26df9c7
 
 ### Regla de aprendizaje
 La separación de CI cambia la política de ejecución, no el rigor: pruebas esenciales en cada PR; benchmarks costosos cuando cambia código relevante o por solicitud manual; artefactos conservados para inspección y reproducción.
+
+
+## 12. Triage del backlog de pull requests
+
+**Corte del backlog:** 19 de diciembre de 2026, después de la consolidación y la optimización de CI.
+
+- PR abiertos observados: **88**.
+- PR en draft: **88**.
+- PR listos para revisión/merge: **0**.
+
+Los PR que estaban listos para revisión se convirtieron a draft cuando la comparación mostró ramas muy divergentes respecto de main. Esto es una medida preventiva y reversible, no un rechazo de su contenido.
+
+### PR convertidos a draft por divergencia
+
+| PR | Área | Commits detrás de main al momento de la comparación | Próximo paso |
+|---|---|---:|---|
+| #180 | Expediente histórico y proveniencia | 64 | Revalidar fuentes y mantener separado de producto |
+| #121 | Anclaje CER / Ethereum | 124 | Revisar implementación, costes, claves y evidencia de emisión antes de reactivar |
+| #93 | Observabilidad PostHog | 140 | Reconciliar con #143 y el adaptador actual |
+| #90 | Convergence Kernel / UMC-Ω3 / Metalquimia | 140 | Revisar diff completo y separar módulos ya integrados |
+| #89 | Documento maestro del ecosistema | 140 | Comparar con #90 y los documentos maestros vigentes |
+| #67 | Persistencia local de Studio | 143 | Prioridad técnica alta, pero portar sobre main actual y repetir pruebas |
+| #69 | Integration Hub Ω | 143 | Revisar junto con contratos y registro de integraciones actuales |
+| #6 | Runtime de 99 tríadas | 280 | No integrar sin actualización completa y evaluación de alcance |
+| #1 | Trust Hub v0.1 | 282 | Revisar modelo de confianza, datos y límites actuales |
+| #5 | Corrección de leakage en Untitled130 | 280 | Recuperar experimento, reproducir y verificar el benchmark vigente |
+| #4 | Escalado y routing | 280 | Revisar evidencia y compatibilidad con arquitectura actual |
+| #3 | Validador basado en evidencia v2 | 280 | Portar solo después de comparar con gates y validadores actuales |
+
+Los valores `behind_by` son una fotografía de divergencia de commits; no equivalen a conflictos ni invalidan automáticamente el contenido. Sí indican que los checks históricos no bastan para aprobar un merge.
+
+### Agrupaciones que requieren consolidación
+
+- **PostHog:** #93 y #143 deben tratarse como una única línea de observabilidad y documentación.
+- **Arquitectura global:** #89 y #90 contienen áreas de solapamiento y grandes divergencias; no fusionar ambos en bloque.
+- **Studio / persistencia:** #67 debe revisarse contra el comportamiento real de Studio y los límites de almacenamiento local.
+- **Confianza / anclaje:** #1 y #121 requieren distinguir especificación, implementación local, emisión externa y verificación independiente.
+- **Validación experimental:** #3, #4, #5 y #6 necesitan recuperación de evidencia y pruebas sobre main actual antes de cualquier decisión.
+
+### Gate para volver a marcar un PR como listo
+
+1. Base actualizada sobre main vigente.
+2. Diff inspeccionado y solapamientos resueltos.
+3. Tests y workflows ejecutados sobre el HEAD final.
+4. Artefactos de benchmark disponibles cuando corresponda.
+5. Estado de madurez explícito: diseño, implementación local, test local, conexión externa, piloto o producción.
+6. Revisión de seguridad y de acciones externas.
+7. Descripción del PR actualizada con resultados y límites.
+
+La conversión a draft no borra ni descarta código. El objetivo es que el estado "listo" signifique realmente listo.
