@@ -237,3 +237,49 @@ Los valores `behind_by` son una fotografía de divergencia de commits; no equiva
 7. Descripción del PR actualizada con resultados y límites.
 
 La conversión a draft no borra ni descarta código. El objetivo es que el estado "listo" signifique realmente listo.
+
+
+## 10. Reconciliación posterior al corte inicial — 19-12-2026
+
+**Main actual al momento de esta reconciliación:** `cb0fc0d777b44e63a03f73213e19aad525ed33c9`.  
+**PR abiertos:** 64, todos en estado Draft. El inventario inicial de esta ronda tenía 89 abiertos; la reducción neta es 25. Este descenso no mide por sí solo el valor recuperado ni justifica fusionar los restantes.
+
+### Integraciones verificadas desde la fotografía inicial
+
+| PR | Aporte incorporado | Merge commit |
+|---|---|---|
+| #207 | Ethereum CER offline anchoring, validación de hashes/red/recibos | `b49f38e7fa51741ea4751496a22c7fda51fb1257` |
+| #191 | Operador temporal Ω15→64 y escritura atómica del historial | `a3fa5b0a07fafeca6f64910f08fc2bdd607635de` |
+| #209 | Meta-Learning / Meta-Transmission v1, umbrales separados y validación estricta | `18c42bae577543c734195be9573f26345dc42310` |
+| #210 | PCIAE y registro de recuperación experimental | `855e4f2c689c142370fe5611c9e3d23a2643d9af` |
+| #211 | README con estado real de observabilidad e integración PostHog | `07e4fd9777283129504617632cf6be9f92bd16e7` |
+| #212 | Trazabilidad documental de Hospitality / INTER-IA | `894ea0a69d205f97290622067cdf714a19dd5123` |
+| #213 | Expediente histórico Néstor de la Peña / Llavallol | `846b2cefd4bf5fd901f1bba732fe991c31df1a30` |
+| #214 | Arquitectura orbital, canales y protocolo experimental no ejecutado | `ffafb4100886dba03750e7e15d4d2f643ee2c684` |
+| #215 | Registro lógico de 28 roles especialistas y 18 frentes | `df5064bb8a00a292cbeb1ad00fb8d712aeb83b71` |
+| #216 | Planificador lógico Ω10K–FT24, 24 iteraciones y checkpoints PA consultivos | `1b8e7bb5417e1eaab13839818ccfcf8bcf77eb99` |
+| #217 | ZEUNIA BIOGENESIS / INSECTA / META-MATERIAL, analizador CSV y página Studio | `9486d4c3f710c12fa5a6aacde0de2c5379027c3b` |
+| #218 | Continuidad temporal offline, diario hash-chain y puente de evidencia UNKNOWN | `0f2821d6776c6d4ce9bc4c8cebf76dc6429da6d4` |
+| #219 | Carta de Consolidación Arquitectónica Ω, v1.0 | `e115b766001ef150116e9dc5c88dac1ed779ad0a` |
+| #222 | MetaTiempo Ω / TICE v2, anclajes con incertidumbre y métricas observables | `db150d294643af9cc68b6f96d03169cc487ca47d` |
+| #224 | Demo local INTER-IA + MCP in-memory + continuidad offline | `bbb34f434fcbc54ab6711f0e0be4e16dd1209576` |
+| #225 | Documento Maestro Evolutivo 14-12-2026 preservado como archivo conceptual | `b2dd9488084e392f2218eb37b1574b31c3a69fe6` |
+| #226 | Convergence Kernel, UMC-Ω3 y Metalquimia Singular/Multisingular | `cb0fc0d777b44e63a03f73213e19aad525ed33c9` |
+
+Los 17 merges anteriores tienen confirmación de GitHub y commit identificable. Sus CI fueron consultados en el HEAD de cada PR; no equivalen a validación científica independiente ni a conexión productiva de proveedores.
+
+### Ramas cerradas por sustitución o redundancia
+
+Se conservaron sus historiales y se cerraron las versiones superadas de Ethereum CER (#121), Meta-Learning (#190), PCIAE/Recovery (#99 y #97), PostHog README (#143), Hospitality (#142), expediente histórico (#180), arquitectura orbital (#177), registro de agentes (#154), scheduler (#144), BIOGENESIS (#181), continuidad temporal (#83 y #84), TICE v1 (#86 y #220), demo pública (#88, #221 y #223), charter/master (#89) y convergencia (#90). También se cerraron duplicados ya presentes en main (#178) y una versión anterior de Codex sustituida por v1.1 (#145).
+
+La sustitución no significa que cada rama antigua fuera inútil: los aportes únicos se reaplicaron sobre main, mientras que duplicados, workflows obsoletos y copias de contratos anteriores se omitieron deliberadamente.
+
+### Pendientes de decisión
+
+- **#227 — Contrato de observabilidad PostHog:** recuperación documental en curso; especificación de privacidad, no conexión productiva. Espera CI y revisión final.
+- **#155 — Kit comercial CEUNIA Coherence:** se mantiene Draft. No fusionar hasta reconciliarlo con las ofertas Studio / Evolution Audit y unificar el registro de prospección sin mezclar promesas, precios ni entregables.
+- **Otros 62 PR Draft:** continúan sujetos a inventario por aporte único, dependencia, solapamiento, riesgo, evidencia y pruebas actuales. No convertirlos en Ready ni fusionarlos por antigüedad o volumen.
+
+### Regla de cierre de esta ronda
+
+La recuperación se considera satisfactoria cuando cada aporte único queda integrado, archivado con procedencia o retenido con una razón explícita. El objetivo no es conseguir un número artificial de merges: es mantener cero pérdidas silenciosas, evitar regresiones y dejar cada capacidad con su nivel de madurez real.
