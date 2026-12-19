@@ -72,3 +72,12 @@ Esto no autoriza a ocultar contradicciones materiales ni a presentar una conclus
 ## Límite de madurez
 
 Esta política define el comportamiento esperado. No demuestra que exista ya almacenamiento privado, control de acceso, cifrado, auditoría de accesos ni automatización del ciclo. Esas capacidades requieren implementación y pruebas separadas.
+
+
+## Resultados negativos y ablationes sintéticas
+
+Estos registros se conservan para aprendizaje y no se elevan a claims públicos ni a validación de capacidades reales:
+- [Ω20 SINGULAR-01: benchmark Meta-Admin proxy](experiments/CEUNIA_OMEGA20_SINGULAR01_BENCHMARK.md)
+- [Ω20.1: ablation de agregación y Punto Albedrío](experiments/CEUNIA_OMEGA20_1_PA_ABLATION.md)
+
+La carpeta `learning/` es una clasificación lógica, no una barrera de permisos. La privacidad efectiva depende de la visibilidad del repositorio. No incluir información personal, conversaciones privadas, credenciales ni datos de clientes.

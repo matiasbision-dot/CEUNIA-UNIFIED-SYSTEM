@@ -104,6 +104,13 @@ components:
     role: "consent-scoped-singular-registry-functional-capability-and-descriptive-relational-assessment"
     integration_mode: "local-in-memory-consultative-no-execution"
     pr: 233
+  - id: "omega20-synthetic-metaadmin-pa-ablation"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "learning/omega20-synthetic-metaadmin-pa-ablation-v1"
+    pinned_commit: "2e6f52b099cacbba05bf2075789c6a9c2ebdd780"
+    role: "paired-synthetic-comparison-of-multi-agent-no-admin-versus-meta-admin-pa-proxy"
+    integration_mode: "learning-only-synthetic-negative-result-no-production-claim"
+    pr: 234
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"
