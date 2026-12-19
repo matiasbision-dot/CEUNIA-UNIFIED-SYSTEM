@@ -123,11 +123,11 @@ class Omega19Tests(unittest.TestCase):
 
     def test_singular_scope_and_active_flag_are_strict(self):
         with self.assertRaises(ValueError):
-            Singular("C", "human", ["research"])
+            Singular("C", "human", ["research"]).validate()
         with self.assertRaises(ValueError):
-            Singular("C", "human", ("research",), active="yes")
+            Singular("C", "human", ("research",), active="yes").validate()
         with self.assertRaises(ValueError):
-            Singular("C", "human", ("research", "research"))
+            Singular("C", "human", ("research", "research")).validate()
 
     def test_observation_rejects_nan_boolean_score_and_duplicate_peers(self):
         admin = setup_admin()
