@@ -140,3 +140,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Importación de evidencia y aprendizaje
 - [Contrato de importación de artefactos CI](CEUNIA_CI_ARTIFACT_IMPORT_V1.md)
 - [Learning Continuum Ω](CEUNIA_OMEGA_LEARNING_CONTINUUM_V1.md)
+
+
+## Evidencia y Punto Albedrío
+- [Demo end-to-end de evidencia + Punto Albedrío](CEUNIA_EVIDENCE_PA_DEMO_V1.md)
