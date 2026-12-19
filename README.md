@@ -46,6 +46,8 @@ CEUNIA mantiene un núcleo independiente y se integra con proveedores mediante a
 
 ## Empezar aquí
 
+- [Expediente histórico: Néstor de la Peña, Llavallol, Einstein y auditoría de hipótesis](docs/EXPEDIENTE_HISTORICO_NESTOR_DE_LA_PENA_LLAVALLOL_V0_1.md): investigación documental con hechos corroborados, hipótesis abiertas, pruebas de refutación y próximos pasos. Distingue el registro profesional de 1931 de la estancia de Einstein en 1925; no afirma un encuentro personal ni una colaboración no demostrados.
+
 - [Arquitectura general](ARCHITECTURE.md)
 - [Documento Maestro: Whitepaper + Manifiesto + Evolución](docs/CEUNIA_WHITEPAPER_MANIFIESTO_DOCUMENTO_MAESTRO_OMEGA_V1.md)
 - [Manifiesto CEUNIA Ω](MANIFIESTO.md)
