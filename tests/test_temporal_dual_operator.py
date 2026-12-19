@@ -41,6 +41,13 @@ class TemporalDualOperatorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             engine.append_history([24])
 
+    def test_append_history_is_atomic_on_invalid_batch(self):
+        engine = TemporalDualOperator([3, 6])
+        before = list(engine.history)
+        with self.assertRaises(ValueError):
+            engine.append_history([9, float("nan"), 15])
+        self.assertEqual(engine.history, before)
+
     def test_requires_two_observations(self):
         engine = TemporalDualOperator([15])
         with self.assertRaises(ValueError):
