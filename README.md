@@ -68,6 +68,10 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Whitepaper base](WHITEPAPER.md)
 
 **Para evaluar la tecnología**
+- [Convergence Kernel v1](docs/CEUNIA_CONVERGENCE_KERNEL_V1.md): admisión fail-closed; no despacha tareas ni ejecuta handlers.
+- [UMC-Ω3 y Metalquimia Singular/Multisingular](docs/CEUNIA_UMC3_METALQUIMIA_LAB_V1.md): cadenas funcionales de autoobservación y análisis de perspectivas sin ranking ni puntuación axiológica agregada.
+- [Auditoría sistémica y escalado (corte 14-12-2026)](docs/CEUNIA_AUDITORIA_SISTEMICA_ESCALADO_2026-12-14.md): registro histórico, no estado actual de PR/CI.
+- [Política del Clúster Interno de Aprendizaje Evolutivo](learning/README.md): política de acceso y comunicación; no implica almacenamiento privado ya desplegado.
 - [Kernel de preparación de integraciones](docs/INTEGRATION-READINESS-KERNEL.md)
 - [Registro de agentes especialistas](docs/CEUNIA_SPECIALIST_AGENT_REGISTRY_V1.md): 28 roles lógicos y 18 frentes de trabajo indexados; no implica instancias desplegadas ni ejecución remota.
 - [Arquitectura de integraciones del ecosistema](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md)
