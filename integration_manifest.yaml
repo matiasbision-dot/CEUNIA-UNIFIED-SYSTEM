@@ -132,6 +132,20 @@ components:
     role: "two-order-posterior-sustained-improvement-gate"
     integration_mode: "candidate-only-separate-authorization-required"
     pr: 235
+  - id: "omega18-singular-emergence-ledger"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/omega18-19-singular-emergence-relational-neogenesis"
+    pinned_commit: "8d2e3775472800887fc11338037b9a47de203b69"
+    role: "consented-observed-functional-capability-evidence-and-readiness-review"
+    integration_mode: "in-memory-observed-only-no-autonomy-change"
+    pr: 236
+  - id: "omega19-relational-neogenesis-ledger"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/omega18-19-singular-emergence-relational-neogenesis"
+    pinned_commit: "f0afeae4100a1091289e4c8d5594f0ce9c9e34c9"
+    role: "consented-cross-context-collective-capability-candidate-detection"
+    integration_mode: "in-memory-pseudonymous-human-review-no-social-ranking"
+    pr: 236
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"
