@@ -56,8 +56,8 @@ class MetaLearningEngineTests(unittest.TestCase):
         result = engine.record_teaching(TeachingAttempt(
             lesson_id="lesson-1",
             learner_ref="learner-anon-1",
-            pre_assessment=0.2,
-            post_assessment=0.8,
+            pre_assessment=0.1,
+            post_assessment=0.9,
             retention_assessment=0.75,
             transfer_assessment=0.72,
             teach_back_assessment=0.71,
@@ -68,7 +68,21 @@ class MetaLearningEngineTests(unittest.TestCase):
         report = engine.report()
         self.assertEqual(report["decision"], "CANDIDATE_FOR_HUMAN_REVIEW")
         self.assertTrue(report["teach_to_teach_observed"])
+        self.assertEqual(report["teaching_dimensions"]["learning_gain"]["mean"], 0.8)
         self.assertEqual(report["teaching_dimensions"]["retention"]["n"], 1)
+
+    def test_learning_gain_below_threshold_requires_revision(self):
+        engine = MetaLearningEngine()
+        engine.record_teaching(TeachingAttempt(
+            lesson_id="lesson-low-gain",
+            learner_ref="anon-low-gain",
+            pre_assessment=0.2,
+            post_assessment=0.89,
+            retention_assessment=0.9,
+            transfer_assessment=0.9,
+            teach_back_assessment=0.9,
+        ))
+        self.assertEqual(engine.report()["decision"], "REVISE_TEACHING_METHOD")
 
     def test_missing_dimensions_hold(self):
         engine = MetaLearningEngine()
