@@ -135,3 +135,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Catálogo de evidencia experimental
 - [Catálogo Maestro Ampliado de Evidencia](CEUNIA_CATALOGO_MAESTRO_EVIDENCIA_AMPLIADO.md)
+
+
+## Importación de evidencia y aprendizaje
+- [Contrato de importación de artefactos CI](CEUNIA_CI_ARTIFACT_IMPORT_V1.md)
+- [Learning Continuum Ω](CEUNIA_OMEGA_LEARNING_CONTINUUM_V1.md)
