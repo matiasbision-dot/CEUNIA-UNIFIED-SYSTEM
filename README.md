@@ -70,6 +70,9 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Whitepaper base](WHITEPAPER.md)
 
 **Para evaluar la tecnología**
+- [Ω15 Gobernanza Adaptativa](docs/CEUNIA_OMEGA15_ADAPTIVE_GOVERNANCE.md): clasificación fail-closed previa a cualquier autorización; nunca ejecuta.
+- [Ω16 Metaobservador Probabilístico](docs/CEUNIA_OMEGA16_PROBABILISTIC_METAOBSERVER.md): recurrencias Beta/Wilson y transferencia contextual heurística, con separación observado/simulado.
+- [Ω17 Mejora Sostenida](docs/CEUNIA_OMEGA17_SUSTAINED_IMPROVEMENT.md): gate estadístico de dos órdenes; candidato sujeto a autorización separada.
 - [Meta-Administrador Universal de Singularidades Ω19](docs/CEUNIA_OMEGA19_META_ADMINISTRADOR_UNIVERSAL.md): registro con consentimiento, evaluación funcional por capacidad, comparación relacional descriptiva e indicaciones PA consultivas.
 - [Importador de artefactos CI del Learning Continuum](docs/CEUNIA_CI_ARTIFACT_IMPORT_V1.md): PACR, Potercia, Meta-Learning y replay NEOGÉNESIS; archivos locales, importación idempotente y sin descarga remota automática.
 - [Catálogo Maestro Ampliado de Evidencia](docs/CEUNIA_CATALOGO_MAESTRO_EVIDENCIA_AMPLIADO.md): métricas históricas, Metaagencia 10K, TRIAD, riesgo, finanzas y MULTIVOZ, con estados y límites de comparabilidad.
