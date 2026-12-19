@@ -33,10 +33,18 @@ def _score(value: Optional[float], name: str) -> Optional[float]:
     return value
 
 
+def _threshold(value: float, name: str) -> float:
+    if isinstance(value, bool):
+        raise ValueError(f"{name} must be a number between 0 and 1")
+    value = float(value)
+    if not 0.0 <= value <= 1.0:
+        raise ValueError(f"{name} must be between 0 and 1")
+    return value
+
+
 def _timestamp(value: Optional[str]) -> str:
     if value is None:
         return datetime.now(timezone.utc).isoformat()
-    # Require a parseable, timezone-aware ISO-8601 timestamp.
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if parsed.tzinfo is None:
         raise ValueError("timestamp must include a timezone")
@@ -52,6 +60,8 @@ class PrincipleGate:
     rationale: str = ""
 
     def __post_init__(self) -> None:
+        if not isinstance(self.pillars, dict):
+            raise ValueError("pillars must be a dictionary of booleans")
         missing = set(CONSTITUTIVE_PILLARS) - set(self.pillars)
         extra = set(self.pillars) - set(CONSTITUTIVE_PILLARS)
         if missing or extra:
@@ -59,6 +69,10 @@ class PrincipleGate:
                 f"pillars must contain exactly {CONSTITUTIVE_PILLARS}; "
                 f"missing={sorted(missing)}, extra={sorted(extra)}"
             )
+        if any(type(value) is not bool for value in self.pillars.values()):
+            raise ValueError("every pillar value must be an actual boolean")
+        if type(self.coherence) is not bool:
+            raise ValueError("coherence must be an actual boolean")
 
     @property
     def eligible(self) -> bool:
@@ -91,7 +105,7 @@ class LearningEpisode:
 @dataclass(frozen=True)
 class TeachingAttempt:
     lesson_id: str
-    learner_ref: str  # Use a pseudonymous, short-lived reference; never a real identity.
+    learner_ref: str
     pre_assessment: float
     post_assessment: float
     retention_assessment: Optional[float] = None
@@ -119,7 +133,18 @@ class MetaLearningEngine:
     authorization gate for policy changes and all external side effects.
     """
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        learning_gain_threshold: float = 0.10,
+        attainment_threshold: float = 0.70,
+    ) -> None:
+        self.learning_gain_threshold = _threshold(
+            learning_gain_threshold, "learning_gain_threshold"
+        )
+        self.attainment_threshold = _threshold(
+            attainment_threshold, "attainment_threshold"
+        )
         self.learning_episodes: List[LearningEpisode] = []
         self.teaching_attempts: List[TeachingAttempt] = []
 
@@ -194,8 +219,14 @@ class MetaLearningEngine:
                 "mean": mean(learning_deltas) if learning_deltas else None,
             },
             "teaching_dimensions": stats,
+            "thresholds": {
+                "learning_gain_minimum_delta": self.learning_gain_threshold,
+                "attainment_minimum_score": self.attainment_threshold,
+                "status": "INITIAL_ENGINEERING_PARAMETERS_NOT_SCIENTIFICALLY_CALIBRATED",
+            },
             "teach_to_teach_observed": any(
-                a.teach_back_assessment is not None and a.teach_back_assessment >= 0.7
+                a.teach_back_assessment is not None
+                and a.teach_back_assessment >= self.attainment_threshold
                 for a in self.teaching_attempts
             ),
             "decision": self._decision(stats),
@@ -207,16 +238,16 @@ class MetaLearningEngine:
             ],
         }
 
-    @staticmethod
-    def _decision(stats: Dict[str, Dict[str, Any]]) -> str:
-        # No scalar composite: every required dimension must have evidence.
+    def _decision(self, stats: Dict[str, Dict[str, Any]]) -> str:
         required = ("learning_gain", "retention", "transfer", "teach_back")
-        if any(stats[k]["n"] == 0 for k in required):
+        if any(stats[key]["n"] == 0 for key in required):
             return "PA_HOLD_INSUFFICIENT_EVIDENCE"
-        if all(stats[k]["mean"] is not None and stats[k]["mean"] >= 0.7
-               for k in required):
-            return "CANDIDATE_FOR_HUMAN_REVIEW"
-        return "REVISE_TEACHING_METHOD"
+        if stats["learning_gain"]["mean"] < self.learning_gain_threshold:
+            return "REVISE_TEACHING_METHOD"
+        attainment = ("retention", "transfer", "teach_back")
+        if any(stats[key]["mean"] < self.attainment_threshold for key in attainment):
+            return "REVISE_TEACHING_METHOD"
+        return "CANDIDATE_FOR_HUMAN_REVIEW"
 
     def export(self) -> Dict[str, Any]:
         """JSON-compatible audit export. Caller decides where/how to persist."""
