@@ -56,6 +56,20 @@ Los siguientes estados fueron observados al corte. Todos requieren volver a cons
 | #181 | ZEUNIA BIOGENESIS / INSECTA / meta-materiales | Código, página Studio, protocolo y pruebas del analizador; regresiones del analizador y controles listados exitosos; deploy aparece como `skipped` | Mantener en carril experimental. No afirmar ensayos físicos ni validación material; la CI solo valida el código cubierto |
 | #140 y #141 | NEOLEX | Los tres archivos añadidos tienen los mismos blobs SHA en ambas ramas: implementación `7a4d1fd8a0a967926d27df82a6b37eb73ec86b34`, documentación `a42ace80ddb8176de7238dcc444fde844f5f5dc8`, pruebas `533e9b7fd0e94203dcf90723b448cf09e5db5b9e` | Duplicación exacta confirmada en los archivos inspeccionados. Mantener un único PR como candidato e indicar al otro que es redundante |
 
+### Distancia de las ramas respecto de main
+
+La comparación posterior contra el HEAD actual inspeccionado (`9053739b2a39cce0c8e0073f2f26df9c7457720a`) muestra que las ramas de los PR no están actualizadas:
+
+| PR | Commits adelante | Commits detrás | Consecuencia |
+|---|---:|---:|---|
+| #184 | 5 | 21 | Reconciliar antes de considerar merge |
+| #155 | 2 | 79 | No fusionar con checks históricos; reconstruir sobre main |
+| #143 | 2 | 82 | Revisar el README y el kernel de integración sobre main |
+| #181 | 12 | 45 | Revisión completa de cambios y CI desde la base actual |
+| #140 | 3 | 86 | Revalidar la implementación NEOLEX en main actual |
+
+Estos valores son una comparación de commits en el momento del corte, no una estimación de conflictos. El dato `behind_by` indica divergencia histórica, no que todos esos commits sean cambios incompatibles.
+
 ### Solapamientos comerciales detectados
 
 La comparación de los documentos de #184 y #155 con los documentos actuales de `main` muestra tres líneas distintas que deben mantenerse diferenciadas, pero con una sola oferta canónica por línea:
