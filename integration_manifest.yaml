@@ -83,6 +83,13 @@ components:
     role: "fail-closed-module-admission-umc3-structural-review-and-identity-preserving-value-relations"
     integration_mode: "local-reference-prototypes-no-dispatch"
     pr: 226
+  - id: "learning-continuum-artifact-import"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/learning-continuum-artifact-import-v1"
+    pinned_commit: "d96caf642e702064a1ccc78e682a186a209c1846"
+    role: "idempotent-local-import-of-pacr-potercia-meta-learning-and-neogenesis-replay-artifacts"
+    integration_mode: "local-files-no-remote-download-no-promotion"
+    pr: 231
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"

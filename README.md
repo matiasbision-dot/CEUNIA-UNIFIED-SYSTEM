@@ -70,6 +70,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Whitepaper base](WHITEPAPER.md)
 
 **Para evaluar la tecnología**
+- [Importador de artefactos CI del Learning Continuum](docs/CEUNIA_CI_ARTIFACT_IMPORT_V1.md): PACR, Potercia, Meta-Learning y replay NEOGÉNESIS; archivos locales, importación idempotente y sin descarga remota automática.
 - [Catálogo Maestro Ampliado de Evidencia](docs/CEUNIA_CATALOGO_MAESTRO_EVIDENCIA_AMPLIADO.md): métricas históricas, Metaagencia 10K, TRIAD, riesgo, finanzas y MULTIVOZ, con estados y límites de comparabilidad.
 - [Convergence Kernel v1](docs/CEUNIA_CONVERGENCE_KERNEL_V1.md): admisión fail-closed; no despacha tareas ni ejecuta handlers.
 - [UMC-Ω3 y Metalquimia Singular/Multisingular](docs/CEUNIA_UMC3_METALQUIMIA_LAB_V1.md): cadenas funcionales de autoobservación y análisis de perspectivas sin ranking ni puntuación axiológica agregada.
