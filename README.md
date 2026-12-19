@@ -65,6 +65,8 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Arquitectura de integraciones del ecosistema](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md)
 - [Contrato y estado de madurez de integraciones](integration_manifest.yaml)
 - [Experimentos](experiments/)
+- [ZEUNIA BIOGENESIS Ω e INSECTA Ω](docs/ZEUNIA_BIOGENESIS_INSECTA_OMEGA_V0_1.md): programa de investigación gradual, no vivo primero, con separación entre simulación, medición y conciencia subjetiva.
+- [ZEUNIA META-MATERIAL Ω](docs/ZEUNIA_META_MATERIAL_GRAPHITE_SILICONE_STATE_OF_ART_V0_1.md): revisión del estado del arte y protocolo de banco para sensores grafito-silicona, sin ensayos propios declarados.
 - [Ω10K–FT24: planificador lógico de 24 iteraciones](docs/CEUNIA_OMEGA10K_FT24_INTEGRATION_V1.md): hasta 10.000 slots lógicos, tres perspectivas y checkpoints PA consultivos; no despliega agentes reales.
 - [Notebooks](notebooks/)
 - [Pruebas automatizadas](tests/)
@@ -72,6 +74,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 
 **Para probar el producto**
 - [CEUNIA Studio: oferta de piloto asistido](docs/CEUNIA_STUDIO_PILOT_OFFER_V1.md)
+- [Visualizador ZEUNIA BIOGENESIS Ω](apps/ceunia-studio/biogenesis.html): página de investigación local; su despliegue debe verificarse por separado.
 - [Guion de demostración Studio](docs/CEUNIA_STUDIO_DEMO_RUNBOOK_V1.md)
 - [Datos sintéticos de demostración](demo/CEUNIA_STUDIO_PILOT_SAMPLE.csv)
 - [ONECLICK](ONECLICK/README.md)
