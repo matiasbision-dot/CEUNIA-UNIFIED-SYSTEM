@@ -76,6 +76,13 @@ components:
     role: "local-fixture-demonstration-of-authorized-handoff-and-offline-unknown-evidence-import"
     integration_mode: "local-demonstration-no-external-effects"
     pr: 224
+  - id: "convergence-kernel-umc3-metalquimia"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/convergence-umc3-metalquimia-v1"
+    pinned_commit: "114d726b7aebbed70716788c2701e27ff48b81b4"
+    role: "fail-closed-module-admission-umc3-structural-review-and-identity-preserving-value-relations"
+    integration_mode: "local-reference-prototypes-no-dispatch"
+    pr: 226
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"
