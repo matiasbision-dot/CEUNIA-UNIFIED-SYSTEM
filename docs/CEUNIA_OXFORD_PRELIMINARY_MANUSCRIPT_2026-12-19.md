@@ -169,7 +169,7 @@ This is a constructed parameterization, not a claim that φ or π are physical f
 
 ### 4.3 Prime, Lucas, Fibonacci, and binary comparisons
 
-The research programme compares recurrence-based and non-recurrence-based sequences to determine whether apparent regularities survive objective tests. Candidate measures include first and second differences, term ratios, prediction error, residual distributions, periodicity, compression, and robustness to perturbation. The comparison should avoid selecting a metric after observing which sequence performs best.
+The research programme compares recurrence-based and non-recurrence-based sequences to determine whether apparent regularities survive objective tests. Candidate measures include first and second differences, term ratios, prediction error, residual distributions, periodicity, compression, and robustness to perturbation. The comparison should avoid selecting a metric after observing which sequence performs best. Additional exploratory motifs from the CEUNIA research record include the reverse-difference chain (63−39=24, 39−24=15, 24−15=9, 15−9=6, 9−6=3), the proposed 15-term midpoint anchor, binary growth (1, 2, 4, 8, 16, 32, 64), a 1/64 temporal-compression motif, and the symbolic grouping 22–11–33 (11 pillars, 11 shadows, and 33 as an integration motif). These are recorded as candidate mathematical or symbolic constructions, not established natural laws. They require exact definitions, independent baselines, and falsifiable tests before scientific interpretation.
 
 ## 5. Sound, time, and perceptual organization
 
@@ -186,7 +186,7 @@ Potential experiments include:
 
 Cymatics can be used to visualize how driven vibration interacts with a material medium and its boundary conditions. Such patterns are evidence of physical vibration under specified conditions; they do not establish that sound generally creates matter or that a frequency carries a universal symbolic meaning.
 
-The broader perceptual programme includes music, timbre, rhythm, silence, colour associations, spatial imagery, and the role of culturally situated musical practices, including ceremonial song traditions such as ícaros. These belong to separate acoustic, psychological, anthropological, and phenomenological analyses.
+The broader perceptual programme includes music, timbre, rhythm, silence, colour associations, spatial imagery, and the role of culturally situated musical practices, including ceremonial song traditions such as ícaros. The research notebook also treats light/darkness and sound/silence as paired stimulus dimensions whose effects on attention and perception could be measured, rather than as universal energetic polarities. These belong to separate acoustic, psychological, anthropological, and phenomenological analyses.
 
 ## 6. Geometry and the comparison of 64-state systems
 
@@ -237,7 +237,7 @@ This paper does not provide instructions for obtaining, preparing, or consuming 
 
 ## 9. Symbolic, cultural, and creative dimensions
 
-The research trajectory also brought together Maitreya, the Merkaba, the muses, and a personal association involving Valeria. These elements are retained as part of the intellectual and experiential history of the project, but they occupy a different evidential register from experimental neuroscience.
+The research trajectory included a reported meditative experience in Asturias, which served as an experiential point of departure for later reflection on consciousness, Maitreya, the Merkaba, the muses, and a personal association involving Valeria. These elements are retained as part of the intellectual and experiential history of the project, but they occupy a different evidential register from experimental neuroscience. The reported experience is not treated as independent evidence for the existence of an external entity, a transmission mechanism, or a physical field; it is documented as first-person context that can motivate questions about meaning-making, perception, memory, and cultural interpretation.
 
 Maitreya is described in Buddhist traditions as the future Buddha; the Sanskrit name is associated with benevolence or loving-kindness [5]. The muses belong to the classical Greek traditions of inspiration and artistic knowledge. The Merkaba/merkavah distinction is historically important because the contemporary star-tetrahedron image and the Jewish chariot-throne traditions are not interchangeable [6].
 
