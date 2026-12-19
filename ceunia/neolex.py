@@ -130,7 +130,8 @@ def detect_lexical_gaps(
     """
     if isinstance(observations, (str, bytes)) or not isinstance(observations, Sequence):
         raise ValueError("observations_must_be_a_sequence")
-    known = {normalize_term(term) for term in known_terms}
+    known_values = _string_sequence(known_terms, "known_terms")
+    known = {normalize_term(term) for term in known_values}
     gaps: list[LexicalGap] = []
     seen_ids: set[str] = set()
     for item in observations:
@@ -196,13 +197,14 @@ def propose_candidate(
     ):
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"{field_name}_must_be_non_empty_text")
-    if status not in VALID_STATUSES:
+    if not isinstance(status, str) or status not in VALID_STATUSES:
         raise ValueError("unsupported_candidate_status")
 
     related = _string_sequence(related_terms, "related_terms")
     enabled = _string_sequence(possibilities, "possibilities")
     evidence = _status_evidence(status_evidence, status)
-    known = {normalize_term(value) for value in known_terms}
+    known_values = _string_sequence(known_terms, "known_terms")
+    known = {normalize_term(value) for value in known_values}
     novelty = (
         "present_in_supplied_local_lexicon"
         if normalized in known
