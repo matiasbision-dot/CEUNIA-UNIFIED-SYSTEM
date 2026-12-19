@@ -120,3 +120,10 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ---
 
 **Regla de mantenimiento:** al añadir un documento nuevo, actualizar este índice en el mismo PR. Evitar crear documentos paralelos si una especificación existente puede versionarse o ampliarse. Mantener por separado CEUNIA, ONECLICK y las propuestas de socios.
+
+
+## Convergencia, gobernanza y relaciones multisingulares
+- [Convergence Kernel v1](CEUNIA_CONVERGENCE_KERNEL_V1.md)
+- [UMC-Ω3 y Metalquimia Singular/Multisingular](CEUNIA_UMC3_METALQUIMIA_LAB_V1.md)
+- [Auditoría sistémica y escalado, corte 14-12-2026](CEUNIA_AUDITORIA_SISTEMICA_ESCALADO_2026-12-14.md)
+- [Clúster Interno de Aprendizaje Evolutivo](../learning/README.md)
