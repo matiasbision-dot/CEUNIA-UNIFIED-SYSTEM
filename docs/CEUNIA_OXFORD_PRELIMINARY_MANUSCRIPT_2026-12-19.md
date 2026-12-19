@@ -192,7 +192,7 @@ The broader perceptual programme includes music, timbre, rhythm, silence, colour
 
 ### 6.1 Platonic solids and geometric models
 
-The five regular convex Platonic solids are the tetrahedron, cube, octahedron, dodecahedron, and icosahedron. The cube and octahedron form a dual pair; the dodecahedron and icosahedron form another; the tetrahedron is self-dual. The octahedron has eight triangular faces, six vertices, and twelve edges. Subdividing its faces increases the number of surface elements but does not create a sixth Platonic solid.
+The five regular convex Platonic solids are the tetrahedron, cube, octahedron, dodecahedron, and icosahedron [10]. The cube and octahedron form a dual pair; the dodecahedron and icosahedron form another; the tetrahedron is self-dual. The octahedron has eight triangular faces, six vertices, and twelve edges. Subdividing its faces increases the number of surface elements but does not create a sixth Platonic solid.
 
 The golden ratio occurs naturally in particular pentagonal and icosahedral/dodecahedral relationships. Pi is relevant to circular measurements and angular descriptions. Neither constant should be inserted into a geometric construction and then described as having emerged naturally from it.
 
@@ -217,7 +217,7 @@ CEUNIA's proposed Ω64 module would compare state spaces, transition rules, cons
 
 ### 7.1 Reversibility in Turritopsis dohrnii
 
-The hydrozoan *Turritopsis dohrnii* has been studied for its capacity, under particular conditions, to reverse its life cycle from the medusa stage toward a juvenile polyp stage. Research has examined life-cycle reversal, cellular transdifferentiation, gene expression, and genomic features [8,9]. This is not equivalent to invulnerability or the indefinite survival of every individual.
+The hydrozoan *Turritopsis dohrnii* has been studied for its capacity, under particular conditions, to reverse its life cycle from the medusa stage toward a juvenile polyp stage. Research has examined life-cycle reversal, cellular transdifferentiation, gene expression, and genomic features [7,8]. This is not equivalent to invulnerability or the indefinite survival of every individual.
 
 CEUNIA treats this organism as a biological case study in state transition and reorganization. The analogy is limited: a software system can restore a previous configuration or revise a model, but this is not biological rejuvenation. A proposed *Bio-Reversibility Engine* would borrow only the abstract questions: which states are reversible, what triggers revision, what information must be retained, and how is function assessed after transition?
 
@@ -239,7 +239,7 @@ This paper does not provide instructions for obtaining, preparing, or consuming 
 
 The research trajectory also brought together Maitreya, the Merkaba, the muses, and a personal association involving Valeria. These elements are retained as part of the intellectual and experiential history of the project, but they occupy a different evidential register from experimental neuroscience.
 
-Maitreya is described in Buddhist traditions as the future Buddha; the Sanskrit name is associated with benevolence or loving-kindness [10]. The muses belong to the classical Greek traditions of inspiration and artistic knowledge. The Merkaba/merkavah distinction is historically important because the contemporary star-tetrahedron image and the Jewish chariot-throne traditions are not interchangeable [11].
+Maitreya is described in Buddhist traditions as the future Buddha; the Sanskrit name is associated with benevolence or loving-kindness [5]. The muses belong to the classical Greek traditions of inspiration and artistic knowledge. The Merkaba/merkavah distinction is historically important because the contemporary star-tetrahedron image and the Jewish chariot-throne traditions are not interchangeable [6].
 
 Within CEUNIA's symbolic vocabulary:
 - the Flower of Life can represent origin and repetition;
