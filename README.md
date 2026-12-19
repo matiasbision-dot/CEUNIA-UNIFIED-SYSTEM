@@ -45,6 +45,11 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Arquitectura orbital de integración, anclaje y Gate](docs/CEUNIA_ORBITAL_ENTROPY_GATE_ARCHITECTURE_V0_1.md): especificación conceptual que distingue estados internos, macroestado compartido, anclajes, evidencia y Punto Albedrío. Trifid Loop y QMI quedan pendientes de recuperar sus definiciones canónicas.
 - [Protocolo experimental de entropía silenciosa y recuperación de coordinación](experiments/CEUNIA_ORBITAL_CHANNEL_EXPERIMENT_PROTOCOL_V0_1.md): diseño sintético propuesto, aún no ejecutado, para medir errores de coordinación, consultas redundantes, latencia y costo de anclajes.
 
+## Tiempo híbrido y continuidad digital
+
+- [Temporal & Offline Continuum](docs/CEUNIA_TEMPORAL_OFFLINE_CONTINUUM_V1.md): separa relojes físico, orgánico, astronómico e informacional. El crecimiento de pelo/uñas solo puede ser una observación biológica lenta e incierta, nunca un cronómetro preciso.
+- [Temporal Learning Bridge](docs/CEUNIA_TEMPORAL_LEARNING_BRIDGE_V1.md): importa eventos locales como evidencia UNKNOWN, preservando hashes y sin sincronización remota automática.
+
 ## Rutas de lectura
 
 ## Mapa documental
