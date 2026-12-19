@@ -58,6 +58,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Índice de documentación CEUNIA](docs/INDEX.md): navegación por arquitectura, integraciones, productos, investigación, evidencia y registros.
 
 **Para entender CEUNIA**
+- [Documento Maestro Evolutivo del Ecosistema (archivo conceptual 14-12-2026)](docs/CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_OMEGA_V1.md): conserva conceptos, vocabulario y líneas de investigación previas a la edición integral vigente.
 - [Carta de Consolidación Arquitectónica Ω](docs/CEUNIA_CARTA_DE_CONSOLIDACION_ARQUITECTONICA_OMEGA_V1.md): jerarquía de autoridad, contratos de módulos y brechas de integración, con corte documental al 14-12-2026.
 - [Expediente histórico: Néstor de la Peña, Llavallol y auditoría de hipótesis](docs/EXPEDIENTE_HISTORICO_NESTOR_DE_LA_PENA_LLAVALLOL_V0_1.md): investigación documental que separa fuentes de época, corroboración secundaria, recuerdos e hipótesis; no afirma un encuentro con Einstein.
 - [Documento Maestro: Whitepaper + Manifiesto + Evolución](docs/CEUNIA_WHITEPAPER_MANIFIESTO_DOCUMENTO_MAESTRO_OMEGA_V1.md)
