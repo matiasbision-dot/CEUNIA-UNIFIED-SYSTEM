@@ -62,6 +62,13 @@ components:
     role: "one-way-unknown-evidence-import-without-promotion-or-execution"
     integration_mode: "selective-local-reference-implementation"
     pr: 218
+  - id: "metatiempo-tice-scalable-v2"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/metatiempo-tice-scalable-v2-current"
+    pinned_commit: "eb104d1b27105f3eabe16bdd5b11ed9b6d056c0e"
+    role: "scalable-sequence-pairing-sourced-equinox-anchors-and-observable-interaction-metrics"
+    integration_mode: "selective-local-reference-implementation"
+    pr: 222
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"
