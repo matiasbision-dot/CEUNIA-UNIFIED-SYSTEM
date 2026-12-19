@@ -148,3 +148,9 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Meta-Administrador Universal Ω19
 - [Meta-Administrador Universal de Singularidades Ω19](CEUNIA_OMEGA19_META_ADMINISTRADOR_UNIVERSAL.md)
+
+
+## Gobernanza, metaobservación y mejora sostenida
+- [Ω15 Gobernanza Adaptativa](CEUNIA_OMEGA15_ADAPTIVE_GOVERNANCE.md)
+- [Ω16 Metaobservador Probabilístico](CEUNIA_OMEGA16_PROBABILISTIC_METAOBSERVER.md)
+- [Ω17 Mejora Sostenida](CEUNIA_OMEGA17_SUSTAINED_IMPROVEMENT.md)
