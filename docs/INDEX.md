@@ -69,6 +69,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Investigación, experimentos y modelos
 
+- [NEOLEX_OMEGA_0.2.md](NEOLEX_OMEGA_0.2.md)
+
 - [CEUNIA_AFECTIA_METASENTIMIENTO_OMEGA_V1.md](CEUNIA_AFECTIA_METASENTIMIENTO_OMEGA_V1.md)
 - [CEUNIA_AVATAR_OMEGA_MIXED_REALITY_V1.md](CEUNIA_AVATAR_OMEGA_MIXED_REALITY_V1.md)
 - [CEUNIA_BIOCHRON_OMEGA.md](CEUNIA_BIOCHRON_OMEGA.md)
