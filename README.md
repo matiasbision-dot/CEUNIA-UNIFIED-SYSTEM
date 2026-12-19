@@ -39,6 +39,12 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - Las pruebas con mocks verifican el contrato local, no la recepción de eventos en un proyecto PostHog. La conexión real debe demostrarse en staging con un evento sintético y evidencia sin secretos ni datos personales.
 - La sincronización GitHub → PostHog Data Warehouse es distinta de la telemetría SDK y no equivale a CI/CD.
 
+
+## Arquitectura orbital, canales y Gate
+
+- [Arquitectura orbital de integración, anclaje y Gate](docs/CEUNIA_ORBITAL_ENTROPY_GATE_ARCHITECTURE_V0_1.md): especificación conceptual que distingue estados internos, macroestado compartido, anclajes, evidencia y Punto Albedrío. Trifid Loop y QMI quedan pendientes de recuperar sus definiciones canónicas.
+- [Protocolo experimental de entropía silenciosa y recuperación de coordinación](experiments/CEUNIA_ORBITAL_CHANNEL_EXPERIMENT_PROTOCOL_V0_1.md): diseño sintético propuesto, aún no ejecutado, para medir errores de coordinación, consultas redundantes, latencia y costo de anclajes.
+
 ## Rutas de lectura
 
 ## Mapa documental
