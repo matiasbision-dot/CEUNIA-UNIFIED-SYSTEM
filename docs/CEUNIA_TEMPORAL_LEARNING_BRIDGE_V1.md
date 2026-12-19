@@ -13,7 +13,7 @@ Do not replace either event model or run two competing learning ledgers.
 
 ## Import rules
 
-1. Verify the complete local source hash chain before importing.
+1. Verify the complete local source hash chain and the target Learning Continuum chain before importing.
 2. Derive a deterministic target event ID from device and source event IDs.
 3. Preserve original source timestamp, logical tick, sequence, version and hashes.
 4. Never promote evidence level. Imported events are UNKNOWN until separately evaluated.
