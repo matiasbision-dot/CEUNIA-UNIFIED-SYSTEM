@@ -50,11 +50,19 @@ Los siguientes estados fueron observados al corte. Todos requieren volver a cons
 
 | PR | Área | Evidencia observada | Tratamiento |
 |---|---|---|---|
-| #184 | Plan operativo, oferta E-Audit, playbook Ω15→64, ATICMA y prospección local | Cinco documentos añadidos; siete checks de CI exitosos en el HEAD inspeccionado; rama basada en un commit anterior de main | Candidato a consolidación documental. Actualizar la base y corregir la fotografía histórica antes de integrarlo |
+| #184 | Plan operativo, oferta E-Audit, playbook Ω15→64, ATICMA y prospección local | Cinco documentos añadidos; siete checks de CI exitosos en el HEAD inspeccionado; rama basada en un commit anterior de main | Candidato a consolidación documental, pero no fusionar en bloque. Dos documentos se solapan con la oferta y prospección Studio ya presentes en main; reconciliar nombres, alcance y precios antes de elegir una versión canónica. Actualizar la base y corregir la fotografía histórica |
 | #155 | Kit comercial y prospección | Dos documentos nuevos; seis checks de CI exitosos en el HEAD inspeccionado; base antigua | Comparar con la oferta E-Audit y la prospección ya presentes en main para evitar duplicación |
 | #143 | PostHog / documentación de integración | Cambios en README y `INTEGRATION-READINESS-KERNEL.md`; checks de CI exitosos | Integrar solo después de revisar el solapamiento con PR #93 y el estado actual del adaptador |
 | #181 | ZEUNIA BIOGENESIS / INSECTA / meta-materiales | Código, página Studio, protocolo y pruebas del analizador; regresiones del analizador y controles listados exitosos; deploy aparece como `skipped` | Mantener en carril experimental. No afirmar ensayos físicos ni validación material; la CI solo valida el código cubierto |
 | #140 y #141 | NEOLEX | Los tres archivos añadidos tienen los mismos blobs SHA en ambas ramas: implementación `7a4d1fd8a0a967926d27df82a6b37eb73ec86b34`, documentación `a42ace80ddb8176de7238dcc444fde844f5f5dc8`, pruebas `533e9b7fd0e94203dcf90723b448cf09e5db5b9e` | Duplicación exacta confirmada en los archivos inspeccionados. Mantener un único PR como candidato e indicar al otro que es redundante |
+
+### Solapamientos comerciales detectados
+
+La comparación de los documentos de #184 y #155 con los documentos actuales de `main` muestra tres líneas distintas que deben mantenerse diferenciadas, pero con una sola oferta canónica por línea:
+
+- **Studio / Evolution Audit:** `CEUNIA_STUDIO_PILOT_OFFER_V1.md` propone un piloto asistido de 10 días hábiles y un precio de validación de USD 250; `CEUNIA_EVOLUTION_AUDIT_PILOT_OFFER.md` propone 1 a 2 semanas, cotización según alcance y una metodología más explícita de baseline y métrica primaria. No publicar ambas como ofertas independientes sin decidir cuál es la oferta principal y qué papel tiene Studio como interfaz.
+- **Prospección local:** `CEUNIA_MDP_PILOT_PROSPECTING_V1.md`, el documento de prospección de #155 y `CEUNIA_MDP_PILOT_PROSPECTING.md` contienen listas y canales distintos. Consolidar en un solo registro con fuente, tipo de oportunidad, estado de verificación y fecha de última comprobación. No contactar a ninguna entidad sin autorización.
+- **Coherence:** el kit de #155 se centra en consistencia documental y procesos de decisión; Evolution Audit se centra en evaluar un proceso asistido por IA contra un baseline y conservar evidencia. Pueden ser ofertas relacionadas, pero no son la misma promesa comercial. Mantener alcance, entregables y métricas separados.
 
 ### Regla para PR envejecidos
 
