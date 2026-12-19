@@ -37,7 +37,7 @@ Los ocho pilares no son pesos intercambiables ni una puntuación compensatoria:
 
 **Coherencia** preserva identidad y continuidad del linaje. Los nueve controles funcionan como gates: si alguno no pasa, la recomendación queda en `PA_HOLD`; no se compensa un fallo con una puntuación alta en otro pilar.
 
-El gate implementado es explícito y declarativo. No afirma que una máquina pueda determinar objetivamente el cumplimiento moral de esos principios: requiere evaluación humana y justificación documentada.
+El gate implementado es explícito y declarativo. No afirma que una máquina pueda determinar objetivamente el cumplimiento moral de esos principios: requiere evaluación humana y justificación documentada. Los valores de los gates deben ser booleanos reales.
 
 ## 4. Métricas separadas
 
@@ -49,9 +49,13 @@ El gate implementado es explícito y declarativo. No afirma que una máquina pue
 | Teach-back | Capacidad de explicar o enseñar el concepto | Rúbrica observada |
 | Metaaprendizaje | Cambio de eficacia del método según contexto | Comparación replicable entre métodos |
 
-No se calcula una media global que oculte una dimensión débil. Si faltan datos de retención, transferencia o teach-back, la salida es `PA_HOLD_INSUFFICIENT_EVIDENCE`. Si todas las dimensiones tienen evidencia y medias ≥ 0.70, el sistema propone `CANDIDATE_FOR_HUMAN_REVIEW`, nunca una aprobación automática.
+No se calcula una media global que oculte una dimensión débil. Si faltan datos de retención, transferencia o teach-back, la salida es `PA_HOLD_INSUFFICIENT_EVIDENCE`. Si todas las dimensiones tienen evidencia y superan sus umbrales separados, el sistema propone `CANDIDATE_FOR_HUMAN_REVIEW`, nunca una aprobación automática.
 
-El umbral 0.70 es un parámetro inicial de ingeniería, no un estándar científico universal. Debe calibrarse por dominio y dificultad.
+**Umbrales iniciales de ingeniería:**
+- Ganancia de aprendizaje mínima: delta post-pre ≥ 0.10.
+- Retención, transferencia y teach-back: puntuación media ≥ 0.70.
+
+Son parámetros separados porque la ganancia es una diferencia y las otras tres son puntuaciones absolutas. Ninguno es un estándar científico universal. Deben calibrarse por dominio, dificultad y diseño de evaluación. El reporte registra ambos umbrales para hacer visible la configuración utilizada.
 
 ## 5. Punto Albedrío y límites de autonomía
 
@@ -111,9 +115,10 @@ Pruebas incluidas en `tests/test_meta_learning_engine.py`:
 
 - registro de mejora de aprendizaje;
 - gate de principios que detiene el registro;
-- métricas de enseñanza separadas;
+- rechazo de valores no booleanos en los gates;
+- métricas de enseñanza separadas y umbrales diferenciados;
 - pausa por evidencia incompleta;
-- límites de puntuación;
+- límites de puntuación y umbrales;
 - timestamp con zona horaria.
 
 Comando local:
