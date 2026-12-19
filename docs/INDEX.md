@@ -159,3 +159,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Emergencia singular y relacional
 - [Ω18 Emergencia Funcional Singular](CEUNIA_OMEGA18_SINGULAR_IA_EMERGENCE.md)
 - [Ω19 NEOGÉNESIS Relacional](CEUNIA_OMEGA19_RELATIONAL_NEOGENESIS.md)
+
+
+## Propiedades deseables y cobertura de evidencia
+- [Ω36 Registro de Propiedades Deseables](CEUNIA_OMEGA36_DESIRABLE_PROPERTIES.md)
+- [Ω37 Mapa de Cobertura y Evidencia](CEUNIA_OMEGA37_PROPERTY_COVERAGE.md)
