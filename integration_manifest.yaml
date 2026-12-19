@@ -111,6 +111,27 @@ components:
     role: "paired-synthetic-comparison-of-multi-agent-no-admin-versus-meta-admin-pa-proxy"
     integration_mode: "learning-only-synthetic-negative-result-no-production-claim"
     pr: 234
+  - id: "omega15-adaptive-governance"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/omega15-17-governance-metaobserver-sustained-improvement"
+    pinned_commit: "68217640602322b0e48153f1b238c9a8b83baf3f"
+    role: "fail-closed-federated-event-governance-classification"
+    integration_mode: "consultative-no-permission-or-execution"
+    pr: 235
+  - id: "omega16-probabilistic-metaobserver"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/omega15-17-governance-metaobserver-sustained-improvement"
+    pinned_commit: "e47460d4477a4754718360744be4ac86184d4931"
+    role: "observed-versus-simulated-pattern-estimation-and-context-transfer"
+    integration_mode: "read-only-heuristic-no-action"
+    pr: 235
+  - id: "omega17-sustained-improvement"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/omega15-17-governance-metaobserver-sustained-improvement"
+    pinned_commit: "aa5bab7aa51069726718d934467344d816493cf5"
+    role: "two-order-posterior-sustained-improvement-gate"
+    integration_mode: "candidate-only-separate-authorization-required"
+    pr: 235
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"
