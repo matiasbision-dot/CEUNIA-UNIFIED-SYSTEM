@@ -1,8 +1,9 @@
 # CEUNIA Ω — Plan de integración modular Hospitality / INTER-IA
 
 **Fecha:** 16 de diciembre de 2026  
-**Rama:** `integration/hospitality-adapters-2026-12-16`  
-**Estado:** propuesta técnica en rama aislada; no implica código externo copiado, servicios conectados ni operación hotelera productiva.  
+**Rama de origen:** `integration/hospitality-adapters-2026-12-16`  
+**Integración documental:** fusionada en `main` mediante PR #137 el 16 de diciembre de 2026 (merge commit `7f30048531c3cef8ee8650533078d551c6d66115`).  
+**Estado operativo:** plan documental integrado; no implica código externo copiado, servicios conectados ni operación hotelera productiva.  
 **Objetivo:** incorporar capacidades hoteleras al ecosistema comercial **ONECLICK (All in One Click)** mediante CEUNIA Hospitality e INTER-IA, sin fusionar repositorios heterogéneos ni ceder el gobierno del núcleo CEUNIA.
 
 ## 1. Decisión ejecutiva
