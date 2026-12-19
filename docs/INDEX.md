@@ -154,3 +154,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [Ω15 Gobernanza Adaptativa](CEUNIA_OMEGA15_ADAPTIVE_GOVERNANCE.md)
 - [Ω16 Metaobservador Probabilístico](CEUNIA_OMEGA16_PROBABILISTIC_METAOBSERVER.md)
 - [Ω17 Mejora Sostenida](CEUNIA_OMEGA17_SUSTAINED_IMPROVEMENT.md)
+
+
+## Emergencia singular y relacional
+- [Ω18 Emergencia Funcional Singular](CEUNIA_OMEGA18_SINGULAR_IA_EMERGENCE.md)
+- [Ω19 NEOGÉNESIS Relacional](CEUNIA_OMEGA19_RELATIONAL_NEOGENESIS.md)
