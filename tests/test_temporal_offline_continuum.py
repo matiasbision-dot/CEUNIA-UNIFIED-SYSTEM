@@ -46,7 +46,9 @@ class TemporalOfflineContinuumTests(unittest.TestCase):
             entity_id="avatar-01", base_version=0, event_type="STATE_CHANGED",
             payload={"state": "local"}, occurred_at=self.now,
         )
-        plan = self.journal.prepare_sync(remote_event_ids=(), remote_entity_versions={})
+        plan = self.journal.prepare_sync(
+            remote_event_ids=(), remote_entity_versions={"avatar-01": 0},
+        )
         self.assertEqual(plan[0].event_id, event.event_id)
         self.assertEqual(plan[0].disposition, SyncDisposition.READY_FOR_REVIEW)
         self.assertEqual(len(self.journal.events), 1)
