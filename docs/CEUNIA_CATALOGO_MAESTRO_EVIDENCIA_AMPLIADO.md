@@ -1,6 +1,6 @@
 # CEUNIA Ω — Catálogo maestro ampliado de evidencia experimental
 
-**Estado del documento:** actualización documental en rama; no implica merge, despliegue ni validación científica adicional.  
+**Estado del documento:** catálogo histórico ampliado y contrato de recuperación; no implica validación científica externa ni reproducción automática de todas las métricas. Los resultados requieren sus artefactos y protocolos originales.  
 **Criterio rector:** evidencia antes que entusiasmo. Distinguir ejecución, simulación, resultado reportado, diseño y línea pendiente. Conservar resultados nulos y negativos.
 
 ## 1. Reglas de clasificación
@@ -149,7 +149,7 @@ Estados recomendados: `PROPOSED` → `IMPLEMENTED` → `SYNTHETIC_RUN` → `REPR
 **Relación con PR #74:** `CEUNIA Ω: evidence-first Learning Continuum integration contract`  
 URL: https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/74
 
-PR #74 aporta el contrato común y los adaptadores actualmente descritos para PACR v0.4, Potercia v2 y Learning Ω EXP-001. Este catálogo ampliado no debe importarse como un único resultado ni convertirse en un score universal. Las familias nuevas requieren adaptadores explícitos y pruebas de comparabilidad. Esta sección especifica el contrato de incorporación; **no afirma que los nuevos adaptadores ya estén implementados en el runtime de PR #74**.
+PR #74 es el antecedente del contrato de importación de artefactos y continúa como propuesta Draft, no fusionada. La rama `main` ya contiene un Learning Continuum y un runtime NEOGÉNESIS locales incorporados en PR #218, además de continuidad offline y puente de evidencia UNKNOWN. Sin embargo, los importadores y adaptadores específicos de PACR v0.4, Potercia v2, Learning Ω EXP-001 y las familias de este catálogo no se deben considerar integrados por esa sola razón. Este catálogo no debe importarse como un único resultado ni convertirse en un score universal. Cada familia requiere adaptadores explícitos y pruebas de comparabilidad.
 
 ### 9.1 Familias y tratamiento de importación
 
@@ -215,4 +215,4 @@ Los campos desconocidos se guardan como nulos/ausentes con motivo; no se imputan
 - Reproducción determinista del import y verificación de integridad de bytes.
 - Revisión del artefacto de CI y manifest antes de promoción de estado.
 
-**Estado de integración:** contrato documental definido en esta rama. Adaptadores ejecutables para Metaagencia, TRIAD, riesgo, finanzas y MULTIVOZ quedan pendientes de implementación/revisión en una rama de integración derivada de PR #74 o en un PR sucesor. No se modifica `main` ni se declara importación efectiva por el hecho de documentar el contrato.
+**Estado de integración:** contrato documental recuperado. `main` dispone de un runtime local general para registros y comparaciones, pero los adaptadores ejecutables para Metaagencia, TRIAD, riesgo, finanzas y MULTIVOZ, junto con la importación real de sus artefactos, siguen pendientes de implementación/revisión. No se declara importación efectiva por el hecho de documentar el contrato.

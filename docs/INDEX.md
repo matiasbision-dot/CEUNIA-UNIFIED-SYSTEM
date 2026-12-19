@@ -131,3 +131,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Observabilidad y privacidad
 - [Contrato de observabilidad PostHog v1.0](CEUNIA_POSTHOG_OBSERVABILITY_V1.md)
+
+
+## Catálogo de evidencia experimental
+- [Catálogo Maestro Ampliado de Evidencia](CEUNIA_CATALOGO_MAESTRO_EVIDENCIA_AMPLIADO.md)
