@@ -29,7 +29,7 @@ The 3, 6, 9, 15, 24, 39, 63 sequence and the 124 sequence remain hypotheses/obse
 - Local append-only events carry event ID, device ID, sequence, logical tick, entity, base version, event type, UTC occurrence time, payload and previous/current SHA-256.
 - Logical clocks order events within and across observed device histories; they do not measure seconds.
 - The journal verifies its local hash chain.
-- Synchronization produces a review plan: already-present, ready for review, or conflict requiring review.
+- Synchronization produces a review plan: already-present, ready for review, or conflict requiring review. An unknown remote entity version is a conflict; it is never silently treated as version zero.
 - No network transmission, automatic merge, conflict overwrite, or remote action occurs.
 - A disconnected avatar must expose state age, missing inputs and uncertainty; it must not invent current user state.
 - Reconnection is a reconciliation event, not a blind overwrite.
