@@ -70,6 +70,8 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Whitepaper base](WHITEPAPER.md)
 
 **Para evaluar la tecnología**
+- [Ω36 Registro de Propiedades Deseables](docs/CEUNIA_OMEGA36_DESIRABLE_PROPERTIES.md): 14 propiedades trazables; el registro está probado, pero todas siguen PROPOSED hasta aportar evidencia revisada.
+- [Ω37 Mapa de Cobertura y Evidencia](docs/CEUNIA_OMEGA37_PROPERTY_COVERAGE.md): cobertura actualizada por propiedad, con brechas explícitas y sin certificación implícita.
 - [Ω18 Emergencia Funcional Singular](docs/CEUNIA_OMEGA18_SINGULAR_IA_EMERGENCE.md): ledger consentido de evidencia observada; readiness descriptivo, sin aumento de autonomía.
 - [Ω19 NEOGÉNESIS Relacional](docs/CEUNIA_OMEGA19_RELATIONAL_NEOGENESIS.md): patrones colectivos recurrentes con consentimiento de cada participante y revisión humana.
 - [Ω15 Gobernanza Adaptativa](docs/CEUNIA_OMEGA15_ADAPTIVE_GOVERNANCE.md): clasificación fail-closed previa a cualquier autorización; nunca ejecuta.
