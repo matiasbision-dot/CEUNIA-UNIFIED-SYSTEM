@@ -48,6 +48,20 @@ components:
     pinned_commit: "3bca856a9fb5b054cca607fc76a7c086e5707fef"
     role: "deterministic-routing-and-approval"
     integration_mode: "adapter-after-contract-review"
+  - id: "temporal-offline-continuum"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/temporal-offline-learning-bridge-v1"
+    pinned_commit: "2c06b2a42ae6af14d072d0574d5cdfba00f4bc42"
+    role: "local-offline-event-journal-and-typed-temporal-references"
+    integration_mode: "selective-local-reference-implementation"
+    pr: 218
+  - id: "temporal-learning-bridge"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/temporal-offline-learning-bridge-v1"
+    pinned_commit: "2c06b2a42ae6af14d072d0574d5cdfba00f4bc42"
+    role: "one-way-unknown-evidence-import-without-promotion-or-execution"
+    integration_mode: "selective-local-reference-implementation"
+    pr: 218
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"
