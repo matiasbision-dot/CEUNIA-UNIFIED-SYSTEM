@@ -51,6 +51,17 @@ class MetaLearningEngineTests(unittest.TestCase):
         self.assertEqual(result["status"], "PA_HOLD")
         self.assertEqual(engine.report()["learning_episode_count"], 0)
 
+    def test_principle_gate_rejects_truthy_non_booleans(self):
+        pillars = {name: True for name in CONSTITUTIVE_PILLARS}
+        pillars["libertad"] = 1
+        with self.assertRaises(ValueError):
+            PrincipleGate(pillars=pillars, coherence=True)
+        with self.assertRaises(ValueError):
+            PrincipleGate(
+                pillars={name: True for name in CONSTITUTIVE_PILLARS},
+                coherence="yes",
+            )
+
     def test_teaching_dimensions_are_reported_separately(self):
         engine = MetaLearningEngine()
         result = engine.record_teaching(TeachingAttempt(
@@ -70,14 +81,16 @@ class MetaLearningEngineTests(unittest.TestCase):
         self.assertTrue(report["teach_to_teach_observed"])
         self.assertEqual(report["teaching_dimensions"]["learning_gain"]["mean"], 0.8)
         self.assertEqual(report["teaching_dimensions"]["retention"]["n"], 1)
+        self.assertEqual(report["thresholds"]["learning_gain_minimum_delta"], 0.10)
+        self.assertEqual(report["thresholds"]["attainment_minimum_score"], 0.70)
 
-    def test_learning_gain_below_threshold_requires_revision(self):
+    def test_learning_gain_below_its_own_threshold_requires_revision(self):
         engine = MetaLearningEngine()
         engine.record_teaching(TeachingAttempt(
             lesson_id="lesson-low-gain",
             learner_ref="anon-low-gain",
-            pre_assessment=0.2,
-            post_assessment=0.89,
+            pre_assessment=0.20,
+            post_assessment=0.25,
             retention_assessment=0.9,
             transfer_assessment=0.9,
             teach_back_assessment=0.9,
@@ -105,6 +118,12 @@ class MetaLearningEngineTests(unittest.TestCase):
                 pre_assessment=0.2,
                 post_assessment=1.2,
             )
+
+    def test_thresholds_are_bounded(self):
+        with self.assertRaises(ValueError):
+            MetaLearningEngine(learning_gain_threshold=1.1)
+        with self.assertRaises(ValueError):
+            MetaLearningEngine(attainment_threshold=True)
 
     def test_timestamp_requires_timezone(self):
         with self.assertRaises(ValueError):
