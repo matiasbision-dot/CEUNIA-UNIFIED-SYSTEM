@@ -37,6 +37,11 @@ CEUNIA mantiene un núcleo independiente y se integra con proveedores mediante a
 - [Arquitectura de Integraciones CEUNIA Ω](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md): dominios de integración y separación CEUNIA_PLATFORM / ONECLICK.
 - [Propuesta de contribución recíproca CEUNIA ↔ OpenAI](docs/CEUNIA_OPENAI_RECIPROCAL_CONTRIBUTIONS_PROPOSAL_V1.md).
 
+## Arquitectura orbital, canales y Gate
+
+- [Arquitectura orbital de integración, entropía silenciosa, anclaje y Gate](docs/CEUNIA_ORBITAL_ENTROPY_GATE_ARCHITECTURE_V0_1.md): especificación integradora para órbitas, canal, Gate, Punto Albedrío, MCP, CER y Unified Control Plane. Trifid Loop y QMI quedan pendientes de recuperar sus contratos originales; no se les atribuyen definiciones inventadas.
+- [Protocolo experimental de Fábrica de Canales](experiments/CEUNIA_ORBITAL_CHANNEL_EXPERIMENT_PROTOCOL_V0_1.md): diseño sintético aún no ejecutado para medir errores de estado, consultas redundantes, latencia, costos de coordinación y calidad de anclajes.
+
 ## Observabilidad e integraciones verificables
 
 - [Kernel de preparación y estado real de integraciones](docs/INTEGRATION-READINESS-KERNEL.md): separa catálogo, configuración, autorización, healthcheck y operación comprobada.
