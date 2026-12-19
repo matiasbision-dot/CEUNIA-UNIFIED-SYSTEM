@@ -55,6 +55,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 
 **Para evaluar la tecnología**
 - [Kernel de preparación de integraciones](docs/INTEGRATION-READINESS-KERNEL.md)
+- [Registro de agentes especialistas](docs/CEUNIA_SPECIALIST_AGENT_REGISTRY_V1.md): 28 roles lógicos y 18 frentes de trabajo indexados; no implica instancias desplegadas ni ejecución remota.
 - [Arquitectura de integraciones del ecosistema](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md)
 - [Contrato y estado de madurez de integraciones](integration_manifest.yaml)
 - [Experimentos](experiments/)
