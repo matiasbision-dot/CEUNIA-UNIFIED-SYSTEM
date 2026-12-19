@@ -127,3 +127,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [UMC-Ω3 y Metalquimia Singular/Multisingular](CEUNIA_UMC3_METALQUIMIA_LAB_V1.md)
 - [Auditoría sistémica y escalado, corte 14-12-2026](CEUNIA_AUDITORIA_SISTEMICA_ESCALADO_2026-12-14.md)
 - [Clúster Interno de Aprendizaje Evolutivo](../learning/README.md)
+
+
+## Observabilidad y privacidad
+- [Contrato de observabilidad PostHog v1.0](CEUNIA_POSTHOG_OBSERVABILITY_V1.md)
