@@ -89,6 +89,8 @@ def batch_evaluate(contexts):
         raise ValueError("contexts_must_be_iterable_of_GovernanceContext") from exc
     if any(not isinstance(item, GovernanceContext) for item in items):
         raise ValueError("contexts_must_be_iterable_of_GovernanceContext")
+    if any(not isinstance(item.event_id, str) or not item.event_id.strip() for item in items):
+        raise ValueError("event_id_must_be_nonempty_string")
     ids = [item.event_id for item in items]
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate_event_id_in_batch")
