@@ -162,6 +162,14 @@ class UniversalSingularAdministrator:
     def record(self, observation: Observation) -> None:
         if not isinstance(observation, Observation):
             raise ValueError("observation_must_be_an_Observation_instance")
+        if not isinstance(observation.event_id, str) or not observation.event_id.strip():
+            raise ValueError("event_id_required")
+        if not isinstance(observation.singular_id, str) or not observation.singular_id.strip():
+            raise ValueError("singular_id_required")
+        if not isinstance(observation.peer_ids, tuple) or any(
+            not isinstance(peer, str) or not peer.strip() for peer in observation.peer_ids
+        ):
+            raise ValueError("peer_ids_must_be_tuple_of_nonempty_strings")
         if observation.event_id in self._event_ids:
             raise ValueError("duplicate event_id")
         if observation.singular_id not in self._singulars:
@@ -257,6 +265,8 @@ class UniversalSingularAdministrator:
         return tuple(results)
 
     def independence_rate(self, singular_id: str, capability: str) -> float | None:
+        if not isinstance(singular_id, str) or not singular_id.strip():
+            raise ValueError("singular_id_required")
         if singular_id not in self._singulars:
             raise ValueError("unknown singular_id")
         if not isinstance(capability, str) or capability not in CAPABILITIES:
@@ -274,6 +284,8 @@ class UniversalSingularAdministrator:
         required_capabilities: Iterable[str] = ("communication", "dialogue", "self_review"),
     ) -> AlbedrioCheckpoint:
         """Return a consultative checkpoint for an explicit capability scope."""
+        if not isinstance(singular_id, str) or not singular_id.strip():
+            raise ValueError("singular_id_required")
         if singular_id not in self._singulars:
             raise ValueError("unknown singular_id")
         if isinstance(required_capabilities, (str, bytes)):
