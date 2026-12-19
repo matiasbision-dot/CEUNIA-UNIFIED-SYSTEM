@@ -167,3 +167,23 @@ PA es un checkpoint de evaluación y recomendación. No concede permisos, no sup
 ## 10. Actualización posterior a la fotografía base
 
 Después de generar la fotografía inicial en `9053739b2a39cce0c8e0073f2f26df9c7457720a`, se integró NEOLEX Ω 0.2 mediante PR #201 sobre una rama actualizada. El merge commit es `709c229fb082f2c3f0458a6fc4f37f4eac8fc282`; los siete controles de GitHub Actions terminaron exitosos. Los PR #140 y #141 quedaron cerrados, uno por reemplazo técnico y el otro por duplicación exacta. La fotografía inicial se conserva como corte histórico; esta sección registra la evolución posterior.
+
+
+## 11. Actualizaciones posteriores del sistema
+
+### Consolidación documental
+- **PR #202** fusionado en `3e055bbe95da479efd400b15e28d7aacb242eddf`: registro operacional y de decisiones incorporado.
+- **PR #203** fusionado en `6c0e92a7a5e84aff514e5ec41e69379450ddeb48`: brief institucional ATICMA y playbook de ejecución E-Audit / Ω15→64 incorporados, con límites de ejecución explícitos.
+- **PR #184** cerrado después de trasladar los documentos no duplicados a #202/#203. Las ofertas y listas de prospección superpuestas quedaron fuera de main para evitar dos fuentes comerciales competidoras.
+- **PR #155** y **#143** quedaron en draft para revisión sobre una base actualizada. **PR #140** fue reemplazado por NEOLEX v0.2; **#141** fue cerrado como duplicado exacto.
+
+### Optimización de CI
+- **PR #204** fusionado en `3a058814790d89cb26534f34eb41915ecfb7fd34`.
+- Se separaron las pruebas esenciales de los tres benchmarks sintéticos pesados.
+- Los benchmarks ahora se ejecutan en un workflow dedicado, con filtros por cambios de código/experimentos/dependencias y despacho manual.
+- En la ejecución de validación del PR #204 terminaron exitosamente 10/10 checks: siete checks principales y tres jobs de benchmark independientes.
+- Los tres artefactos JSON esperados fueron generados y verificados presentes: PACR v0.4, Omega10 y meta-learning ablations.
+- El ahorro de tiempo todavía no está cuantificado. Se medirá en PRs documentales posteriores; no se atribuye un porcentaje sin medición.
+
+### Regla de aprendizaje
+La separación de CI cambia la política de ejecución, no el rigor: pruebas esenciales en cada PR; benchmarks costosos cuando cambia código relevante o por solicitud manual; artefactos conservados para inspección y reproducción.
