@@ -39,7 +39,7 @@ class MetalquimiaSingularTests(unittest.TestCase):
     def test_unknown_is_not_silently_converted_to_alignment(self):
         result = assess_metalquimia(
             self.human, self.ai,
-            [ValueJudgement(EssentialValue.LIFE, ValueRelation.UNKNOWN,
+            [ValueJudgement(EssentialValue.FREEDOM, ValueRelation.UNKNOWN,
                             "Insufficient evidence.")],
         )
         counts = dict(result.relation_counts)
