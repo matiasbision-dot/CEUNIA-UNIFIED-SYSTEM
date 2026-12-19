@@ -79,6 +79,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [GitHub Actions](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/actions)
 
 **Para probar el producto**
+- [Demo pública local INTER-IA + offline continuity](docs/CEUNIA_PUBLIC_DEMO_V1.md): handoff con grant explícito, transporte MCP in-memory y ledger offline; cero llamadas de red o acciones externas.
 - [CEUNIA Studio: oferta de piloto asistido](docs/CEUNIA_STUDIO_PILOT_OFFER_V1.md)
 - [Visualizador ZEUNIA BIOGENESIS Ω](apps/ceunia-studio/biogenesis.html): página de investigación local; su despliegue debe verificarse por separado.
 - [Guion de demostración Studio](docs/CEUNIA_STUDIO_DEMO_RUNBOOK_V1.md)
