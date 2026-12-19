@@ -49,6 +49,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 
 - [Temporal & Offline Continuum](docs/CEUNIA_TEMPORAL_OFFLINE_CONTINUUM_V1.md): separa relojes físico, orgánico, astronómico e informacional. El crecimiento de pelo/uñas solo puede ser una observación biológica lenta e incierta, nunca un cronómetro preciso.
 - [Temporal Learning Bridge](docs/CEUNIA_TEMPORAL_LEARNING_BRIDGE_V1.md): importa eventos locales como evidencia UNKNOWN, preservando hashes y sin sincronización remota automática.
+- [MetaTiempo Ω / TICE v2](docs/CEUNIA_METATIEMPO_TICE_V2.md): secuencias declaradas, anclajes de equinoccio con fuente e incertidumbre y métricas observables de interacción; no son leyes temporales ni predictores validados.
 
 ## Rutas de lectura
 
