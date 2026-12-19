@@ -64,6 +64,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Arquitectura de integraciones del ecosistema](docs/CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md)
 - [Contrato y estado de madurez de integraciones](integration_manifest.yaml)
 - [Experimentos](experiments/)
+- [Ω10K–FT24: planificador lógico de 24 iteraciones](docs/CEUNIA_OMEGA10K_FT24_INTEGRATION_V1.md): hasta 10.000 slots lógicos, tres perspectivas y checkpoints PA consultivos; no despliega agentes reales.
 - [Notebooks](notebooks/)
 - [Pruebas automatizadas](tests/)
 - [GitHub Actions](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/actions)
