@@ -39,11 +39,14 @@ class TemporalDualOperator:
     def append_history(self, values):
         if self.records and self.records[-1].actual_next is None:
             raise ValueError("Reveal the pending prediction before appending observations.")
+        validated = []
         for value in values:
             value = float(value)
             if not isfinite(value):
                 raise ValueError("All observations must be finite numbers.")
-            self.history.append(value)
+            validated.append(value)
+        # Commit atomically only after every input has passed validation.
+        self.history.extend(validated)
 
     def observe_and_predict(self) -> Dict[str, Any]:
         if len(self.history) < 2:
