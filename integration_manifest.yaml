@@ -90,6 +90,13 @@ components:
     role: "idempotent-local-import-of-pacr-potercia-meta-learning-and-neogenesis-replay-artifacts"
     integration_mode: "local-files-no-remote-download-no-promotion"
     pr: 231
+  - id: "evidence-pa-end-to-end-demo"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/evidence-pa-end-to-end-demo-v1"
+    pinned_commit: "d737b4c22ada1966887dfe1feb93a71e0853c564"
+    role: "synthetic-evidence-assessment-consultative-pa-independent-ledger-verification"
+    integration_mode: "local-fixtures-no-promotion-no-action"
+    pr: 232
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"
