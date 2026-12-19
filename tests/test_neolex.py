@@ -39,6 +39,22 @@ class NeolexOmegaTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     detect_lexical_gaps([observation], [])
 
+    def test_known_terms_must_be_a_sequence_of_strings(self):
+        with self.assertRaises(ValueError):
+            detect_lexical_gaps([], "single string is not a lexicon")
+        with self.assertRaises(ValueError):
+            propose_candidate(
+                term="x", definition="x", formation="x", context="x",
+                known_terms="single string is not a lexicon",
+            )
+
+    def test_unhashable_candidate_status_rejected_cleanly(self):
+        with self.assertRaises(ValueError):
+            propose_candidate(
+                term="x", definition="x", formation="x", context="x",
+                status=[],
+            )
+
     def test_duplicate_phenomenon_ids_rejected(self):
         repeated = [
             {"phenomenon_id": "x", "description": "a", "labels": []},
