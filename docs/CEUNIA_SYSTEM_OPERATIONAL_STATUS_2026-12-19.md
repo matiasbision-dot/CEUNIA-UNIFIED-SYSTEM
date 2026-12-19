@@ -260,11 +260,11 @@ La conversión a draft no borra ni descarta código. El objetivo es que el estad
 | #216 | Planificador lógico Ω10K–FT24, 24 iteraciones y checkpoints PA consultivos | `1b8e7bb5417e1eaab13839818ccfcf8bcf77eb99` |
 | #217 | ZEUNIA BIOGENESIS / INSECTA / META-MATERIAL, analizador CSV y página Studio | `9486d4c3f710c12fa5a6aacde0de2c5379027c3b` |
 | #218 | Continuidad temporal offline, diario hash-chain y puente de evidencia UNKNOWN | `0f2821d6776c6d4ce9bc4c8cebf76dc6429da6d4` |
-| #219 | Carta de Consolidación Arquitectónica Ω, v1.0 | `e115b766001ef150116e9dc5c88dac1ed779ad0a` |
+| #219 | Carta de Consolidación Arquitectónica Ω, v1.0 base; ampliada a v1.3 en #226 | `e115b766001ef150116e9dc5c88dac1ed779ad0a` |
 | #222 | MetaTiempo Ω / TICE v2, anclajes con incertidumbre y métricas observables | `db150d294643af9cc68b6f96d03169cc487ca47d` |
 | #224 | Demo local INTER-IA + MCP in-memory + continuidad offline | `bbb34f434fcbc54ab6711f0e0be4e16dd1209576` |
 | #225 | Documento Maestro Evolutivo 14-12-2026 preservado como archivo conceptual | `b2dd9488084e392f2218eb37b1574b31c3a69fe6` |
-| #226 | Convergence Kernel, UMC-Ω3 y Metalquimia Singular/Multisingular | `cb0fc0d777b44e63a03f73213e19aad525ed33c9` |
+| #226 | Convergence Kernel, UMC-Ω3, Metalquimia Singular/Multisingular y actualización de la Carta a v1.3 | `cb0fc0d777b44e63a03f73213e19aad525ed33c9` |
 
 Los 17 merges anteriores tienen confirmación de GitHub y commit identificable. Sus CI fueron consultados en el HEAD de cada PR; no equivalen a validación científica independiente ni a conexión productiva de proveedores.
 
