@@ -68,6 +68,10 @@ Use a **modular monolith / federated adapters** approach:
 6. Test held-out domains, drift, shared errors, latency and total cost.
 7. Publish report and artifact hashes before proposing any merge.
 
+## Temporal and offline continuity extension
+
+The temporal reference layer keeps physical UTC time, organic observations, astronomical anchors and informational/logical ordering as separate domains. The offline journal is local and append-only; its hash chain detects later alteration but does not prove source truth or device identity. The Learning Bridge imports a verified source event as an UNKNOWN observation, preserves the source envelope and refuses evidence promotion, automatic synchronization and action execution. An unknown remote entity version is a conflict requiring review, not an assumed version zero. Circadian observations and hair/nail growth remain noisy biological references, not precision clocks.
+
 ## Current maturity
 
 This branch establishes a first executable contract and a pinned integration manifest. It does not yet integrate provider APIs, persistent memory, live agents, external actions, or the full source branches. CI and tests must pass before calling this scaffold validated.
