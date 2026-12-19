@@ -1,0 +1,139 @@
+# CEUNIA | Estado operativo y registro de decisiones
+
+**Corte:** 19 de diciembre de 2026  
+**Rama canónica:** `main`  
+**Commit base inspeccionado:** `9053739b2a39cce0c8e0073f2f26df9c7457720a`  
+**Propósito:** separar estado observable, evidencia automatizada, hipótesis y acciones pendientes.
+
+> Este documento es una fotografía del repositorio en el commit indicado. Los estados de PR y CI pueden cambiar después del corte. Antes de tomar una decisión, consultar el enlace del PR y los checks del HEAD actual.
+
+## 1. Resumen ejecutivo
+
+CEUNIA tiene un repositorio público con arquitectura, módulos experimentales, prototipos, workflows y documentación de investigación y producto. El principal riesgo de gestión no es falta de ideas: es la fragmentación entre ramas, documentación y estados de madurez.
+
+La prioridad operativa es convertir el volumen existente en pocas capacidades demostrables, con contratos coherentes y evidencia reproducible. No se debe confundir:
+
+- documentación con implementación;
+- implementación local con integración externa;
+- pruebas automatizadas con validación en condiciones reales;
+- hash de integridad con autoría, identidad o fecha confiable;
+- propuesta comercial con cliente, contrato o ingreso;
+- merge de código con aceptación de un socio.
+
+## 2. Fotografía de main
+
+| Elemento | Estado observado |
+|---|---|
+| Commit inspeccionado | `9053739b2a39cce0c8e0073f2f26df9c7457720a` |
+| Rutas en árbol Git | 340 |
+| README | Guía de entrada y navegación |
+| Índice documental | `docs/INDEX.md`, con clasificación por área y madurez |
+| CI | Workflows para core, INTER-IA, MCP, conectores, PostHog, calidad y Pages |
+| Publicación | Workflow GitHub Pages configurado para ONECLICK en raíz y Studio bajo `/studio`; verificar siempre la última ejecución y URL pública |
+| Producto demostrable | Studio/Evolution Audit es prototipo local; revisar limitaciones de persistencia antes de cualquier dato real |
+| ONECLICK | Vertical separada; demo no equivale a transacción comercial ni pago operativo |
+
+El árbol Git contiene 340 rutas en este corte. Ese número no mide madurez ni valor de producto.
+
+## 3. Integraciones recientes ya incorporadas
+
+| PR | Estado | Qué quedó incorporado | Qué NO demuestra |
+|---|---|---|---|
+| #194 | Fusionado | Plan global de integración Ω1 y reorganización de README, con archivo histórico preservado | No prueba conectores productivos ni ejecución externa |
+| #197 | Fusionado | Manuscrito preliminar de investigación para revisión editorial | No es envío ni aceptación de una revista |
+| #198 | Fusionado | Kit técnico exploratorio para Aethryx | No constituye acuerdo, integración ni respaldo de Aethryx |
+| #199 | Fusionado | Índice documental navegable, 78 enlaces, verificación de rutas internas | No valida por sí solo el contenido científico o técnico de cada documento |
+
+## 4. PR abiertos relevantes: tratamiento recomendado
+
+Los siguientes estados fueron observados al corte. Todos requieren volver a consultar el HEAD y sus checks antes de fusionar.
+
+| PR | Área | Evidencia observada | Tratamiento |
+|---|---|---|---|
+| #184 | Plan operativo, oferta E-Audit, playbook Ω15→64, ATICMA y prospección local | Cinco documentos añadidos; siete checks de CI exitosos en el HEAD inspeccionado; rama basada en un commit anterior de main | Candidato a consolidación documental. Actualizar la base y corregir la fotografía histórica antes de integrarlo |
+| #155 | Kit comercial y prospección | Dos documentos nuevos; seis checks de CI exitosos en el HEAD inspeccionado; base antigua | Comparar con la oferta E-Audit y la prospección ya presentes en main para evitar duplicación |
+| #143 | PostHog / documentación de integración | Cambios en README y `INTEGRATION-READINESS-KERNEL.md`; checks de CI exitosos | Integrar solo después de revisar el solapamiento con PR #93 y el estado actual del adaptador |
+| #181 | ZEUNIA BIOGENESIS / INSECTA / meta-materiales | Código, página Studio, protocolo y pruebas del analizador; regresiones del analizador y controles listados exitosos; deploy aparece como `skipped` | Mantener en carril experimental. No afirmar ensayos físicos ni validación material; la CI solo valida el código cubierto |
+| #140 y #141 | NEOLEX | Los tres archivos añadidos tienen los mismos blobs SHA en ambas ramas: implementación `7a4d1fd8a0a967926d27df82a6b37eb73ec86b34`, documentación `a42ace80ddb8176de7238dcc444fde844f5f5dc8`, pruebas `533e9b7fd0e94203dcf90723b448cf09e5db5b9e` | Duplicación exacta confirmada en los archivos inspeccionados. Mantener un único PR como candidato e indicar al otro que es redundante |
+
+### Regla para PR envejecidos
+
+Una rama que se creó sobre un commit antiguo no debe fusionarse solo porque sus checks históricos están verdes. Primero:
+
+1. actualizar o retargetear la base;
+2. revisar conflictos y cambios nuevos de main;
+3. ejecutar los workflows sobre el HEAD final;
+4. inspeccionar el diff completo;
+5. registrar qué evidencia respalda la capacidad incorporada.
+
+## 5. Orden de prioridades
+
+### P0. Integridad y control del repositorio
+- Mantener `main` protegido y los cambios por PR.
+- Conservar commit SHA y resultado de CI para cada decisión.
+- Actualizar el índice documental cuando se agreguen o renombren documentos.
+- Evitar ramas y documentos paralelos para una misma capacidad.
+
+### P1. Un piloto Evolution Audit acotado
+- Un proceso repetible, de bajo riesgo y no sensible.
+- Baseline, muestra y métrica primaria fijados antes de medir.
+- Revisión humana y sin acciones externas.
+- Informe reproducible con resultados negativos y límites.
+- No usar datos confidenciales mientras el prototipo siga siendo local y sin backend/autenticación/sincronización.
+
+### P2. Cerrar dos brechas técnicas
+**CER:** esquema versionado, almacenamiento durable, recuperación, control de acceso, retención y pruebas de manipulación/concurrencia.  
+**Adaptadores:** un contrato único que propague scopes, entorno, presupuesto, idempotencia, correlación, expiración, aprobación y revocación. Un timeout ambiguo debe quedar como `UNKNOWN` hasta reconciliarse.
+
+### P3. Comercialización con evidencia
+- Usar una sola oferta de entrada: CEUNIA Evolution Audit.
+- Cotizar después de definir muestra, alcance, horas y entregables.
+- Separar prospectos, reuniones, propuestas, contratos, facturas, cobros y margen.
+- No publicar precios como validados hasta tener costos reales de entrega.
+
+### P4. Investigación y expansión
+Mantener Ω15→64, meta-materiales, BIOGENESIS, INSECTA, MetaCode, agentes y geometrías en carriles experimentales independientes. Solo promover una hipótesis cuando exista protocolo preregistrado, baselines adecuados, prueba independiente y replicación.
+
+## 6. Matriz de madurez obligatoria
+
+Usar una etiqueta por capacidad, no una etiqueta global para todo CEUNIA:
+
+1. `designed`: existe especificación.
+2. `implemented-local`: existe implementación ejecutable local.
+3. `tested-local`: las pruebas definidas pasan en el entorno declarado.
+4. `externally-connected`: conexión externa comprobada con evidencia.
+5. `pilot-verified`: caso piloto ejecutado bajo protocolo y revisado.
+6. `production`: operación productiva con seguridad, soporte, monitoreo y responsables.
+
+Una capacidad puede avanzar o retroceder de estado si cambia su evidencia. No hereda el estado de otro módulo.
+
+## 7. Punto Albedrío aplicado a la gestión del repositorio
+
+Antes de cada acción con consecuencias se registra una disposición:
+
+- **Proceed:** el cambio es local, reversible y pasa sus controles.
+- **Revise:** falta corregir documentación, contratos o pruebas.
+- **Wait:** depende de CI, revisión o evidencia todavía pendiente.
+- **Human review:** requiere una decisión del fundador, cliente o responsable.
+- **Abstain:** el cambio excede permisos, seguridad o evidencia disponible.
+
+PA es un checkpoint de evaluación y recomendación. No concede permisos, no suplanta la aprobación humana y no ejecuta por sí mismo acciones externas.
+
+## 8. Decisiones de este corte
+
+- Se fusionó el índice documental #199 después de comprobar sus 78 enlaces y los controles automatizados del HEAD.
+- Se conserva #184 como candidato documental, pero no se fusiona desde una base envejecida sin actualización.
+- Se recomienda consolidar #140/#141 en una sola línea por identidad exacta de los tres blobs.
+- Se mantiene #181 como investigación experimental, no como producto o material validado.
+- No se activan proveedores, pagos, transacciones, telemetría externa ni acciones de terceros en este trabajo.
+
+## 9. Próxima secuencia
+
+1. Actualizar la base de #184 y reconciliar el estado de los cinco documentos con main.
+2. Comparar #155 con la oferta y prospección vigentes antes de integrar.
+3. Resolver el solapamiento #140/#141.
+4. Revisar el adaptador PostHog con #93 y #143 como una sola unidad.
+5. Preparar la ficha de piloto E-Audit y la puerta técnica del Studio.
+6. Ejecutar un piloto solo con autorización, alcance y datos adecuados.
+
+**Principio rector:** cada avance de CEUNIA debe aumentar una capacidad demostrable, conservar su procedencia y mantener el albedrío humano sobre las acciones con consecuencias.
