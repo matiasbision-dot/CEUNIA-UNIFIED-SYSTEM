@@ -54,7 +54,7 @@ Los siguientes estados fueron observados al corte. Todos requieren volver a cons
 | #155 | Kit comercial y prospección | Dos documentos nuevos; seis checks de CI exitosos en el HEAD inspeccionado; base antigua | Comparar con la oferta E-Audit y la prospección ya presentes en main para evitar duplicación |
 | #143 | PostHog / documentación de integración | Cambios en README y `INTEGRATION-READINESS-KERNEL.md`; checks de CI exitosos | Integrar solo después de revisar el solapamiento con PR #93 y el estado actual del adaptador |
 | #181 | ZEUNIA BIOGENESIS / INSECTA / meta-materiales | Código, página Studio, protocolo y pruebas del analizador; regresiones del analizador y controles listados exitosos; deploy aparece como `skipped` | Mantener en carril experimental. No afirmar ensayos físicos ni validación material; la CI solo valida el código cubierto |
-| #140 y #141 | NEOLEX | Los tres archivos añadidos tienen los mismos blobs SHA en ambas ramas: implementación `7a4d1fd8a0a967926d27df82a6b37eb73ec86b34`, documentación `a42ace80ddb8176de7238dcc444fde844f5f5dc8`, pruebas `533e9b7fd0e94203dcf90723b448cf09e5db5b9e` | Duplicación exacta confirmada en los archivos inspeccionados. Mantener un único PR como candidato e indicar al otro que es redundante |
+| #140 y #141 | NEOLEX | Los tres archivos añadidos tienen los mismos blobs SHA en ambas ramas: implementación `7a4d1fd8a0a967926d27df82a6b37eb73ec86b34`, documentación `a42ace80ddb8176de7238dcc444fde844f5f5dc8`, pruebas `533e9b7fd0e94203dcf90723b448cf09e5db5b9e` | Duplicación exacta confirmada; PR #141 cerrado como duplicado con explicación y sin pérdida de archivos. PR #140 queda como único candidato, sujeto a actualización de base y revalidación |
 
 ### Distancia de las ramas respecto de main
 
