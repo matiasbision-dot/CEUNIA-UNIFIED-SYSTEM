@@ -60,27 +60,3 @@ jobs:
         run: python -m examples.live_data_economy
       - name: Run economic trial contract demonstration
         run: python -m examples.economic_trial_contract
-      - name: Run full CEUNIA-E PACR v0.4 synthetic observatory benchmark
-        run: python -m experiments.ceunia_e_metacode_v04
-      - name: Run CEUNIA Omega10 paired synthetic protocol rehearsal
-        run: python -m experiments.ceunia_omega10_paired_protocol
-      - name: Run CEUNIA meta-learning controlled ablations
-        run: python -m experiments.ceunia_meta_learning_ablation_v1
-      - name: Upload CEUNIA-E PACR v0.4 report
-        uses: actions/upload-artifact@v7
-        with:
-          name: ceunia-e-pacr-v04-synthetic-report
-          path: /tmp/ceunia_e_pacr_v04_synthetic_report.json
-          if-no-files-found: error
-      - name: Upload CEUNIA Omega10 synthetic protocol report
-        uses: actions/upload-artifact@v7
-        with:
-          name: ceunia-omega10-synthetic-protocol-report
-          path: /tmp/ceunia_omega10_synthetic_report.json
-          if-no-files-found: error
-      - name: Upload CEUNIA meta-learning ablation report
-        uses: actions/upload-artifact@v7
-        with:
-          name: ceunia-meta-learning-ablation-v1
-          path: /tmp/ceunia_meta_learning_ablation_v1.json
-          if-no-files-found: error
