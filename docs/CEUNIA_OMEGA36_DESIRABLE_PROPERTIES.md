@@ -42,7 +42,7 @@ A property must be measurable, scoped, and reviewable. This catalog is CEUNIA-sp
 Status changes require evidence references and review. Evidence must distinguish observed and simulated data. This module does not infer truth from a hash or from model confidence.
 
 ## Audit behavior
-The audit reports catalog size, status counts, missing evidence, simulated-only evidence, review-required items, and candidates eligible for human review. It deliberately has no mechanism to grant execution, change permissions/autonomy, or update a model.
+The audit reports catalog size, status counts, missing evidence, simulated-only evidence, mixed observed/simulated evidence, review-required items, and candidates eligible for human review. It deliberately has no mechanism to grant execution, change permissions/autonomy, or update a model.
 
 ## Punto Albedrío control
 A property becoming TESTED or VERIFIED does not authorize execution or policy change. The gate only identifies records eligible for review. Human authorization is separate and must be explicit, scoped, and traceable.
