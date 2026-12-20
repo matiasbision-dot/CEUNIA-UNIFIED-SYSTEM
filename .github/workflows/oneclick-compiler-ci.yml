@@ -1,0 +1,37 @@
+name: ONECLICK Workflow Compiler CI
+
+on:
+  pull_request:
+    paths:
+      - "core/workflow_compiler.py"
+      - "tests/test_workflow_compiler.py"
+      - "tools/oneclick_plan.py"
+      - ".github/workflows/oneclick-compiler-ci.yml"
+  push:
+    branches:
+      - main
+      - "feature/oneclick-universal-workflow-engine-v1"
+    paths:
+      - "core/workflow_compiler.py"
+      - "tests/test_workflow_compiler.py"
+      - "tools/oneclick_plan.py"
+      - ".github/workflows/oneclick-compiler-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run compiler tests
+        run: python -m unittest discover -s tests -p "test_workflow_compiler.py" -v
+      - name: Smoke-test website plan
+        run: python tools/oneclick_plan.py "crear una página web" --pretty
