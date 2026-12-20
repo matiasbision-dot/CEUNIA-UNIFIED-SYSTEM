@@ -71,17 +71,17 @@ Indicadores sugeridos, que deben reportarse por separado y con denominadores exp
 
 La serendipia es una propiedad transversal de descubrimiento y aprendizaje, no una dimensión que premie la cantidad de sorpresas. Se valora la calidad de la detección, la evaluación crítica y la conversión responsable en conocimiento útil.
 
-### 4.3 Potencia y metapotencia
+### 4.3 Potercia y metapotercia
 
 VES incorpora **Potencia** y **Metapotencia** como capacidades transversales que el sistema debe observar y valorar, no como etiquetas promocionales.
 
-**Potencia** describe la capacidad efectiva de producir un resultado útil bajo condiciones declaradas. Debe valorarse por resultado, calidad, alcance y recursos consumidos, siempre respecto de una tarea y un baseline. No equivale a volumen de actividad, velocidad aislada ni cantidad de tokens.
+**Potencia (componente de Potercia)** describe la capacidad efectiva de producir un resultado útil bajo condiciones declaradas. Debe valorarse por resultado, calidad, alcance y recursos consumidos, siempre respecto de una tarea y un baseline. No equivale a volumen de actividad, velocidad aislada ni cantidad de tokens.
 
 **Inercia** describe la resistencia al cambio o el impulso acumulado que afecta la transición entre estados. Puede ser funcional (estabilidad, persistencia útil, continuidad) o disfuncional (latencia de adaptación, repetición de errores, coste de abandonar una estrategia). No se presume positiva ni negativa: se mide según el objetivo.
 
 **Potercia** es el concepto operativo CEUNIA que reúne potencia e inercia: la capacidad efectiva de generar resultados y gestionar el impulso/resistencia del sistema. Para evitar confundir magnitudes distintas, VES exige reportar por separado Potencia (P), Inercia funcional (IF) e Inercia de fricción (IR). No se deben sumar unidades incompatibles en una cifra física o universal. Un índice compuesto solo puede publicarse si sus componentes se normalizan, los pesos se preregistran y se presenta también el desglose.
 
-**Metapotencia** es la capacidad de observar, regular y reasignar la propia potencia y la inercia: detectar cuándo acelerar, sostener, reducir, cambiar de estrategia, pedir autorización o abstenerse. Su evaluación incluye calidad de la regulación, adecuación al contexto, coste de coordinación, reversibilidad y resultado posterior. Más potencia no siempre es mejor; la metapotencia busca potencia apropiada al objetivo, al riesgo y a los límites autorizados.
+**Metapotercia** es la capacidad de observar, regular y reasignar la propia Potercia: detectar cuándo acelerar, sostener, reducir, cambiar de estrategia, pedir autorización o abstenerse. Su evaluación incluye calidad de la regulación, adecuación al contexto, coste de coordinación, reversibilidad y resultado posterior. Más potencia no siempre es mejor; la metapotencia busca potencia apropiada al objetivo, al riesgo y a los límites autorizados.
 
 El sistema DEBE utilizar estas valoraciones para orientar recomendaciones y aprendizaje. No puede convertirlas automáticamente en permisos nuevos ni ejecutar acciones externas fuera del alcance autorizado.
 
@@ -96,9 +96,9 @@ Las siguientes métricas se proponen como un vocabulario medible inicial. Todas 
 | Potencia | P-ROB | Retención del resultado bajo perturbaciones definidas | Potencia robusta |
 | Inercia | I-FUNC | Continuidad de capacidades útiles entre estados/versiones | Persistencia beneficiosa |
 | Inercia | I-FRIC | Coste/tiempo adicional para abandonar una estrategia que ya no cumple | Resistencia perjudicial |
-| Metapotencia | MP-REG | Decisiones de regulación adecuadas / decisiones de regulación evaluables | Calidad de autorregulación |
-| Metapotencia | MP-RES | Mejora neta atribuible a reasignación de recursos frente a baseline comparable | Ganancia de regulación |
-| Metapotencia | MP-PA | Decisiones PA pertinentes y justificadas / decisiones PA revisadas | Calidad de metaobservación y pausa |
+| Metapotercia | MP-REG | Decisiones de regulación adecuadas / decisiones de regulación evaluables | Calidad de autorregulación |
+| Metapotercia | MP-RES | Mejora neta atribuible a reasignación de recursos frente a baseline comparable | Ganancia de regulación |
+| Metapotercia | MP-PA | Decisiones PA pertinentes y justificadas / decisiones PA revisadas | Calidad de metaobservación y pausa |
 | Serendipia | S-DET | Hallazgos inesperados relevantes detectados / oportunidades de detección evaluadas | Sensibilidad de descubrimiento |
 | Serendipia | S-VAL | Hallazgos que superan verificación / hallazgos investigados | Precisión del descubrimiento |
 | Serendipia | S-UTIL | Hallazgos verificados que generan utilidad demostrada / hallazgos verificados | Conversión en valor |
@@ -113,7 +113,7 @@ Las tasas deben indicar numerador y denominador; cuando no exista un denominador
 En cada ciclo, el sistema debe:
 
 1. Identificar la tarea, objetivo, restricciones, riesgo y presupuesto autorizado.
-2. Seleccionar las métricas pertinentes de Potencia, Inercia, Metapotencia, Serendipia y Meta-serendipia.
+2. Seleccionar las métricas pertinentes de Potencia, Inercia, Metapotercia, Serendipia y Meta-serendipia.
 3. Establecer baseline, ventana, umbrales y pesos antes de evaluar.
 4. Medir y registrar resultados y datos faltantes.
 5. Comparar resultados, incertidumbre, coste y posibles efectos adversos.
@@ -312,7 +312,11 @@ VES organiza capacidades ya descritas en el ecosistema CEUNIA: Metaobservación,
 
 Se incorpora `schemas/cer-event-v1.schema.json` como esquema JSON Draft 2020-12 para el sobre de evento CER v1.0.0. El esquema define campos mínimos, estados epistemológicos, perfiles, métricas, procedencia, gobernanza e integridad. Su presencia no sustituye un validador de referencia, pruebas de conformidad, control de canonicalización ni un mecanismo de firma/autenticación. El esquema debe evolucionar mediante compatibilidad versionada y revisión pública.
 
-## 15. Referencias internas
+## 15. Fundamentación de la arquitectura métrica CEUNIA
+
+La tesis, las hipótesis comprobables, el argumento de diferenciación, el programa de validación y los criterios para sostener la condición de estándar se desarrollan en `docs/CEUNIA_METRIC_STANDARD_THESIS_V1.md`. La nomenclatura normativa de esta propuesta es **Potercia** y **Metapotercia**. Potencia e inercia se conservan como componentes analíticos de Potercia; no sustituyen el nombre del constructo CEUNIA. La arquitectura se presenta como propuesta original en proceso de validación, no como singularidad o reconocimiento ya demostrados.
+
+## 16. Referencias internas
 
 - `docs/CEUNIA_WHITEPAPER_MANIFIESTO_DOCUMENTO_MAESTRO_OMEGA_V1.md`
 - `docs/CEUNIA_SYSTEM_OPERATIONAL_STATUS_2026-12-19.md`
