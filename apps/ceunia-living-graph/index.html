@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CEUNIA Living Graph Ω: explorador local-first de conocimiento, investigación, proyectos y oportunidades.">
+<title>CEUNIA Living Graph Ω</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142139;--line:#263954;--ink:#edf4ff;--muted:#9eb0c9;--cyan:#67d9e8;--violet:#b59cff;--gold:#f0c779;--green:#7ed6a5;--red:#f08d9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#20385c 0,#0b1425 45%,var(--bg) 78%);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px clamp(16px,4vw,48px) 14px;border-bottom:1px solid #263954;background:#08101dcc;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #5b91b7;border-radius:14px;display:grid;place-items:center;color:var(--cyan);font-size:23px;background:#10263a}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:.19em;font-weight:800}.brand h1{font-size:clamp(20px,3vw,28px);margin:1px 0 0;letter-spacing:-.04em}.sub{color:var(--muted);margin:8px 0 0;font-size:12px}
+main{max-width:1500px;margin:auto;padding:18px clamp(12px,3vw,34px) 48px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.toolbar input,.toolbar select,button,input,textarea,select{font:inherit}
+input,select,textarea{background:#0b1525;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 11px;min-width:0}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button{border:1px solid #38516e;background:#172840;color:var(--ink);border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:650}button:hover{border-color:var(--cyan);background:#1c3552}button.primary{background:#17485a;border-color:#2a8292}button.ghost{background:transparent}button.danger{border-color:#75404d;color:#ffc0c7}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:14px}.stat,.panel{background:linear-gradient(145deg,#111e31ee,#0c1627ee);border:1px solid var(--line);border-radius:14px}.stat{padding:11px 14px}.stat b{display:block;font-size:22px;letter-spacing:-.04em}.stat span{color:var(--muted);font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:13px;align-items:start}.panel{overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}.panel-head h2{font-size:13px;margin:0}.panel-head small{color:var(--muted)}.graph-wrap{position:relative;min-height:570px;background:radial-gradient(ellipse at center,#14233a 0,#0a1424 70%)}svg{display:block;width:100%;height:570px;touch-action:pan-y}.edge{stroke:#58708d;stroke-opacity:.52;stroke-width:1.3}.edge.proposed{stroke:var(--gold);stroke-dasharray:5 5;stroke-opacity:.9}.node{cursor:pointer;outline:none}.node circle{stroke:#d8edff;stroke-opacity:.55;stroke-width:1.2;transition:r .15s,stroke-width .15s}.node:hover circle,.node:focus circle,.node.selected circle{stroke:#fff;stroke-width:3}.node text{fill:#e9f4ff;font-size:10px;text-anchor:middle;paint-order:stroke;stroke:#08111f;stroke-width:3px;stroke-linejoin:round;pointer-events:none}.legend{display:flex;flex-wrap:wrap;gap:9px;padding:10px 13px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.side{display:grid;gap:12px}.content{padding:13px 14px}.muted{color:var(--muted)}.small{font-size:11px}.tag{display:inline-block;border:1px solid #344c68;border-radius:20px;padding:3px 7px;margin:3px 3px 0 0;color:#c5d8ee;font-size:10px}.kv{display:grid;grid-template-columns:95px 1fr;gap:6px;font-size:11px;margin:8px 0}.kv span:first-child{color:var(--muted)}.list{display:grid;gap:7px}.item{padding:9px;border:1px solid #293d58;border-radius:9px;background:#0c1728}.item strong{font-size:12px}.item p{font-size:11px;color:var(--muted);margin:4px 0}.item-actions{display:flex;gap:6px;margin-top:7px}.item-actions button{font-size:10px;padding:6px 8px}.form-grid{display:grid;gap:8px}.form-grid label{font-size:11px;color:var(--muted);display:grid;gap:4px}.form-grid input,.form-grid select,.form-grid textarea{width:100%}.form-grid textarea{min-height:65px;resize:vertical}.notice{padding:9px 11px;background:#13273b;border-left:3px solid var(--cyan);border-radius:6px;color:#c5d8ee;font-size:11px}.empty{color:var(--muted);font-size:12px;padding:14px;text-align:center}
+footer{max-width:1500px;margin:0 auto;padding:0 24px 26px;color:#8498b3;font-size:10px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.graph-wrap,svg{min-height:480px;height:480px}}
+@media(max-width:620px){header{position:static}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.side{grid-template-columns:1fr}.graph-wrap,svg{height:440px;min-height:440px}.toolbar input{flex:1 1 100%}.toolbar select{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">Ω</div><div><div class="eyebrow">CEUNIA · CONOCIMIENTO EN EVOLUCIÓN</div><h1>Living Graph Ω</h1></div></div><p class="sub">Un universo de ideas, investigaciones, proyectos y oportunidades. Explora relaciones, genera hipótesis y conserva el control.</p></header>
+<main>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Buscar ideas, proyectos, etiquetas…" aria-label="Buscar en el grafo">
+<select id="domainFilter" aria-label="Filtrar por dominio"><option value="">Todos los dominios</option></select>
+<select id="statusFilter" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option>proposed</option><option>candidate</option><option>validated</option><option>implemented</option><option>archived</option><option>disputed</option></select>
+<button class="primary" id="discover">✧ Descubrir conexiones</button>
+<button id="addToggle">＋ Añadir nodo</button>
+<button class="ghost" id="export">↓ Exportar JSON</button>
+<button class="ghost" id="importToggle">↑ Importar</button>
+<button class="ghost" id="reset">Restaurar demo</button>
+<input id="fileInput" type="file" accept="application/json,.json" hidden>
+</div>
+<div class="stats">
+<div class="stat"><b id="nodeCount">0</b><span>NODOS</span></div><div class="stat"><b id="edgeCount">0</b><span>RELACIONES ACEPTADAS</span></div><div class="stat"><b id="domainCount">0</b><span>DOMINIOS</span></div><div class="stat"><b id="proposalCount">0</b><span>CONEXIONES PROPUESTAS</span></div>
+</div>
+<div class="layout">
+<section class="panel">
+<div class="panel-head"><h2>Mapa relacional</h2><small id="viewLabel">Vista completa · selecciona un nodo</small></div>
+<div class="graph-wrap"><svg id="graph" viewBox="0 0 900 570" role="img" aria-label="Grafo interactivo de ideas y proyectos"></svg></div>
+<div class="legend"><span><i class="dot" style="background:#64cfe0"></i>Conocimiento</span><span><i class="dot" style="background:#aa91f5"></i>Investigación</span><span><i class="dot" style="background:#f0c779"></i>Oportunidades</span><span><i class="dot" style="background:#7ed6a5"></i>Proyectos</span><span><i class="dot" style="background:#e68da7"></i>Tecnología</span><span>Las líneas punteadas indican propuestas.</span></div>
+</section>
+<aside class="side">
+<section class="panel"><div class="panel-head"><h2>Ficha del nodo</h2><small>Detalle y procedencia</small></div><div class="content" id="detail"><p class="muted small">Selecciona un nodo del mapa para ver su ficha, etiquetas, estado y conexiones.</p></div></section>
+<section class="panel" id="addPanel" hidden><div class="panel-head"><h2>Incorporar conocimiento</h2><small>Nuevo nodo local</small></div><div class="content"><form id="nodeForm" class="form-grid">
+<label>Título<input name="title" required maxlength="100" placeholder="Ej. Hipótesis de integración"></label>
+<label>Tipo<select name="type"><option>idea</option><option>research</option><option>experiment</option><option>project</option><option>technology</option><option>company</option><option>opportunity</option><option>evidence</option><option>capability</option></select></label>
+<label>Dominio<select name="domain"><option>ideas</option><option>mathematics</option><option>consciousness</option><option>technology</option><option>projects</option><option>business</option><option>evidence</option></select></label>
+<label>Resumen<textarea name="summary" maxlength="500" placeholder="Qué representa y por qué importa"></textarea></label>
+<label>Etiquetas separadas por coma<input name="tags" placeholder="metaobservación, memoria, evolución"></label>
+<label>Estado<select name="status"><option>proposed</option><option>candidate</option><option>validated</option><option>implemented</option></select></label>
+<button class="primary" type="submit">Guardar nodo</button></form></div></section>
+<section class="panel" id="proposalPanel"><div class="panel-head"><h2>Laboratorio de conexiones</h2><small id="proposalLabel">0 candidatas</small></div><div class="content"><div id="proposals" class="list"><p class="muted small">Pulsa “Descubrir conexiones” para buscar afinidades entre nodos todavía no conectados.</p></div></div></section>
+<section class="panel" id="importPanel" hidden><div class="panel-head"><h2>Importar grafo</h2></div><div class="content"><p class="notice">La importación reemplaza el grafo local actual después de validar el archivo. Exporta una copia antes si quieres conservarlo.</p><button id="chooseFile">Elegir archivo JSON</button></div></section>
+</aside>
+</div>
+</main>
+<footer>CEUNIA Living Graph Ω · MVP local-first · Los índices son heurísticos, no valoraciones financieras ni pruebas de verdad. Los datos permanecen en este navegador hasta que se exporten.</footer>
+<script>
+(function(){
+"use strict";
+const STORE="ceunia.living-graph.v1";
+const colors={ideas:"#64cfe0",mathematics:"#aa91f5",consciousness:"#b59cff",technology:"#e68da7",projects:"#7ed6a5",business:"#f0c779",evidence:"#a6b6c9"};
+const seed={
+ schema_version:"ceunia.living-graph.v1",graph_id:"ceunia-main",title:"CEUNIA Living Graph Ω",updated_at:new Date().toISOString(),
+ nodes:[
+ {id:"idea-evolution",type:"idea",domain:"ideas",title:"Coevolución consciente",summary:"Marco de evolución conjunta humano-tecnológica con revisión y trazabilidad.",tags:["coevolucion","evolucion","conciencia","aprendizaje"],status:"candidate",evidence_level:"documented",source_refs:["docs/CEUNIA_WHITEPAPER_MANIFIESTO_DOCUMENTO_MAESTRO_OMEGA_V1.md"]},
+ {id:"math-fibonacci",type:"research",domain:"mathematics",title:"Secuencias Fibonacci y Lucas",summary:"Línea de investigación sobre recurrencias, patrones y predicción contrastable.",tags:["secuencias","fibonacci","lucas","patrones","prediccion"],status:"candidate",evidence_level:"documented",source_refs:["docs/CEUNIA_RESEARCH_REPORT_JORNADA_2026-12-19.md"]},
+ {id:"math-phi-pi",type:"research",domain:"mathematics",title:"φ, π y geometría",summary:"Exploración de relaciones entre proporción, circularidad, medición y geometría.",tags:["phi","pi","geometria","medicion","proporcion"],status:"proposed",evidence_level:"unknown",source_refs:[]},
+ {id:"math-primes",type:"research",domain:"mathematics",title:"Números primos",summary:"Comparación de secuencias y estructuras discretas con modelos de recurrencia.",tags:["primos","secuencias","patrones","matematica"],status:"candidate",evidence_level:"documented",source_refs:[]},
+ {id:"conscious-pa",type:"idea",domain:"consciousness",title:"Punto Albedrío",summary:"Punto de revisión metaobservacional antes de continuar una decisión o acción.",tags:["punto-albedrio","metaobservacion","decision","gobernanza"],status:"documented",evidence_level:"documented",source_refs:["docs/PUNTO_ALBEDRIO_ESTANDAR_EVOLUTIVO.md"]},
+ {id:"conscious-meta",type:"research",domain:"consciousness",title:"Metaobservación recursiva",summary:"Investigación de observación de procesos, criterios y cambios de estado.",tags:["metaobservacion","recursividad","conciencia","observacion"],status:"candidate",evidence_level:"documented",source_refs:["docs/CEUNIA_METAOBSERVACION_RECURSIVA_V0_2.md"]},
+ {id:"memory-omega12",type:"technology",domain:"technology",title:"Memoria verificable Ω12",summary:"Memoria local con SQLite, SHA-256 y hash chain; revisar sus límites de identidad y persistencia.",tags:["memoria","sha256","trazabilidad","cer","evidencia"],status:"implemented",evidence_level:"reproducible",source_refs:["docs/CEUNIA_OMEGA12_VERIFIABLE_MEMORY.md"]},
+ {id:"memory-omega13",type:"technology",domain:"technology",title:"Memoria federada Ω13",summary:"Bundles versionados e importación idempotente para continuidad entre entornos.",tags:["memoria","federacion","sincronizacion","trazabilidad"],status:"implemented",evidence_level:"reproducible",source_refs:["docs/CEUNIA_OMEGA13_FEDERATED_MEMORY.md"]},
+ {id:"cer",type:"capability",domain:"evidence",title:"CEUNIA Evolution Record",summary:"Registro estructurado de eventos, decisiones, métricas y referencias de evidencia.",tags:["cer","evidencia","auditoria","trazabilidad","memoria"],status:"candidate",evidence_level:"documented",source_refs:[]},
+ {id:"interia",type:"technology",domain:"technology",title:"INTER-IA",summary:"Orquestación interoperable mediante adaptadores y capacidades reemplazables.",tags:["interoperabilidad","integracion","agentes","apis","orquestacion"],status:"candidate",evidence_level:"documented",source_refs:["docs/CEUNIA_INTERIA_UNIVERSAL_ADAPTER_V1.md"]},
+ {id:"studio",type:"project",domain:"projects",title:"CEUNIA Studio",summary:"Interfaz de exploración y auditoría evolutiva con demo estática publicada.",tags:["interfaz","studio","auditoria","grafo","visualizacion"],status:"implemented",evidence_level:"documented",source_refs:["apps/ceunia-studio/"]},
+ {id:"prospector",type:"project",domain:"projects",title:"CEUNIA Prospectador",summary:"Especificación de inteligencia comercial supervisada, aún no agente desplegado.",tags:["prospectador","oportunidades","empresas","crm","evidencia"],status:"candidate",evidence_level:"documented",source_refs:["docs/CEUNIA_PROSPECTADOR_AGENT_SPEC_V1.md"]},
+ {id:"market-radar",type:"idea",domain:"business",title:"Market Radar Ω",summary:"Módulo propuesto para detectar sectores, señales y oportunidades comerciales.",tags:["mercado","oportunidades","empresas","prospectador","ia"],status:"proposed",evidence_level:"unknown",source_refs:[]},
+ {id:"value-graph",type:"idea",domain:"ideas",title:"Value Graph",summary:"Representación multidimensional del valor potencial de nodos y relaciones.",tags:["valor","afinidad","tokenizacion","grafo","oportunidades"],status:"proposed",evidence_level:"unknown",source_refs:[]},
+ {id:"opportunity-engine",type:"idea",domain:"business",title:"Opportunity Engine",summary:"Motor que identifica combinaciones y propone nuevas oportunidades a partir de relaciones.",tags:["oportunidades","integracion","empresas","afinidad","grafo"],status:"proposed",evidence_level:"unknown",source_refs:[]},
+ {id:"ves",type:"project",domain:"projects",title:"CEUNIA VES",summary:"Arquitectura de evaluación de valor evolutivo y métricas; en revisión.",tags:["metricas","evaluacion","evolucion","evidencia","valor"],status:"candidate",evidence_level:"documented",source_refs:["docs/CEUNIA_VES_V1.md"]},
+ {id:"experiment-potercia",type:"experiment",domain:"projects",title:"Experimentos de Potercia",summary:"Resultados experimentales que deben conservar baseline, condiciones y limitaciones.",tags:["experimentos","potercia","metricas","aprendizaje","prediccion"],status:"candidate",evidence_level:"documented",source_refs:["docs/REGISTRO_MAESTRO_EXPERIMENTOS_EVIDENCIA.md"]},
+ {id:"agency",type:"project",domain:"business",title:"CEUNIA AI Agency",summary:"Estrategia de servicios de inteligencia evolutiva y pilotos comerciales.",tags:["empresas","servicios","integracion","oportunidades","automatizacion"],status:"candidate",evidence_level:"documented",source_refs:["docs/CEUNIA_AI_AGENCY_STRATEGY_DIFFERENTIATION_V1.md"]},
+ {id:"company-smb",type:"company",domain:"business",title:"PYME / comercio (segmento)",summary:"Segmento hipotético para validar necesidades de procesos, documentación e integración.",tags:["empresas","pymes","comercio","automatizacion","integracion"],status:"proposed",evidence_level:"unknown",source_refs:[]}
+ ],
+ edges:[
+ ["idea-evolution","conscious-meta","supports"],["conscious-pa","conscious-meta","governs"],["memory-omega12","cer","implements"],["memory-omega13","memory-omega12","extends"],["interia","studio","integrates_with"],["prospector","market-radar","integrates_with"],["value-graph","opportunity-engine","supports"],["ves","experiment-potercia","measures"],["agency","prospector","uses"],["math-fibonacci","math-primes","related_to"],["math-phi-pi","math-fibonacci","related_to"],["studio","cer","uses"],["memory-omega13","cer","evidenced_by"],["opportunity-engine","agency","creates_opportunity"]
+ ].map((e,i)=>({id:"edge-"+(i+1),source:e[0],target:e[1],type:e[2],weight:.65,confidence:.55,rationale:"Relación inicial de referencia; revisar su alcance y evidencia.",evidence_refs:[],status:"accepted"}))
+};
+let graph=load(),selected=null,proposals=[];
+function load(){try{const raw=localStorage.getItem(STORE);if(raw){const parsed=JSON.parse(raw);if(validate(parsed))return parsed;}}catch(e){}return structuredClone(seed);}
+function save(){graph.updated_at=new Date().toISOString();try{localStorage.setItem(STORE,JSON.stringify(graph));}catch(e){alert("No se pudo guardar en el almacenamiento local. Exporta el grafo para conservarlo.");}}
+function validate(g){if(!g||g.schema_version!=="ceunia.living-graph.v1"||!Array.isArray(g.nodes)||!Array.isArray(g.edges))return false;const ids=new Set();for(const n of g.nodes){if(!n.id||ids.has(n.id)||!n.title||!n.domain||!Array.isArray(n.tags))return false;ids.add(n.id);}for(const e of g.edges){if(!e.id||!ids.has(e.source)||!ids.has(e.target)||e.source===e.target||!Number.isFinite(e.weight)||e.weight<0||e.weight>1)return false;}return true;}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function slug(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,38);}
+function domainName(d){return ({ideas:"Ideas",mathematics:"Matemática",consciousness:"Conciencia",technology:"Tecnología",projects:"Proyectos",business:"Empresas y oportunidades",evidence:"Evidencia"})[d]||d;}
+function filtered(){const q=document.getElementById("search").value.toLowerCase().trim(),d=document.getElementById("domainFilter").value,s=document.getElementById("statusFilter").value;return graph.nodes.filter(n=>(!d||n.domain===d)&&(!s||n.status===s)&&(!q||[n.title,n.summary,n.domain,...n.tags].join(" ").toLowerCase().includes(q)));}
+function render(){
+ const ns=filtered(),ids=new Set(ns.map(n=>n.id)),es=graph.edges.filter(e=>ids.has(e.source)&&ids.has(e.target)&&e.status==="accepted");
+ document.getElementById("nodeCount").textContent=graph.nodes.length;document.getElementById("edgeCount").textContent=graph.edges.filter(e=>e.status==="accepted").length;document.getElementById("domainCount").textContent=new Set(graph.nodes.map(n=>n.domain)).size;document.getElementById("proposalCount").textContent=proposals.length;
+ document.getElementById("viewLabel").textContent=ns.length+" nodos visibles · "+es.length+" relaciones";
+ const svg=document.getElementById("graph"),W=900,H=570,cx=W/2,cy=H/2,r=Math.min(220,Math.max(80,ns.length*10));
+ const pos=new Map();ns.forEach((n,i)=>{const a=-Math.PI/2+2*Math.PI*i/Math.max(1,ns.length);pos.set(n.id,{x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r});});
+ let out='<defs><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+ es.forEach(e=>{const a=pos.get(e.source),b=pos.get(e.target);if(a&&b)out+='<line class="edge" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" />';});
+ proposals.forEach(p=>{const a=pos.get(p.source),b=pos.get(p.target);if(a&&b)out+='<line class="edge proposed" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" />';});
+ ns.forEach(n=>{const p=pos.get(n.id),color=colors[n.domain]||"#9eb0c9",rad=n.id===selected?12:8;out+='<g class="node '+(n.id===selected?"selected":"")+'" tabindex="0" role="button" aria-label="Abrir '+esc(n.title)+'" data-id="'+esc(n.id)+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="'+rad+'" fill="'+color+'" filter="url(#glow)"/><text x="'+p.x+'" y="'+(p.y+24)+'">'+esc(n.title.length>21?n.title.slice(0,19)+"…":n.title)+'</text></g>';});
+ if(!ns.length)out+='<text x="450" y="280" text-anchor="middle" fill="#9eb0c9">No hay nodos para estos filtros.</text>';
+ svg.innerHTML=out;svg.querySelectorAll(".node").forEach(el=>{el.addEventListener("click",()=>selectNode(el.dataset.id));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectNode(el.dataset.id);}});});
+ renderDetail();renderProposals();
+}
+function selectNode(id){selected=id;render();}
+function renderDetail(){const box=document.getElementById("detail"),n=graph.nodes.find(x=>x.id===selected);if(!n){box.innerHTML='<p class="muted small">Selecciona un nodo del mapa para ver su ficha, etiquetas, estado y conexiones.</p>';return;}
+ const edges=graph.edges.filter(e=>e.source===n.id||e.target===n.id),related=edges.map(e=>({e,n:graph.nodes.find(x=>x.id===(e.source===n.id?e.target:e.source))})).filter(x=>x.n);
+ box.innerHTML='<strong>'+esc(n.title)+'</strong><p class="muted small">'+esc(n.summary)+'</p><div class="kv"><span>Dominio</span><b>'+esc(domainName(n.domain))+'</b><span>Tipo</span><b>'+esc(n.type)+'</b><span>Estado</span><b>'+esc(n.status)+'</b><span>Evidencia</span><b>'+esc(n.evidence_level||"unknown")+'</b></div><div>'+n.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div><p class="small muted">Fuentes</p>'+(n.source_refs||[]).map(x=>'<div class="small">'+esc(x)+'</div>').join("")+'<p class="small muted">Relaciones ('+related.length+')</p>'+(related.length?related.map(x=>'<div class="item"><strong>'+esc(x.n.title)+'</strong><p>'+esc(x.e.type)+' · peso '+x.e.weight+'</p></div>').join(""):'<p class="small muted">Sin relaciones aceptadas.</p>')+'<div class="item-actions"><button id="editStatus">Cambiar estado</button><button class="danger" id="archiveNode">Archivar</button></div>';
+ document.getElementById("editStatus").onclick=()=>{const states=["proposed","candidate","validated","implemented","archived","disputed"],v=prompt("Nuevo estado: "+states.join(", "),n.status);if(v&&states.includes(v)){n.status=v;save();render();}};
+ document.getElementById("archiveNode").onclick=()=>{if(confirm("¿Archivar este nodo? Se conservan sus relaciones y referencias.")){n.status="archived";save();render();}};
+}
+function jaccard(a,b){const A=new Set(a),B=new Set(b),inter=[...A].filter(x=>B.has(x)).length,union=new Set([...A,...B]).size;return union?inter/union:0;}
+function discover(){proposals=[];const nodes=graph.nodes.filter(n=>!["archived","disputed"].includes(n.status));for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j];if(graph.edges.some(e=>(e.source===a.id&&e.target===b.id)||(e.source===b.id&&e.target===a.id)))continue;const sim=jaccard(a.tags,b.tags),cross=a.domain!==b.domain?.12:0,score=Math.min(1,sim*.82+cross);if(score>=.22)proposals.push({source:a.id,target:b.id,score,shared:a.tags.filter(t=>b.tags.includes(t))});}
+ proposals.sort((a,b)=>b.score-a.score);proposals=proposals.slice(0,12);render();}
+function renderProposals(){const box=document.getElementById("proposals");document.getElementById("proposalLabel").textContent=proposals.length+" candidatas";if(!proposals.length){box.innerHTML='<p class="muted small">No hay propuestas pendientes. Ejecuta el descubrimiento o incorpora nuevos nodos.</p>';return;}
+ box.innerHTML=proposals.map((p,i)=>{const a=graph.nodes.find(n=>n.id===p.source),b=graph.nodes.find(n=>n.id===p.target);return '<div class="item"><strong>'+esc(a.title)+' ↔ '+esc(b.title)+'</strong><p>Afinidad heurística: '+Math.round(p.score*100)+'% · Etiquetas comunes: '+esc(p.shared.join(", ")||"ninguna")+'</p><p>Hipótesis para revisión; no constituye una relación verificada.</p><div class="item-actions"><button class="primary" data-accept="'+i+'">Aceptar conexión</button><button data-reject="'+i+'">Descartar</button></div></div>';}).join("");
+ box.querySelectorAll("[data-accept]").forEach(btn=>btn.onclick=()=>{const p=proposals[Number(btn.dataset.accept)];if(!p)return;const rationale="Conexión aceptada por revisión explícita del usuario. Afinidad heurística: "+p.score.toFixed(3)+". Etiquetas comunes: "+p.shared.join(", ");graph.edges.push({id:"edge-"+crypto.randomUUID(),source:p.source,target:p.target,type:"related_to",weight:p.score,confidence:.35,rationale,evidence_refs:[],status:"accepted"});proposals.splice(Number(btn.dataset.accept),1);save();render();});
+ box.querySelectorAll("[data-reject]").forEach(btn=>btn.onclick=()=>{proposals.splice(Number(btn.dataset.reject),1);render();});
+}
+function updateDomains(){const sel=document.getElementById("domainFilter"),v=sel.value;sel.innerHTML='<option value="">Todos los dominios</option>'+[...new Set(graph.nodes.map(n=>n.domain))].sort().map(d=>'<option value="'+esc(d)+'">'+esc(domainName(d))+'</option>').join("");sel.value=v;}
+document.getElementById("search").addEventListener("input",render);document.getElementById("domainFilter").addEventListener("change",render);document.getElementById("statusFilter").addEventListener("change",render);
+document.getElementById("discover").onclick=discover;
+document.getElementById("addToggle").onclick=()=>{document.getElementById("addPanel").hidden=!document.getElementById("addPanel").hidden;};
+document.getElementById("nodeForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.currentTarget),title=String(f.get("title")).trim(),id=slug(title)+"-"+Date.now().toString(36);if(!title)return;graph.nodes.push({id,type:f.get("type"),domain:f.get("domain"),title,summary:String(f.get("summary")||"").trim(),tags:String(f.get("tags")||"").split(",").map(x=>slug(x)).filter(Boolean),status:f.get("status"),evidence_level:"unknown",source_refs:[]});save();selected=id;e.currentTarget.reset();document.getElementById("addPanel").hidden=true;updateDomains();render();};
+document.getElementById("export").onclick=()=>{const blob=new Blob([JSON.stringify(graph,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ceunia-living-graph-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);};
+document.getElementById("importToggle").onclick=()=>{document.getElementById("importPanel").hidden=!document.getElementById("importPanel").hidden;};
+document.getElementById("chooseFile").onclick=()=>document.getElementById("fileInput").click();
+document.getElementById("fileInput").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const candidate=JSON.parse(await file.text());if(!validate(candidate))throw new Error("El archivo no cumple el esquema, contiene IDs duplicados o referencias inválidas.");if(!confirm("Se reemplazará el grafo local por "+candidate.nodes.length+" nodos y "+candidate.edges.length+" relaciones. ¿Continuar?"))return;graph=candidate;selected=null;proposals=[];save();updateDomains();render();alert("Grafo importado correctamente.");}catch(err){alert("Importación rechazada: "+err.message);}finally{e.target.value="";}};
+document.getElementById("reset").onclick=()=>{if(confirm("¿Restaurar la demostración? Se reemplazará el grafo guardado en este navegador.")){graph=structuredClone(seed);selected=null;proposals=[];save();updateDomains();render();}};
+updateDomains();render();
+})();
+</script>
+</body></html>
