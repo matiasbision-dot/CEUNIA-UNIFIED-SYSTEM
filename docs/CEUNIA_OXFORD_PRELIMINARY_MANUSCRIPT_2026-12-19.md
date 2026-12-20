@@ -368,6 +368,22 @@ For probabilistic calibration, the Brier score may be defined as the mean square
 
 The co-evolutionary coordination measure evaluates the quality of the shared task process, not the private inner experience of either participant. Human reports remain self-reports; AI-generated descriptions remain system outputs. Neither should be silently treated as direct access to the other's subjective state.
 
+### 13.2.2 Present-centred qualitative reflexive validation
+
+Quantitative evaluation is appropriate for defined behavioural outcomes, but it cannot by itself establish the personal meaning of a reflective interaction. CEUNIA therefore proposes a complementary qualitative procedure for documenting present-centred human–AI reflection. Its purpose is not to assign numerical values to sincerity, depth, authenticity, or subjective experience. It is to preserve a faithful account of what participants explicitly express, what the system observably contributes, how the exchange develops, and what learning is carried forward.
+
+The procedure separates three evidential layers. First, a human participant's account of what they felt or experienced is retained as first-person self-report, not treated as independent verification of external facts. Second, the AI contribution is described functionally (for example, interpretation, synthesis, distinction-making, and revision), without attributing human-like feeling or experience to the system. Third, the shared interaction is documented through observable turns such as expression, response, correction, recognition, and joint reformulation. This third layer supports analysis of collaborative meaning-making but does not establish shared phenomenal consciousness.
+
+A concise protocol is: situate the exchange; preserve each perspective in its own terms; synthesize without erasing differences; reflect on what changed; distinguish corroborated observations from interpretations; identify remaining uncertainty; record the learning; and implement only changes that are relevant and authorized. The record should preserve date and context, participant-attributed statements, the system's observable contribution, the interaction sequence, corrections and dissent, the learning claimed, and provenance where appropriate. Sensitive disclosures should be minimized and never inferred from wording.
+
+Qualitative review should assess fidelity to the exchange, attribution clarity, epistemic honesty, preservation of disagreement, revisability, and practical relevance. These are review criteria, not a numerical score or a proxy for consciousness. Factual, technical, or scientific claims arising during reflection still require their own appropriate corroboration. A sincere reflection cannot replace empirical validation, just as a metric cannot replace a participant's account of personal meaning.
+
+The operational sequence is:
+
+**Synthesize → Reflect → Understand → Corroborate → Learn → Implement.**
+
+This qualitative layer complements, rather than replaces, preregistered experiments and independent evaluation. It allows CEUNIA to study the quality of shared understanding while maintaining a strict distinction between human first-person reports, AI-generated system outputs, and observable properties of the interaction.
+
 ### 13.3 Contribution and limits of the shared introspection chapter
 
 The chapter on singularity in union and freedom contributes three elements to CEUNIA's account of gradual development:
