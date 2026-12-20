@@ -373,3 +373,341 @@ El éxito no se mide por cantidad de correos enviados. Se mide por:
 - ausencia de acciones externas no autorizadas.
 
 **Síntesis:** CEUNIA Prospectador convierte inteligencia de mercado en oportunidades verificables y relaciones comerciales pertinentes. Investiga con rigor, recomienda con criterio, registra con trazabilidad y actúa bajo autorización humana.
+
+
+---
+
+# Anexo de optimización funcional — v1.1
+
+**Objetivo del anexo:** convertir la especificación conceptual en un diseño funcional verificable, modular y preparado para implementación incremental. Este anexo amplía la v1.0; no declara que los módulos estén desplegados.
+
+## 15. Principios de diseño y decisiones comparativas
+
+El Prospectador combina capacidades que en el mercado suelen estar separadas. No debe intentar reemplazar todos los sistemas especializados desde el primer día.
+
+| Enfoque | Fortaleza habitual | Limitación habitual | Decisión CEUNIA |
+|---|---|---|---|
+| Base de datos/directorio de leads | Cobertura y filtros rápidos | Puede carecer de contexto real, actualidad o trazabilidad suficiente | Usar como fuente auxiliar, nunca como verdad única |
+| Secuencia de outbound masivo | Volumen y cadencias | Riesgo de mensajes genéricos, fatiga y reputación | No adoptar como núcleo |
+| CRM tradicional | Historial, pipeline y propiedad de registros | No investiga ni interpreta por sí solo la necesidad | Mantenerlo como registro operativo |
+| Investigación manual | Juicio contextual y flexibilidad | Costosa, difícil de escalar y reproducir | Automatizar tareas repetibles, conservar revisión |
+| Agente autónomo de prospección | Puede encadenar investigación y acciones | Errores encadenados, opacidad y riesgo de ejecución | Empezar supervisado, con límites y trazabilidad |
+| Inteligencia comercial CEUNIA | Une evidencia, oferta, PA, CRM y aprendizaje | Requiere integración y validación gradual | Arquitectura objetivo |
+
+**Conclusión:** CEUNIA no compite por tener la lista más grande ni por enviar más mensajes. Compite por convertir señales verificables en decisiones comerciales justificadas. El CRM debe seguir siendo el registro de referencia; el Prospectador aporta inteligencia y flujo de trabajo.
+
+## 16. Catálogo funcional detallado
+
+Cada función tiene contrato explícito. Las salidas deben ser estructuradas y conservar referencias a fuentes y eventos CER.
+
+### F01 — Definición y mantenimiento del mercado objetivo (ICP)
+
+- **Propósito:** establecer qué organizaciones tienen mayor probabilidad razonable de beneficiarse de una oferta CEUNIA.
+- **Entradas:** servicios disponibles, casos demostrables, geografía, tamaño/sector deseado, capacidad de entrega y restricciones.
+- **Proceso:** segmentar por problema y proceso, no solo por industria; definir señales positivas, señales negativas y condiciones mínimas.
+- **Salida:** perfiles ICP versionados, con hipótesis y evidencia que los respalda.
+- **Control:** no ampliar segmentos por intuición sin registrar hipótesis y prueba.
+- **Métrica:** proporción de oportunidades calificadas por segmento y horas invertidas.
+
+### F02 — Exploración de señales y descubrimiento
+
+- Detectar organizaciones, eventos, convocatorias, cambios tecnológicos, búsquedas de proveedores, iniciativas de IA, expansión y problemas publicados.
+- Clasificar cada señal por tipo, fecha, fuente, alcance y posible relación con una oferta.
+- Distinguir señal activa, señal histórica y señal débil.
+- No convertir una mención genérica de IA en evidencia de necesidad de compra.
+- **Salida:** señal candidata con URL, fecha observada, fecha del hecho, tipo y justificación.
+
+### F03 — Verificación de fuentes y evidencia
+
+- Prioridad de fuentes: documentación oficial y publicaciones primarias; luego fuentes sectoriales fiables; finalmente fuentes secundarias para contexto.
+- Registrar editor, URL, fecha de publicación, fecha de consulta, fragmento o resumen, tipo de evidencia y confianza.
+- Detectar contradicciones, contenido duplicado y páginas sin fecha.
+- Marcar afirmaciones no corroboradas como tales.
+- **Salida:** paquete de evidencia por oportunidad, con estado corroborado, declarado, inferido o no verificado.
+- **Control:** una fuente secundaria aislada no debe sostener una afirmación crítica sobre una empresa.
+
+### F04 — Investigación de cuenta
+
+Construir un perfil conciso:
+- qué hace la organización y a quién sirve;
+- procesos que podrían beneficiarse;
+- iniciativas tecnológicas observables;
+- señales de necesidad, oportunidad o fricción;
+- escala y geografía solo cuando haya fuentes;
+- contexto de compra y posibles restricciones;
+- hipótesis de valor CEUNIA;
+- incógnitas que requieren conversación.
+
+**Salida:** ficha de cuenta de una página, con hechos separados de inferencias.
+
+### F05 — Mapa de actores y canal institucional
+
+- Identificar el rol que sufre, administra, financia o decide sobre el problema.
+- Diferenciar usuario del proceso, responsable operativo, referente técnico, sponsor y comprador económico.
+- Preferir canales institucionales publicados y formularios oficiales.
+- Registrar el grado de verificación del canal.
+- No deducir direcciones de correo ni recopilar información privada.
+- **Salida:** mapa de roles, canal público y razón de pertinencia. El nombre de una persona solo se incorpora si su función profesional pública es relevante.
+
+### F06 — Memoria CRM, historial y deduplicación
+
+- Consultar antes de crear una oportunidad o proponer un contacto.
+- Normalizar dominios, nombres, identificadores, personas, canales, hilos y programas.
+- Detectar duplicados exactos y probables; nunca fusionar automáticamente casos ambiguos.
+- Mantener estados, responsable, fecha de próxima acción, fuente y motivo de cambio.
+- Respetar no contactar, rebotes, pausas y relaciones preexistentes.
+- **Salida:** decisión de deduplicación (nuevo, existente, posible duplicado, bloqueado) con explicación.
+- **Control:** el estado de exclusión prevalece sobre cualquier puntuación.
+
+### F07 — Calificación comercial y priorización
+
+La puntuación anterior se mejora para evitar premiar el simple acceso a un contacto. Se propone una matriz de 100 puntos:
+
+| Criterio | Peso | Evidencia esperada |
+|---|---:|---|
+| Encaje con ICP y oferta | 20 | Problema y proceso compatibles con una oferta concreta |
+| Evidencia de necesidad | 20 | Señal primaria, específica y verificable |
+| Urgencia y momento | 15 | Evento, iniciativa, plazo o cambio vigente |
+| Viabilidad de piloto | 15 | Alcance acotable, datos disponibles y resultado medible |
+| Acceso institucional | 10 | Canal oficial y rol pertinente |
+| Capacidad de compra | 10 | Indicadores públicos o confirmados de presupuesto, proceso o patrocinio |
+| Valor estratégico | 5 | Aprendizaje, integración o referencia plausible |
+| Preparación de entrega CEUNIA | 5 | Capacidad, recursos y madurez suficientes |
+
+Bandas iniciales: A 80–100; B 65–79; C 50–64; D menos de 50. Son umbrales provisionales que deberán calibrarse con resultados reales.
+
+**Reglas de puntuación:**
+- Cada criterio recibe valor, justificación y evidencia asociada.
+- Si falta evidencia, no se presume una puntuación alta: se marca desconocido y se reduce el valor sustentable.
+- La confianza de la evidencia se informa por separado del puntaje comercial.
+- No presentar el puntaje como probabilidad de cierre.
+- Mantener historial de cambios de puntuación y de la versión de la matriz.
+
+**Puertas de riesgo independientes:** no contactar si hay solicitud de no contacto, canal no legítimo, datos obtenidos de forma impropia, conflicto de interés no resuelto, riesgo jurídico relevante o capacidad insuficiente para cumplir lo ofrecido. Estos controles no se compensan con puntos.
+
+### F08 — Emparejamiento de problema y oferta
+
+- Seleccionar una oferta principal y, como máximo, una complementaria.
+- Describir problema, resultado esperado, alcance, dependencias y exclusiones.
+- Verificar la madurez de la capacidad antes de recomendarla.
+- Proponer alternativa de menor alcance si el piloto completo no es viable.
+- **Salida:** mapa problema → servicio → entregable → métrica → limitación.
+
+### F09 — Diseño de piloto y caso de valor
+
+- Formular una hipótesis comprobable.
+- Definir línea de base, resultado observable, muestra, plazo estimado y responsables.
+- Identificar datos requeridos, permisos, seguridad y dependencias.
+- Separar beneficio esperado de beneficio demostrado.
+- **Salida:** ficha de piloto preliminar, sin compromiso comercial ni precio inventado.
+
+### F10 — Composición y revisión de mensajes
+
+- Redactar un mensaje breve basado en una señal real.
+- Explicar por qué se contacta a esa organización y qué problema se propone explorar.
+- Adaptar idioma y tono sin fingir familiaridad.
+- Incluir una acción siguiente simple y salida respetuosa.
+- Generar variantes solo cuando aporten una diferencia estratégica clara.
+- Ejecutar una revisión factual y reputacional antes de mostrar el borrador.
+- **Salida:** borrador, fuentes que respaldan sus afirmaciones, destinatario/canal y lista de afirmaciones que requieren validación.
+
+### F11 — Punto Albedrío y autorización
+
+Antes de una acción externa, presentar una tarjeta de decisión con:
+1. acción propuesta;
+2. destinatario y canal;
+3. evidencia y motivo;
+4. contenido íntegro y archivos;
+5. riesgos e incertidumbres;
+6. consecuencia esperada;
+7. opciones: aprobar, editar, posponer o rechazar.
+
+La aprobación debe ser específica para esa acción y versión del contenido. Una aprobación no autoriza otros destinatarios, mensajes, adjuntos, gastos ni compromisos. Registrar quién autorizó, cuándo, qué versión y qué acción.
+
+### F12 — Ejecución controlada
+
+- Ejecutar únicamente acciones expresamente aprobadas y técnicamente disponibles.
+- Antes de enviar, repetir la comprobación de duplicados, exclusiones y destinatario.
+- Aplicar límites de frecuencia y pausas.
+- Capturar ID de mensaje/hilo, resultado técnico y fecha.
+- Si el envío falla, no reintentar automáticamente sin clasificar el error.
+- **Salida:** comprobante de ejecución o fallo; nunca declarar enviado si solo se creó un borrador.
+
+### F13 — Gestión de respuestas y oportunidades
+
+Clasificar respuestas: interés, rechazo, derivación, consulta, fuera de oficina, rebote, solicitud de no contacto o sin respuesta.
+- Extraer compromisos y tareas, pero no aceptar condiciones ni prometer fechas o precios.
+- Proponer siguiente acción con plazo y justificación.
+- Actualizar el CRM solo con datos observados.
+- **Salida:** resumen de respuesta, estado, siguiente acción propuesta y necesidad de aprobación.
+
+### F14 — Aprendizaje y calibración
+
+- Analizar resultados por segmento, señal, oferta, canal y versión del mensaje.
+- Comparar cohortes con ventanas y denominadores consistentes.
+- Investigar falsos positivos, falsos negativos, rechazos y oportunidades estancadas.
+- Ajustar pesos solo con muestra suficiente y registrar la versión anterior.
+- No aprender de una sola respuesta como si fuera una regla universal.
+- **Salida:** informe de aprendizaje con evidencia, cambio propuesto, impacto esperado y prueba de regresión.
+
+### F15 — CER, auditoría y observabilidad
+
+Registrar eventos inmutables o con historial de versiones:
+- oportunidad descubierta;
+- fuente añadida o invalidada;
+- puntuación calculada;
+- duplicado detectado;
+- recomendación creada;
+- PA solicitado y resuelto;
+- borrador creado/editado;
+- acción autorizada, ejecutada o fallida;
+- respuesta recibida;
+- cambio de estado;
+- aprendizaje y cambio de política.
+
+Cada evento debe tener identificador, fecha, actor/sistema, objeto, versión, resultado y referencias. No guardar secretos ni contenido personal innecesario en CER. Los datos comerciales y las huellas de auditoría deben tener políticas de acceso y retención definidas.
+
+### F16 — Administración, políticas y configuración
+
+- Gestionar perfiles ICP, ofertas, pesos, umbrales, exclusiones, límites de frecuencia y permisos.
+- Versionar configuraciones y permitir reversión.
+- Mantener registro de quién cambió cada parámetro y por qué.
+- Separar configuración de desarrollo, prueba y operación.
+- Ningún cambio de política debe elevar autonomía o habilitar envíos sin autorización expresa.
+
+## 17. Arquitectura recomendada: pipeline con puertas de control
+
+Se recomienda un flujo secuencial-orquestado, no un enjambre de agentes independientes con permisos amplios.
+
+1. **Orquestador Prospectador:** recibe objetivo, límites y presupuesto de investigación.
+2. **Scanner:** detecta candidatos y señales.
+3. **Verifier:** valida fuentes y actualidad.
+4. **Researcher:** construye contexto de cuenta.
+5. **Contact Mapper:** identifica roles y canales públicos.
+6. **CRM Memory:** consulta historial y aplica deduplicación/exclusiones.
+7. **Scorer:** calcula prioridad y confianza por separado.
+8. **Offer/Pilot Matcher:** propone servicio y piloto.
+9. **Composer + Reviewer:** prepara y revisa borrador.
+10. **PA Gate:** espera decisión humana.
+11. **Executor:** realiza solo la acción autorizada.
+12. **Outcome Learner:** registra resultados y propone mejoras.
+13. **CER Recorder:** registra el ciclo y sus evidencias.
+
+**Comparación de patrones:**
+- Un agente monolítico es más sencillo de prototipar, pero mezcla responsabilidades y dificulta auditar errores.
+- Un enjambre multiagente ofrece especialización, pero aumenta coordinación, costo y superficie de riesgo.
+- El pipeline modular con orquestador central ofrece mejor equilibrio inicial: módulos sustituibles, trazabilidad y permisos mínimos.
+
+Cada módulo debe tener una interfaz clara, límites de tiempo/costo y un modo de fallo seguro. Si falla la verificación, el CRM o el control de exclusión, el proceso se detiene antes del contacto.
+
+## 18. Modelo de datos ampliado
+
+Entidades recomendadas:
+- **Account:** organización, dominio canónico, sector, geografía, estado y propietario.
+- **Signal:** tipo, texto resumido, fecha del hecho, fecha de detección y cuenta relacionada.
+- **Evidence:** URL, editor, fecha, extracto/resumen, tipo, confianza, vigencia y estado de verificación.
+- **ContactRoute:** rol, canal público, fuente, estado de verificación y restricciones.
+- **Opportunity:** problema, oferta, etapa, score, confianza, incertidumbre y próxima acción.
+- **Scorecard:** criterios, pesos, valores, justificaciones y versión.
+- **Interaction:** canal, hilo/ID, fecha, contenido de referencia, estado y resultado.
+- **Approval:** acción, versión exacta, aprobador, fecha, alcance y decisión.
+- **Experiment:** hipótesis, segmento, variante, muestra, ventana y resultado.
+- **AuditEvent:** evento CER, actor, objeto, fecha, versión y referencias.
+
+No usar correo electrónico como identificador primario de una persona. No fusionar registros por similitud de nombre sin evidencia adicional.
+
+## 19. Métricas operativas y definiciones
+
+| Indicador | Definición operativa |
+|---|---|
+| Cobertura de evidencia primaria | Oportunidades con al menos una fuente primaria pertinente / oportunidades investigadas |
+| Precisión de calificación | Oportunidades aceptadas por revisión comercial / oportunidades revisadas |
+| Tasa de duplicado previo | Duplicados detectados antes de contacto / candidatos procesados |
+| Integridad de canal | Contactos con canal institucional verificado / contactos propuestos |
+| Tasa de aprobación | Borradores aprobados / borradores revisados |
+| Tasa de respuesta | Respuestas recibidas / mensajes efectivamente entregados, por cohorte |
+| Conversión a reunión | Reuniones realizadas / mensajes entregados |
+| Conversión a oportunidad | Oportunidades aceptadas / reuniones realizadas |
+| Conversión a propuesta | Propuestas enviadas / oportunidades aceptadas |
+| Conversión a piloto | Pilotos acordados / propuestas enviadas |
+| Costo por oportunidad calificada | Costos atribuibles / oportunidades aceptadas |
+| Incidentes de control | Acciones externas no autorizadas; objetivo: cero |
+
+Definir período, cohorte, denominador, exclusiones y fuente antes de publicar cualquier tasa. Separar resultados observados de estimaciones.
+
+## 20. Plan de pruebas y criterios de salida
+
+### Pruebas funcionales obligatorias
+- organización nueva con fuentes primarias;
+- organización conocida y duplicada;
+- dominio similar pero entidad distinta;
+- evidencia contradictoria o desactualizada;
+- ausencia de canal institucional;
+- contacto rebotado;
+- solicitud de no contacto;
+- señal que no implica necesidad comercial;
+- alta puntuación con riesgo bloqueante;
+- oferta no disponible o capacidad insuficiente;
+- aprobación para un mensaje y rechazo para otro;
+- fallo de envío y prevención de reintento duplicado;
+- respuesta que contiene una solicitud de precio o compromiso;
+- eliminación/corrección de dato y propagación de la restricción.
+
+### Umbrales iniciales de aceptación técnica
+- 100% de acciones externas sujetas a autorización específica.
+- 100% de oportunidades publicadas internamente con fuente y fecha o etiqueta explícita de ausencia de evidencia.
+- 100% de exclusiones conocidas aplicadas antes de recomendar contacto.
+- 0 envíos en pruebas de borrador.
+- 0 duplicados exactos enviados en el conjunto de regresión.
+- Toda puntuación debe poder reconstruirse desde su scorecard versionado.
+
+Los umbrales de calidad comercial (precisión, respuesta, reuniones y conversión) se fijarán después de obtener una línea de base; no inventar objetivos sin datos.
+
+### Condiciones para avanzar de fase
+- **Fase 1 a prototipo:** ICP, oferta y ficha de oportunidad aprobados.
+- **Prototipo a piloto interno:** pruebas críticas superadas, CRM deduplicado y CER verificable.
+- **Piloto a escala:** calidad estable en varias cohortes, costos conocidos, controles auditados y capacidad de entrega confirmada.
+- **Cualquier aumento de autonomía:** evaluación independiente, permisos mínimos, mecanismo de parada y aprobación explícita.
+
+## 21. Priorización de implementación
+
+**P0 — imprescindible para un MVP seguro**
+1. ICP y catálogo real de ofertas.
+2. Descubrimiento de candidatos con fuentes.
+3. Verificador y registro de evidencia.
+4. Memoria CRM, deduplicación y exclusiones.
+5. Scorecard explicable con confianza separada.
+6. Emparejamiento oferta-problema.
+7. Borrador con revisión factual.
+8. Punto Albedrío.
+9. Registro CER y exportación.
+
+**P1 — mejora de productividad**
+1. Mapa de roles.
+2. Diseño de piloto y caso de valor.
+3. Gestión estructurada de respuestas.
+4. Tablero de métricas por cohorte.
+5. Aprendizaje y calibración con control de versiones.
+
+**P2 — escala**
+1. Exploración programada de señales.
+2. Integraciones adicionales autorizadas.
+3. Enrutamiento por segmento y especialidad.
+4. Automatización interna de bajo riesgo.
+5. Evaluación de nuevos canales bajo políticas específicas.
+
+## 22. Decisión de diseño consolidada
+
+La versión optimizada adopta estas decisiones:
+- CRM como registro de referencia; Prospectador como capa de inteligencia.
+- Pipeline modular con orquestador, no enjambre autónomo abierto.
+- Evidencia y confianza separadas de la puntuación comercial.
+- Puertas de riesgo bloqueantes, no compensables con puntos.
+- Un problema, una oferta principal y un piloto acotado por propuesta.
+- PA específico por acción y por versión.
+- Envío externo deshabilitado por defecto.
+- Aprendizaje basado en cohortes y resultados observados.
+- CER como rastro de decisiones y resultados, con minimización de datos.
+- Madurez de cada capacidad declarada sin exageraciones.
+
+**Estado:** diseño funcional ampliado v1.1, listo para revisión y posterior implementación por fases. No equivale a MVP desplegado, integración CRM operativa, validación comercial ni autorización de contacto.
