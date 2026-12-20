@@ -181,6 +181,20 @@ components:
     role: "append-only-in-memory-decision-episode-recurrence-analysis"
     integration_mode: "descriptive-only-no-durable-storage"
     pr: 239
+  - id: "omega12-verifiable-memory"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/omega12-13-verifiable-and-federated-memory"
+    pinned_commit: "3144f3001809f7ae01b27a8705e3555b90e3857c"
+    role: "sqlite-local-sha256-event-chain-payload-read-redaction-and-verification"
+    integration_mode: "local-only-no-trusted-timestamp-no-secure-erasure-claim"
+    pr: 240
+  - id: "omega13-federated-memory"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/omega12-13-verifiable-and-federated-memory"
+    pinned_commit: "fd81dc7d72181b6102e286dc46ad78ae1f7299e3"
+    role: "portable-validated-federation-bundles-idempotent-import-and-source-isolation"
+    integration_mode: "no-authentication-no-signature-no-network"
+    pr: 240
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"
