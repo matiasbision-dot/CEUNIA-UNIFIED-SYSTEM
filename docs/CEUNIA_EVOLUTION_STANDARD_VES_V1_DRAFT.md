@@ -71,6 +71,57 @@ Indicadores sugeridos, que deben reportarse por separado y con denominadores exp
 
 La serendipia es una propiedad transversal de descubrimiento y aprendizaje, no una dimensión que premie la cantidad de sorpresas. Se valora la calidad de la detección, la evaluación crítica y la conversión responsable en conocimiento útil.
 
+### 4.3 Potencia y metapotencia
+
+VES incorpora **Potencia** y **Metapotencia** como capacidades transversales que el sistema debe observar y valorar, no como etiquetas promocionales.
+
+**Potencia** describe la capacidad efectiva de producir un resultado útil bajo condiciones declaradas. Debe valorarse por resultado, calidad, alcance y recursos consumidos, siempre respecto de una tarea y un baseline. No equivale a volumen de actividad, velocidad aislada ni cantidad de tokens.
+
+**Inercia** describe la resistencia al cambio o el impulso acumulado que afecta la transición entre estados. Puede ser funcional (estabilidad, persistencia útil, continuidad) o disfuncional (latencia de adaptación, repetición de errores, coste de abandonar una estrategia). No se presume positiva ni negativa: se mide según el objetivo.
+
+**Potercia** es el concepto operativo CEUNIA que reúne potencia e inercia: la capacidad efectiva de generar resultados y gestionar el impulso/resistencia del sistema. Para evitar confundir magnitudes distintas, VES exige reportar por separado Potencia (P), Inercia funcional (IF) e Inercia de fricción (IR). No se deben sumar unidades incompatibles en una cifra física o universal. Un índice compuesto solo puede publicarse si sus componentes se normalizan, los pesos se preregistran y se presenta también el desglose.
+
+**Metapotencia** es la capacidad de observar, regular y reasignar la propia potencia y la inercia: detectar cuándo acelerar, sostener, reducir, cambiar de estrategia, pedir autorización o abstenerse. Su evaluación incluye calidad de la regulación, adecuación al contexto, coste de coordinación, reversibilidad y resultado posterior. Más potencia no siempre es mejor; la metapotencia busca potencia apropiada al objetivo, al riesgo y a los límites autorizados.
+
+El sistema DEBE utilizar estas valoraciones para orientar recomendaciones y aprendizaje. No puede convertirlas automáticamente en permisos nuevos ni ejecutar acciones externas fuera del alcance autorizado.
+
+### 4.4 Métricas operativas propias CEUNIA
+
+Las siguientes métricas se proponen como un vocabulario medible inicial. Todas deben guardar valor, unidad, ventana temporal, población/tarea, baseline, método, versión, incertidumbre y dirección deseable. Si un dato no está disponible, se registra UNKNOWN y no se inventa.
+
+| Familia | Métrica | Definición operativa inicial | Lectura |
+|---|---|---|---|
+| Potencia | P-UTIL | Resultados útiles aceptados / recursos consumidos, con calidad mínima preregistrada | Eficiencia de producción |
+| Potencia | P-CAL | Calidad observada frente al criterio de aceptación de la tarea | Calidad efectiva |
+| Potencia | P-ROB | Retención del resultado bajo perturbaciones definidas | Potencia robusta |
+| Inercia | I-FUNC | Continuidad de capacidades útiles entre estados/versiones | Persistencia beneficiosa |
+| Inercia | I-FRIC | Coste/tiempo adicional para abandonar una estrategia que ya no cumple | Resistencia perjudicial |
+| Metapotencia | MP-REG | Decisiones de regulación adecuadas / decisiones de regulación evaluables | Calidad de autorregulación |
+| Metapotencia | MP-RES | Mejora neta atribuible a reasignación de recursos frente a baseline comparable | Ganancia de regulación |
+| Metapotencia | MP-PA | Decisiones PA pertinentes y justificadas / decisiones PA revisadas | Calidad de metaobservación y pausa |
+| Serendipia | S-DET | Hallazgos inesperados relevantes detectados / oportunidades de detección evaluadas | Sensibilidad de descubrimiento |
+| Serendipia | S-VAL | Hallazgos que superan verificación / hallazgos investigados | Precisión del descubrimiento |
+| Serendipia | S-UTIL | Hallazgos verificados que generan utilidad demostrada / hallazgos verificados | Conversión en valor |
+| Meta-serendipia | MS-OBS | Hallazgos con origen, contexto y razonamiento de selección trazables / hallazgos relevantes | Calidad de observación del descubrimiento |
+| Meta-serendipia | MS-LEARN | Hallazgos que producen una lección reutilizable comprobada / hallazgos verificados | Aprendizaje transferible |
+| Meta-serendipia | MS-COST | Recursos consumidos para verificar y convertir un hallazgo en aprendizaje útil | Coste de oportunidad |
+
+Las tasas deben indicar numerador y denominador; cuando no exista un denominador observable se informa el recuento y la limitación, no un porcentaje ficticio. Las métricas S-DET y MS-OBS deben auditar falsos positivos y sesgos de selección. S-UTIL y MS-LEARN requieren evidencia posterior, no autoevaluación del mismo agente sin contraste.
+
+### 4.5 Regla de valoración y uso adaptativo
+
+En cada ciclo, el sistema debe:
+
+1. Identificar la tarea, objetivo, restricciones, riesgo y presupuesto autorizado.
+2. Seleccionar las métricas pertinentes de Potencia, Inercia, Metapotencia, Serendipia y Meta-serendipia.
+3. Establecer baseline, ventana, umbrales y pesos antes de evaluar.
+4. Medir y registrar resultados y datos faltantes.
+5. Comparar resultados, incertidumbre, coste y posibles efectos adversos.
+6. Recomendar CONTINUE, OPTIMIZE, TRANSFORM, WAIT, CONSULT o ABSTAIN mediante PA cuando corresponda.
+7. Incorporar la decisión autorizada y el resultado al aprendizaje del siguiente ciclo.
+
+Los índices compuestos son opcionales y secundarios. No se permite que una mejora de potencia o descubrimiento compense una caída crítica de seguridad, trazabilidad, privacidad o cumplimiento. Los límites críticos funcionan como condiciones de veto, no como factores promediables.
+
 ## 5. Dimensiones de evaluación
 
 Cada evaluación DEBE seleccionar dimensiones pertinentes a la tarea y declarar por qué otras se excluyen. No se debe condensar todo en una puntuación única sin justificar pesos, escalas y validez.
