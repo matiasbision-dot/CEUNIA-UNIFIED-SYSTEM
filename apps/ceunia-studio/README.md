@@ -46,3 +46,8 @@ Pruebas automatizadas: `node --test apps/ceunia-studio/tests/*.test.cjs`.
 8. Auditoría de seguridad y despliegue verificado.
 
 **Estado:** prototipo experimental. No presentar como certificación ni producto de producción.
+
+
+## Publicación web estática
+
+La publicación en GitHub Pages sirve esta carpeta bajo `/studio/` como **demo pública estática**. El alojamiento HTTPS no convierte el MVP en un servicio productivo: no existe backend, autenticación, sincronización, IA conectada, pagos ni ejecución de acciones externas. No ingresar información sensible ni datos reales de clientes. Antes de un piloto transaccional se requieren API versionada, identidad y permisos, persistencia respaldada, observabilidad, seguridad, gestión de incidentes, pruebas E2E y aceptación explícita de cada operación.
