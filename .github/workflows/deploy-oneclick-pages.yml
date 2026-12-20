@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: "ceunia-pages-\${{ github.event.pull_request.number || 'production' }}"
+  group: "ceunia-pages-${{ github.event.pull_request.number || 'production' }}"
   cancel-in-progress: true
 
 jobs:
@@ -65,7 +65,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: \${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
