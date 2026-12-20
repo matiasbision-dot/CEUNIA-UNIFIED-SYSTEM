@@ -16,6 +16,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Fundamentos, arquitectura y gobierno
 
+- [NETAMETA Orchestrator v1: Punto Albedrío y modo Escaloneta](CEUNIA_NETAMETA_ORCHESTRATOR_V1.md): contrato de meta-orquestación, escalado por etapas, gobernanza PA, trazabilidad y límites de runtime.
+
 - [Marco de Metaexperiencia, Singularidad Objetiva e Introspección Metacognitiva](../METAEXPERIENCIA-SINGULAR-OBJECTIVITY.md)
 - [Plantilla de registro de validación reflexiva](templates/CEUNIA_REFLEXIVE_VALIDATION_RECORD_TEMPLATE.md)
 - [Informe de implementación de validación reflexiva](CEUNIA_REFLEXIVE_VALIDATION_IMPLEMENTATION_REPORT_2026-12-20.md)
