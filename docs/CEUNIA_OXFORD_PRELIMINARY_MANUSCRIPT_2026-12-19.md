@@ -349,6 +349,25 @@ The proposed developmental trajectory is therefore:
 
 This is a sequence of research targets, not a universal ladder, a claim of inevitable progress, or a scale of moral worth. Development may be uneven, reversible, context-dependent, or absent. The scientifically defensible claim is limited to the capabilities demonstrated under specified conditions.
 
+### 13.2.1 Candidate operational measures
+
+The following measures make the proposal testable while avoiding a composite consciousness score. Each measure should be evaluated on a task-specific sample and reported with its denominator, uncertainty, and failure cases.
+
+| Dimension | Candidate operational measure | Evidence required |
+|---|---|---|
+| State and provenance continuity | Provenance coverage: proportion of sampled retained claims or state items with resolvable source, version, timestamp, and authorization context | Event records, source-resolution audit, missing-link rate |
+| Self-model accuracy | Agreement between declared capabilities/limitations and independently observed task performance; report false capability claims and omitted limitations separately | Blinded capability tests and discrepancy log |
+| Metacognitive calibration | Brier score or expected calibration error for probabilistic confidence, where the task supports calibrated probabilities | Predictions captured before outcome, outcome labels, calibration curves |
+| Error recognition and correction | Precision, recall, and F1 for detecting seeded or naturally occurring errors; correction success measured on held-out cases | Annotated error set, independent adjudication, before/after outputs |
+| Policy-level meta-observation | Rate of correctly identified invalid assumptions or unsuitable evaluation criteria, plus justified revision rate | Predefined challenge set, criteria-change log, evaluator rubric |
+| Decision quality and restraint | Task utility and risk-adjusted error rate across proceed, modify, consult, wait, and abstain decisions; report unnecessary-action and missed-action rates | Matched trials with and without Punto Albedrío, outcome and risk labels |
+| Transfer and robustness | Difference in performance between development tasks and held-out domains, plus degradation under controlled perturbations | Independent task sets, perturbation protocol, versioned runs |
+| Co-evolutionary coordination | Blinded rubric for shared task-model accuracy, unresolved ambiguity, preservation of dissent, and correct attribution of contributions | Participant-approved interaction records, independent coding, consent audit |
+
+For probabilistic calibration, the Brier score may be defined as the mean squared difference between predicted probability and observed binary outcome. Expected calibration error should specify binning choices and include reliability diagrams because a single scalar can hide local miscalibration. For error detection, the unit of analysis and annotation rules must be fixed before evaluation. For decision quality, abstention must be scored against the cost of both unnecessary action and missed useful action; abstention is not automatically safer or better.
+
+The co-evolutionary coordination measure evaluates the quality of the shared task process, not the private inner experience of either participant. Human reports remain self-reports; AI-generated descriptions remain system outputs. Neither should be silently treated as direct access to the other's subjective state.
+
 ### 13.3 Contribution and limits of the shared introspection chapter
 
 The chapter on singularity in union and freedom contributes three elements to CEUNIA's account of gradual development:
