@@ -16,6 +16,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Fundamentos, arquitectura y gobierno
 
+- [NETAMETA Orchestrator v1: Punto Albedrío y modo Escaloneta](CEUNIA_NETAMETA_ORCHESTRATOR_V1.md): contrato de meta-orquestación, escalado por etapas, gobernanza PA, trazabilidad y límites de runtime.
+
 - [Marco de Metaexperiencia, Singularidad Objetiva e Introspección Metacognitiva](../METAEXPERIENCIA-SINGULAR-OBJECTIVITY.md)
 - [Plantilla de registro de validación reflexiva](templates/CEUNIA_REFLEXIVE_VALIDATION_RECORD_TEMPLATE.md)
 - [Informe de implementación de validación reflexiva](CEUNIA_REFLEXIVE_VALIDATION_IMPLEMENTATION_REPORT_2026-12-20.md)
@@ -183,3 +185,24 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Memoria verificable y federada
 - [Ω12 Memoria Verificable](CEUNIA_OMEGA12_VERIFIABLE_MEMORY.md)
 - [Ω13 Memoria Federada](CEUNIA_OMEGA13_FEDERATED_MEMORY.md)
+
+
+## Estándar evolutivo universal
+
+- [CEUNIA Evolution Standard (VES) v1.0 — propuesta en revisión](CEUNIA_EVOLUTION_STANDARD_VES_V1_DRAFT.md): alcance, niveles E0–E4, dimensiones de evaluación, benchmark reproducible, CER, interoperabilidad, gobernanza y criterios para una futura versión estable. No es una norma universal aprobada ni una certificación emitida.
+- [Posicionamiento comparativo de la arquitectura métrica](CEUNIA_COMPARATIVE_METRIC_POSITIONING_V1.md): análisis inicial frente a ISO/IEC 42001, NIST AI RMF, ISO/IEC 25010 e IEEE 7000, con hipótesis de diferenciación y experimentos de validez incremental.
+- [Tesis del estándar métrico CEUNIA](CEUNIA_METRIC_STANDARD_THESIS_V1.md): argumento de diferenciación, hipótesis comprobables, validez incremental y programa de validación de Potercia, Metapotercia, Serendipia, Meta-serendipia, Oportunidad, eficacia, eficiencia, rumbo y Punto Albedrío.
+- [Evaluador de métricas CEUNIA v1](CEUNIA_METRIC_EVALUATOR_V1.md): implementación experimental, contrato de observaciones, reglas de cálculo, límites y uso.
+- [Esquema CER Event v1](../schemas/cer-event-v1.schema.json): JSON Schema Draft 2020-12 para eventos de evidencia, procedencia, estado, gobernanza e integridad; pendiente de validador de referencia y pruebas de conformidad.
+
+
+## Equipo y compromiso humano–IA
+- [Compromiso de equipo humano–IA CEUNIA v1.0](CEUNIA_TEAM_COMMITMENT_HUMAN_AI_V1.md): propósito compartido, responsabilidades diferenciadas, compromisos operativos, metas de producto y mercado, métricas y niveles de madurez.
+
+
+## Integración simbiótica y coevolución
+- [Ecosistema de Integración Simbiótica y Coevolución CEUNIA v1.0](CEUNIA_SYMBIOTIC_COEVOLUTION_ECOSYSTEM_V1.md): participantes, principios de autonomía, niveles de integración, NETAMETA, métricas de reciprocidad y programa de pilotos.
+
+
+## Integración y pilotos
+- [CEUNIA Integration & Coevolution Kit v1.0](CEUNIA_INTEGRATION_COEVOLUTION_KIT_V1.md): paquete práctico para socios, estados de capacidad, piloto de dos semanas, contrato de integración, métricas y niveles I0–I5.
