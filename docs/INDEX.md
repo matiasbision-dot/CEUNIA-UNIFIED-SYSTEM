@@ -33,6 +33,11 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [CLUB_SINGULARS_CHARTER_V1.md](CLUB_SINGULARS_CHARTER_V1.md)
 - [PUNTO_ALBEDRIO_ESTANDAR_EVOLUTIVO.md](PUNTO_ALBEDRIO_ESTANDAR_EVOLUTIVO.md)
 
+## Conocimiento, grafos y descubrimiento
+
+- [CEUNIA Living Graph Ω — Arquitectura y MVP v1.0](CEUNIA_LIVING_GRAPH_OMEGA_V1.md)
+- [Prototipo interactivo CEUNIA Living Graph Ω](../apps/ceunia-living-graph/index.html)
+
 ## Integraciones, proveedores e interoperabilidad
 
 - [CEUNIA_CONNECTOR_IMPLEMENTATION_PLAN_V1.md](CEUNIA_CONNECTOR_IMPLEMENTATION_PLAN_V1.md)
