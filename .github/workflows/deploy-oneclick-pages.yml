@@ -47,6 +47,7 @@ jobs:
           test -s _site/studio/styles.css
           test -s _site/living-graph/index.html
           grep -q "CEUNIA Living Graph" _site/living-graph/index.html
+          python -m unittest discover -s tests -p 'test_living_graph*.py' -v
           echo "ONECLICK, CEUNIA Studio and Living Graph entrypoints are present."
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
