@@ -6,6 +6,7 @@ on:
     paths:
       - "ONECLICK/**"
       - "apps/ceunia-studio/**"
+      - "apps/ceunia-living-graph/**"
       - ".github/workflows/deploy-oneclick-pages.yml"
   workflow_dispatch:
   push:
@@ -13,6 +14,7 @@ on:
     paths:
       - "ONECLICK/**"
       - "apps/ceunia-studio/**"
+      - "apps/ceunia-living-graph/**"
       - ".github/workflows/deploy-oneclick-pages.yml"
 
 permissions:
@@ -33,16 +35,20 @@ jobs:
         uses: actions/checkout@v7
       - name: Assemble multi-app site
         run: |
-          mkdir -p _site/studio
+          mkdir -p _site/studio _site/living-graph
           cp -R ONECLICK/. _site/
           cp -R apps/ceunia-studio/. _site/studio/
+          cp -R apps/ceunia-living-graph/. _site/living-graph/
       - name: Verify assembled site entrypoints
         run: |
           test -s _site/index.html
           test -s _site/studio/index.html
           test -s _site/studio/app.js
           test -s _site/studio/styles.css
-          echo "ONECLICK and CEUNIA Studio entrypoints are present."
+          test -s _site/living-graph/index.html
+          grep -q "CEUNIA Living Graph" _site/living-graph/index.html
+          python -m unittest discover -s tests -p 'test_living_graph*.py' -v
+          echo "ONECLICK, CEUNIA Studio and Living Graph entrypoints are present."
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
