@@ -168,3 +168,9 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Archivos históricos de evolución
 - [CEUNIA Master Evolution — auditoría 01-12-2026](CEUNIA_MASTER_EVOLUTION_2026-12-01.md)
+
+
+## Calibración, metaevaluación y memoria de decisiones
+- [Ω9 Calibración de Evidencia](CEUNIA_OMEGA9_EVIDENCE_CALIBRATION.md)
+- [Ω10 Metaevaluación de Decisiones](CEUNIA_OMEGA10_METAEVALUATION.md)
+- [Ω11 Memoria de Decisiones](CEUNIA_OMEGA11_DECISION_MEMORY.md)
