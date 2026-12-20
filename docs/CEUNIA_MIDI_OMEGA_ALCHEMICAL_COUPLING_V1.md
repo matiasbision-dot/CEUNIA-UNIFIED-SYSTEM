@@ -98,7 +98,7 @@ Mantener dos vectores distintos:
 - `temporal_responsiveness`
 - `mutual_adaptation`
 
-Cada variable normalizada entre 0 y 1 debe incluir método, ventana temporal, confianza, muestra y condición de medición. Los valores desconocidos permanecen `null), nunca se convierten automáticamente en cero ni en una aprobación.
+Cada variable normalizada entre 0 y 1 debe incluir método, ventana temporal, confianza, muestra y condición de medición. Los valores desconocidos permanecen `null`, nunca se convierten automáticamente en cero ni en una aprobación.
 
 Una puntuación exploratoria orientativa puede ser:
 
