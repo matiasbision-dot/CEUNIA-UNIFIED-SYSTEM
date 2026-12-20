@@ -122,6 +122,54 @@ En cada ciclo, el sistema debe:
 
 Los índices compuestos son opcionales y secundarios. No se permite que una mejora de potencia o descubrimiento compense una caída crítica de seguridad, trazabilidad, privacidad o cumplimiento. Los límites críticos funcionan como condiciones de veto, no como factores promediables.
 
+
+### 4.6 Señales, meta-señales, métricas y meta-métricas
+
+VES distingue niveles de observación para evitar que una señal aislada se convierta directamente en una conclusión o decisión:
+
+1. **Señal:** dato, evento, observación o cambio vinculado a una tarea y un contexto.
+2. **Meta-señal (señal sobre señal):** información que permite evaluar la procedencia, integridad, actualidad, contexto, ruido, sesgo, incertidumbre y relación de una señal con otras señales.
+3. **Métrica:** regla operacional que transforma observaciones definidas en una medida interpretable, con unidad, población, ventana, numerador/denominador cuando corresponda y método.
+4. **Meta-métrica (métrica sobre métrica):** evaluación de la calidad y utilidad de una métrica: validez del constructo, fiabilidad, sensibilidad, estabilidad, reproducibilidad, comparabilidad, coste de medición y susceptibilidad a manipulación.
+5. **Métricas del estándar:** medidas que evalúan si VES, sus requisitos, perfiles, esquemas y pruebas permiten evaluaciones consistentes, útiles, reproducibles y proporcionadas.
+
+Una señal no es automáticamente evidencia suficiente; una métrica no es automáticamente válida por estar calculada; y una puntuación no sustituye el juicio contextual ni los requisitos críticos.
+
+#### Requisitos de registro y evaluación
+
+- Cada señal DEBERÍA conservar identificador, origen, marca temporal con zona horaria, contexto, versión, método de captura, unidad o tipo, controles de integridad y limitaciones conocidas.
+- Las meta-señales DEBEN permitir distinguir dato ausente, dato inválido, dato desactualizado, contradicción, anomalía y señal no verificada. No deben convertir ausencia de datos en valor cero.
+- Cada métrica DEBE declarar constructo, fórmula, unidad, población, ventana, fuente, método, baseline, dirección deseable, incertidumbre, reglas de exclusión y responsable/versión metodológica.
+- Cada meta-métrica DEBE evaluar, según corresponda, validez, fiabilidad, reproducibilidad, sensibilidad a cambios relevantes, robustez ante ruido, sesgo, coste, latencia y riesgo de gaming.
+- Las métricas del estándar DEBEN medir tanto resultados como calidad de especificación, cobertura de requisitos, consistencia entre implementaciones, interoperabilidad, reproducibilidad de pruebas, incidencias, tiempo/coste de conformidad y resolución de comentarios.
+- Toda modificación de una métrica o requisito DEBE conservar historial de versiones, motivo, impacto sobre series históricas y reglas de comparabilidad.
+- No se permite optimizar una métrica aislada a costa del objetivo, la seguridad, la privacidad, la trazabilidad o el rumbo declarado.
+
+#### Familias de métricas del estándar (propuesta inicial)
+
+| Familia | Indicador propuesto | Qué observa |
+|---|---|---|
+| Cobertura | VES-COV | Requisitos aplicables con evidencia / requisitos aplicables |
+| Trazabilidad | VES-TRACE | Resultados reconstruibles desde sus fuentes / resultados muestreados |
+| Reproducibilidad | VES-REPRO | Pruebas repetidas que reproducen el resultado dentro de tolerancia / pruebas repetidas |
+| Consistencia | VES-CONS | Interpretaciones conformes entre evaluadores o implementaciones / casos comparables |
+| Interoperabilidad | VES-INTEROP | Intercambios que cumplen el contrato / intercambios probados |
+| Calidad métrica | VES-MQ | Métricas que superan criterios publicados de calidad / métricas evaluadas |
+| Evolución controlada | VES-CHANGE | Cambios con justificación, pruebas y compatibilidad documentadas / cambios evaluados |
+| Eficacia del estándar | VES-EFF | Objetivos de evaluación del estándar alcanzados / objetivos preregistrados |
+| Eficiencia del estándar | VES-COST | Tiempo, coste y recursos por evaluación conforme, reportados por separado |
+| Rumbo y gobernanza | VES-ALIGN | Requisitos y decisiones coherentes con alcance, principios y controles / elementos auditados |
+
+Estos indicadores son propuestas, no resultados medidos ni umbrales aprobados. Antes de utilizarlos para comparar versiones o declarar conformidad, deben definirse sus fórmulas completas, criterios de muestreo, tolerancias y umbrales mediante revisión y preregistro. Los denominadores nulos o no observables se informan como UNKNOWN/NOT APPLICABLE, nunca como cero ni como éxito.
+
+#### Regla de decisión
+
+La cadena de evaluación es:
+
+**Señal → Meta-señal → Evidencia evaluada → Métrica → Meta-métrica → Evaluación del estándar → Punto Albedrío → Decisión autorizada → Medición del efecto.**
+
+El sistema puede recomendar CONTINUE, OPTIMIZE, TRANSFORM, WAIT, CONSULT o ABSTAIN. La recomendación no amplía permisos ni sustituye la aprobación exigida por la gobernanza. Eficacia, eficiencia y rumbo se evalúan conjuntamente: alcanzar un objetivo no justifica hacerlo mediante medios no autorizados, y reducir costes no justifica degradar la calidad o desviarse del propósito.
+
 ## 5. Dimensiones de evaluación
 
 Cada evaluación DEBE seleccionar dimensiones pertinentes a la tarea y declarar por qué otras se excluyen. No se debe condensar todo en una puntuación única sin justificar pesos, escalas y validez.
