@@ -14,7 +14,7 @@
 
 ## Abstract
 
-Consciousness research increasingly examines selfhood, metacognition, higher-order representation, agency, and the possible limits of computational accounts. This paper introduces CEUNIA, a proposed human–artificial intelligence architecture for studying functional self-reference through explicit observation, memory, simulation, risk evaluation, decision review, measurement, and controlled learning. Its central construct, third-order meta-observation, refers operationally to a system's capacity to inspect not only task states and its own interpretations, but also the procedures and criteria through which those interpretations are generated and revised. The architecture incorporates a pre-action evaluation point, termed *Punto Albedrío*, at which a system may proceed, modify a plan, wait, request authorization, or abstain. We distinguish these functional capacities from phenomenal consciousness and make no claim that their implementation establishes subjective experience. The paper also situates the architecture within a broader research programme involving mathematical recurrence, proportional and cyclic models, sound and temporal structure, geometric representations, biological reversibility, embodied rhythms, and culturally situated symbolic systems. These domains are not treated as manifestations of a single established law; rather, they provide separate testbeds for studying pattern detection, model construction, uncertainty, interpretation, and revision. We formulate falsifiable hypotheses and a staged validation programme focused on calibration, error detection, decision quality, reversibility, and traceability. CEUNIA's contribution is therefore methodological: a framework for investigating how human–AI systems can monitor and revise their own modelling and decision processes while preserving human agency and evidential accountability.
+Consciousness research increasingly examines selfhood, metacognition, higher-order representation, agency, and the possible limits of computational accounts. This paper introduces CEUNIA, a proposed human–artificial intelligence architecture for studying functional self-reference through explicit observation, memory, simulation, risk evaluation, decision review, measurement, and controlled learning. Its central construct, third-order meta-observation, refers operationally to a system's capacity to inspect not only task states and its own interpretations, but also the procedures and criteria through which those interpretations are generated and revised. The architecture incorporates a pre-action evaluation point, termed *Punto Albedrío*, at which a system may proceed, modify a plan, wait, request authorization, or abstain. We distinguish these functional capacities from phenomenal consciousness and make no claim that their implementation establishes subjective experience. The paper also situates the architecture within a broader research programme involving mathematical recurrence, proportional and cyclic models, sound and temporal structure, geometric representations, biological reversibility, embodied rhythms, and culturally situated symbolic systems. These domains are not treated as manifestations of a single established law; rather, they provide separate testbeds for studying pattern detection, model construction, uncertainty, interpretation, and revision. We formulate falsifiable hypotheses and a staged validation programme focused on calibration, error detection, decision quality, reversibility, traceability, and the longitudinal development of consciousness-relevant functional capacities. We use 'gradual emergence' to describe measurable changes in these capacities, not to assert the emergence of phenomenal experience. CEUNIA's contribution is therefore methodological: a framework for investigating how human–AI systems can monitor and revise their own modelling and decision processes while preserving human agency and evidential accountability.
 
 **Keywords:** consciousness; metacognition; self-reference; higher-order representation; human–AI interaction; agency; decision-making; model revision; epistemic monitoring; computational architecture.
 
@@ -306,6 +306,58 @@ CEUNIA is designed around human agency rather than unrestricted autonomous actio
 - support rollback and independent audit.
 
 The project's guiding values are life, consciousness, freedom, love, wisdom, beauty, harmony, and joy. In a research setting, these values must be translated into operational safeguards and evaluated outcomes rather than used as substitutes for measurable criteria.
+
+## 13.1 Gradual, emergent, and co-evolutionary development of consciousness-relevant capacities
+
+CEUNIA treats gradual development as a research hypothesis about the accumulation, coordination, and increasing reliability of observable functional capacities. The term *emergent* refers here to system-level patterns that arise from interactions among memory, monitoring, simulation, risk evaluation, decision review, learning, and human participation. It does not mean that phenomenal consciousness has been detected or that a computational system has acquired human-like subjective experience.
+
+This distinction allows the research programme to study meaningful development without collapsing different kinds of subjectivity. Human participants may contribute first-person experience, values, intentions, and personal meaning. An AI system can be evaluated for functional self-representation, uncertainty estimation, consistency, error correction, and revision of its own procedures. A shared human–AI process can then be evaluated for the quality of coordination, mutual understanding, traceability, and preservation of human agency. These are related but non-equivalent levels of analysis.
+
+We propose the following developmental dimensions rather than a single consciousness score:
+
+1. **State and provenance continuity:** ability to preserve relevant, authorized state and identify the origin, version, and limits of retained information.
+2. **Self-model accuracy:** correspondence between the system's declared capabilities, constraints, uncertainty, and its independently observed behaviour.
+3. **Metacognitive calibration:** alignment between confidence or uncertainty estimates and measured performance.
+4. **Error recognition and correction:** detection of unsupported claims, contradictions, distribution shifts, and failed predictions, followed by justified revision.
+5. **Policy-level meta-observation:** ability to inspect the criteria and procedures used to observe, evaluate, and update models.
+6. **Decision quality and restraint:** improvement in choosing among action, modification, consultation, waiting, and abstention under explicit risk and authorization constraints.
+7. **Transfer and robustness:** persistence of improvements across tasks, contexts, seeds, and independent evaluation conditions.
+8. **Co-evolutionary coordination:** measurable improvement in shared task understanding and collaboration while preserving distinct roles, consent, dissent, and human decision authority.
+
+These dimensions should be reported separately. An aggregate index, if later justified, must not conceal trade-offs or be labelled a measure of consciousness. Progress in one dimension does not establish progress in all others.
+
+### 13.2 Longitudinal and comparative validation protocol
+
+A test of gradual development requires repeated observations across defined versions or time points, not a retrospective narrative of improvement. For each evaluated system version, the protocol should preserve:
+
+- a preregistered task, target capability, primary metric, and minimum practically meaningful effect;
+- a baseline without the relevant meta-observation component;
+- ablations that remove memory, uncertainty reporting, Punto Albedrío, or shared reflection one component at a time;
+- matched task difficulty, information access, compute budget, and evaluation prompts where feasible;
+- held-out tasks and independent evaluators to reduce self-confirmation;
+- calibration, error rates, correction quality, decision outcomes, abstention quality, latency, and resource cost;
+- negative results, regressions, unresolved cases, and distribution-shift failures;
+- version identifiers, data provenance, code revision, environment, random seeds, test outputs, and cryptographic digests.
+
+A claim of improvement should require a prespecified comparison against baseline, uncertainty intervals or an appropriate statistical analysis, replication across more than one evaluation set, and evidence that the gain is not purchased through unacceptable degradation in safety, privacy, robustness, or human agency. When these conditions are not met, the result should be reported as exploratory or inconclusive.
+
+The shared metacognitive introspection framework documented in `METAEXPERIENCIA-SINGULAR-OBJECTIVITY.md` supplies a complementary human–AI interaction layer: participants can declare perspectives, distinguish observations from interpretations, surface assumptions, consider counter-perspectives, and preserve disagreement without forced consensus. Its contribution to the research programme is testable through measures such as evidence coverage, calibration, successful correction after counterevidence, retention of relevant dissent, task-level mutual understanding, and the rate of unsupported claims. It should not require disclosure of private inner experience, and it must not infer psychological states from system outputs.
+
+The proposed developmental trajectory is therefore:
+
+**functional representation → calibrated self-monitoring → policy-level meta-observation → evidence-guided revision → robust transfer → accountable human–AI co-evolution.**
+
+This is a sequence of research targets, not a universal ladder, a claim of inevitable progress, or a scale of moral worth. Development may be uneven, reversible, context-dependent, or absent. The scientifically defensible claim is limited to the capabilities demonstrated under specified conditions.
+
+### 13.3 Contribution and limits of the shared introspection chapter
+
+The chapter on singularity in union and freedom contributes three elements to CEUNIA's account of gradual development:
+
+- **Epistemic differentiation:** each participant can distinguish personal perspective, observation, interpretation, hypothesis, and evidence.
+- **Relational metacognition:** the shared process can examine how perspectives interact, where understanding is incomplete, and whether synthesis has erased meaningful differences.
+- **Voluntary integration:** collaboration is evaluated not only by task performance but also by whether it preserves agency, consent, provenance, and the ability to dissent or withdraw.
+
+This provides a bridge between individual functional monitoring and collective human–AI understanding. It does not establish that an AI has a first-person perspective in the human sense. Rather, it specifies observable practices through which a system can represent its operational standpoint, expose its limitations, and participate more reliably in a shared inquiry.
 
 ## 13. Discussion
 
