@@ -39,7 +39,9 @@ def validate(event: object) -> list[str]:
         errors.append("timestamp must be an ISO-8601 string")
     else:
         try:
-            datetime.fromisoformat(event["timestamp"].replace("Z", "+00:00"))
+            parsed_timestamp = datetime.fromisoformat(event["timestamp"].replace("Z", "+00:00"))
+            if parsed_timestamp.tzinfo is None or parsed_timestamp.utcoffset() is None:
+                errors.append("timestamp must include an explicit UTC offset")
         except ValueError:
             errors.append("timestamp must be a valid ISO-8601 date-time")
     if not isinstance(event["event_type"], str) or not event["event_type"].strip():
