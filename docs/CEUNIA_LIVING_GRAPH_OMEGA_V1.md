@@ -236,7 +236,7 @@ Este contrato es orientativo. El importador debe validar versión, IDs únicos, 
 
 El workflow Pages publica esta aplicación en \`/living-graph/\` cuando los cambios llegan a \`main\`. Un workflow exitoso confirma ensamblado y publicación del sitio estático, no sincronización histórica ni backend.
 
-**Estado de esta entrega:** especificación y prototipo integrados en `main`. El despliegue estático público fue completado por GitHub Pages en https://matiasbision-dot.github.io/CEUNIA-UNIFIED-SYSTEM/living-graph/ (workflow `Deploy CEUNIA web apps to GitHub Pages`, ejecución exitosa sobre el commit de integración `c8b3a1a`). El inventario inicial cubre los 110 documentos enlazados en `docs/INDEX.md`. La extracción semántica de su contenido, la incorporación de material histórico no indexado y la reconciliación con otros repositorios quedan como fases siguientes.
+**Estado de esta entrega:** especificación y prototipo integrados en `main`. El despliegue estático público fue completado por GitHub Pages en https://matiasbision-dot.github.io/CEUNIA-UNIFIED-SYSTEM/living-graph/ (workflow `Deploy CEUNIA web apps to GitHub Pages`, ejecución exitosa sobre el commit de integración `c2febdc24e7518f96d7d7b2daa5d8e150af55fdf`). El inventario inicial cubre los 110 documentos enlazados en `docs/INDEX.md`. La extracción semántica de su contenido, la incorporación de material histórico no indexado y la reconciliación con otros repositorios quedan como fases siguientes.
 
 ## 14. Decisiones pendientes para fases posteriores
 
