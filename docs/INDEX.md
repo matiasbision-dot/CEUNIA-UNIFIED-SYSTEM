@@ -174,3 +174,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [Ω9 Calibración de Evidencia](CEUNIA_OMEGA9_EVIDENCE_CALIBRATION.md)
 - [Ω10 Metaevaluación de Decisiones](CEUNIA_OMEGA10_METAEVALUATION.md)
 - [Ω11 Memoria de Decisiones](CEUNIA_OMEGA11_DECISION_MEMORY.md)
+
+
+## Memoria verificable y federada
+- [Ω12 Memoria Verificable](CEUNIA_OMEGA12_VERIFIABLE_MEMORY.md)
+- [Ω13 Memoria Federada](CEUNIA_OMEGA13_FEDERATED_MEMORY.md)
