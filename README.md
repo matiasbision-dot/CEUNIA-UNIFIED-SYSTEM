@@ -70,6 +70,8 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Whitepaper base](WHITEPAPER.md)
 
 **Para evaluar la tecnología**
+- [Ω12 Memoria Verificable](docs/CEUNIA_OMEGA12_VERIFIABLE_MEMORY.md): SQLite, SHA-256 y hash chain local, con redacción explícita y límites de borrado.
+- [Ω13 Memoria Federada](docs/CEUNIA_OMEGA13_FEDERATED_MEMORY.md): bundles versionados, verificación de secuencia e importación idempotente; sin identidad autenticada ni sincronización de red.
 - [Ω9 Calibración de Evidencia](docs/CEUNIA_OMEGA9_EVIDENCE_CALIBRATION.md): análisis Pareto y ranking transparente; no selecciona políticas.
 - [Ω10 Metaevaluación de Decisiones](docs/CEUNIA_OMEGA10_METAEVALUATION.md): adjudicación humana trazable, sin score causal ni autoaprendizaje.
 - [Ω11 Memoria de Decisiones](docs/CEUNIA_OMEGA11_DECISION_MEMORY.md): recurrencias descriptivas en memoria local, sin persistencia ni cambios automáticos.
