@@ -9,6 +9,7 @@ from dataclasses import asdict, dataclass
 import hashlib
 import json
 import re
+import unicodedata
 from typing import Mapping
 
 
@@ -74,8 +75,9 @@ _ALIASES = {
 
 
 def _normalize(value: str) -> str:
-    value = value.casefold().strip()
-    value = re.sub(r"[^a-z0-9áéíóúüñ ]+", " ", value)
+    value = unicodedata.normalize("NFKD", value.casefold().strip())
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    value = re.sub(r"[^a-z0-9 ]+", " ", value)
     return re.sub(r"\s+", " ", value)
 
 
