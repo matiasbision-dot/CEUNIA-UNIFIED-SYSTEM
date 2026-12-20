@@ -146,6 +146,20 @@ components:
     role: "consented-cross-context-collective-capability-candidate-detection"
     integration_mode: "in-memory-pseudonymous-human-review-no-social-ranking"
     pr: 236
+  - id: "omega36-desirable-properties-audit"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/desirable-properties-and-coverage-map-v1"
+    pinned_commit: "d7628747d590a8a1ae12db0e81a650ca1baff405"
+    role: "property-requirement-evidence-status-and-human-review-traceability"
+    integration_mode: "audit-only-no-certification-no-permission-change"
+    pr: 237
+  - id: "omega37-property-coverage-map"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/desirable-properties-and-coverage-map-v1"
+    pinned_commit: "1ef718d9060542d851823297c11e056e9f1ee1f3"
+    role: "per-property-coverage-and-gap-register"
+    integration_mode: "documentation-only-no-compliance-claim"
+    pr: 237
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"
