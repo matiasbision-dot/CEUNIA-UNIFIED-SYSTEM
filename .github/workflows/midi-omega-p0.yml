@@ -1,0 +1,33 @@
+name: CEUNIA MIDI Omega P0
+on:
+  push:
+    branches:
+      - research/midi-omega-alchemical-coupling-v1
+    paths:
+      - "ceunia_midi_omega.py"
+      - "tests/test_midi_omega_coupling.py"
+      - ".github/workflows/midi-omega-p0.yml"
+  pull_request:
+    paths:
+      - "ceunia_midi_omega.py"
+      - "tests/test_midi_omega_coupling.py"
+      - ".github/workflows/midi-omega-p0.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run MIDI Omega P0 unit tests
+        run: python -m unittest tests.test_midi_omega_coupling -v
+      - name: Run offline simulator smoke test
+        run: python -m ceunia_midi_omega
