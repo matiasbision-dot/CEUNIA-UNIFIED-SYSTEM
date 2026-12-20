@@ -10,7 +10,6 @@ import hashlib
 import json
 import re
 import unicodedata
-from typing import Mapping
 
 
 @dataclass(frozen=True)
@@ -81,6 +80,17 @@ def _normalize(value: str) -> str:
     return re.sub(r"\s+", " ", value)
 
 
+def _resolve_template(normalized_intent: str) -> str | None:
+    padded = f" {normalized_intent} "
+    matches = {
+        template
+        for template, aliases in _ALIASES.items()
+        if any(f" {alias} " in padded for alias in aliases)
+    }
+    # Ambiguous requests require clarification/discovery, never first-match wins.
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
 def _topological_order(tasks: tuple[TaskSpec, ...]) -> tuple[str, ...]:
     by_id = {task.task_id: task for task in tasks}
     if len(by_id) != len(tasks):
@@ -106,17 +116,13 @@ def _topological_order(tasks: tuple[TaskSpec, ...]) -> tuple[str, ...]:
     return tuple(order)
 
 
-def compile_workflow(intent: str, *, context: Mapping[str, object] | None = None) -> WorkflowPlan:
+def compile_workflow(intent: str) -> WorkflowPlan:
     """Compile a supported intention into an inspectable plan, never execute it."""
     if not isinstance(intent, str) or not intent.strip():
         raise ValueError("intent_required")
-    if context is not None and not isinstance(context, Mapping):
-        raise ValueError("context_must_be_mapping")
 
     normalized = _normalize(intent)
-    selected = next((key for key, aliases in _ALIASES.items()
-                     if normalized in aliases or any(alias in normalized for alias in aliases
-                                                      if len(alias) > 5)), None)
+    selected = _resolve_template(normalized)
 
     if selected is None:
         payload = {
@@ -126,7 +132,7 @@ def compile_workflow(intent: str, *, context: Mapping[str, object] | None = None
             "tasks": [],
             "execution_order": [],
             "acceptance_criteria": [],
-            "blockers": ["workflow_template_not_found", "capability_discovery_required"],
+            "blockers": ["workflow_template_not_found_or_ambiguous", "capability_discovery_required"],
         }
     else:
         tasks = _TEMPLATES[selected]
