@@ -188,6 +188,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Estándar evolutivo universal
 
 - [CEUNIA Evolution Standard (VES) v1.0 — propuesta en revisión](CEUNIA_EVOLUTION_STANDARD_VES_V1_DRAFT.md): alcance, niveles E0–E4, dimensiones de evaluación, benchmark reproducible, CER, interoperabilidad, gobernanza y criterios para una futura versión estable. No es una norma universal aprobada ni una certificación emitida.
+- [Posicionamiento comparativo de la arquitectura métrica](CEUNIA_COMPARATIVE_METRIC_POSITIONING_V1.md): análisis inicial frente a ISO/IEC 42001, NIST AI RMF, ISO/IEC 25010 e IEEE 7000, con hipótesis de diferenciación y experimentos de validez incremental.
 - [Tesis del estándar métrico CEUNIA](CEUNIA_METRIC_STANDARD_THESIS_V1.md): argumento de diferenciación, hipótesis comprobables, validez incremental y programa de validación de Potercia, Metapotercia, Serendipia, Meta-serendipia, Oportunidad, eficacia, eficiencia, rumbo y Punto Albedrío.
 - [Evaluador de métricas CEUNIA v1](CEUNIA_METRIC_EVALUATOR_V1.md): implementación experimental, contrato de observaciones, reglas de cálculo, límites y uso.
 - [Esquema CER Event v1](../schemas/cer-event-v1.schema.json): JSON Schema Draft 2020-12 para eventos de evidencia, procedencia, estado, gobernanza e integridad; pendiente de validador de referencia y pruebas de conformidad.
