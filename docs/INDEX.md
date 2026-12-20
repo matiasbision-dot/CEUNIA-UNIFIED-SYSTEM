@@ -164,3 +164,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Propiedades deseables y cobertura de evidencia
 - [Ω36 Registro de Propiedades Deseables](CEUNIA_OMEGA36_DESIRABLE_PROPERTIES.md)
 - [Ω37 Mapa de Cobertura y Evidencia](CEUNIA_OMEGA37_PROPERTY_COVERAGE.md)
+
+
+## Archivos históricos de evolución
+- [CEUNIA Master Evolution — auditoría 01-12-2026](CEUNIA_MASTER_EVOLUTION_2026-12-01.md)
