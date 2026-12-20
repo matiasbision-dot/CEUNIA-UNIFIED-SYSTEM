@@ -104,6 +104,8 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 **Para probar el producto**
 - [Demo end-to-end de evidencia + Punto Albedrío](docs/CEUNIA_EVIDENCE_PA_DEMO_V1.md): tres resultados sintéticos, seis eventos, PA consultivo, verificación independiente y paquete de artefactos.
 - [Demo pública local INTER-IA + offline continuity](docs/CEUNIA_PUBLIC_DEMO_V1.md): handoff con grant explícito, transporte MCP in-memory y ledger offline; cero llamadas de red o acciones externas.
+- [CEUNIA Living Graph Ω — demo pública](https://matiasbision-dot.github.io/CEUNIA-UNIFIED-SYSTEM/living-graph/): grafo interactivo local-first.
+- [CEUNIA Living Graph Ω — arquitectura y MVP](docs/CEUNIA_LIVING_GRAPH_OMEGA_V1.md)
 - [CEUNIA Studio: oferta de piloto asistido](docs/CEUNIA_STUDIO_PILOT_OFFER_V1.md)
 - [Visualizador ZEUNIA BIOGENESIS Ω](apps/ceunia-studio/biogenesis.html): página de investigación local; su despliegue debe verificarse por separado.
 - [Guion de demostración Studio](docs/CEUNIA_STUDIO_DEMO_RUNBOOK_V1.md)
