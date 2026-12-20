@@ -182,7 +182,7 @@ class FederatedMemory:
             raise ValueError("source_id_required")
         rows=self.db.execute("""SELECT seq,event_id,event_type,created_at,payload_json,payload_hash,
             previous_hash,event_hash FROM federated_events WHERE source_id=? ORDER BY seq""",(source_id,)).fetchall()
-        return [{"seq":r[0],"event_id":r[1],"event_type":r[2],"created_at":r[3],
+        return [{"source_id":source_id,"seq":r[0],"event_id":r[1],"event_type":r[2],"created_at":r[3],
             "payload":json.loads(r[4]),"payload_hash":r[5],"previous_hash":r[6],"event_hash":r[7]}
             for r in rows]
 
