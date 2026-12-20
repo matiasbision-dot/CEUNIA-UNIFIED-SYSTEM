@@ -20,6 +20,11 @@ on:
       - "scripts/validate_cer.py"
       - "tests/test_cer_validator.py"
       - "schemas/cer-event-v1.schema.json"
+      - "schemas/ceunia-metric-observation-v1.schema.json"
+      - "scripts/ceunia_metric_evaluator.py"
+      - "tests/test_ceunia_metric_evaluator.py"
+      - "examples/ceunia_metric_observations_v1.json"
+      - "docs/CEUNIA_METRIC_EVALUATOR_V1.md"
       - ".github/workflows/ves-cer-conformance.yml"
   workflow_dispatch:
 
