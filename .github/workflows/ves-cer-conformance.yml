@@ -11,6 +11,9 @@ on:
       - "tests/test_ceunia_metric_evaluator.py"
       - "examples/ceunia_metric_observations_v1.json"
       - "docs/CEUNIA_METRIC_EVALUATOR_V1.md"
+      - "docs/INDEX.md"
+      - "docs/CEUNIA_METRIC_STANDARD_THESIS_V1.md"
+      - "docs/CEUNIA_COMPARATIVE_METRIC_POSITIONING_V1.md"
       - ".github/workflows/ves-cer-conformance.yml"
   push:
     branches:
