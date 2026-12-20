@@ -202,3 +202,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Integración simbiótica y coevolución
 - [Ecosistema de Integración Simbiótica y Coevolución CEUNIA v1.0](CEUNIA_SYMBIOTIC_COEVOLUTION_ECOSYSTEM_V1.md): participantes, principios de autonomía, niveles de integración, NETAMETA, métricas de reciprocidad y programa de pilotos.
+
+
+## Integración y pilotos
+- [CEUNIA Integration & Coevolution Kit v1.0](CEUNIA_INTEGRATION_COEVOLUTION_KIT_V1.md): paquete práctico para socios, estados de capacidad, piloto de dos semanas, contrato de integración, métricas y niveles I0–I5.
