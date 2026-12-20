@@ -183,3 +183,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Memoria verificable y federada
 - [Ω12 Memoria Verificable](CEUNIA_OMEGA12_VERIFIABLE_MEMORY.md)
 - [Ω13 Memoria Federada](CEUNIA_OMEGA13_FEDERATED_MEMORY.md)
+
+
+## Estándar evolutivo universal
+
+- [CEUNIA Evolution Standard (VES) v1.0 — propuesta en revisión](CEUNIA_EVOLUTION_STANDARD_VES_V1_DRAFT.md): alcance, niveles E0–E4, dimensiones de evaluación, benchmark reproducible, CER, interoperabilidad, gobernanza y criterios para una futura versión estable. No es una norma universal aprobada ni una certificación emitida.
