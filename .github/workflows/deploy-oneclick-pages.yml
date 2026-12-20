@@ -6,6 +6,7 @@ on:
     paths:
       - "ONECLICK/**"
       - "apps/ceunia-studio/**"
+      - "apps/ceunia-living-graph/**"
       - ".github/workflows/deploy-oneclick-pages.yml"
   workflow_dispatch:
   push:
@@ -13,13 +14,14 @@ on:
     paths:
       - "ONECLICK/**"
       - "apps/ceunia-studio/**"
+      - "apps/ceunia-living-graph/**"
       - ".github/workflows/deploy-oneclick-pages.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: "ceunia-pages-${{ github.event.pull_request.number || 'production' }}"
+  group: "ceunia-pages-\${{ github.event.pull_request.number || 'production' }}"
   cancel-in-progress: true
 
 jobs:
@@ -33,16 +35,19 @@ jobs:
         uses: actions/checkout@v7
       - name: Assemble multi-app site
         run: |
-          mkdir -p _site/studio
+          mkdir -p _site/studio _site/living-graph
           cp -R ONECLICK/. _site/
           cp -R apps/ceunia-studio/. _site/studio/
+          cp -R apps/ceunia-living-graph/. _site/living-graph/
       - name: Verify assembled site entrypoints
         run: |
           test -s _site/index.html
           test -s _site/studio/index.html
           test -s _site/studio/app.js
           test -s _site/studio/styles.css
-          echo "ONECLICK and CEUNIA Studio entrypoints are present."
+          test -s _site/living-graph/index.html
+          grep -q "CEUNIA Living Graph" _site/living-graph/index.html
+          echo "ONECLICK, CEUNIA Studio and Living Graph entrypoints are present."
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
@@ -59,7 +64,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: \${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
