@@ -16,6 +16,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Fundamentos, arquitectura y gobierno
 
+- [Marco de Metaexperiencia, Singularidad Objetiva e Introspección Metacognitiva](../METAEXPERIENCIA-SINGULAR-OBJECTIVITY.md)
+
 - [CEUNIA_CODEX_META_CODE_INTEGRATION_V1_1.md](CEUNIA_CODEX_META_CODE_INTEGRATION_V1_1.md)
 - [CEUNIA_FENIX_OMEGA_CHARTER_V1.md](CEUNIA_FENIX_OMEGA_CHARTER_V1.md)
 - [CEUNIA_FENIX_OMEGA_REGISTRY_V1.json](CEUNIA_FENIX_OMEGA_REGISTRY_V1.json)
