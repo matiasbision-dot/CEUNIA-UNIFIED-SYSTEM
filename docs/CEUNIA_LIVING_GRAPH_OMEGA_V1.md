@@ -10,7 +10,7 @@ Living Graph Ω será la capa relacional del ecosistema CEUNIA. No reemplaza Mem
 
 Principio rector: **un universo lógico, múltiples subgrafos interoperables**. Cada dominio conserva su contexto y sus reglas; las relaciones entre dominios permiten generar subgrafos emergentes sin fusionar indiscriminadamente sus datos.
 
-El MVP usa un único archivo web estático, datos de demostración incorporados y almacenamiento local del navegador. El usuario puede añadir nodos, explorar relaciones, generar propuestas de conexión, aceptar o descartar propuestas e importar/exportar JSON. No transmite datos ni ejecuta acciones externas.
+El MVP usa una aplicación web estática y un inventario local embebido. Incluye los 110 documentos indexados del repositorio canónico, nodos conceptuales iniciales y almacenamiento local del navegador. El usuario puede añadir nodos, explorar relaciones, generar propuestas de conexión, aceptar o descartar propuestas e importar/exportar JSON. No transmite datos ni ejecuta acciones externas.
 
 ## 2. Dominios iniciales
 
@@ -124,7 +124,7 @@ El MVP incluye:
 - persistencia local mediante \`localStorage\`;
 - reinicio de los datos de demostración.
 
-La visualización es una proyección del grafo, no su fuente de verdad. El JSON exportado es el formato portable del MVP.
+La visualización organiza los nodos en clústeres por dominio. Los nodos documentales preservan título, sección y ruta del índice; no implican que el contenido de cada documento haya sido extraído ni sintetizado. La aplicación permite exportar subgrafos de un nodo y sus vecinos o de un dominio completo. El JSON exportado es el formato portable del MVP.
 
 ## 7. Integración con CEUNIA
 
@@ -236,7 +236,7 @@ Este contrato es orientativo. El importador debe validar versión, IDs únicos, 
 
 El workflow Pages publica esta aplicación en \`/living-graph/\` cuando los cambios llegan a \`main\`. Un workflow exitoso confirma ensamblado y publicación del sitio estático, no sincronización histórica ni backend.
 
-**Estado de esta entrega:** especificación y prototipo integrados en `main`. El despliegue estático público fue completado por GitHub Pages en https://matiasbision-dot.github.io/CEUNIA-UNIFIED-SYSTEM/living-graph/ (workflow `Deploy CEUNIA web apps to GitHub Pages`, ejecución exitosa sobre el commit de integración `c8b3a1a`). La integración con el universo histórico de CEUNIA queda expresamente pendiente de un proceso de importación y reconciliación.
+**Estado de esta entrega:** especificación y prototipo integrados en `main`. El despliegue estático público fue completado por GitHub Pages en https://matiasbision-dot.github.io/CEUNIA-UNIFIED-SYSTEM/living-graph/ (workflow `Deploy CEUNIA web apps to GitHub Pages`, ejecución exitosa sobre el commit de integración `c8b3a1a`). El inventario inicial cubre los 110 documentos enlazados en `docs/INDEX.md`. La extracción semántica de su contenido, la incorporación de material histórico no indexado y la reconciliación con otros repositorios quedan como fases siguientes.
 
 ## 14. Decisiones pendientes para fases posteriores
 
