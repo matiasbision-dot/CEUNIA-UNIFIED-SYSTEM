@@ -18,6 +18,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 - [Marco de Metaexperiencia, Singularidad Objetiva e Introspección Metacognitiva](../METAEXPERIENCIA-SINGULAR-OBJECTIVITY.md)
 - [Plantilla de registro de validación reflexiva](templates/CEUNIA_REFLEXIVE_VALIDATION_RECORD_TEMPLATE.md)
+- [Informe de implementación de validación reflexiva](CEUNIA_REFLEXIVE_VALIDATION_IMPLEMENTATION_REPORT_2026-12-20.md)
 
 - [CEUNIA_CODEX_META_CODE_INTEGRATION_V1_1.md](CEUNIA_CODEX_META_CODE_INTEGRATION_V1_1.md)
 - [CEUNIA_FENIX_OMEGA_CHARTER_V1.md](CEUNIA_FENIX_OMEGA_CHARTER_V1.md)
