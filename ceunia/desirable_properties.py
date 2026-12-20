@@ -137,7 +137,7 @@ def default_ceunia_properties() -> tuple[PropertyRecord, ...]:
         ("DP-11", "Adaptive evolution", "Changes are compared to a baseline, checked for regressions, versioned, and reversible.", "Paired evaluation, regression suite, rollback test."),
         ("DP-12", "Relational consent", "Collective signals require participant consent; avoid inferring social worth, intimacy, or identity.", "Consent mismatch, withdrawal, and privacy tests."),
         ("DP-13", "Security", "Trust boundaries, key handling, authorization, and hostile inputs are explicitly tested.", "Threat-model review and security test suite."),
-        ("DP-14", "Observability", Decisions and outcomes are traceable without exposing unnecessary personal data.", "Trace completeness and data minimization audit."),
+        ("DP-14", "Observability", "Decisions and outcomes are traceable without exposing unnecessary personal data.", "Trace completeness and data minimization audit."),
     )
     return tuple(
         PropertyRecord(pid, title, requirement, method, PropertyStatus.PROPOSED)
