@@ -22,14 +22,16 @@ class CERValidatorTests(unittest.TestCase):
         self.assertTrue(any("missing required field: evidence" in e for e in validate(event)))
 
     def test_rejects_unknown_profile(self):
-        event = dict(VALID)
-        event["profile"] = "VES-X"
+        event = {**VALID, "profile": "VES-X"}
         self.assertTrue(any("profile must be one of" in e for e in validate(event)))
 
     def test_rejects_invalid_timestamp(self):
-        event = dict(VALID)
-        event["timestamp"] = "yesterday"
+        event = {**VALID, "timestamp": "yesterday"}
         self.assertTrue(any("ISO-8601" in e for e in validate(event)))
+
+    def test_rejects_timestamp_without_timezone(self):
+        event = {**VALID, "timestamp": "2026-12-20T12:00:00"}
+        self.assertTrue(any("explicit UTC offset" in e for e in validate(event)))
 
     def test_rejects_non_numeric_metric(self):
         event = {**VALID, "evidence": {**VALID["evidence"], "metrics": [
