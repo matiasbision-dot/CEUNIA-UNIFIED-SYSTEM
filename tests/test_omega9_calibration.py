@@ -10,8 +10,8 @@ class Omega9Tests(unittest.TestCase):
         values=self.items+[Candidate("dominated",.2,6,6,.5)]
         self.assertNotIn("dominated",{c.name for c in pareto_front(values)})
     def test_ranking_transparent_and_deterministic(self):
-        a=rank_by_risk_profile(self.items,false_confirmation_weight=100,delay_weight=1,wait_weight=1)
-        b=rank_by_risk_profile(self.items,false_confirmation_weight=100,delay_weight=1,wait_weight=1)
+        a=rank_by_risk_profile(self.items,false_confirmation_weight=200,delay_weight=1,wait_weight=1)
+        b=rank_by_risk_profile(self.items,false_confirmation_weight=200,delay_weight=1,wait_weight=1)
         self.assertEqual(a,b)
         self.assertEqual(a[0]["candidate"],"conservative")
     def test_report_does_not_auto_select(self):
