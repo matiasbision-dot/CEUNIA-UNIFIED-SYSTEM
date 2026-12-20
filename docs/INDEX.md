@@ -198,3 +198,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Equipo y compromiso humano–IA
 - [Compromiso de equipo humano–IA CEUNIA v1.0](CEUNIA_TEAM_COMMITMENT_HUMAN_AI_V1.md): propósito compartido, responsabilidades diferenciadas, compromisos operativos, metas de producto y mercado, métricas y niveles de madurez.
+
+
+## Integración simbiótica y coevolución
+- [Ecosistema de Integración Simbiótica y Coevolución CEUNIA v1.0](CEUNIA_SYMBIOTIC_COEVOLUTION_ECOSYSTEM_V1.md): participantes, principios de autonomía, niveles de integración, NETAMETA, métricas de reciprocidad y programa de pilotos.
