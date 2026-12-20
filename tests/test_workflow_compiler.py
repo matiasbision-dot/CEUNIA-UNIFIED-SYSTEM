@@ -27,6 +27,18 @@ class WorkflowCompilerTests(unittest.TestCase):
         self.assertEqual(plan.tasks, ())
         self.assertIn("capability_discovery_required", plan.blockers)
 
+    def test_ambiguous_intent_requires_discovery(self):
+        plan = compile_workflow("crear una web y automatizar comercio")
+        self.assertEqual(plan.status, "DISCOVERY_REQUIRED")
+
+    def test_word_boundaries_prevent_false_positive(self):
+        plan = compile_workflow("preparar un webinar")
+        self.assertEqual(plan.status, "DISCOVERY_REQUIRED")
+
+    def test_accented_alias_resolves(self):
+        plan = compile_workflow("crear una página web")
+        self.assertEqual(plan.status, "PLAN_READY")
+
     def test_hash_is_deterministic_for_same_intent(self):
         first = compile_workflow("website")
         second = compile_workflow("website")
@@ -47,6 +59,11 @@ class WorkflowCompilerTests(unittest.TestCase):
     def test_unknown_dependency_rejected(self):
         tasks = (TaskSpec("a", "x", "A", ("missing",)),)
         with self.assertRaisesRegex(ValueError, "unknown_dependency"):
+            _topological_order(tasks)
+
+    def test_duplicate_task_ids_rejected(self):
+        tasks = (TaskSpec("a", "x", "A"), TaskSpec("a", "y", "B"))
+        with self.assertRaisesRegex(ValueError, "duplicate_task_id"):
             _topological_order(tasks)
 
 
