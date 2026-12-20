@@ -4,26 +4,124 @@
   "title": "CEUNIA Metric Observation v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["observation_id", "metric_id", "family", "numerator", "denominator", "unit", "window", "task_id", "baseline_id", "method_version", "timestamp", "evidence_refs"],
+  "required": [
+    "observation_id",
+    "metric_id",
+    "family",
+    "numerator",
+    "denominator",
+    "unit",
+    "window",
+    "task_id",
+    "baseline_id",
+    "method_version",
+    "timestamp",
+    "evidence_refs"
+  ],
   "properties": {
-    "observation_id": {"type":"string","minLength":1},
-    "metric_id": {"type":"string","enum":["P-UTIL","P-CAL","P-ROB","I-FUNC","I-FRIC","MP-REG","MP-RES","MP-PA","S-DET","S-VAL","S-UTIL","MS-OBS","MS-LEARN","MS-COST","OP-DET","OP-EVAL","OP-REAL","EFICACIA","EFICIENCIA","RUMBO"]},
-    "family": {"type":"string","enum":["potercia","metapotercia","serendipia","meta-serendipia","oportunidad","eficacia","eficiencia","rumbo"]},
-    "numerator": {"type":["number","null"]},
-    "denominator": {"type":["number","null"],"minimum":0},
-    "value": {"type":["number","null"]},
-    "unit": {"type":"string","minLength":1},
-    "window": {"type":"string","minLength":1},
-    "task_id": {"type":"string","minLength":1},
-    "baseline_id": {"type":"string","minLength":1},
-    "method_version": {"type":"string","minLength":1},
-    "timestamp": {"type":"string","format":"date-time"},
-    "evidence_refs": {"type":"array","items":{"type":"string"},"minItems":1},
-    "uncertainty": {"type":["string","null"]},
-    "notes": {"type":["string","null"]}
-  },
-  "allOf": [
-    {"if":{"properties":{"metric_id":{"enum":["P-UTIL","P-CAL","P-ROB","I-FUNC","I-FRIC","MP-REG","MP-RES","MP-PA","S-DET","S-VAL","S-UTIL","MS-OBS","MS-LEARN","MS-COST","OP-DET","OP-EVAL","OP-REAL","EFICACIA","EFICIENCIA","RUMBO"]}},"required":["metric_id"]},
-     "then":{"required":["value"]}}
-  ]
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metric_id": {
+      "type": "string",
+      "enum": [
+        "P-UTIL",
+        "P-CAL",
+        "P-ROB",
+        "I-FUNC",
+        "I-FRIC",
+        "MP-REG",
+        "MP-RES",
+        "MP-PA",
+        "S-DET",
+        "S-VAL",
+        "S-UTIL",
+        "MS-OBS",
+        "MS-LEARN",
+        "MS-COST",
+        "OP-DET",
+        "OP-EVAL",
+        "OP-REAL",
+        "EFICACIA",
+        "EFICIENCIA",
+        "RUMBO"
+      ]
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "potercia",
+        "metapotercia",
+        "serendipia",
+        "meta-serendipia",
+        "oportunidad",
+        "eficacia",
+        "eficiencia",
+        "rumbo"
+      ]
+    },
+    "numerator": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "denominator": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "window": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "baseline_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "uncertainty": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
 }
