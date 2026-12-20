@@ -61,7 +61,7 @@ Pipeline:
 8. Verify acceptance criteria using observable evidence.
 9. Record the run in CER and learn from outcomes with versioned review.
 
-Each task should define: stable ID, capability, inputs, outputs, dependencies, adapter, side-effect class, approval requirement, retry/idempotency policy, timeout, acceptance test and evidence reference.
+Each task in the target runtime should define: stable ID, capability, typed inputs and outputs, dependencies, adapter, side-effect class, approval requirement, retry/idempotency policy, timeout, acceptance test and evidence reference. The current reference compiler implements task identity, capability, description, dependencies, adapter, side-effect class, approval flag and acceptance text. Typed runtime contracts, retry/idempotency, timeouts and evidence references remain explicit next-stage work, not silently implied functionality.
 
 ### Initial workflow templates
 - **Create and publish a website:** clarify purpose/content → define structure → design → build → test → configure hosting/domain → publish with authorization → verify public URL.
@@ -74,7 +74,9 @@ A taxi, food order, booking or payment workflow is a separate provider-specific 
 
 This release adds a deterministic, offline workflow compiler with three explicit templates: website creation, commerce automation and software repository delivery. It validates task identifiers, dependencies and acyclic ordering; identifies tasks that require human approval; and produces a SHA-256 plan fingerprint.
 
-It does not call providers, create accounts, publish websites, charge payments, send messages, merge code or deploy applications. Unknown intents return a discovery-required status rather than inventing a workflow. This bounded behavior is deliberate.
+Intent resolution uses normalized phrase boundaries. Ambiguous multi-domain requests and unknown workflows return discovery-required rather than selecting an arbitrary template. The compiler does not accept unused context parameters: missing context must be gathered by the orchestration layer before compiling a plan.
+
+It does not call providers, create accounts, publish websites, charge payments, send messages, merge code or deploy applications. This bounded behavior is deliberate.
 
 ## 5. Governance and CEUNIA integration
 
@@ -115,7 +117,7 @@ The primary north-star is **cost and time to a verified outcome**, with safety, 
 
 **P0 — Foundation:** publish architecture, compiler contract, three templates and automated tests.  
 **P1 — Agency pilots:** interview target customers; select one repeatable workflow; baseline current time, cost and error rate; implement a bounded pilot.  
-**P2 — Runtime:** add adapter registry, capability discovery, policy engine, approval UX, durable run ledger, idempotency and observability.  
+**P2 — Runtime:** add adapter registry, capability discovery, policy engine, approval UX, durable run ledger, typed task contracts, idempotency and observability.  
 **P3 — ONECLICK MVP:** voice/text intake, intent resolution, plan preview, essential clarification, approval and run status.  
 **P4 — Universalization:** expand workflow skills only after conformance tests and provider evidence; learn from CER and Living Graph.  
 **P5 — Production:** security review, privacy/data agreements, operational monitoring, incident response, support and independently verified end-to-end outcomes.
@@ -124,12 +126,13 @@ The primary north-star is **cost and time to a verified outcome**, with safety, 
 
 - A known workflow produces a deterministic DAG.
 - Every dependency references a known task.
-- Cycles and duplicate task IDs are rejected.
+- Cycles, duplicate task IDs and unknown dependencies are rejected.
 - Risky/external actions are marked for approval.
-- Unknown workflows are not fabricated.
-- The same normalized request produces the same plan fingerprint.
+- Unknown and ambiguous workflows are not fabricated.
+- Phrase matching respects word boundaries and accents.
+- The same request produces the same plan fingerprint.
 - Unit tests run without network access.
-- Documentation clearly distinguishes planning from execution.
+- Documentation clearly distinguishes planning from execution and implemented fields from roadmap fields.
 
 ## 10. Positioning
 
