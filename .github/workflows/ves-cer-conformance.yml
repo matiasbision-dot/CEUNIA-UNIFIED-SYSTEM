@@ -6,6 +6,11 @@ on:
       - "scripts/validate_cer.py"
       - "tests/test_cer_validator.py"
       - "schemas/cer-event-v1.schema.json"
+      - "schemas/ceunia-metric-observation-v1.schema.json"
+      - "scripts/ceunia_metric_evaluator.py"
+      - "tests/test_ceunia_metric_evaluator.py"
+      - "examples/ceunia_metric_observations_v1.json"
+      - "docs/CEUNIA_METRIC_EVALUATOR_V1.md"
       - ".github/workflows/ves-cer-conformance.yml"
   push:
     branches:
@@ -35,5 +40,11 @@ jobs:
         run: python -m pip install --disable-pip-version-check "jsonschema>=4.21,<5"
       - name: Validate JSON Schema syntax
         run: python -m json.tool schemas/cer-event-v1.schema.json > /dev/null
+      - name: Validate CEUNIA metric schema syntax
+        run: python -m json.tool schemas/ceunia-metric-observation-v1.schema.json > /dev/null
       - name: Run CER validator and schema conformance tests
         run: python -m unittest discover -s tests -p "test_cer_*.py" -v
+      - name: Run CEUNIA metric evaluator tests
+        run: python -m unittest discover -s tests -p "test_ceunia_metric_*.py" -v
+      - name: Execute illustrative metric fixture
+        run: python scripts/ceunia_metric_evaluator.py examples/ceunia_metric_observations_v1.json > /tmp/ceunia-metric-report.json
