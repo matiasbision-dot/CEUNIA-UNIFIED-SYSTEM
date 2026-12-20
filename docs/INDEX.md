@@ -194,3 +194,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [Tesis del estándar métrico CEUNIA](CEUNIA_METRIC_STANDARD_THESIS_V1.md): argumento de diferenciación, hipótesis comprobables, validez incremental y programa de validación de Potercia, Metapotercia, Serendipia, Meta-serendipia, Oportunidad, eficacia, eficiencia, rumbo y Punto Albedrío.
 - [Evaluador de métricas CEUNIA v1](CEUNIA_METRIC_EVALUATOR_V1.md): implementación experimental, contrato de observaciones, reglas de cálculo, límites y uso.
 - [Esquema CER Event v1](../schemas/cer-event-v1.schema.json): JSON Schema Draft 2020-12 para eventos de evidencia, procedencia, estado, gobernanza e integridad; pendiente de validador de referencia y pruebas de conformidad.
+
+
+## Equipo y compromiso humano–IA
+- [Compromiso de equipo humano–IA CEUNIA v1.0](CEUNIA_TEAM_COMMITMENT_HUMAN_AI_V1.md): propósito compartido, responsabilidades diferenciadas, compromisos operativos, metas de producto y mercado, métricas y niveles de madurez.
