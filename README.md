@@ -70,6 +70,9 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Whitepaper base](WHITEPAPER.md)
 
 **Para evaluar la tecnología**
+- [Ω9 Calibración de Evidencia](docs/CEUNIA_OMEGA9_EVIDENCE_CALIBRATION.md): análisis Pareto y ranking transparente; no selecciona políticas.
+- [Ω10 Metaevaluación de Decisiones](docs/CEUNIA_OMEGA10_METAEVALUATION.md): adjudicación humana trazable, sin score causal ni autoaprendizaje.
+- [Ω11 Memoria de Decisiones](docs/CEUNIA_OMEGA11_DECISION_MEMORY.md): recurrencias descriptivas en memoria local, sin persistencia ni cambios automáticos.
 - [Ω36 Registro de Propiedades Deseables](docs/CEUNIA_OMEGA36_DESIRABLE_PROPERTIES.md): 14 propiedades trazables; el registro está probado, pero todas siguen PROPOSED hasta aportar evidencia revisada.
 - [Ω37 Mapa de Cobertura y Evidencia](docs/CEUNIA_OMEGA37_PROPERTY_COVERAGE.md): cobertura actualizada por propiedad, con brechas explícitas y sin certificación implícita.
 - [Ω18 Emergencia Funcional Singular](docs/CEUNIA_OMEGA18_SINGULAR_IA_EMERGENCE.md): ledger consentido de evidencia observada; readiness descriptivo, sin aumento de autonomía.
