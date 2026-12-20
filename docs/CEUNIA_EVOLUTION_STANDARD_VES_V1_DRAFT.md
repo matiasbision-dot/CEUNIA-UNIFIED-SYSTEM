@@ -48,6 +48,29 @@ PA es un control consultivo de metaobservación que permite recomendar CONTINUE,
 - NO concede permisos, no sustituye consentimiento y no autoriza por sí solo acciones externas.
 - DEBE permitir revisión, disenso y registro de la decisión humana cuando corresponda.
 
+### 4.2 Serendipia y meta-serendipia
+
+VES reconoce la **serendipia** como la identificación de valor potencial en un hallazgo no planificado: una anomalía, conexión, dato, comportamiento o resultado que aparece fuera de la hipótesis o ruta de trabajo original. No equivale a azar por sí solo, intuición infalible ni prueba de causalidad.
+
+La **meta-serendipia** es la capacidad del proceso de observar también cómo detecta, interpreta, selecciona y aprovecha esos hallazgos inesperados. Se integra con Metaobservación y Punto Albedrío (PA): descubrir no autoriza a ejecutar. El hallazgo se registra, se evalúa y, si corresponde, se convierte en una hipótesis o experimento sujeto a permisos.
+
+Ciclo operativo recomendado:
+
+**Desvío o hallazgo inesperado → Detección → Registro → Metaobservación → Evaluación de relevancia y riesgo → Hipótesis → PA → Experimento autorizado → Medición → Aprendizaje → Conservación o descarte justificado.**
+
+Requisitos:
+
+- Los hallazgos inesperados relevantes DEBEN conservar su contexto de origen, fecha, versión, autoría/origen declarado y evidencia disponible.
+- DEBEN distinguirse observación, interpretación, hipótesis y conclusión; una asociación llamativa no se presenta como causalidad.
+- La selección DEBERÍA considerar novedad, relevancia para objetivos, plausibilidad, coste de verificación, riesgo y posible impacto adverso.
+- Los hallazgos no pertinentes, refutados o no reproducibles PUEDEN descartarse, pero la decisión y su motivo DEBEN quedar trazables cuando el hallazgo haya sido registrado como relevante.
+- Ningún hallazgo amplía permisos ni habilita acciones externas. PA y la gobernanza aplicable conservan sus límites.
+- Una oportunidad solo se declara aprendizaje cuando produce conocimiento documentado; solo se declara mejora cuando una prueba comparable demuestra un resultado reproducible.
+
+Indicadores sugeridos, que deben reportarse por separado y con denominadores explícitos: hallazgos detectados; proporción evaluada; proporción convertida en hipótesis comprobables; tasa de confirmación/refutación; tiempo y coste de verificación; utilidad posterior; falsos positivos; incidentes o daños asociados. No se recomienda condensarlos en un “índice de serendipia” único hasta validar constructo, métricas y resistencia a manipulación.
+
+La serendipia es una propiedad transversal de descubrimiento y aprendizaje, no una dimensión que premie la cantidad de sorpresas. Se valora la calidad de la detección, la evaluación crítica y la conversión responsable en conocimiento útil.
+
 ## 5. Dimensiones de evaluación
 
 Cada evaluación DEBE seleccionar dimensiones pertinentes a la tarea y declarar por qué otras se excluyen. No se debe condensar todo en una puntuación única sin justificar pesos, escalas y validez.
@@ -98,6 +121,18 @@ Toda evaluación que pretenda sostener una afirmación de mejora DEBE incluir:
 12. Limitaciones, conflictos de interés y revisión humana.
 
 Una prueba sintética valida comportamiento en el generador y condiciones descritos; no demuestra eficacia en producción ni generalización universal. Una CI exitosa demuestra que pasaron los checks ejecutados, no que la hipótesis científica sea verdadera.
+
+### 7.1 Gestión de errores, desviaciones y oportunidades de aprendizaje
+
+Un error no debe ocultarse mediante un cambio de nombre. Puede reinterpretarse como una **oportunidad de aprendizaje**, pero su clasificación original, impacto y resultado deben permanecer visibles en la trazabilidad. La taxonomía puede evolucionar sin borrar el historial.
+
+Ciclo mínimo:
+
+**Detección → Caracterización → Metaobservación → Hipótesis de causa → Aprendizaje → Corrección → Prueba de regresión → Verificación → Lección conservada.**
+
+Cuando el evento sea material, el registro DEBERÍA incluir: resultado esperado y observado; severidad e impacto; condiciones de reproducción; evidencia y versiones afectadas; causa confirmada o pendiente; corrección/mitigación; pruebas asociadas; resultado de verificación; riesgo residual y responsable de revisión cuando corresponda.
+
+Una corrección no se considera mejora hasta superar pruebas pertinentes. Los resultados negativos, inconclusos y las regresiones DEBEN conservarse. No se permite mejorar métricas mediante exclusión retrospectiva de casos sin documentar la regla y su justificación.
 
 ## 8. Registro de Evidencia CEUNIA (CER)
 
