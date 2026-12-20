@@ -160,6 +160,27 @@ components:
     role: "per-property-coverage-and-gap-register"
     integration_mode: "documentation-only-no-compliance-claim"
     pr: 237
+  - id: "omega9-evidence-calibration"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/omega9-11-calibration-metaevaluation-decision-memory"
+    pinned_commit: "a7450df7e50a16c3d44a7ae32980f3371bdbafbf"
+    role: "synthetic-pareto-evidence-calibration-and-transparent-risk-shortlist"
+    integration_mode: "exploratory-no-policy-selection"
+    pr: 239
+  - id: "omega10-decision-metaevaluation"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/omega9-11-calibration-metaevaluation-decision-memory"
+    pinned_commit: "3a2cddc853402e34813b9072067a9affca85d04e"
+    role: "human-adjudicated-decision-outcome-trace"
+    integration_mode: "no-causal-score-no-auto-learning"
+    pr: 239
+  - id: "omega11-decision-memory"
+    repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
+    branch: "refresh/omega9-11-calibration-metaevaluation-decision-memory"
+    pinned_commit: "7e2e971048ac9398078a51826f8786a32de5cfd7"
+    role: "append-only-in-memory-decision-episode-recurrence-analysis"
+    integration_mode: "descriptive-only-no-durable-storage"
+    pr: 239
 quality_gates:
   - "source_commit_is_pinned"
   - "license_and_provenance_reviewed"
