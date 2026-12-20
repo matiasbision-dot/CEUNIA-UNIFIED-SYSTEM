@@ -188,3 +188,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Memoria verificable y federada
 - [Ω12 Memoria Verificable](CEUNIA_OMEGA12_VERIFIABLE_MEMORY.md)
 - [Ω13 Memoria Federada](CEUNIA_OMEGA13_FEDERATED_MEMORY.md)
+
+
+## Metaautomatización y ONECLICK universal
+- [CEUNIA Metaautomation & ONECLICK Universal Workflow Engine Ω v1.0](CEUNIA_META_AUTOMATION_AND_ONECLICK_UNIVERSAL_ENGINE_V1.md)
