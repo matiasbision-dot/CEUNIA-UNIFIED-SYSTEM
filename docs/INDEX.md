@@ -188,3 +188,4 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Estándar evolutivo universal
 
 - [CEUNIA Evolution Standard (VES) v1.0 — propuesta en revisión](CEUNIA_EVOLUTION_STANDARD_VES_V1_DRAFT.md): alcance, niveles E0–E4, dimensiones de evaluación, benchmark reproducible, CER, interoperabilidad, gobernanza y criterios para una futura versión estable. No es una norma universal aprobada ni una certificación emitida.
+- [Esquema CER Event v1](../schemas/cer-event-v1.schema.json): JSON Schema Draft 2020-12 para eventos de evidencia, procedencia, estado, gobernanza e integridad; pendiente de validador de referencia y pruebas de conformidad.
