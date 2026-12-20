@@ -123,5 +123,24 @@
         "null"
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "metric_id": {
+            "const": "MS-COST"
+          }
+        },
+        "required": [
+          "metric_id"
+        ]
+      },
+      "then": {
+        "required": [
+          "value"
+        ]
+      }
+    }
+  ]
 }
