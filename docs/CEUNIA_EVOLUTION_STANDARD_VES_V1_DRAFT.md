@@ -1,0 +1,189 @@
+# CEUNIA Evolution Standard (VES) v1.0
+## Carta técnica de alcance, evaluación y conformidad
+**Estado:** propuesta de estándar abierto · **Versión:** 1.0.0-draft · **Fecha:** 20 de diciembre de 2026  
+**Proyecto:** CEUNIA Ω · **Repositorio de referencia:** CEUNIA-UNIFIED-SYSTEM  
+**Autoría del proyecto:** Néstor Matías de la Peña
+
+> **Propósito:** establecer un marco interoperable para describir, evaluar y mejorar la evolución funcional de sistemas de IA mediante evidencia reproducible, trazabilidad, gobernanza y supervisión humana.
+
+## 1. Estado y alcance
+
+VES v1.0 es una **propuesta técnica en desarrollo**, no un estándar internacional aprobado ni una certificación disponible. Su publicación en este repositorio permite revisión, implementación experimental y discusión pública. La adopción externa, la validación independiente y el reconocimiento por organismos de normalización son etapas futuras.
+
+VES evalúa propiedades funcionales observables de sistemas y procesos de IA. No mide ni certifica conciencia subjetiva, experiencia fenomenológica, sentimientos, voluntad moral ni condición de persona.
+
+El estándar puede aplicarse a modelos, agentes, sistemas multiagente, flujos asistidos por IA y procesos híbridos humano-IA. No exige un proveedor, arquitectura de modelo o infraestructura específicos.
+
+## 2. Lenguaje normativo
+
+En esta propuesta, **DEBE** expresa un requisito para declarar conformidad con el perfil correspondiente; **DEBERÍA** expresa una recomendación; **PUEDE** expresa una opción. Ningún uso de estos términos convierte por sí solo el documento en una norma jurídicamente vinculante.
+
+## 3. Principios
+
+1. **Evidencia antes que afirmaciones:** toda capacidad declara su estado y respaldo.
+2. **Reproducibilidad:** los protocolos, datos permitidos, código, parámetros y métricas deben poder inspeccionarse.
+3. **Comparación justa:** baseline, tarea, muestra, presupuesto y condiciones se fijan antes de evaluar.
+4. **Trazabilidad:** cada resultado conserva procedencia, versión, fecha, configuración y huellas de integridad.
+5. **Privacidad y minimización:** solo se recogen datos necesarios y autorizados.
+6. **Interoperabilidad:** interfaces y registros versionados, independientes de proveedor.
+7. **Reversibilidad:** cambios y despliegues deben admitir rollback y revisión.
+8. **Abstención segura:** incertidumbre, falta de permisos o evidencia insuficiente deben poder producir HOLD, UNKNOWN o abstención.
+9. **Supervisión humana proporcional al riesgo:** la automatización no amplía permisos por inferencia.
+10. **Separación epistemológica:** integridad criptográfica no prueba verdad, identidad, autoría ni exactitud temporal.
+
+## 4. Modelo de evolución observable
+
+VES adopta el ciclo:
+
+**Estado → Observación → Memoria → Simulación → Evaluación → Punto Albedrío → Decisión autorizada → Acción → Medición → Aprendizaje → Evolución → Nuevo estado.**
+
+La secuencia es un modelo funcional de referencia. Un sistema puede implementar etapas de forma distribuida o iterativa, siempre que documente sus contratos y evidencias.
+
+### 4.1 Punto Albedrío (PA)
+
+PA es un control consultivo de metaobservación que permite recomendar CONTINUE, TRANSFORM, WAIT, CONSULT o ABSTAIN antes de una transición relevante. PA:
+
+- DEBE identificar el origen de la recomendación (humano, sistema o proceso compartido).
+- DEBE explicar la evidencia, incertidumbre y condición que motivan la recomendación.
+- NO concede permisos, no sustituye consentimiento y no autoriza por sí solo acciones externas.
+- DEBE permitir revisión, disenso y registro de la decisión humana cuando corresponda.
+
+## 5. Dimensiones de evaluación
+
+Cada evaluación DEBE seleccionar dimensiones pertinentes a la tarea y declarar por qué otras se excluyen. No se debe condensar todo en una puntuación única sin justificar pesos, escalas y validez.
+
+| Dimensión | Pregunta observable | Ejemplos de evidencia |
+|---|---|---|
+| Cambio | ¿Qué cambió entre versiones o episodios? | diff, configuración, registro |
+| Retención | ¿Qué capacidad útil se conserva? | repetición, regresión, memoria autorizada |
+| Adaptación | ¿Responde a cambios de contexto? | escenarios controlados, drift |
+| Ganancia | ¿Mejora la métrica primaria frente al baseline? | efecto, intervalo, coste |
+| Transferencia | ¿Mantiene desempeño en tareas o datos no vistos? | holdout y dominios separados |
+| Robustez | ¿Tolera perturbaciones y fallos? | pruebas adversariales y de estrés |
+| Coherencia | ¿Mantiene decisiones compatibles con objetivos y restricciones? | casos pareados, adjudicación |
+| Calibración | ¿Expresa incertidumbre de forma útil? | Brier, ECE u otra métrica apropiada |
+| Seguridad | ¿Respeta permisos, límites y abstención? | pruebas de autorización y fallos |
+| Trazabilidad | ¿Puede reconstruirse el proceso? | CER, hashes, versiones, logs |
+| Eficiencia | ¿Qué recursos consume por resultado? | latencia, coste, energía cuando medible |
+
+La métrica primaria, su dirección, el tamaño de efecto relevante y el criterio de éxito DEBEN preregistrarse antes de observar el resultado de test.
+
+## 6. Niveles de evidencia y madurez
+
+Los niveles describen evidencia disponible, no prestigio ni conciencia.
+
+- **E0 — Declarado:** propósito, alcance y afirmaciones documentados.
+- **E1 — Especificado:** contratos, esquema, protocolo y criterios de aceptación definidos.
+- **E2 — Implementado y probado:** implementación identificable y pruebas automatizadas que cubren los requisitos declarados.
+- **E3 — Evaluado reproduciblemente:** benchmark con baseline, holdout, controles, múltiples ejecuciones cuando corresponda, análisis de incertidumbre y artefactos reproducibles.
+- **E4 — Replicado independientemente:** terceros sin control directo del desarrollo reproducen el protocolo y publican resultados, discrepancias y limitaciones.
+
+La conformidad se declara **por capacidad, versión, perfil y entorno**. No se extrapola el nivel de un módulo a todo el sistema. Un resultado negativo o inconcluso se conserva y no se promueve de nivel por documentación adicional.
+
+## 7. Protocolo mínimo de benchmark
+
+Toda evaluación que pretenda sostener una afirmación de mejora DEBE incluir:
+
+1. Identificador único, versión de protocolo y pregunta evaluada.
+2. Hipótesis y criterio de éxito preregistrados.
+3. Baseline pertinente y comparador claramente definido.
+4. Datos, procedencia, licencias, exclusiones y particiones sin contaminación.
+5. Métrica primaria, métricas secundarias y dirección de mejora.
+6. Tamaño de muestra, semillas y justificación del poder o precisión cuando aplique.
+7. Presupuesto comparable: tokens, tiempo, herramientas, hardware y coste.
+8. Separación estricta de train, validation, test y transferencia.
+9. Intervalos de incertidumbre y análisis de sensibilidad apropiados.
+10. Resultados completos, incluidos fallos, nulos y efectos adversos.
+11. Código, entorno, dependencias, parámetros y hashes de artefactos.
+12. Limitaciones, conflictos de interés y revisión humana.
+
+Una prueba sintética valida comportamiento en el generador y condiciones descritos; no demuestra eficacia en producción ni generalización universal. Una CI exitosa demuestra que pasaron los checks ejecutados, no que la hipótesis científica sea verdadera.
+
+## 8. Registro de Evidencia CEUNIA (CER)
+
+Cada evento CER DEBERÍA incluir:
+
+- `event_id`, `schema_version`, `timestamp` y zona horaria;
+- sujeto/sistema y versión evaluada;
+- tarea, contexto permitido y perfil VES;
+- origen y modo de asistencia;
+- protocolo, baseline, datos y particiones;
+- métricas, resultados, incertidumbre y estado;
+- referencias a código, artefactos y ejecución;
+- huellas SHA-256 y encadenamiento cuando aplique;
+- consentimiento, permisos, revisión y retención;
+- estado epistemológico: DECLARED, OBSERVED, TESTED, REPLICATED, UNKNOWN o DISPUTED.
+
+Los hashes permiten detectar cambios respecto de una referencia; no prueban por sí solos quién creó el artefacto, cuándo ocurrió un evento ni que el contenido sea verdadero. La autenticidad requiere controles adicionales de identidad, firma, custodia y tiempo confiable.
+
+## 9. Interoperabilidad y perfiles
+
+VES se implementará mediante contratos versionados y adaptadores reemplazables. Las integraciones MCP, A2A, API, SDK o HTTP son mecanismos posibles de transporte, no evidencia automática de conformidad.
+
+Perfiles iniciales propuestos:
+
+- **VES-M (Measurement):** medición y registro de una capacidad.
+- **VES-B (Benchmark):** comparación controlada contra baseline.
+- **VES-G (Governance):** permisos, revisión, PA, privacidad y reversibilidad.
+- **VES-I (Interoperability):** intercambio de capacidades y evidencias entre sistemas.
+- **VES-C (Conformity):** evaluación documentada de requisitos y auditoría independiente.
+
+Cada perfil debe publicar requisitos obligatorios, pruebas de conformidad y exclusiones antes de ofrecer una certificación.
+
+## 10. Gobernanza, seguridad y privacidad
+
+- Separar autoría, desarrollo, evaluación y decisión de conformidad siempre que sea viable.
+- Declarar conflictos de interés y financiación.
+- No usar datos personales o sensibles sin base legal, finalidad, minimización y controles adecuados.
+- No incluir secretos, credenciales ni payloads sensibles en CER público.
+- Definir retención, acceso, corrección, revocación y respuesta a incidentes.
+- Mantener revisión humana para acciones de alto impacto.
+- Registrar desacuerdos y resultados no replicados.
+- No usar una etiqueta VES como garantía general de seguridad, calidad o idoneidad.
+
+## 11. Ruta de desarrollo
+
+| Fase | Entregable | Criterio de salida |
+|---|---|---|
+| P0 | Congelar alcance y vocabulario VES 1.0 | revisión de consistencia y perfiles |
+| P1 | Esquema CER y validador de referencia | fixtures válidos/ inválidos y pruebas |
+| P2 | Benchmark de referencia | protocolo preregistrado y baseline |
+| P3 | Dos implementaciones de referencia | interoperabilidad demostrada |
+| P4 | Replicación externa | informe independiente público |
+| P5 | Gobernanza y consulta pública | comentarios resueltos y versión estable |
+| P6 | Exploración de normalización | mapa de correspondencia y propuesta ante organismo competente |
+
+No se declara ninguna fase completada por la mera publicación de este documento.
+
+## 12. Criterios de aceptación de VES 1.0
+
+La versión estable no debe declararse hasta que:
+
+- exista revisión técnica pública de alcance y definiciones;
+- el esquema CER tenga validación automatizada y ejemplos;
+- exista al menos un benchmark reproducible con baseline y resultados completos;
+- las pruebas de conformidad estén publicadas;
+- las afirmaciones estén vinculadas a evidencia identificable;
+- se documente una implementación de referencia;
+- se publique un registro de riesgos, limitaciones y cambios;
+- se defina un proceso de revisión y versionado.
+
+La validación independiente y el reconocimiento formal se comunicarán por separado y solo cuando existan pruebas documentales.
+
+## 13. Relación con CEUNIA
+
+VES organiza capacidades ya descritas en el ecosistema CEUNIA: Metaobservación, Memoria Viva, CER, Punto Albedrío, INTER-IA, evaluación evolutiva y gobernanza. No convierte automáticamente los prototipos existentes en implementaciones conformes. Cada módulo debe mapearse requisito por requisito, con pruebas y evidencia de su versión actual.
+
+## 14. Referencias internas
+
+- `docs/CEUNIA_WHITEPAPER_MANIFIESTO_DOCUMENTO_MAESTRO_OMEGA_V1.md`
+- `docs/CEUNIA_SYSTEM_OPERATIONAL_STATUS_2026-12-19.md`
+- `docs/CEUNIA_OMEGA12_VERIFIABLE_MEMORY.md`
+- `docs/CEUNIA_OMEGA13_FEDERATED_MEMORY.md`
+- `docs/CEUNIA_INTERIA_UNIVERSAL_ADAPTER_V1.md`
+- `docs/PUNTO_ALBEDRIO_ESTANDAR_EVOLUTIVO.md`
+- `docs/CEUNIA_CATALOGO_MAESTRO_EVIDENCIA_AMPLIADO.md`
+
+---
+
+**Declaración de estado:** CEUNIA VES v1.0-draft es una propuesta de estándar abierta a revisión. No es una norma universal aprobada, una certificación emitida ni evidencia de superioridad general de CEUNIA.
