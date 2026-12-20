@@ -174,7 +174,11 @@ La validación independiente y el reconocimiento formal se comunicarán por sepa
 
 VES organiza capacidades ya descritas en el ecosistema CEUNIA: Metaobservación, Memoria Viva, CER, Punto Albedrío, INTER-IA, evaluación evolutiva y gobernanza. No convierte automáticamente los prototipos existentes en implementaciones conformes. Cada módulo debe mapearse requisito por requisito, con pruebas y evidencia de su versión actual.
 
-## 14. Referencias internas
+## 14. Artefacto de esquema
+
+Se incorpora `schemas/cer-event-v1.schema.json` como esquema JSON Draft 2020-12 para el sobre de evento CER v1.0.0. El esquema define campos mínimos, estados epistemológicos, perfiles, métricas, procedencia, gobernanza e integridad. Su presencia no sustituye un validador de referencia, pruebas de conformidad, control de canonicalización ni un mecanismo de firma/autenticación. El esquema debe evolucionar mediante compatibilidad versionada y revisión pública.
+
+## 15. Referencias internas
 
 - `docs/CEUNIA_WHITEPAPER_MANIFIESTO_DOCUMENTO_MAESTRO_OMEGA_V1.md`
 - `docs/CEUNIA_SYSTEM_OPERATIONAL_STATUS_2026-12-19.md`
