@@ -48,6 +48,33 @@ class RecursiveLivingMemoryTests(unittest.TestCase):
         self.assertEqual(memory["episodes"][0]["feedback"], {})
         self.assertEqual(len(labeled["episodes"][0]["proposals"]), 2)
 
+    def test_memory_tampering_is_rejected(self):
+        import copy
+        import pytest
+        memory = append_episode(None, cycle(), observed_at_utc="2026-12-20T04:00:00Z")
+        tampered = copy.deepcopy(memory)
+        tampered["episodes"][0]["cycle_id"] = "altered"
+        with pytest.raises(ValueError, match="memory_integrity_check_failed"):
+            record_feedback(
+                tampered, episode_id=memory["episodes"][0]["episode_id"],
+                labels={"p1": "useful"}, reviewed_at_utc="2026-12-20T05:00:00Z",
+                reviewer="human-reviewer-1",
+            )
+
+    def test_feedback_cannot_be_silently_overwritten(self):
+        import pytest
+        memory = append_episode(None, cycle(), observed_at_utc="2026-12-20T04:00:00Z")
+        episode_id = memory["episodes"][0]["episode_id"]
+        labeled = record_feedback(
+            memory, episode_id=episode_id, labels={"p1": "useful"},
+            reviewed_at_utc="2026-12-20T05:00:00Z", reviewer="human-reviewer-1",
+        )
+        with pytest.raises(ValueError, match="feedback_already_recorded"):
+            record_feedback(
+                labeled, episode_id=episode_id, labels={"p1": "not_useful"},
+                reviewed_at_utc="2026-12-20T06:00:00Z", reviewer="human-reviewer-2",
+            )
+
     def test_training_requires_minimum_human_labels(self):
         policy = initial_policy()
         episode = {"feedback": {"labels": {"p1": "useful"}}, "proposals": cycle()["future"]}
