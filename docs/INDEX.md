@@ -201,3 +201,9 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 - [CEUNIA Temporal Opportunity Cycle Ω v1.0](CEUNIA_TEMPORAL_OPPORTUNITY_CYCLE_OMEGA_V1.md)
 - [Pruebas del ciclo temporal de oportunidades](../tests/test_temporal_opportunity_cycle.py)
+
+## Memoria Viva y aprendizaje recursivo
+
+- [CEUNIA Memoria Viva + Aprendizaje Recursivo Ω v1.0](CEUNIA_RECURSIVE_LIVING_MEMORY_OMEGA_V1.md)
+- [Implementación de memoria episódica y aprendizaje de ranking](../ceunia/integration/recursive_living_memory.py)
+- [Pruebas de memoria y aprendizaje recursivo](../tests/test_recursive_living_memory.py)
