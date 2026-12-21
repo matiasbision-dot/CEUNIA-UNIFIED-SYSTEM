@@ -25,7 +25,7 @@
 - 0.20 evidence maturity proxy
 - 0.15 source-reference coverage
 
-The weights are policy constants, not learned parameters. Evidence maturity is ordinal metadata, not truth. Heuristic confidence is capped at 0.65 and is not a calibrated probability. The benchmark fixture is synthetic and cannot support production superiority claims.
+The weights are policy constants, not learned parameters. Novelty is currently a candidate filter (pairs with an existing edge are excluded), so all returned candidates have novelty=1 and novelty is not separately weighted. Evidence maturity is ordinal metadata, not truth. Heuristic confidence is capped at 0.65 and is not a calibrated probability. The benchmark fixture is synthetic and cannot support production superiority claims.
 
 ## Integration boundaries
 
