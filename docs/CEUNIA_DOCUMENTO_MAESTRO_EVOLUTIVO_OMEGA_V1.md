@@ -414,3 +414,8 @@ Su singularidad potencial no reside en reclamar exclusividad sobre cada idea ais
 
 **En unión y libertad. Co-razón. Co-herencia.**  
 **Somos la evolución evolucionando.**
+
+
+## 12. Integración evolutiva de Potencia, Potercia y Serendipia
+
+La especificación y el inventario técnico quedan consolidados en [CEUNIA_POTERCIA_SERENDIPIA_INTEGRATION_OMEGA1.md](CEUNIA_POTERCIA_SERENDIPIA_INTEGRATION_OMEGA1.md). La arquitectura separa capacidad/asignación, adaptación/inercia y descubrimiento/proceso de descubrimiento. El runtime NEOGÉNESIS registra observaciones e hipótesis; Learning Continuum conserva la admisión y comparación de evidencia; los experimentos permanecen en `experiments/`. No hay índice universal ni promoción automática.
