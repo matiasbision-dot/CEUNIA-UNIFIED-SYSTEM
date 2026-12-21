@@ -54,7 +54,7 @@ class IdeaEngineGraphAdapterTests(unittest.TestCase):
         )
         self.assertEqual(report["candidate_count"], 3)
         self.assertEqual(report["baseline_method"], "tag_jaccard_only")
-        self.assertEqual(report["meta_method"], "weighted_affinity_complementarity_evidence_novelty_domain")
+        self.assertEqual(report["meta_method"], "weighted_affinity_complementarity_evidence_source_domain")
         self.assertGreaterEqual(report["meta_precision_at_k"], 0.0)
         self.assertLessEqual(report["meta_precision_at_k"], 1.0)
         self.assertGreater(report["meta_precision_at_k"], report["baseline_precision_at_k"])
