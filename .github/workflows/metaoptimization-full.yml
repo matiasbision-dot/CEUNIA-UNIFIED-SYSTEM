@@ -1,5 +1,8 @@
 name: CEUNIA Metaoptimization Full Integration
 on:
+  push:
+    branches:
+      - integration/metaoptimization-full-2026-12-20
   pull_request:
     branches:
       - main
