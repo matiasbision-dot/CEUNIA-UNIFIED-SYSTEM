@@ -1,0 +1,2 @@
+costeo_id,fecha,proceso,rol,horas_estimadas,costo_hora_moneda,costo_horas,otros_costos_directos,subtotal_directo,contingencia_porcentaje,contingencia_importe,costo_base_total,margen_objetivo_porcentaje,precio_minimo_sin_impuestos,moneda,impuestos_a_validar,precio_propuesto,aprobado_por,notas
+,,,,,,,,,,,,,,,,,,
