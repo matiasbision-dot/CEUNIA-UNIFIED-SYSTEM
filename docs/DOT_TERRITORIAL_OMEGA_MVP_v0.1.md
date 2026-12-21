@@ -41,3 +41,23 @@ Comparar A: agentes sin memoria; B: memoria/cooperación; C: memoria/cooperació
 - OGC Urban Digital Twins: https://docs.ogc.org/dp/24-025.html
 - OSM API policy: https://operations.osmfoundation.org/policies/api/
 - Niantic Spatial VPS: https://www.nianticspatial.com/docs/ardk/features/lightship_vps/
+
+## Implementación experimental añadida · DOTS-TRIAD Ω
+
+Se incorporó un ejecutor reproducible en `experiments/dots-triad/run.mjs` y pruebas en `experiments/dots-triad/test.mjs`.
+
+Estrategias comparadas sobre el mismo conjunto sintético de observaciones:
+- A · `A_NO_MEMORY`: sin deduplicación compartida ni PA.
+- B · `B_SHARED_MEMORY`: memoria compartida y deduplicación.
+- C · `C_MEMORY_PLUS_PA`: memoria compartida, deduplicación y abstención PA bajo umbral de confianza.
+
+Ejecución local:
+```bash
+node experiments/dots-triad/run.mjs 20261221 20
+node experiments/dots-triad/run.mjs 20261221 20 --json
+node experiments/dots-triad/test.mjs
+```
+
+El workflow `.github/workflows/dots-triad.yml` ejecuta comprobación sintáctica, reproducibilidad, límites de métricas y ausencia de acciones externas en cada cambio relevante.
+
+**Control metodológico:** las tres estrategias reciben las mismas observaciones sintéticas precomputadas. La semilla y la cantidad de agentes quedan registradas. Los resultados siguen clasificados como simulación, no evidencia de campo. La métrica de cobertura no equivale a capacidad predictiva de emergencias. La comparación permite evaluar el efecto interno de memoria y PA bajo estos supuestos, no generalizar a territorios reales.
