@@ -1,6 +1,6 @@
 # CEUNIA Ω | Índice documental
 
-**Corte de inventario:** 19 de diciembre de 2026  
+**Corte de inventario:** 21 de diciembre de 2026  
 **Repositorio canónico:** `CEUNIA-UNIFIED-SYSTEM`  
 **Función:** mapa de navegación. No sustituye los estados de madurez ni la evidencia de cada artefacto.
 
