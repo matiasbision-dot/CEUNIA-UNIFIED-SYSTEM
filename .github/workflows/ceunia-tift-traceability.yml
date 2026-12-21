@@ -58,6 +58,9 @@ jobs:
           exec(compile(source, str(notebook_path), "exec"), {"__name__": "__main__"})
           PY
 
+      - name: Install test runner
+        run: python -m pip install --disable-pip-version-check pytest
+
       - name: Run canonical MetaTiempo tests
         run: python -m pytest -q tests/test_metatiempo_engine.py
 
