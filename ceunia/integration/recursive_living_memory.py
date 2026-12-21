@@ -122,6 +122,8 @@ def append_episode(
         "cycle_hash": cycle.get("cycle_sha256"),
         "snapshot_hash": cycle.get("past", {}).get("snapshot_sha256"),
         "observation": observation,
+        "proposal_ids": [p.get("proposal_id") for p in cycle.get("future", []) if p.get("proposal_id")],
+        "proposals": [dict(p) for p in cycle.get("future", [])],
         "feedback": {},
     }
     if any(item.get("episode_id") == episode["episode_id"] for item in current["episodes"]):
@@ -149,12 +151,8 @@ def record_feedback(
     episode = next((item for item in result.get("episodes", []) if item.get("episode_id") == episode_id), None)
     if episode is None:
         raise ValueError("episode_not_found")
-    candidate_ids = {p["proposal_id"] for p in []}
-    # Labels are bound to proposal IDs present in the stored observation's originating cycle.
+    # Labels are bound to proposal IDs retained in the immutable episode snapshot.
     allowed = set(episode.get("proposal_ids", []))
-    if not allowed:
-        # Older episodes may retain IDs in an optional explicit proposal_ids field.
-        allowed = set(episode["observation"].get("proposal_ids", []))
     if not allowed:
         raise ValueError("episode_has_no_labelable_proposal_ids")
     if set(labels) - allowed:
