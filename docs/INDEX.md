@@ -196,3 +196,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 - [CEUNIA Idea Engine Ω ↔ Living Graph typed adapter](CEUNIA_IDEA_ENGINE_LIVING_GRAPH_ADAPTER_OMEGA_V1.md)
 - [Pruebas del motor de ideas y contrato de eventos](../tests/test_idea_engine_graph_adapter.py)
+
+## Ciclo temporal y espacio de posibilidades
+
+- [CEUNIA Temporal Opportunity Cycle Ω v1.0](CEUNIA_TEMPORAL_OPPORTUNITY_CYCLE_OMEGA_V1.md)
+- [Pruebas del ciclo temporal de oportunidades](../tests/test_temporal_opportunity_cycle.py)
