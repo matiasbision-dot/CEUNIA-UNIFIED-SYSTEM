@@ -191,3 +191,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 - [CEUNIA Metaoptimization Full Integration Ω](CEUNIA_METAOPTIMIZATION_FULL_INTEGRATION_2026-12-20.md)
 - [Prueba end-to-end de metaoptimización](../tests/test_metaoptimization_full_integration.py)
+
+## Idea Engine y Living Graph: integración tipada
+
+- [CEUNIA Idea Engine Ω ↔ Living Graph typed adapter](CEUNIA_IDEA_ENGINE_LIVING_GRAPH_ADAPTER_OMEGA_V1.md)
+- [Pruebas del motor de ideas y contrato de eventos](../tests/test_idea_engine_graph_adapter.py)
