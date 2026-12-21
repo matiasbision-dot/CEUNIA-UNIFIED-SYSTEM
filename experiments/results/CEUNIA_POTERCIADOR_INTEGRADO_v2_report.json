@@ -1,0 +1,812 @@
+{
+  "project": "CEUNIA Poterciador Integrado v2",
+  "status": "COMPLETED",
+  "timestamp_utc": "2026-10-18T23:14:31Z",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "design": {
+    "train_evaluation_cases": 6000,
+    "seeds": [
+      20261018,
+      20261019,
+      20261020
+    ],
+    "variants": [
+      "C0 Base",
+      "C1 Memoria",
+      "C2 Adaptativo",
+      "C3 Poterciador",
+      "C4 Poterciador+Memoria",
+      "C5 Poterciador+Transferencia",
+      "C6 Poterciador+Metaobservación",
+      "C7 Integrado"
+    ],
+    "protocol": "prequential: predict, score after reveal, update afterward",
+    "memory": "bounded nearest-context retrieval over up to 256 past labeled observations",
+    "transfer": "initial weights learned on a separate development stream",
+    "metaobservation": "adjusts expert-weight responsiveness after completed 250-case blocks only",
+    "heldout_task": "different synthetic coefficient regimes; not used for tuning"
+  },
+  "main_results": {
+    "C0 Base": {
+      "mean_logloss": 0.5477714566971263,
+      "mean_accuracy": 0.7209444444444445,
+      "seeds_better_than_base_logloss": 0,
+      "per_seed_logloss": [
+        0.5470485104930369,
+        0.5514878449218936,
+        0.5447780146764486
+      ]
+    },
+    "C1 Memoria": {
+      "mean_logloss": 0.540772935984449,
+      "mean_accuracy": 0.7258888888888889,
+      "seeds_better_than_base_logloss": 3,
+      "per_seed_logloss": [
+        0.5412228067052262,
+        0.5428708649493842,
+        0.5382251362987367
+      ]
+    },
+    "C2 Adaptativo": {
+      "mean_logloss": 0.5320637285248926,
+      "mean_accuracy": 0.7328333333333333,
+      "seeds_better_than_base_logloss": 3,
+      "per_seed_logloss": [
+        0.5335872549211089,
+        0.534943153123633,
+        0.5276607775299358
+      ]
+    },
+    "C3 Poterciador": {
+      "mean_logloss": 0.5320637285248926,
+      "mean_accuracy": 0.7328333333333333,
+      "seeds_better_than_base_logloss": 3,
+      "per_seed_logloss": [
+        0.5335872549211089,
+        0.534943153123633,
+        0.5276607775299358
+      ]
+    },
+    "C4 Poterciador+Memoria": {
+      "mean_logloss": 0.5331024305411619,
+      "mean_accuracy": 0.7309444444444445,
+      "seeds_better_than_base_logloss": 3,
+      "per_seed_logloss": [
+        0.5342374843808275,
+        0.5350164614315348,
+        0.5300533458111235
+      ]
+    },
+    "C5 Poterciador+Transferencia": {
+      "mean_logloss": 0.5320388201818997,
+      "mean_accuracy": 0.7319444444444444,
+      "seeds_better_than_base_logloss": 3,
+      "per_seed_logloss": [
+        0.533181416374234,
+        0.5349212886911885,
+        0.5280137554802766
+      ]
+    },
+    "C6 Poterciador+Metaobservación": {
+      "mean_logloss": 0.5320473759544456,
+      "mean_accuracy": 0.7328888888888888,
+      "seeds_better_than_base_logloss": 3,
+      "per_seed_logloss": [
+        0.5335166104845648,
+        0.5349304132991928,
+        0.5276951040795794
+      ]
+    },
+    "C7 Integrado": {
+      "mean_logloss": 0.533159348317043,
+      "mean_accuracy": 0.7314444444444446,
+      "seeds_better_than_base_logloss": 3,
+      "per_seed_logloss": [
+        0.5341580531845058,
+        0.5351282860709834,
+        0.5301917056956397
+      ]
+    }
+  },
+  "heldout_results": {
+    "C0 Base": {
+      "mean_logloss": 0.5737162774931096,
+      "mean_accuracy": 0.6988888888888889,
+      "seeds_better_than_base_logloss": 0,
+      "per_seed_logloss": [
+        0.5790874398893836,
+        0.5650860635587064,
+        0.5769753290312389
+      ]
+    },
+    "C2 Adaptativo": {
+      "mean_logloss": 0.5646750799793163,
+      "mean_accuracy": 0.7074444444444445,
+      "seeds_better_than_base_logloss": 3,
+      "per_seed_logloss": [
+        0.5712047328386813,
+        0.5544313165901781,
+        0.5683891905090895
+      ]
+    },
+    "C7 Integrado": {
+      "mean_logloss": 0.5659466661100104,
+      "mean_accuracy": 0.7072222222222223,
+      "seeds_better_than_base_logloss": 3,
+      "per_seed_logloss": [
+        0.5718230480106548,
+        0.5567476908900908,
+        0.5692692594292856
+      ]
+    }
+  },
+  "runs": [
+    {
+      "variant": "C0 Base",
+      "seed": 20261018,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5470485104930369,
+      "accuracy": 0.7148333333333333,
+      "surprises": 212,
+      "adaptive_updates": 0,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C1 Memoria",
+      "seed": 20261018,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5412228067052262,
+      "accuracy": 0.7223333333333334,
+      "surprises": 173,
+      "adaptive_updates": 0,
+      "memory_capacity": 256,
+      "block_losses": []
+    },
+    {
+      "variant": "C2 Adaptativo",
+      "seed": 20261018,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5335872549211089,
+      "accuracy": 0.7273333333333334,
+      "surprises": 266,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C3 Poterciador",
+      "seed": 20261018,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5335872549211089,
+      "accuracy": 0.7273333333333334,
+      "surprises": 266,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C4 Poterciador+Memoria",
+      "seed": 20261018,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5342374843808275,
+      "accuracy": 0.7248333333333333,
+      "surprises": 246,
+      "adaptive_updates": 5999,
+      "memory_capacity": 256,
+      "block_losses": []
+    },
+    {
+      "variant": "C5 Poterciador+Transferencia",
+      "seed": 20261018,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.533181416374234,
+      "accuracy": 0.7271666666666666,
+      "surprises": 282,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C6 Poterciador+Metaobservación",
+      "seed": 20261018,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5335166104845648,
+      "accuracy": 0.728,
+      "surprises": 265,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": [
+        0.5754138083102905,
+        0.5911751229286358,
+        0.5276668543817352,
+        0.5503442142004508,
+        0.545392854703508,
+        0.5408183650327528,
+        0.49217485452499277,
+        0.5447442306953162,
+        0.6837975427719984,
+        0.5173888957018632,
+        0.4869317106088161,
+        0.5118086995220744,
+        0.5373759443270619,
+        0.541739737213981,
+        0.5902145840736569,
+        0.46149778785755213,
+        0.7232312927169664,
+        0.5162224478061971,
+        0.41129363394475765,
+        0.48431693507804824,
+        0.47701295199231414,
+        0.4992524963411067,
+        0.5235599280850846,
+        0.4710237588103917
+      ]
+    },
+    {
+      "variant": "C7 Integrado",
+      "seed": 20261018,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5341580531845058,
+      "accuracy": 0.7266666666666667,
+      "surprises": 247,
+      "adaptive_updates": 5999,
+      "memory_capacity": 256,
+      "block_losses": [
+        0.5681017065388932,
+        0.5957975852053343,
+        0.533728529359112,
+        0.5575785747299168,
+        0.5481890968734535,
+        0.5410524122404053,
+        0.49205842435521757,
+        0.5544457980172567,
+        0.6808556818246758,
+        0.5174480781121811,
+        0.4865536845518672,
+        0.508037309208861,
+        0.5323646878422514,
+        0.5387126588130946,
+        0.5900670928177412,
+        0.46193577166457944,
+        0.7274665924589554,
+        0.5160881285140853,
+        0.4145185911097374,
+        0.47814078571250895,
+        0.4725554793971099,
+        0.5016802552205305,
+        0.5242833668745023,
+        0.4781329849858697
+      ]
+    },
+    {
+      "variant": "C0 Base",
+      "seed": 20261019,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5514878449218936,
+      "accuracy": 0.7231666666666666,
+      "surprises": 197,
+      "adaptive_updates": 0,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C1 Memoria",
+      "seed": 20261019,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5428708649493842,
+      "accuracy": 0.7265,
+      "surprises": 171,
+      "adaptive_updates": 0,
+      "memory_capacity": 256,
+      "block_losses": []
+    },
+    {
+      "variant": "C2 Adaptativo",
+      "seed": 20261019,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.534943153123633,
+      "accuracy": 0.7348333333333333,
+      "surprises": 279,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C3 Poterciador",
+      "seed": 20261019,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.534943153123633,
+      "accuracy": 0.7348333333333333,
+      "surprises": 279,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C4 Poterciador+Memoria",
+      "seed": 20261019,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5350164614315348,
+      "accuracy": 0.732,
+      "surprises": 237,
+      "adaptive_updates": 5999,
+      "memory_capacity": 256,
+      "block_losses": []
+    },
+    {
+      "variant": "C5 Poterciador+Transferencia",
+      "seed": 20261019,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5349212886911885,
+      "accuracy": 0.7325,
+      "surprises": 292,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C6 Poterciador+Metaobservación",
+      "seed": 20261019,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5349304132991928,
+      "accuracy": 0.7348333333333333,
+      "surprises": 281,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": [
+        0.5774421641577475,
+        0.5937313960503543,
+        0.5522717270687366,
+        0.5238005186185012,
+        0.5088546356743434,
+        0.5245287982160316,
+        0.5329094324325485,
+        0.5325571458650246,
+        0.6800851028522007,
+        0.5242503328654813,
+        0.5856759893230058,
+        0.47309191710060666,
+        0.5092584852330267,
+        0.4656239922304616,
+        0.5217621462896213,
+        0.5155885484371738,
+        0.6852782855652534,
+        0.49232768006461697,
+        0.5337152007963244,
+        0.4861043900312238,
+        0.5174066921404857,
+        0.5174845198925666,
+        0.4583258623358382,
+        0.5262549559394495
+      ]
+    },
+    {
+      "variant": "C7 Integrado",
+      "seed": 20261019,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5351282860709834,
+      "accuracy": 0.7316666666666667,
+      "surprises": 239,
+      "adaptive_updates": 5999,
+      "memory_capacity": 256,
+      "block_losses": [
+        0.5727468620438313,
+        0.5930039189048045,
+        0.5519178800973688,
+        0.5206337331224056,
+        0.5132851541950278,
+        0.5233574888109749,
+        0.5241875328434994,
+        0.5348087482065721,
+        0.6845953424798366,
+        0.526802466282088,
+        0.5829761833581304,
+        0.48091084659935074,
+        0.5047710392631053,
+        0.4659188939435128,
+        0.5225289890046647,
+        0.5175632989463651,
+        0.6906233829898022,
+        0.4892254120977706,
+        0.5369020096738611,
+        0.48658509106387227,
+        0.5107389211894184,
+        0.5152312205801816,
+        0.4656177864314427,
+        0.5281466635757159
+      ]
+    },
+    {
+      "variant": "C0 Base",
+      "seed": 20261020,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5447780146764486,
+      "accuracy": 0.7248333333333333,
+      "surprises": 202,
+      "adaptive_updates": 0,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C1 Memoria",
+      "seed": 20261020,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5382251362987367,
+      "accuracy": 0.7288333333333333,
+      "surprises": 187,
+      "adaptive_updates": 0,
+      "memory_capacity": 256,
+      "block_losses": []
+    },
+    {
+      "variant": "C2 Adaptativo",
+      "seed": 20261020,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5276607775299358,
+      "accuracy": 0.7363333333333333,
+      "surprises": 300,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C3 Poterciador",
+      "seed": 20261020,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5276607775299358,
+      "accuracy": 0.7363333333333333,
+      "surprises": 300,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C4 Poterciador+Memoria",
+      "seed": 20261020,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5300533458111235,
+      "accuracy": 0.736,
+      "surprises": 283,
+      "adaptive_updates": 5999,
+      "memory_capacity": 256,
+      "block_losses": []
+    },
+    {
+      "variant": "C5 Poterciador+Transferencia",
+      "seed": 20261020,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5280137554802766,
+      "accuracy": 0.7361666666666666,
+      "surprises": 318,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C6 Poterciador+Metaobservación",
+      "seed": 20261020,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5276951040795794,
+      "accuracy": 0.7358333333333333,
+      "surprises": 297,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": [
+        0.5861338736912295,
+        0.5705107554229953,
+        0.5402197046296872,
+        0.5511490330373963,
+        0.5651885460750511,
+        0.5573221189275057,
+        0.5185149457446697,
+        0.47836607896148575,
+        0.7311667696395684,
+        0.4975260164757933,
+        0.5440897552575001,
+        0.525182038753656,
+        0.4808629269589377,
+        0.45764307510742425,
+        0.5042189931022939,
+        0.47700375313865107,
+        0.6612189001249257,
+        0.4899191802346397,
+        0.5426490919546361,
+        0.4526181047228267,
+        0.494708632420159,
+        0.4637985511671002,
+        0.40349082981727247,
+        0.5711808225445
+      ]
+    },
+    {
+      "variant": "C7 Integrado",
+      "seed": 20261020,
+      "n": 6000,
+      "novel_task": false,
+      "logloss": 0.5301917056956397,
+      "accuracy": 0.736,
+      "surprises": 283,
+      "adaptive_updates": 5999,
+      "memory_capacity": 256,
+      "block_losses": [
+        0.5856434086522507,
+        0.5747689126061601,
+        0.5413824905051318,
+        0.5553307144880157,
+        0.5703481476167158,
+        0.5569937783211829,
+        0.520210734416823,
+        0.4823024214917183,
+        0.7306439374849889,
+        0.4986102095340739,
+        0.5460912493848575,
+        0.5268780808170426,
+        0.4789582359740422,
+        0.45666322833887524,
+        0.5112720446502693,
+        0.4756606812056275,
+        0.6758735194135183,
+        0.4906242254521368,
+        0.5425554441832826,
+        0.46173649609963163,
+        0.4991133300791616,
+        0.4696038161664812,
+        0.4136960801731276,
+        0.5596397496402353
+      ]
+    }
+  ],
+  "heldout_runs": [
+    {
+      "variant": "C0 Base",
+      "seed": 20261101,
+      "n": 6000,
+      "novel_task": true,
+      "logloss": 0.5790874398893836,
+      "accuracy": 0.6936666666666667,
+      "surprises": 185,
+      "adaptive_updates": 0,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C2 Adaptativo",
+      "seed": 20261101,
+      "n": 6000,
+      "novel_task": true,
+      "logloss": 0.5712047328386813,
+      "accuracy": 0.7023333333333334,
+      "surprises": 254,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C7 Integrado",
+      "seed": 20261101,
+      "n": 6000,
+      "novel_task": true,
+      "logloss": 0.5718230480106548,
+      "accuracy": 0.7011666666666667,
+      "surprises": 238,
+      "adaptive_updates": 5999,
+      "memory_capacity": 256,
+      "block_losses": [
+        0.5904318218938441,
+        0.5794365257254098,
+        0.5462915297740129,
+        0.600548391835849,
+        0.5623446019194619,
+        0.5795348580897678,
+        0.5874207633158075,
+        0.6236927356028398,
+        0.6320433479040793,
+        0.59561371404209,
+        0.5325479892259464,
+        0.5450733272846467,
+        0.5156487862400593,
+        0.5204871714327681,
+        0.5612583231353726,
+        0.5565301296733155,
+        0.7059488037109768,
+        0.5718085291087038,
+        0.5915560702400714,
+        0.5688758692047505,
+        0.5451415757087623,
+        0.5432437647212431,
+        0.5018596959607095,
+        0.5664148265052245
+      ]
+    },
+    {
+      "variant": "C0 Base",
+      "seed": 20261102,
+      "n": 6000,
+      "novel_task": true,
+      "logloss": 0.5650860635587064,
+      "accuracy": 0.7023333333333334,
+      "surprises": 182,
+      "adaptive_updates": 0,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C2 Adaptativo",
+      "seed": 20261102,
+      "n": 6000,
+      "novel_task": true,
+      "logloss": 0.5544313165901781,
+      "accuracy": 0.7128333333333333,
+      "surprises": 257,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C7 Integrado",
+      "seed": 20261102,
+      "n": 6000,
+      "novel_task": true,
+      "logloss": 0.5567476908900908,
+      "accuracy": 0.7133333333333334,
+      "surprises": 247,
+      "adaptive_updates": 5999,
+      "memory_capacity": 256,
+      "block_losses": [
+        0.6329814726811881,
+        0.5535861675161908,
+        0.5817210680343677,
+        0.5752724236300201,
+        0.5771636867917671,
+        0.5259547104226496,
+        0.5050548183782522,
+        0.5368465943917088,
+        0.6379040472779688,
+        0.49717873701090054,
+        0.5655806938890175,
+        0.5414170274920654,
+        0.5021900249945932,
+        0.5490339098046415,
+        0.5799279613983095,
+        0.48116795219746666,
+        0.7634343137834225,
+        0.5642162774363847,
+        0.537354377782405,
+        0.4755220237669664,
+        0.5814629266776433,
+        0.5516544843865314,
+        0.5163592678143072,
+        0.5289596138034104
+      ]
+    },
+    {
+      "variant": "C0 Base",
+      "seed": 20261103,
+      "n": 6000,
+      "novel_task": true,
+      "logloss": 0.5769753290312389,
+      "accuracy": 0.7006666666666667,
+      "surprises": 213,
+      "adaptive_updates": 0,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C2 Adaptativo",
+      "seed": 20261103,
+      "n": 6000,
+      "novel_task": true,
+      "logloss": 0.5683891905090895,
+      "accuracy": 0.7071666666666667,
+      "surprises": 281,
+      "adaptive_updates": 5999,
+      "memory_capacity": 0,
+      "block_losses": []
+    },
+    {
+      "variant": "C7 Integrado",
+      "seed": 20261103,
+      "n": 6000,
+      "novel_task": true,
+      "logloss": 0.5692692594292856,
+      "accuracy": 0.7071666666666667,
+      "surprises": 245,
+      "adaptive_updates": 5999,
+      "memory_capacity": 256,
+      "block_losses": [
+        0.6869288017054701,
+        0.5308631420244708,
+        0.5600355359860787,
+        0.5786136890642449,
+        0.5496654279808225,
+        0.6122745408344656,
+        0.5522161589009295,
+        0.557387290049655,
+        0.6213706639382276,
+        0.5096610462489283,
+        0.5454515889583389,
+        0.5959685335825559,
+        0.55518914960473,
+        0.5879386769679743,
+        0.5648608017246212,
+        0.5157210035054147,
+        0.7054268489024039,
+        0.5394721411737559,
+        0.5559466041496776,
+        0.5424684011037644,
+        0.5222346493686609,
+        0.5525629180944135,
+        0.5546916988670373,
+        0.5655129135662131
+      ]
+    }
+  ],
+  "limitations": [
+    "synthetic data only; no financial or real-world claim",
+    "memory retrieval and meta-observation are operational proxies, not proof of general intelligence",
+    "transfer source and target share the synthetic task family in main experiment",
+    "held-out task is deliberately different but still synthetic",
+    "no significance test or multiple-task external validation",
+    "the score formula for Potercia is not treated as a scientific law"
+  ],
+  "runtime_seconds": 18.119547843933105,
+  "paired_delta_vs_base": {
+    "C0 Base": {
+      "mean_logloss_delta": 0.0,
+      "improved_seeds": 0
+    },
+    "C1 Memoria": {
+      "mean_logloss_delta": -0.00699852071267737,
+      "improved_seeds": 3
+    },
+    "C2 Adaptativo": {
+      "mean_logloss_delta": -0.015707728172233797,
+      "improved_seeds": 3
+    },
+    "C3 Poterciador": {
+      "mean_logloss_delta": -0.015707728172233797,
+      "improved_seeds": 3
+    },
+    "C4 Poterciador+Memoria": {
+      "mean_logloss_delta": -0.014669026155964437,
+      "improved_seeds": 3
+    },
+    "C5 Poterciador+Transferencia": {
+      "mean_logloss_delta": -0.01573263651522668,
+      "improved_seeds": 3
+    },
+    "C6 Poterciador+Metaobservación": {
+      "mean_logloss_delta": -0.015724080742680724,
+      "improved_seeds": 3
+    },
+    "C7 Integrado": {
+      "mean_logloss_delta": -0.014612108380083422,
+      "improved_seeds": 3
+    }
+  }
+}
