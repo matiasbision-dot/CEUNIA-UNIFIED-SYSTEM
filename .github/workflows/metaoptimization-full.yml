@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - integration/metaoptimization-full-2026-12-20
+      - integration/living-graph-idea-engine-omega-2026-12-20
   pull_request:
     branches:
       - main
@@ -16,6 +17,7 @@ on:
       - "core/memory.py"
       - "ceunia/metacode/**"
       - "tests/test_metaoptimization_full_integration.py"
+      - "tests/test_idea_engine_graph_adapter.py"
       - "tests/test_meic_staff.py"
       - "tests/test_recursive_meta_observer.py"
       - "tests/test_universal_capability_contract.py"
@@ -37,6 +39,10 @@ jobs:
         env:
           PYTHONPATH: .
         run: python -m unittest discover -s tests -p "test_metaoptimization_full_integration.py" -v
+      - name: Idea Engine and Living Graph adapter tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p "test_idea_engine_graph_adapter.py" -v
       - name: Existing MEIC regression tests
         env:
           PYTHONPATH: .
