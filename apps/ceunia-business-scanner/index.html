@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CEUNIA Business Scanner: diagnóstico inicial de oportunidades de IA y automatización.">
+<title>CEUNIA Business Scanner</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><p class="eyebrow">CEUNIA AI AGENCY · PRODUCTO MVP</p><h1>Business Scanner</h1><p>Detectá oportunidades de inteligencia artificial y automatización. Priorizá con criterio, evidencia y control humano.</p></header>
+<main>
+<section class="panel"><h2>1. Contexto de la organización</h2><div class="grid">
+<label>Organización o proyecto<input id="org" maxlength="100" placeholder="Nombre interno (opcional)"></label>
+<label>Sector<select id="sector"><option>Comercio</option><option>Servicios profesionales</option><option>Industria</option><option>Salud (solo procesos no clínicos)</option><option>Educación</option><option>Logística</option><option>Otro</option></select></label>
+<label>Persona responsable<input id="owner" maxlength="100" placeholder="Rol, no hace falta nombre"></label>
+</div><p class="note">No ingreses datos personales, credenciales, información médica ni datos confidenciales de clientes.</p></section>
+<section class="panel"><h2>2. Oportunidades detectadas</h2><p>Agregá tareas repetitivas o procesos que quieras mejorar. Usá estimaciones iniciales y marcá las incertidumbres.</p>
+<form id="taskForm"><div class="grid">
+<label>Proceso o tarea<input id="task" required maxlength="120" placeholder="Ej. Clasificar consultas entrantes"></label>
+<label>Frecuencia<select id="frequency"><option value="1">Ocasional</option><option value="2">Semanal</option><option value="3" selected>Diaria</option><option value="4">Varias veces al día</option></select></label>
+<label>Tiempo manual por ejecución (min)<input id="minutes" type="number" min="1" max="10000" value="15" required></label>
+<label>Impacto esperado<select id="impact"><option value="1">Bajo</option><option value="2">Moderado</option><option value="3" selected>Alto</option><option value="4">Crítico</option></select></label>
+<label>Repetibilidad<select id="repeatability"><option value="1">Muy variable</option><option value="2">Parcialmente estándar</option><option value="3" selected>Mayormente estándar</option><option value="4">Reglas claras</option></select></label>
+<label>Riesgo si se automatiza<select id="risk"><option value="1">Bajo</option><option value="2" selected>Medio</option><option value="3">Alto</option><option value="4">Muy alto / decisión sensible</option></select></label>
+<label class="wide">Evidencia o fundamento<textarea id="evidence" maxlength="500" rows="2" placeholder="¿Qué observaste? ¿Hay datos o ejemplos?"></textarea></label>
+</div><button type="submit">Agregar oportunidad</button></form>
+<div id="taskList" aria-live="polite"><p class="empty">Todavía no hay oportunidades cargadas.</p></div></section>
+<section class="panel"><h2>3. Diagnóstico y prioridades</h2><p class="note">El índice es una heurística explicable para ordenar conversaciones. No es una predicción de ROI ni una recomendación automática de desplegar IA.</p>
+<div id="results"><p class="empty">Agregá al menos una oportunidad para generar el diagnóstico.</p></div>
+<div class="actions"><button id="exportJson" disabled>Exportar informe JSON</button><button id="exportCsv" class="secondary" disabled>Exportar CSV</button><button id="reset" class="secondary">Limpiar sesión</button></div></section>
+<footer>CEUNIA · Observación → Evaluación → Punto Albedrío → Acción autorizada → Medición → Aprendizaje.<br>Prototipo local: no envía datos a servidores ni ejecuta automatizaciones.</footer>
+</main><script src="app.js"></script></body></html>
