@@ -4,8 +4,6 @@
  * Deterministic synthetic experiment. No live territory data.
  * Usage: node experiments/dots-triad/run.mjs [seed] [agents]
  */
-import { writeFileSync } from "node:fs";
-
 const seed = Number(process.argv[2] ?? 20261221);
 const agentCount = Number(process.argv[3] ?? 20);
 if (!Number.isInteger(seed) || !Number.isInteger(agentCount) || agentCount < 3 || agentCount > 300) {
@@ -32,7 +30,7 @@ const events = Array.from({ length: 90 }, (_, i) => {
   const visibility = 0.25 + rand() * 0.7;
   return { id: `EVT-${String(i + 1).padStart(3, "0")}`, cell, truth, confidence, visibility };
 });
-const scenarios = [
+const observations = events.map(event => ({\n  event,\n  observers: agents.filter(agent => agent.cell === event.cell && rand() < event.visibility * agent.skill)\n}));\nconst scenarios = [
   { id: "A_NO_MEMORY", memory: false, pa: false },
   { id: "B_SHARED_MEMORY", memory: true, pa: false },
   { id: "C_MEMORY_PLUS_PA", memory: true, pa: true }
@@ -81,7 +79,7 @@ function run(config) {
     reports_accepted: reportedCount,
     detection_coverage_pct: Number((detectedTruth / trueEventCount * 100).toFixed(2)),
     false_alarms: falseAlarms,
-    duplicate_reports: config.memory ? Math.max(0, rawReports - abstentions - reportedCount) : Math.max(0, rawReports - reportedCount),
+    duplicate_reports: Math.max(0, rawReports - abstentions - reportedCount),
     justified_abstentions: abstentions,
     trace_records: trace.length,
     traceability_pct: Number((trace.length ? trace.filter(x => x.event && x.agent && x.action).length / trace.length * 100 : 100).toFixed(2)),
