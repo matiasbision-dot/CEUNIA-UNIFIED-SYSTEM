@@ -2,7 +2,7 @@ name: CEUNIA core tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/club-albedrio-post-pa-autonomous-community-v1]
   pull_request:
     branches: [main]
   workflow_dispatch:
