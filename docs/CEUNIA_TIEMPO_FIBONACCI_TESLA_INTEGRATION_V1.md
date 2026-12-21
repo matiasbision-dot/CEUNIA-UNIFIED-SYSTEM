@@ -21,7 +21,7 @@ a_1=3,\quad a_2=6,\quad a_{n+2}=a_{n+1}+a_n
 
 Primeros términos: `3, 6, 9, 15, 24, 39, 63, 102, 165, 267, ...`.
 
-Es una recurrencia Fibonacci-tipo con semillas 3 y 6. También puede expresarse como (a_n=3F_{n+1}), usando (F_1=1,F_2=1) para la sucesión Fibonacci estándar. La etiqueta **“Fibonacci de Tesla”** pertenece al vocabulario de investigación CEUNIA; no es una atribución histórica ni una fórmula publicada por Nikola Tesla.
+Es una recurrencia Fibonacci-tipo con semillas 3 y 6. También puede expresarse como (a_n=3F_{n+2}), usando (F_1=1,F_2=1) para la sucesión Fibonacci estándar. La etiqueta **“Fibonacci de Tesla”** pertenece al vocabulario de investigación CEUNIA; no es una atribución histórica ni una fórmula publicada por Nikola Tesla.
 
 ### Referencia binaria
 
