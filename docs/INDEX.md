@@ -234,9 +234,10 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Potencia, Potercia y descubrimiento
 
-- [Integración evolutiva Potencia/Potercia/Serendipia Ω1](CEUNIA_POTERCIA_SERENDIPIA_INTEGRATION_OMEGA1.md): genealogía, experimentos, Colab, estados y asignación arquitectónica.
+- [Integración evolutiva Potencia/Potercia/Serendipia Ω1](CEUNIA_POTERCIA_SERENDIPITY_INTEGRATION_OMEGA1.md): genealogía, experimentos, Colab, estados y asignación arquitectónica.
 - [Contrato técnico de capacidades evolutivas](../ceunia/evolutionary_capabilities.py) y [tests](../tests/test_evolutionary_capabilities.py).
 - [Explorador local Meta-Serendipia Ω](../experiments/meta-serendipia-omega/README.md).
+- [Potenciador Contextual CEUNIA Ω2](CEUNIA_CONTEXTUAL_POTENCIADOR_OMEGA2.md): selector contextual con guardrails, seis tests y CI 8/8; recomendación separada de autorización y ejecución.
 
 
-- [Artefactos Colab recuperados de Potercia/MetaPotercia](CEUNIA_POTERCIA_SERENDIPIA_INTEGRATION_OMEGA1.md#8-recuperación-adicional-desde-la-biblioteca-ceunia): Poterciador Integrado v2 y MetaPotercia Ω v1.0 con reporte, CSV y runner.
+- [Artefactos Colab recuperados de Potercia/MetaPotercia](CEUNIA_POTERCIA_SERENDIPITY_INTEGRATION_OMEGA1.md#8-recuperación-adicional-desde-la-biblioteca-ceunia): Poterciador Integrado v2 y MetaPotercia Ω v1.0 con reporte, CSV y runner.
