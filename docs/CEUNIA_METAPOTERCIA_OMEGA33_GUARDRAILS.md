@@ -5,7 +5,7 @@ Este experimento instrumenta el benchmark sintético MetaPotercia para obtener p
 
 ## Definiciones operacionales
 - **Costo incremental:** máximo entre cero y el overhead medio pareado de tiempo de ejecución candidato/Core por semilla. Es sensible al entorno y necesita repetición/estabilidad.
-- **Riesgo:** CVaR95 de la cola de deterioro en ganancia relativa de MAE por semilla. Es riesgo de desempeño dentro de este benchmark, no un modelo integral de seguridad.
+- **Riesgo:** CVaR95 de la cola de deterioro en ganancia relativa de MAE por semilla, truncado a [0,1] para respetar el contrato Ω3.2. Es riesgo de desempeño dentro de este benchmark, no un modelo integral de seguridad.
 - **Inercia:** demora de respuesta a un cambio sintético conocido dividida por la ventana de detección de 12 pasos. Un cambio no detectado recibe la ventana completa. En familias sin cambios conocidos, la inercia queda indefinida, nunca se imputa cero.
 
 ## Gobernanza
