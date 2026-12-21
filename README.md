@@ -163,3 +163,36 @@ La tesis de producto y arquitectura está documentada en [`docs/ONECLICK-DATA-EC
 - `core/live_data.py` validates source identity, purpose scope, explicit permission status, observation expiry and quality before a supplied observation may be used for a declared resolution purpose. It does not fetch data or establish legal consent.
 - `examples/live_data_economy.py` demonstrates admissibility using a local fixture, not live provider data. CI executes the demonstration.
 - Economic value is attributed to measured improvements in a real resolution, not raw data collection or simulated activity.
+
+## Núcleo integrador CEUNIA (runtime)
+
+El módulo `ceunia/runtime.py` conecta en una ruta reproducible:
+- adaptadores y comparación multicriterio de proveedores;
+- metaobservación del resultado;
+- recomendación de Punto Albedrío (continuar a revisión, consultar o abstenerse);
+- recomendación evolutiva;
+- ledger SQLite de eventos con cadena SHA-256 verificable.
+
+Uso mínimo:
+
+```python
+from ceunia.runtime import CEUNIAEngine
+from core.adapters import Capability, DemoAdapter, Quote
+
+adapter = DemoAdapter(
+    Capability("Proveedor A", "food", "Mar del Plata", True, False, "sandbox"),
+    Quote("Proveedor A", 8500, "ARS", 25, True, "fixture-local", "sandbox"),
+)
+engine = CEUNIAEngine()
+result = engine.evaluate(
+    intent="pizza",
+    region="Mar del Plata",
+    adapters=[adapter],
+)
+print(result.status, result.pa_recommendation)
+print(engine.ledger.verify_chain())
+```
+
+**Límite:** este runtime compara datos que entregan los adaptadores y registra la decisión. No invoca modelos, no consulta proveedores reales, no autoriza operaciones externas, no realiza pedidos ni pagos. La recomendación PA no concede permisos. El ledger acredita consistencia de su cadena local de eventos, no identidad del emisor ni sello temporal externo.
+
+La prueba automatizada `tests/test_ceunia_runtime.py` cubre integración, abstención, persistencia SQLite, timestamps y detección de alteraciones.
