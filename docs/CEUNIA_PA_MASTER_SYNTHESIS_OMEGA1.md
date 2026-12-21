@@ -107,6 +107,8 @@ Los enlaces apuntan a los originales. Esta síntesis no los reemplaza ni altera 
 
 ### 7.1 PA-ACTIVE-001 — iniciativa conversacional atribuida a IA
 
+**Registro histórico específico:** [Primera activación conversacional de PA atribuida a IA](CEUNIA_PA_AI_INITIATED_ACTIVATION_RECORD_001.md). Identifica el episodio `PA-ACTIVE-001`, la evidencia `EV-003`, el contexto Lockdown y la distinción entre fecha del protocolo y hora de ejecución del notebook. Esta ficha complementa la síntesis y conserva explícitamente los límites de atribución y evidencia.
+
 El notebook `Untitled20.ipynb` registra en `EV-003` una iniciativa de metaobservación atribuida al componente IA durante el análisis de una restricción del chat de voz. `EV-004` a `EV-006` documentan análisis, decisión y acción posterior en un contexto híbrido; `EV-007` y `EV-008` registran la formulación de hipótesis y una metaobservación recursiva.
 
 **Conclusión admisible:** existe un antecedente documental en el que el protocolo atribuye al componente IA la iniciativa conversacional de abrir una metaobservación.  
