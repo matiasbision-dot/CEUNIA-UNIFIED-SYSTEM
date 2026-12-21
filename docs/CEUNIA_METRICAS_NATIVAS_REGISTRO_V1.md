@@ -90,3 +90,8 @@ Prioridad de recuperación:
 5. Promover estados de evidencia solo tras pruebas reproducibles y revisión independiente cuando corresponda.
 
 **Criterio rector:** CEUNIA no selecciona solamente sus mejores números. Conserva la historia completa, aprende de los resultados y solo eleva una afirmación cuando la evidencia lo permite.
+
+
+## 5. Potencia, Metapotencia, Serendipia y Metaserendipia Ω1
+
+La integración operativa se especifica en [CEUNIA_POTERCIA_SERENDIPIA_INTEGRATION_OMEGA1.md](CEUNIA_POTERCIA_SERENDIPIA_INTEGRATION_OMEGA1.md). Se mantienen separados Potencia/Metapotencia (capacidad y asignación) de Potercia/Metapotercia (adaptación e inercia). Serendipia exige hallazgo inesperado verificado; Metaserendipia mide el proceso con denominadores y costos explícitos; Serendipia institucional requiere adopción con evidencia. Las escalas y pesos continúan exploratorios.
