@@ -30,6 +30,15 @@ class EvolutionDecision(str, Enum):
     STOP = "stop"
 
 
+class PAInitiative(str, Enum):
+    """Observable initiator attribution for a Punto Albedrío checkpoint."""
+    HUMAN = "human"
+    AI = "ai"
+    HYBRID = "hybrid"
+    SYSTEM = "system"
+    UNKNOWN = "unknown"
+
+
 class EventKind(str, Enum):
     OBSERVATION = "observation"
     HYPOTHESIS = "hypothesis"
@@ -156,18 +165,42 @@ class NeogenesisRuntime:
 
     def punto_albedrio(self, *, event_id: str, occurred_at: str,
                        decision: EvolutionDecision | str, rationale: str,
-                       evidence_refs: Iterable[str] = ()) -> EvolutionEvent:
-        """Record a decision checkpoint against the current state; execute nothing."""
+                       evidence_refs: Iterable[str] = (),
+                       initiator: PAInitiative | str = PAInitiative.UNKNOWN,
+                       trigger: str = "unspecified",
+                       alternatives: Iterable[str] = ()) -> EvolutionEvent:
+        """Record an attributable PA checkpoint; it never grants permission or executes."""
         decision_value = decision.value if isinstance(decision, EvolutionDecision) else str(decision)
         if decision_value not in {item.value for item in EvolutionDecision}:
             raise ValueError("unsupported Punto Albedrío decision")
+        initiator_value = initiator.value if isinstance(initiator, PAInitiative) else str(initiator)
+        if initiator_value not in {item.value for item in PAInitiative}:
+            raise ValueError("unsupported Punto Albedrío initiator")
         if not isinstance(rationale, str) or not rationale.strip():
             raise ValueError("Punto Albedrío rationale is required")
+        if not isinstance(trigger, str) or not trigger.strip():
+            raise ValueError("Punto Albedrío trigger is required")
+        if isinstance(alternatives, (str, bytes)):
+            raise ValueError("Punto Albedrío alternatives must be an iterable of strings")
+        try:
+            alternatives_value = tuple(alternatives)
+        except TypeError as exc:
+            raise ValueError("Punto Albedrío alternatives must be an iterable of strings") from exc
+        if any(not isinstance(item, str) or not item.strip() for item in alternatives_value):
+            raise ValueError("Punto Albedrío alternatives must contain nonempty strings")
+        payload = {
+            "decision": decision_value,
+            "rationale": rationale,
+            "initiator": initiator_value,
+            "trigger": trigger.strip(),
+            "alternatives": list(alternatives_value),
+            "authorization_status": "not_granted",
+            "execution_status": "not_executed",
+        }
         return self.record(
             event_id=event_id, occurred_at=occurred_at,
             kind=EventKind.PUNTO_ALBEDRIO,
-            content=json.dumps({"decision": decision_value, "rationale": rationale},
-                               sort_keys=True, separators=(",", ":"), ensure_ascii=False),
+            content=json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False),
             evidence_level=EvidenceLevel.UNKNOWN, evidence_refs=evidence_refs,
         )
 

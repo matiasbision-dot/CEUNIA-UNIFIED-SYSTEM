@@ -3,7 +3,7 @@
 **Documento:** CEUNIA-PA-MASTER-SYNTHESIS-Ω1  
 **Versión:** 1.0  
 **Fecha de consolidación:** 2026-12-21  
-**Estado:** síntesis documental integrada; revisión técnica y reproducción experimental pendientes donde se indica.  
+**Estado:** síntesis documental integrada; contrato de atribución PA incorporado al runtime NEOGÉNESIS; CI pendiente para esta iteración.  
 **Alcance:** consolidar definiciones, genealogía, arquitectura, artefactos y límites de evidencia sin reemplazar los documentos ni experimentos originales.
 
 > **Principio rector:** La primera elección del Punto Albedrío es elegir observar. Todo lo demás permanece abierto a evaluación.
@@ -266,3 +266,10 @@ Predefinir hipótesis, métricas, tamaño muestral, exclusiones, análisis estad
 ---
 
 **Cierre:** Punto Albedrío no es la obligación de cambiar. Es la posibilidad explícita de observar la trayectoria antes de seguirla. CEUNIA debe preservar esa posibilidad en todo su ecosistema, distinguir quién inicia la observación, mantener abiertas las alternativas y dejar que la evidencia, los permisos y la responsabilidad determinen el paso siguiente.
+
+
+## 12. Integración técnica de iniciativa PA en runtime
+
+El contrato de runtime extiende el método existente `NeogenesisRuntime.punto_albedrio`, sin crear un motor paralelo. Cada checkpoint puede atribuir la iniciativa a `human`, `ai`, `hybrid`, `system` o `unknown`, registrar disparador y alternativas, y conservar dos invariantes explícitas: `authorization_status=not_granted` y `execution_status=not_executed`. La omisión de atribución se registra como `unknown`, nunca se infiere retrospectivamente.
+
+La implementación y sus pruebas se describen en [CEUNIA_PA_RUNTIME_AI_INITIATIVE_CONTRACT_OMEGA1.md](CEUNIA_PA_RUNTIME_AI_INITIATIVE_CONTRACT_OMEGA1.md) y [test_pa_initiative_runtime.py](../tests/test_pa_initiative_runtime.py). El antecedente histórico `PA-ACTIVE-001 / EV-003` permanece separado de los tests sintéticos. El merge y CI de esta iteración determinarán el estado final de integración.
