@@ -64,6 +64,9 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [INTER_IA_OMEGA_META_OBSERVER_V0_1.md](INTER_IA_OMEGA_META_OBSERVER_V0_1.md)
 - [METACODE_INTEGRATION_AUDIT_2026-12-16.md](METACODE_INTEGRATION_AUDIT_2026-12-16.md)
 
+- [CEUNIA Coherence, Meta-coherencia y Co-herencia — Contrato de integración v1.0](CEUNIA_COHERENCE_METACOHERENCE_COHERENCE_INTEGRATION_V1.md)
+- [CEUNIA Coherence — oferta canónica v1.0](CEUNIA_COHERENCE_OFERTA_CANONICA_V1.md)
+
 ## Productos, pilotos y desarrollo comercial
 
 - [CEUNIA_ATICMA_INSTITUTIONAL_BRIEF.md](CEUNIA_ATICMA_INSTITUTIONAL_BRIEF.md)

@@ -1,0 +1,33 @@
+name: CEUNIA Coherence Kernel CI
+
+on:
+  pull_request:
+    paths:
+      - "core/coherence_kernel.py"
+      - "tests/test_coherence_kernel.py"
+      - "docs/CEUNIA_COHERENCE_METACOHERENCE_COHERENCE_INTEGRATION_V1.md"
+      - "docs/CEUNIA_COHERENCE_OFERTA_CANONICA_V1.md"
+      - ".github/workflows/coherence-kernel-ci.yml"
+  push:
+    branches:
+      - main
+      - "integration/coherence-metacoherence-coherence-v1"
+    paths:
+      - "core/coherence_kernel.py"
+      - "tests/test_coherence_kernel.py"
+      - ".github/workflows/coherence-kernel-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  coherence-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run coherence kernel tests
+        run: python -m unittest discover -s tests -p "test_coherence_kernel.py" -v
