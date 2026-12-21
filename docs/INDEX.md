@@ -206,3 +206,21 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Auditoría y metaauditoría continua
 
 - [Auditoría y metaauditoría del repositorio, corte 20-12-2026](CEUNIA_META_AUDITORIA_REPOSITORIO_2026-12-20.md)
+
+
+## Memoria Viva y aprendizaje recursivo
+
+- [CEUNIA Memoria Viva + Aprendizaje Recursivo Ω v1.0](CEUNIA_RECURSIVE_LIVING_MEMORY_OMEGA_V1.md)
+- [Pruebas de Memoria Viva recursiva](../tests/test_recursive_living_memory.py)
+
+
+## BioChron y continuidad offline
+
+- [CEUNIA BIOCHRON Ω + Offline Twin Sync v1.0](CEUNIA_BIOCHRON_OFFLINE_TWIN_SYNC_OMEGA_V1.md)
+- [Pruebas BIOCHRON Offline Twin](../tests/test_biochron_twin.py)
+
+
+## Tiempo Fibonacci–Tesla / MetaTiempo
+
+- [Tiempo Fibonacci–Tesla Ω: integración de investigación y experimentos](CEUNIA_TIEMPO_FIBONACCI_TESLA_INTEGRATION_V1.md)
+- [Laboratorio unificado reproducible TIFT Ω](../experiments/CEUNIA_TIEMPO_FIBONACCI_TESLA_OMEGA_UNIFIED.ipynb)

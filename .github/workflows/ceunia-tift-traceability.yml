@@ -1,0 +1,73 @@
+name: CEUNIA TIFT Traceability
+
+on:
+  pull_request:
+    paths:
+      - "ceunia/integration/metatiempo_engine.py"
+      - "experiments/CEUNIA_TIEMPO_FIBONACCI_TESLA_OMEGA_UNIFIED.ipynb"
+      - "docs/CEUNIA_TIEMPO_FIBONACCI_TESLA_INTEGRATION_V1.md"
+      - "tests/test_metatiempo_engine.py"
+      - ".github/workflows/ceunia-tift-traceability.yml"
+  push:
+    branches:
+      - main
+      - integration/tiempo-fibonacci-tesla-unified-omega
+    paths:
+      - "ceunia/integration/metatiempo_engine.py"
+      - "experiments/CEUNIA_TIEMPO_FIBONACCI_TESLA_OMEGA_UNIFIED.ipynb"
+      - "docs/CEUNIA_TIEMPO_FIBONACCI_TESLA_INTEGRATION_V1.md"
+      - "tests/test_metatiempo_engine.py"
+      - ".github/workflows/ceunia-tift-traceability.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "23 11 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ceunia-tift-traceability-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate notebook structure and execute research cell
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          notebook_path = Path("experiments/CEUNIA_TIEMPO_FIBONACCI_TESLA_OMEGA_UNIFIED.ipynb")
+          notebook = json.loads(notebook_path.read_text(encoding="utf-8"))
+          assert notebook["nbformat"] == 4
+          code_cells = [c for c in notebook["cells"] if c["cell_type"] == "code"]
+          assert len(code_cells) == 1, f"Expected one code cell, got {len(code_cells)}"
+          source = "".join(code_cells[0]["source"])
+          compile(source, str(notebook_path), "exec")
+          exec(compile(source, str(notebook_path), "exec"), {"__name__": "__main__"})
+          PY
+
+      - name: Install test runner
+        run: python -m pip install --disable-pip-version-check pytest
+
+      - name: Run canonical MetaTiempo tests
+        run: python -m pytest -q tests/test_metatiempo_engine.py
+
+      - name: Upload reproducibility evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceunia-tift-traceability-${{ github.sha }}
+          path: CEUNIA_TIFT_OMEGA_UNIFIED_RESULTS/
+          if-no-files-found: error
+          retention-days: 30
