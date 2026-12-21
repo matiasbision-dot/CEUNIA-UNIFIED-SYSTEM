@@ -230,3 +230,10 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 - [Tiempo Fibonacci–Tesla Ω: integración de investigación y experimentos](CEUNIA_TIEMPO_FIBONACCI_TESLA_INTEGRATION_V1.md)
 - [Laboratorio unificado reproducible TIFT Ω](../experiments/CEUNIA_TIEMPO_FIBONACCI_TESLA_OMEGA_UNIFIED.ipynb)
+
+
+## Potencia, Potercia y descubrimiento
+
+- [Integración evolutiva Potencia/Potercia/Serendipia Ω1](CEUNIA_POTERCIA_SERENDIPIA_INTEGRATION_OMEGA1.md): genealogía, experimentos, Colab, estados y asignación arquitectónica.
+- [Contrato técnico de capacidades evolutivas](../ceunia/evolutionary_capabilities.py) y [tests](../tests/test_evolutionary_capabilities.py).
+- [Explorador local Meta-Serendipia Ω](../experiments/meta-serendipia-omega/README.md).
