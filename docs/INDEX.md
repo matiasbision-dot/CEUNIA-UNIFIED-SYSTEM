@@ -201,3 +201,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 - [CEUNIA Temporal Opportunity Cycle Ω v1.0](CEUNIA_TEMPORAL_OPPORTUNITY_CYCLE_OMEGA_V1.md)
 - [Pruebas del ciclo temporal de oportunidades](../tests/test_temporal_opportunity_cycle.py)
+
+
+## Auditoría y metaauditoría continua
+
+- [Auditoría y metaauditoría del repositorio, corte 20-12-2026](CEUNIA_META_AUDITORIA_REPOSITORIO_2026-12-20.md)
