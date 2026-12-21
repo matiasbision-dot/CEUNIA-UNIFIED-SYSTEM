@@ -1,0 +1,48 @@
+name: CEUNIA Metaoptimization Full Integration
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "ceunia/integration/**"
+      - "core/meta_autonomy.py"
+      - "core/meic_staff.py"
+      - "core/meta_observer.py"
+      - "core/recursive_meta_observer.py"
+      - "core/recursive_evolution_bridge.py"
+      - "core/memory.py"
+      - "ceunia/metacode/**"
+      - "tests/test_metaoptimization_full_integration.py"
+      - "tests/test_meic_staff.py"
+      - "tests/test_recursive_meta_observer.py"
+      - "tests/test_universal_capability_contract.py"
+      - ".github/workflows/metaoptimization-full.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile integrated components
+        run: python -m compileall -q ceunia/integration core ceunia/metacode tests
+      - name: Full meta-optimization integration test
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p "test_metaoptimization_full_integration.py" -v
+      - name: Existing MEIC regression tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p "test_meic_staff.py" -v
+      - name: Recursive meta-observer regression tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p "test_recursive_meta_observer.py" -v
+      - name: Universal capability contract regression tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p "test_universal_capability_contract.py" -v
