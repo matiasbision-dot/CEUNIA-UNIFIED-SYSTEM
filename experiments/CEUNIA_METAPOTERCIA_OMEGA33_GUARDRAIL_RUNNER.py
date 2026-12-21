@@ -68,7 +68,7 @@ def derive_guardrail_evidence(raw, *, bootstrap_reps=20_000, bootstrap_seed=2026
                 "ci_lower":lo,"ci_upper":hi,"ci_confidence":0.95,
                 "positive_seed_fraction":float((gains>0).mean()),
                 "incremental_cost":cost,
-                "risk":cvar95_downside(gains),
+                "risk":min(1.0, cvar95_downside(gains)),
                 "inertia":inertia,
                 "inertia_observed_seeds":int(len(inertia_values)),
                 "evidence_ref":evidence_ref,
