@@ -310,7 +310,7 @@ def compare_rankings(
     denom = min(k, len(expected_pairs)) or 1
     return {
         "baseline_method": "tag_jaccard_only",
-        "meta_method": "weighted_affinity_complementarity_evidence_novelty_domain",
+        "meta_method": "weighted_affinity_complementarity_evidence_source_domain",
         "k": k,
         "candidate_count": len(proposals),
         "baseline_precision_at_k": round(baseline_hits / max(len(baseline), 1), 6),
