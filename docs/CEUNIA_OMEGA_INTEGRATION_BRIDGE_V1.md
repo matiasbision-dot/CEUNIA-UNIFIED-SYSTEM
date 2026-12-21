@@ -12,7 +12,7 @@ This is an interoperability layer, not a new decision engine or a second memory 
 ## Contract
 
 `CEUNIAOmegaIntegrationBridge.link_assessment(...)` validates:
-- the temporal-cycle schema;
+- the temporal-cycle schema, canonical identity hash and derived cycle ID;
 - the Living Memory schema and content hash;
 - that the selected episode references the same cycle ID and cycle hash;
 - the recursive CER schema and content hash;
