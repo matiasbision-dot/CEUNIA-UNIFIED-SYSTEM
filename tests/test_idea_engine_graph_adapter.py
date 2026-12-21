@@ -49,7 +49,7 @@ class IdeaEngineGraphAdapterTests(unittest.TestCase):
         proposals = generate_proposals(graph, top_k=10)
         report = compare_rankings(
             proposals,
-            expected_pairs={("idea-a", "idea-b")},
+            expected_pairs={("idea-a", "idea-b"), ("idea-b", "idea-c")},
             k=2,
         )
         self.assertEqual(report["candidate_count"], 3)
@@ -57,6 +57,9 @@ class IdeaEngineGraphAdapterTests(unittest.TestCase):
         self.assertEqual(report["meta_method"], "weighted_affinity_complementarity_evidence_novelty_domain")
         self.assertGreaterEqual(report["meta_precision_at_k"], 0.0)
         self.assertLessEqual(report["meta_precision_at_k"], 1.0)
+        self.assertGreater(report["meta_precision_at_k"], report["baseline_precision_at_k"])
+        self.assertEqual(report["baseline_precision_at_k"], 0.5)
+        self.assertEqual(report["meta_precision_at_k"], 1.0)
 
     def test_typed_event_preserves_node_and_cer_references_without_promotion(self):
         graph = fixture_graph()
