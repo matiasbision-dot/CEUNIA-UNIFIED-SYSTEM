@@ -204,6 +204,51 @@ class NeogenesisRuntime:
             evidence_level=EvidenceLevel.UNKNOWN, evidence_refs=evidence_refs,
         )
 
+    def recommend_potentiation(self, *, event_id: str, occurred_at: str,
+                               context: str, candidates: Iterable,
+                               initiator: PAInitiative | str = PAInitiative.UNKNOWN):
+        """Evaluate contextual Potercia evidence and append a non-authorizing PA checkpoint.
+
+        Candidate evidence is caller-supplied and must represent comparable OOS
+        measurements. This method records a recommendation only; it never applies
+        a configuration, grants permission, or executes an action.
+        """
+        from .contextual_potentiator import (
+            CandidateEvidence, Recommendation, select_configuration,
+        )
+
+        items = tuple(candidates)
+        if any(not isinstance(item, CandidateEvidence) for item in items):
+            raise ValueError("candidates_must_be_candidate_evidence")
+        selection = select_configuration(items, context=context)
+        decision_map = {
+            Recommendation.POTENTIATE: EvolutionDecision.TRANSFORM,
+            Recommendation.KEEP_BASELINE: EvolutionDecision.CONTINUE,
+            Recommendation.WAIT_FOR_EVIDENCE: EvolutionDecision.WAIT,
+        }
+        rationale = json.dumps({
+            "component": "contextual_potentiator_omega2",
+            "recommendation": selection.recommendation.value,
+            "candidate_name": selection.candidate_name,
+            "context": selection.context,
+            "relative_gain": selection.relative_gain,
+            "reasons": list(selection.reasons),
+            "authorization_status": selection.authorization_status,
+            "execution_status": selection.execution_status,
+        }, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+        alternatives = ("keep_baseline", "apply_candidate_after_separate_authorization")
+        event = self.punto_albedrio(
+            event_id=event_id,
+            occurred_at=occurred_at,
+            decision=decision_map[selection.recommendation],
+            rationale=rationale,
+            initiator=initiator,
+            trigger="contextual_potentiator_omega2",
+            alternatives=alternatives,
+            evidence_refs=selection.evidence_refs,
+        )
+        return selection, event
+
     def record_action_result(self, *, event_id: str, occurred_at: str,
                              content: str, evidence_level: EvidenceLevel | str,
                              evidence_refs: Iterable[str] = ()) -> EvolutionEvent:
