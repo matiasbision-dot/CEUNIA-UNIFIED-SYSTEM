@@ -1,7 +1,7 @@
 import unittest
 
 from ceunia.integration.recursive_living_memory import (
-    append_episode, initial_policy, observe_observation, train_ranking_policy,
+    append_episode, initial_policy, observe_observation, record_feedback, train_ranking_policy,
 )
 
 
@@ -35,6 +35,18 @@ class RecursiveLivingMemoryTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(source["future"][0]["proposal_id"], "p1")
         self.assertEqual(len(first["episodes"]), 1)
+
+    def test_human_feedback_is_bound_to_stored_proposals(self):
+        memory = append_episode(None, cycle(), observed_at_utc="2026-12-20T04:00:00Z")
+        episode_id = memory["episodes"][0]["episode_id"]
+        labeled = record_feedback(
+            memory, episode_id=episode_id,
+            labels={"p1": "useful", "p2": "not_useful"},
+            reviewed_at_utc="2026-12-20T05:00:00Z", reviewer="human-reviewer-1",
+        )
+        self.assertEqual(labeled["episodes"][0]["feedback"]["labels"]["p1"], "useful")
+        self.assertEqual(memory["episodes"][0]["feedback"], {})
+        self.assertEqual(len(labeled["episodes"][0]["proposals"]), 2)
 
     def test_training_requires_minimum_human_labels(self):
         policy = initial_policy()
