@@ -147,6 +147,9 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Evidencia y Punto Albedrío
 
+- [Contrato de activación de Punto Albedrío en runtime Ω1](CEUNIA_PA_RUNTIME_AI_INITIATIVE_CONTRACT_OMEGA1.md): atribución humana/IA/híbrida, alternativas y límites de autorización/ejecución.
+- [Pruebas de iniciativa PA en runtime](../tests/test_pa_initiative_runtime.py).
+
 - [Demo end-to-end de evidencia + Punto Albedrío](CEUNIA_EVIDENCE_PA_DEMO_V1.md)
 - [Síntesis maestra y registro de evidencia de Punto Albedrío Ω1](CEUNIA_PA_MASTER_SYNTHESIS_OMEGA1.md)
 - [Registro de primera activación conversacional de Punto Albedrío por IA](CEUNIA_PA_AI_INITIATED_ACTIVATION_RECORD_001.md): episodio PA-ACTIVE-001 / EV-003, contexto Lockdown, fechas y límites de evidencia.
