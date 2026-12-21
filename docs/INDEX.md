@@ -101,6 +101,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Evidencia, auditoría, trazabilidad y métricas
 
+- [Registro Maestro de Contribuciones CEUNIA Ω1](CEUNIA_CONTRIBUTIONS_MASTER_REGISTRY_OMEGA1.md): genealogía, atribución, madurez y evidencia de los aportes.
 - [CEUNIA_SYSTEM_OPERATIONAL_STATUS_2026-12-19.md](CEUNIA_SYSTEM_OPERATIONAL_STATUS_2026-12-19.md)
 - [CEUNIA_META_CODE_OMEGA_1_0_RELEASE.json](CEUNIA_META_CODE_OMEGA_1_0_RELEASE.json)
 - [CEUNIA_META_CODE_OMEGA_1_0_RELEASE.md](CEUNIA_META_CODE_OMEGA_1_0_RELEASE.md)
