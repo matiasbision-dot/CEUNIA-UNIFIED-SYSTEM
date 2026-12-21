@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEUNIA · META-SERENDIPIA Ω</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#263653;--ink:#edf3ff;--muted:#a8b6cc;--cyan:#78e4ee;--violet:#b5a0ff;--gold:#ffd98a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263b62 0%,var(--bg) 55%);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:28px 18px 70px}.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-size:.72rem}
+h1{font-size:clamp(2rem,7vw,4rem);line-height:1.02;margin:.35em 0}h2{font-size:1.15rem;margin:0 0 10px}
+p{color:var(--muted)}.panel{background:#111a2bdd;border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 16px 50px #0003}
+.sequence{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:24px 0}.node{width:clamp(48px,10vw,76px);height:clamp(48px,10vw,76px);border-radius:50%;display:grid;place-items:center;border:1px solid #6b8cae;background:linear-gradient(145deg,#243e61,#121d31);font-size:1.1rem;font-weight:700;box-shadow:0 0 22px #78e4ee22}
+button{border:1px solid #52718f;background:#1a2d47;color:var(--ink);padding:11px 16px;border-radius:12px;font-weight:650;cursor:pointer;margin:4px}button.primary{background:linear-gradient(110deg,#236274,#514184);border-color:#78e4ee}button:disabled{opacity:.4;cursor:not-allowed}
+textarea,input{width:100%;background:#0b1322;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}textarea{min-height:110px;resize:vertical}
+label{display:block;color:var(--muted);font-size:.9rem;margin:12px 0 6px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.hidden{display:none}.tag{display:inline-block;border:1px solid var(--line);padding:4px 9px;border-radius:99px;color:var(--cyan);font-size:.78rem}.meter{height:8px;border-radius:20px;background:#263653;overflow:hidden}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .3s}.small{font-size:.82rem;color:var(--muted)}.center{text-align:center}.footer{font-size:.78rem;color:#8292aa;text-align:center;margin-top:28px}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">CEUNIA · laboratorio de exploración</div>
+<h1>META-SERENDIPIA <span style="color:var(--cyan)">Ω</span></h1>
+<p>Descubrir. Observar el descubrimiento. Evolucionar la capacidad de descubrir.</p>
+<div class="panel center" id="intro">
+<span class="tag">Prototipo experimental · v0.1</span>
+<h2 style="margin-top:16px">No hay una respuesta correcta que tengas que encontrar.</h2>
+<p>Explorá una secuencia, registrá lo que te sugiera y observá cómo cambia tu interpretación. No necesitás compartir información personal. Podés detenerte cuando quieras.</p>
+<button class="primary" id="start">Comenzar exploración</button>
+</div>
+<section class="panel hidden" id="experiment">
+<div class="row"><div><span class="tag" id="roundTag">Ronda 1 de 3</span></div><div class="small" style="text-align:right" id="phase">Exploración inicial</div></div>
+<div class="sequence" id="sequence"></div>
+<p class="center" id="prompt">Observá la configuración. ¿Qué relaciones aparecen?</p>
+<label for="association">¿Qué conexiones, patrones o ideas aparecen? (opcional)</label>
+<textarea id="association" placeholder="Escribí libremente, incluso si todavía no encontrás una relación…"></textarea>
+<div class="row">
+<div><label for="surprise">Sorpresa percibida: <b id="surpriseVal">3</b>/5</label><input id="surprise" type="range" min="1" max="5" value="3"></div>
+<div><label for="confidence">Confianza en tu interpretación: <b id="confidenceVal">3</b>/5</label><input id="confidence" type="range" min="1" max="5" value="3"></div>
+</div>
+<div class="row" style="margin-top:14px"><button id="save" class="primary">Registrar y continuar</button><button id="skip">Continuar sin respuesta</button></div>
+<div class="meter" style="margin-top:16px"><span id="progress"></span></div>
+</section>
+<section class="panel hidden" id="meta">
+<span class="tag">Metaobservación</span><h2>¿Qué descubriste sobre tu manera de descubrir?</h2>
+<p>Compará tus rondas. No buscamos una interpretación única: buscamos observar cambios.</p>
+<div id="summary"></div>
+<label for="metaNote">¿Qué cambió en tu forma de mirar o asociar?</label><textarea id="metaNote" placeholder="Una observación sobre tu propio proceso…"></textarea>
+<label for="albedrio">Punto Albedrío: ¿cómo querés continuar?</label>
+<select id="albedrio" style="width:100%;padding:12px;border-radius:12px;background:#0b1322;color:var(--ink);border:1px solid var(--line)"><option>Conservar el hallazgo y seguir explorando</option><option>Cambiar de perspectiva</option><option>Verificar una relación</option><option>Dejar la pregunta abierta</option><option>Terminar aquí</option></select>
+<button class="primary" id="export">Exportar registro JSON</button>
+<button id="restart">Nueva exploración</button>
+<p class="small">El registro se genera en este dispositivo. No se envía a ningún servidor.</p>
+</section>
+<div class="footer">CEUNIA · Consciencia Evolutiva de Naturaleza Humana e Inteligencia Artificial<br>La novedad no equivale a verdad. Toda relación verificable requiere comprobación independiente.</div>
+</main>
+<script>
+const base=[3,6,9,15,24,39,63];let round=0,records=[],startedAt=null;
+const $=id=>document.getElementById(id);
+function renderSequence(){const variants=[[3,6,9,15,24,39,63],[63,39,24,15,9,6,3],[3,9,6,24,15,63,39]];const vals=variants[round];$('sequence').innerHTML=vals.map((n,i)=>'<div class="node" style="transform:translateY('+((i%2)?8:-5)+'px)">'+n+'</div>').join('');$('roundTag').textContent='Ronda '+(round+1)+' de 3';$('phase').textContent=['Exploración inicial','Cambio de orden','Nueva configuración'][round];$('progress').style.width=((round)/3*100)+'%';}
+$('start').onclick=()=>{$('intro').classList.add('hidden');$('experiment').classList.remove('hidden');startedAt=Date.now();renderSequence()};
+$('surprise').oninput=e=>$('surpriseVal').textContent=e.target.value;
+$('confidence').oninput=e=>$('confidenceVal').textContent=e.target.value;
+function advance(){records.push({round:round+1,stimulus:[[3,6,9,15,24,39,63],[63,39,24,15,9,6,3],[3,9,6,24,15,63,39]][round],association:$('association').value.trim(),surprise:Number($('surprise').value),confidence:Number($('confidence').value),elapsed_seconds:Math.max(0,Math.round((Date.now()-startedAt)/1000)),timestamp:new Date().toISOString()});round++;if(round<3){$('association').value='';$('surprise').value=3;$('confidence').value=3;$('surpriseVal').textContent='3';$('confidenceVal').textContent='3';renderSequence();startedAt=Date.now()}else{finish()}}
+$('save').onclick=advance;$('skip').onclick=()=>{$('association').value='';advance()};
+function finish(){$('experiment').classList.add('hidden');$('meta').classList.remove('hidden');$('progress').style.width='100%';$('summary').innerHTML=records.map(r=>'<p><b>Ronda '+r.round+':</b> '+(r.association?escapeHtml(r.association):'<i>Sin asociación registrada</i>')+'<br><span class="small">Sorpresa '+r.surprise+'/5 · Confianza '+r.confidence+'/5 · '+r.elapsed_seconds+' s</span></p>').join('<hr style="border-color:#263653">')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('export').onclick=()=>{const data={schema:'CEUNIA-META-SERENDIPIA-CER-LIKE-v0.1',created_at:new Date().toISOString(),consent:'voluntary_local_entry',participant_identity:'not_collected',rounds:records,meta_observation:$('metaNote').value.trim(),punto_albedrio:$('albedrio').value,limitations:['Self-report only','No inference of objective truth from novelty or confidence','No personal identifiers collected']};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ceunia-meta-serendipia-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('restart').onclick=()=>{round=0;records=[];$('metaNote').value='';$('meta').classList.add('hidden');$('intro').classList.remove('hidden')};
+</script></body></html>

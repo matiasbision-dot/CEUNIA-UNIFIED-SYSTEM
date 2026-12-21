@@ -216,3 +216,8 @@ Los campos desconocidos se guardan como nulos/ausentes con motivo; no se imputan
 - Revisión del artefacto de CI y manifest antes de promoción de estado.
 
 **Estado de integración:** contrato documental recuperado. `main` dispone de un runtime local general para registros y comparaciones, pero los adaptadores ejecutables para Metaagencia, TRIAD, riesgo, finanzas y MULTIVOZ, junto con la importación real de sus artefactos, siguen pendientes de implementación/revisión. No se declara importación efectiva por el hecho de documentar el contrato.
+
+
+## 19. Potencia, Potercia y descubrimiento: inventario de integración
+
+La genealogía, activos, notebooks, experimentos, resultados históricos y estado de las PR #8, #41, #43–45, #48, #250 y #275 se consolidan en [CEUNIA_POTERCIA_SERENDIPIA_INTEGRATION_OMEGA1.md](CEUNIA_POTERCIA_SERENDIPIA_INTEGRATION_OMEGA1.md). Se preservan resultados negativos, diseños sin ejecutar y cifras sintéticas sin mezclarlos con evidencia externa.
