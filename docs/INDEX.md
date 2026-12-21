@@ -201,3 +201,9 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 - [CEUNIA Temporal Opportunity Cycle Ω v1.0](CEUNIA_TEMPORAL_OPPORTUNITY_CYCLE_OMEGA_V1.md)
 - [Pruebas del ciclo temporal de oportunidades](../tests/test_temporal_opportunity_cycle.py)
+
+
+## Tiempo Fibonacci–Tesla / MetaTiempo
+
+- [Tiempo Fibonacci–Tesla Ω: integración de investigación y experimentos](CEUNIA_TIEMPO_FIBONACCI_TESLA_INTEGRATION_V1.md)
+- [Laboratorio unificado reproducible TIFT Ω](../experiments/CEUNIA_TIEMPO_FIBONACCI_TESLA_OMEGA_UNIFIED.ipynb)
