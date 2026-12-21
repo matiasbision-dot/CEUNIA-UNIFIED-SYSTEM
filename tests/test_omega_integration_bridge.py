@@ -8,16 +8,24 @@ from core.meic_staff import MEICStaff
 from core.meta_autonomy import ActionKind, Alternative, SelfModel
 from core.recursive_evolution_bridge import RecursiveEvolutionBridge
 from core.recursive_meta_observer import RecursiveMetaObserver
+from ceunia.metacode.evolution import sha256_json
 
 
-def cycle():
-    return {
+def cycle(node_count=2):
+    identity = {
         "schema": "ceunia.temporal-opportunity-cycle.v1",
-        "cycle_id": "cycle-bridge-1",
-        "cycle_sha256": "a" * 64,
         "past": {"source_commit": "b" * 40, "snapshot_sha256": "c" * 64},
-        "present": {"node_count": 2, "accepted_edge_count": 0},
+        "present": {"node_count": node_count, "accepted_edge_count": 0},
         "future": [{"proposal_id": "p1", "affinity": 0.8, "evidence_refs": ["e1"]}],
+        "events": [],
+    }
+    digest = sha256_json(identity)
+    return {
+        **identity,
+        "cycle_id": "temporal-cycle-" + digest[:20],
+        "cycle_sha256": digest,
+        "governance": {"graph_mutated": False, "proposals_promoted": False,
+                       "external_actions_executed": False},
     }
 
 
@@ -78,9 +86,19 @@ class OmegaIntegrationBridgeTests(unittest.TestCase):
                 episode_id=self.episode_id, cer=self.cer(),
             )
 
-    def test_rejects_cycle_mismatch(self):
-        altered = dict(self.cycle, cycle_sha256="d" * 64)
-        with self.assertRaisesRegex(ValueError, "episode_cycle_hash_mismatch"):
+    def test_rejects_temporal_cycle_tampering(self):
+        import copy
+        tampered = copy.deepcopy(self.cycle)
+        tampered["future"][0]["affinity"] = 0.01
+        with self.assertRaisesRegex(ValueError, "temporal_cycle_integrity_check_failed"):
+            self.bridge.link_assessment(
+                cycle=tampered, living_memory=self.living_memory,
+                episode_id=self.episode_id, cer=self.cer(),
+            )
+
+    def test_rejects_episode_cycle_mismatch(self):
+        altered = cycle(node_count=3)
+        with self.assertRaisesRegex(ValueError, "episode_cycle_id_mismatch"):
             self.bridge.link_assessment(
                 cycle=altered, living_memory=self.living_memory,
                 episode_id=self.episode_id, cer=self.cer(),
