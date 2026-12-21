@@ -14,5 +14,12 @@ A candidate is recommended only when: (1) its evidence belongs to the exact requ
 ## Governance
 Recommendation is not authorization. Selection is not execution. The selector does not mutate model weights or allocate resources. Losses must be measured on comparable out-of-sample observations. Contexts must be defined before evaluation. Thresholds are provisional policy defaults, not universal constants. Paired uncertainty intervals and multi-seed robustness are required before production promotion.
 
-## Status
-Implemented as an isolated recommendation component with unit tests. It is not yet wired into a production runtime or autonomous execution loop. CI is the next verification gate.
+## Implementation and verification status
+- Isolated recommendation component implemented in `ceunia/contextual_potentiator.py`.
+- Six unit tests added in `tests/test_contextual_potentiator.py`.
+- All eight pull-request CI workflows completed successfully.
+- PR #286 merged into `main` as squash commit `6bdedbb6f98ae5ed27aef39258be78a5dfd8e101`.
+- Code, tests, and this document were fetched again from `main` after merge.
+
+## Maturity boundary
+The component is implemented and CI-tested, but remains an isolated recommendation component. It is not wired into a production runtime or autonomous execution loop. CI success verifies the repository checks, not real-world efficacy. The thresholds remain provisional. Production promotion requires paired uncertainty intervals, multi-seed robustness, representative real-world evaluation, and explicit integration review.
