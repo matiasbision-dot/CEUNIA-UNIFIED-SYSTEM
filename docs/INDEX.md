@@ -19,7 +19,6 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [Marco de Metaexperiencia, Singularidad Objetiva e Introspección Metacognitiva](../METAEXPERIENCIA-SINGULAR-OBJECTIVITY.md)
 - [Plantilla de registro de validación reflexiva](templates/CEUNIA_REFLEXIVE_VALIDATION_RECORD_TEMPLATE.md)
 - [Informe de implementación de validación reflexiva](CEUNIA_REFLEXIVE_VALIDATION_IMPLEMENTATION_REPORT_2026-12-20.md)
-
 - [CEUNIA_CODEX_META_CODE_INTEGRATION_V1_1.md](CEUNIA_CODEX_META_CODE_INTEGRATION_V1_1.md)
 - [CEUNIA_FENIX_OMEGA_CHARTER_V1.md](CEUNIA_FENIX_OMEGA_CHARTER_V1.md)
 - [CEUNIA_FENIX_OMEGA_REGISTRY_V1.json](CEUNIA_FENIX_OMEGA_REGISTRY_V1.json)
@@ -63,7 +62,6 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [INTEGRATION-READINESS-KERNEL.md](INTEGRATION-READINESS-KERNEL.md)
 - [INTER_IA_OMEGA_META_OBSERVER_V0_1.md](INTER_IA_OMEGA_META_OBSERVER_V0_1.md)
 - [METACODE_INTEGRATION_AUDIT_2026-12-16.md](METACODE_INTEGRATION_AUDIT_2026-12-16.md)
-
 - [CEUNIA Coherence, Meta-coherencia y Co-herencia — Contrato de integración v1.0](CEUNIA_COHERENCE_METACOHERENCE_COHERENCE_INTEGRATION_V1.md)
 - [CEUNIA Coherence — oferta canónica v1.0](CEUNIA_COHERENCE_OFERTA_CANONICA_V1.md)
 
@@ -71,7 +69,6 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 - [CEUNIA_ATICMA_INSTITUTIONAL_BRIEF.md](CEUNIA_ATICMA_INSTITUTIONAL_BRIEF.md)
 - [CEUNIA_EXECUTION_PLAYBOOK_PILOT_AND_OMEGA15_64.md](CEUNIA_EXECUTION_PLAYBOOK_PILOT_AND_OMEGA15_64.md)
-
 - [CEUNIA_CATALOGO_COMERCIAL_OMEGA_V1.md](CEUNIA_CATALOGO_COMERCIAL_OMEGA_V1.md)
 - [CEUNIA_COMMERCIAL_METRICS_V1.md](CEUNIA_COMMERCIAL_METRICS_V1.md)
 - [CEUNIA_MDP_PILOT_PROSPECTING_V1.md](CEUNIA_MDP_PILOT_PROSPECTING_V1.md)
@@ -85,7 +82,6 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Investigación, experimentos y modelos
 
 - [NEOLEX_OMEGA_0.2.md](NEOLEX_OMEGA_0.2.md)
-
 - [CEUNIA_AFECTIA_METASENTIMIENTO_OMEGA_V1.md](CEUNIA_AFECTIA_METASENTIMIENTO_OMEGA_V1.md)
 - [CEUNIA_AVATAR_OMEGA_MIXED_REALITY_V1.md](CEUNIA_AVATAR_OMEGA_MIXED_REALITY_V1.md)
 - [CEUNIA_BIOCHRON_OMEGA.md](CEUNIA_BIOCHRON_OMEGA.md)
@@ -106,7 +102,6 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Evidencia, auditoría, trazabilidad y métricas
 
 - [CEUNIA_SYSTEM_OPERATIONAL_STATUS_2026-12-19.md](CEUNIA_SYSTEM_OPERATIONAL_STATUS_2026-12-19.md)
-
 - [CEUNIA_META_CODE_OMEGA_1_0_RELEASE.json](CEUNIA_META_CODE_OMEGA_1_0_RELEASE.json)
 - [CEUNIA_META_CODE_OMEGA_1_0_RELEASE.md](CEUNIA_META_CODE_OMEGA_1_0_RELEASE.md)
 - [CEUNIA_METRICAS_NATIVAS_REGISTRO_V1.md](CEUNIA_METRICAS_NATIVAS_REGISTRO_V1.md)
@@ -129,69 +124,70 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [README_DEEP_DIVE_ARCHIVE_2026-12-19.md](README_DEEP_DIVE_ARCHIVE_2026-12-19.md)
 - [AETHRYX_TECHNICAL_MEETING_KIT_v0.1.md](partner-briefs/AETHRYX_TECHNICAL_MEETING_KIT_v0.1.md)
 
----
-
-**Regla de mantenimiento:** al añadir un documento nuevo, actualizar este índice en el mismo PR. Evitar crear documentos paralelos si una especificación existente puede versionarse o ampliarse. Mantener por separado CEUNIA, ONECLICK y las propuestas de socios.
-
-
 ## Convergencia, gobernanza y relaciones multisingulares
+
 - [Convergence Kernel v1](CEUNIA_CONVERGENCE_KERNEL_V1.md)
 - [UMC-Ω3 y Metalquimia Singular/Multisingular](CEUNIA_UMC3_METALQUIMIA_LAB_V1.md)
 - [Auditoría sistémica y escalado, corte 14-12-2026](CEUNIA_AUDITORIA_SISTEMICA_ESCALADO_2026-12-14.md)
 - [Clúster Interno de Aprendizaje Evolutivo](../learning/README.md)
 
-
 ## Observabilidad y privacidad
+
 - [Contrato de observabilidad PostHog v1.0](CEUNIA_POSTHOG_OBSERVABILITY_V1.md)
 
-
 ## Catálogo de evidencia experimental
+
 - [Catálogo Maestro Ampliado de Evidencia](CEUNIA_CATALOGO_MAESTRO_EVIDENCIA_AMPLIADO.md)
 
-
 ## Importación de evidencia y aprendizaje
+
 - [Contrato de importación de artefactos CI](CEUNIA_CI_ARTIFACT_IMPORT_V1.md)
 - [Learning Continuum Ω](CEUNIA_OMEGA_LEARNING_CONTINUUM_V1.md)
 
-
 ## Evidencia y Punto Albedrío
+
 - [Demo end-to-end de evidencia + Punto Albedrío](CEUNIA_EVIDENCE_PA_DEMO_V1.md)
 
-
 ## Meta-Administrador Universal Ω19
+
 - [Meta-Administrador Universal de Singularidades Ω19](CEUNIA_OMEGA19_META_ADMINISTRADOR_UNIVERSAL.md)
 
-
 ## Gobernanza, metaobservación y mejora sostenida
+
 - [Ω15 Gobernanza Adaptativa](CEUNIA_OMEGA15_ADAPTIVE_GOVERNANCE.md)
 - [Ω16 Metaobservador Probabilístico](CEUNIA_OMEGA16_PROBABILISTIC_METAOBSERVER.md)
 - [Ω17 Mejora Sostenida](CEUNIA_OMEGA17_SUSTAINED_IMPROVEMENT.md)
 
-
 ## Emergencia singular y relacional
+
 - [Ω18 Emergencia Funcional Singular](CEUNIA_OMEGA18_SINGULAR_IA_EMERGENCE.md)
 - [Ω19 NEOGÉNESIS Relacional](CEUNIA_OMEGA19_RELATIONAL_NEOGENESIS.md)
 
-
 ## Propiedades deseables y cobertura de evidencia
+
 - [Ω36 Registro de Propiedades Deseables](CEUNIA_OMEGA36_DESIRABLE_PROPERTIES.md)
 - [Ω37 Mapa de Cobertura y Evidencia](CEUNIA_OMEGA37_PROPERTY_COVERAGE.md)
 
-
 ## Archivos históricos de evolución
+
 - [CEUNIA Master Evolution — auditoría 01-12-2026](CEUNIA_MASTER_EVOLUTION_2026-12-01.md)
 
-
 ## Calibración, metaevaluación y memoria de decisiones
+
 - [Ω9 Calibración de Evidencia](CEUNIA_OMEGA9_EVIDENCE_CALIBRATION.md)
 - [Ω10 Metaevaluación de Decisiones](CEUNIA_OMEGA10_METAEVALUATION.md)
 - [Ω11 Memoria de Decisiones](CEUNIA_OMEGA11_DECISION_MEMORY.md)
 
-
 ## Memoria verificable y federada
+
 - [Ω12 Memoria Verificable](CEUNIA_OMEGA12_VERIFIABLE_MEMORY.md)
 - [Ω13 Memoria Federada](CEUNIA_OMEGA13_FEDERATED_MEMORY.md)
 
-
 ## Metaautomatización y ONECLICK universal
+
 - [CEUNIA Metaautomation & ONECLICK Universal Workflow Engine Ω v1.0](CEUNIA_META_AUTOMATION_AND_ONECLICK_UNIVERSAL_ENGINE_V1.md)
+
+## Metaoptimización e integración total
+
+- [CEUNIA Metaoptimization Full Integration Ω](CEUNIA_METAOPTIMIZATION_FULL_INTEGRATION_2026-12-20.md)
+- [Prueba end-to-end de metaoptimización](../tests/test_metaoptimization_full_integration.py)
