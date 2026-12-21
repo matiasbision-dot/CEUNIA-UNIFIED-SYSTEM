@@ -88,3 +88,32 @@ tests/test_evolutionary_capabilities.py
 5. Sin pesos globales ni score universal en esta iteración.
 6. PA recomienda revisar o conservar una ruta; no autoriza ni ejecuta.
 7. Hashes prueban integridad de bytes, no autenticidad ni veracidad.
+
+
+## 8. Recuperación adicional desde la Biblioteca CEUNIA
+
+Se recuperaron y conservaron los artefactos originales que no estaban en el repositorio:
+
+- `experiments/CEUNIA_POTERCIADOR_INTEGRADO_v2.py`, su reporte JSON y CSV.
+- `experiments/CEUNIA_MetaPotercia_Omega_v1.ipynb` y `experiments/metapotercia_omega_v1.py`.
+
+### Poterciador Integrado v2 (18-10-2026)
+
+Ejecución sintética reportada: 6.000 observaciones por semilla, tres semillas, ocho variantes; además, tarea sintética retenida con tres semillas nuevas. Protocolo prequential: predecir, puntuar tras revelar la etiqueta y actualizar después.
+
+| Variante | Log-loss medio, tarea principal | Log-loss medio, tarea retenida |
+|---|---:|---:|
+| Base | 0.547771 | 0.573716 |
+| Adaptativo | 0.532064 | 0.564675 |
+| Poterciador | 0.532064 | No evaluado en esta variante retenida |
+| Integrado | 0.533159 | 0.565947 |
+
+**Hallazgo metodológico:** Poterciador y Adaptativo producen exactamente el mismo resultado en el reporte principal; por lo tanto, esta ejecución no aísla una contribución adicional de Potercia frente al brazo adaptativo. El brazo Integrado tampoco supera al Adaptativo en esta corrida. No se calcularon pruebas inferenciales en el reporte. Mantener como experimento exploratorio sintético.
+
+### MetaPotercia Ω v1.0
+
+El notebook Colab ejecuta el script local con `numpy`, `pandas` y `matplotlib`. El benchmark define cuatro familias sintéticas, cinco brazos, 20 semillas por familia en el piloto y 100 para una futura corrida confirmatoria. Sus pesos D/T/R/A/E son provisionales; el índice compuesto no es un estándar validado. La integración conserva el script y su runner, pero no declara ejecutada una nueva corrida de confirmación.
+
+### Procedencia y límites
+
+Estos activos fueron recuperados de la Biblioteca CEUNIA y copiados sin modificar su contenido original. Los reportes son evidencia histórica del entorno descrito en cada archivo; no se presentan como replicación independiente. El código de MetaPotercia v1.0 conserva sus propios pesos y reglas, separado del benchmark Potercia v2 y de PACR v0.1–v0.4.
