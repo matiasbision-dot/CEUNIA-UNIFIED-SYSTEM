@@ -25,11 +25,12 @@ class ContextCandidateSummary:
     mean_relative_gain: float
     ci_lower: float
     ci_upper: float
+    ci_confidence: float
     positive_seed_fraction: float
-    incremental_cost: float = 0.0
-    risk: float = 0.0
-    inertia: float = 0.0
-    evidence_refs: tuple[str, ...] = ()
+    incremental_cost: float
+    risk: float
+    inertia: float
+    evidence_refs: tuple[str, ...]
 
     def __post_init__(self):
         if not isinstance(self.name, str) or not self.name.strip(): raise ValueError("candidate_name_required")
@@ -37,10 +38,12 @@ class ContextCandidateSummary:
         for field in ("seed_count", "sample_count"):
             value = getattr(self, field)
             if isinstance(value, bool) or not isinstance(value, int) or value < 0: raise ValueError(field + "_must_be_nonnegative_integer")
-        for field in ("mean_relative_gain", "ci_lower", "ci_upper", "positive_seed_fraction", "incremental_cost", "risk", "inertia"):
+        for field in ("mean_relative_gain", "ci_lower", "ci_upper", "ci_confidence", "positive_seed_fraction", "incremental_cost", "risk", "inertia"):
             value = getattr(self, field)
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)): raise ValueError(field + "_must_be_finite")
         if self.ci_lower > self.ci_upper: raise ValueError("ci_lower_must_not_exceed_ci_upper")
+        if self.ci_confidence != 0.95: raise ValueError("ci_confidence_must_be_0_95")
+        if not self.evidence_refs: raise ValueError("at_least_one_evidence_ref_required")
         if not 0 <= self.positive_seed_fraction <= 1: raise ValueError("positive_seed_fraction_must_be_between_0_and_1")
         if self.incremental_cost < 0: raise ValueError("incremental_cost_must_be_nonnegative")
         for field in ("risk", "inertia"):
