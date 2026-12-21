@@ -37,6 +37,12 @@ class Omega33GuardrailTests(unittest.TestCase):
     def test_cvar_uses_worst_five_percent_downside(self):
         self.assertAlmostEqual(cvar95_downside([0.1,0.1,0.1,-0.2,-0.4]),0.4)
 
+    def test_risk_is_bounded_to_selector_contract(self):
+        gains=[-3.0,-2.0,-1.0,0.1,0.2]
+        self.assertGreater(cvar95_downside(gains),1.0)
+        result=derive_guardrail_evidence(self.frame(),bootstrap_reps=500)
+        self.assertLessEqual(float(result.iloc[0].risk),1.0)
+
     def test_duplicate_episode_rejected(self):
         frame=self.frame()
         frame=pd.concat([frame,frame.iloc[[0]]],ignore_index=True)
