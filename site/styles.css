@@ -43,3 +43,68 @@ h1 em{ text-shadow:0 0 42px rgba(145,242,208,.18) }
 .button{position:relative;overflow:hidden}
 .button:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.orbit-a,.orbit-b,.orbit-c,.core,.orbit-dot{animation:none}}
+
+
+/* CEUNIA LUMEN OMEGA · chromatic evolution */
+:root{
+ --bg:#070b18;--panel:#0d1428;--panel2:#141e38;--ink:#f5f7ff;--muted:#aab4ce;
+ --line:rgba(177,195,255,.16);--mint:#00e5d0;--cyan:#35a7ff;--gold:#ffc857;
+ --violet:#a66bff;--lime:#c7ff38;--max:1180px;
+ --glow:rgba(0,229,208,.2)
+}
+body{
+ background-color:var(--bg);
+ background-image:radial-gradient(ellipse at 12% 8%,rgba(53,167,255,.13),transparent 32%),
+ radial-gradient(ellipse at 86% 28%,rgba(166,107,255,.12),transparent 34%),
+ radial-gradient(ellipse at 52% 92%,rgba(0,229,208,.07),transparent 38%);
+}
+.topbar{background:rgba(7,11,24,.86);border-bottom-color:rgba(166,107,255,.2)}
+.brand-mark{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 25px rgba(53,167,255,.2)}
+.brand-mark span{color:var(--gold)}
+.eyebrow,.card-index,.evidence-stamp span,.evidence-stamp small{color:var(--cyan)}
+.eyebrow i{background:var(--lime);box-shadow:0 0 15px var(--lime)}
+h1 em,h2 em{background:linear-gradient(100deg,var(--mint),var(--cyan) 48%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.hero{
+ background:
+ radial-gradient(ellipse at 76% 48%,rgba(166,107,255,.2),transparent 37%),
+ radial-gradient(ellipse at 62% 62%,rgba(0,229,208,.13),transparent 35%),
+ linear-gradient(120deg,#070b18,#0b1530 62%,#11132b);
+}
+.hero:after{background:radial-gradient(circle,rgba(166,107,255,.12),rgba(53,167,255,.04) 44%,transparent 72%)}
+.hero-grid{background-image:linear-gradient(rgba(135,167,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(135,167,255,.045) 1px,transparent 1px)}
+.primary,.light{background:linear-gradient(110deg,var(--mint),#8dffe9);color:#06131c;box-shadow:0 8px 34px rgba(0,229,208,.16)}
+.primary:hover,.light:hover{background:linear-gradient(110deg,#b8fff4,var(--lime))}
+.orbit{border-color:rgba(53,167,255,.4)}
+.orbit-a{border-color:rgba(0,229,208,.5)}
+.orbit-b{border-color:rgba(166,107,255,.42)}
+.orbit-c{border-color:rgba(255,200,87,.28)}
+.core{border-color:var(--mint);background:radial-gradient(circle,rgba(0,229,208,.18),rgba(7,11,24,.94) 68%);box-shadow:0 0 85px rgba(0,229,208,.16),0 0 130px rgba(166,107,255,.1),inset 0 0 30px rgba(0,229,208,.12)}
+.core span{color:var(--mint)}.core b{color:var(--gold)}
+.orbit-dot{background:var(--lime);box-shadow:0 0 20px var(--lime)}
+.ticker{background:linear-gradient(90deg,rgba(53,167,255,.06),rgba(166,107,255,.07),rgba(0,229,208,.06))}
+.ticker b{color:var(--lime)}
+.section-kicker{color:var(--violet)}
+.cycle span,.principle-grid b{color:var(--cyan)}
+.cycle .albedrio{background:linear-gradient(135deg,rgba(255,200,87,.12),rgba(166,107,255,.12));box-shadow:inset 0 0 0 1px rgba(255,200,87,.55)}
+.cycle .albedrio strong{color:var(--gold)}
+.service-card{background:linear-gradient(155deg,rgba(19,30,57,.96),rgba(10,17,34,.96));border-color:rgba(135,167,255,.17)}
+.service-card:nth-child(4n+1) .card-symbol{color:var(--mint)}
+.service-card:nth-child(4n+2) .card-symbol{color:var(--cyan)}
+.service-card:nth-child(4n+3) .card-symbol{color:var(--violet)}
+.service-card:nth-child(4n) .card-symbol{color:var(--gold)}
+.service-card.featured{background:linear-gradient(145deg,rgba(0,229,208,.13),rgba(13,20,40,.97) 62%,rgba(166,107,255,.1));border-color:rgba(0,229,208,.36)}
+.service-card:hover{border-color:rgba(0,229,208,.62);box-shadow:0 18px 55px rgba(0,0,0,.2),0 0 35px rgba(0,229,208,.06)}
+.service-card a,.inline-link{color:var(--mint)}
+.service-card:after{background:rgba(166,107,255,.22)}
+.principle-grid>div:hover{border-color:var(--violet)}
+.evidence-stamp{border-color:rgba(255,200,87,.42);background:radial-gradient(circle,rgba(255,200,87,.1),transparent 72%)}
+.evidence-stamp span,.evidence-stamp small{color:var(--gold)}
+.contact{background:radial-gradient(ellipse at 20% 0%,rgba(53,167,255,.15),transparent 45%),radial-gradient(ellipse at 80% 30%,rgba(166,107,255,.18),transparent 48%),#090f21}
+.contact:before{border-color:rgba(0,229,208,.14);box-shadow:0 0 0 35px rgba(0,229,208,.025),0 0 0 70px rgba(0,229,208,.014)}
+.contact:after{border-color:rgba(166,107,255,.16);box-shadow:0 0 0 35px rgba(166,107,255,.025),0 0 0 70px rgba(166,107,255,.014)}
+.button:focus-visible,a:focus-visible,button:focus-visible{outline-color:var(--lime)}
+@media(prefers-reduced-motion:no-preference){
+ .hero .core{animation:core-pulse 5s ease-in-out infinite, hue-breathe 12s ease-in-out infinite}
+ .service-card{transition:transform .28s,border-color .28s,box-shadow .28s}
+}
+@keyframes hue-breathe{0%,100%{filter:hue-rotate(0deg)}50%{filter:hue-rotate(35deg)}}
