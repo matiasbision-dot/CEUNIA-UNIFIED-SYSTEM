@@ -238,7 +238,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [Contrato técnico de capacidades evolutivas](../ceunia/evolutionary_capabilities.py) y [tests](../tests/test_evolutionary_capabilities.py).
 - [Explorador local Meta-Serendipia Ω](../experiments/meta-serendipia-omega/README.md).
 - [Potenciador Contextual CEUNIA Ω2](CEUNIA_CONTEXTUAL_POTENCIADOR_OMEGA2.md): selector contextual con guardrails, seis tests y CI 8/8; recomendación separada de autorización y ejecución.
-- [Validación del Potenciador Contextual Ω3](CEUNIA_CONTEXTUAL_POTENCIADOR_VALIDATION_OMEGA3.md): protocolo pareado multi-semilla, bootstrap por semilla y replay del selector; requiere CSV OOS auditable.
+- [Validación del Potenciador Contextual Ω3](CEUNIA_CONTEXTUAL_POTENCIADOR_VALIDATION_OMEGA3.md): protocolo pareado multi-semilla, bootstrap por semilla y replay del selector; requiere CSV OOS auditable.\n- [Auditoría nativa MetaPotercia Ω3.1](CEUNIA_METAPOTERCIA_NATIVE_AUDIT_OMEGA31.md): compara MAE pareado por familia/semilla sin inventar costo, riesgo o inercia; compatible con episode_results.csv.
 
 
 - [Artefactos Colab recuperados de Potercia/MetaPotercia](CEUNIA_POTERCIA_SERENDIPITY_INTEGRATION_OMEGA1.md#8-recuperación-adicional-desde-la-biblioteca-ceunia): Poterciador Integrado v2 y MetaPotercia Ω v1.0 con reporte, CSV y runner.
