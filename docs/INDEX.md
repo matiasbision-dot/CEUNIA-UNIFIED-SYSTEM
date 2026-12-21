@@ -246,4 +246,5 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 - [Selector Contextual Robusto CEUNIA Ω3.2](CEUNIA_CONTEXTUAL_SELECTOR_OMEGA32.md): promoción por contexto con límite inferior de confianza, consistencia entre semillas y fallback conservador a Core.
 - [Instrumentación de guardrails CEUNIA Ω3.3](CEUNIA_METAPOTERCIA_OMEGA33_GUARDRAILS.md): medición explícita de costo, riesgo de desempeño e inercia con abstención ante métricas indefinidas.
+- [Gobernanza de evolución metaobservada Ω3.3+](CEUNIA_META_EVOLUTION_GOVERNANCE_OMEGA33.md): metaauditoría, Memoria Viva encadenada, Punto Albedrío consultivo, validación de serendipia e INTER-IA con atribución.
 - [Auditoría contextual Ω3.2 del benchmark sintético Ω40K](CEUNIA_OMEGA32_CONTEXT_AUDIT_40K.md): bootstrap pareado por semillas y abstención explícita por guardrails no medidos.
