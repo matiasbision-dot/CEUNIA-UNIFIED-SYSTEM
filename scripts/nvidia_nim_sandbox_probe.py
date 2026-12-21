@@ -73,6 +73,7 @@ def main() -> int:
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "endpoint_host": parsed.hostname,
         "models_count": len(model_ids),
+        "model_ids": model_ids,
         "models_sha256": digest(model_ids),
         "latency_ms": round((time.monotonic() - started) * 1000),
         "prompt_sha256": None,
