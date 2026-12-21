@@ -267,6 +267,7 @@ Usar esta plantilla por cada aporte prioritario:
 - [Registro Maestro de Experimentos y Evidencia](REGISTRO_MAESTRO_EXPERIMENTOS_EVIDENCIA.md)
 - [Catálogo Maestro Ampliado de Evidencia](CEUNIA_CATALOGO_MAESTRO_EVIDENCIA_AMPLIADO.md)
 - [Estándar evolutivo de Punto Albedrío](PUNTO_ALBEDRIO_ESTANDAR_EVOLUTIVO.md)
+- [Síntesis maestra y registro de evidencia de Punto Albedrío Ω1](CEUNIA_PA_MASTER_SYNTHESIS_OMEGA1.md)
 - [PR #35: Master Evolution v1.4, histórico](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/35)
 - [PR #238: preservación del archivo histórico v1.4](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/238)
 - [PR #225: preservación del Documento Maestro del 14/12](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/225)
