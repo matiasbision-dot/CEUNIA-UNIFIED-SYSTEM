@@ -21,5 +21,15 @@ Recommendation is not authorization. Selection is not execution. The selector do
 - PR #286 merged into `main` as squash commit `6bdedbb6f98ae5ed27aef39258be78a5dfd8e101`.
 - Code, tests, and this document were fetched again from `main` after merge.
 
+## Runtime integration Ω2.1
+The selector is connected to the existing `NeogenesisRuntime` through `recommend_potentiation`. The method accepts typed, caller-supplied candidate evidence, evaluates the requested context, maps the recommendation to a Punto Albedrío checkpoint, and appends it to the existing hash-chained ledger. It does not create a parallel runtime.
+
+- `POTENTIATE` maps to a PA `transform` recommendation.
+- `KEEP_BASELINE` maps to `continue`.
+- `WAIT_FOR_EVIDENCE` maps to `wait`.
+- The checkpoint records the selector rationale, evidence references, and initiator attribution.
+- Authorization remains `not_granted`; execution remains `not_executed`.
+- Integration tests cover eligible recommendations, missing context evidence, guardrail rejection, typed input validation, and ledger integrity.
+
 ## Maturity boundary
-The component is implemented and CI-tested, but remains an isolated recommendation component. It is not wired into a production runtime or autonomous execution loop. CI success verifies the repository checks, not real-world efficacy. The thresholds remain provisional. Production promotion requires paired uncertainty intervals, multi-seed robustness, representative real-world evaluation, and explicit integration review.
+The selector and its NEOGÉNESIS recommendation bridge are implemented as local code and covered by automated tests. They remain advisory: no candidate is applied, no model weights are changed, no resources are allocated, and no external action is executed. CI success verifies repository checks, not real-world efficacy. Thresholds remain provisional. Production promotion requires paired uncertainty intervals, multi-seed robustness, representative real-world evaluation, and explicit integration review.
