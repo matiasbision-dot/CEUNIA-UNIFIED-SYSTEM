@@ -1,0 +1,82 @@
+name: CEUNIA MetaPotercia Omega 40K
+
+on:
+  workflow_dispatch:
+    inputs:
+      seeds:
+        description: Seeds per synthetic family (4 families x 5 arms x seeds)
+        required: true
+        default: "2000"
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - "experiments/metapotercia_omega_v1.py"
+      - ".github/workflows/metapotercia-omega40k.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: metapotercia-omega40k-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    name: Run paired MetaPotercia benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install benchmark dependencies
+        run: python -m pip install --upgrade pip numpy pandas matplotlib
+
+      - name: Run 40K synthetic episodes
+        run: |
+          SEEDS="${{ inputs.seeds || '2000' }}"
+          case "$SEEDS" in
+            ''|*[!0-9]*) echo "seeds must be a positive integer"; exit 2 ;;
+          esac
+          if [ "$SEEDS" -lt 2 ]; then echo "seeds must be >= 2"; exit 2; fi
+          python experiments/metapotercia_omega_v1.py \
+            --seeds "$SEEDS" \
+            --steps 520 \
+            --out artifacts/metapotercia_omega40k
+
+      - name: Verify episode count and checksums
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import pandas as pd
+          out = Path("artifacts/metapotercia_omega40k")
+          raw = pd.read_csv(out / "episode_results.csv")
+          report = json.loads((out / "experiment_report.json").read_text())
+          expected = int(report["seeds_per_family"]) * len(report["families"]) * len(report["arms"])
+          if len(raw) != expected:
+              raise SystemExit(f"Expected {expected} rows, got {len(raw)}")
+          if raw.duplicated(["family", "seed", "arm"]).any():
+              raise SystemExit("Duplicate family/seed/arm episode rows")
+          if raw["MAE"].isna().any():
+              raise SystemExit("Missing MAE values")
+          print(f"PASS: {len(raw)} episodes; {report['seeds_per_family']} seeds/family; {len(report['families'])} families; {len(report['arms'])} arms")
+          print((out / "SHA256SUMS.txt").read_text())
+          PY
+
+      - name: Upload reproducible results
+        uses: actions/upload-artifact@v4
+        with:
+          name: CEUNIA-MetaPotercia-Omega40K-${{ github.run_number }}
+          path: artifacts/metapotercia_omega40k/
+          if-no-files-found: error
+          retention-days: 90
