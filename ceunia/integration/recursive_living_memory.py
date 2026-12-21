@@ -23,6 +23,15 @@ def _canonical(value: Any) -> str:
 def _hash(value: Any) -> str:
     return hashlib.sha256(_canonical(value).encode("utf-8")).hexdigest()
 
+def _validate_memory(memory: Mapping[str, Any]) -> None:
+    if memory.get("schema") != MEMORY_SCHEMA or not isinstance(memory.get("episodes"), list):
+        raise ValueError("invalid_recursive_memory")
+    expected = _hash({k: v for k, v in memory.items() if k != "memory_hash"})
+    if memory.get("memory_hash") != expected:
+        raise ValueError("memory_integrity_check_failed")
+
+
+
 
 def _utc(value: str) -> str:
     if not isinstance(value, str) or not value.strip():
@@ -107,9 +116,11 @@ def append_episode(
 ) -> dict[str, Any]:
     """Return a new append-only memory value; never mutate input memory or cycle."""
     observed = _utc(observed_at_utc)
-    current = dict(memory or {"schema": MEMORY_SCHEMA, "episodes": []})
-    if current.get("schema") != MEMORY_SCHEMA or not isinstance(current.get("episodes"), list):
-        raise ValueError("invalid_recursive_memory")
+    if memory is None:
+        current = {"schema": MEMORY_SCHEMA, "episodes": []}
+    else:
+        _validate_memory(memory)
+        current = json.loads(_canonical(memory))
     observation = observe_observation(cycle)
     episode = {
         "episode_id": "episode-" + _hash({
@@ -145,9 +156,8 @@ def record_feedback(
     reviewed = _utc(reviewed_at_utc)
     if not isinstance(reviewer, str) or not reviewer.strip():
         raise ValueError("reviewer_required")
+    _validate_memory(memory)
     result = json.loads(_canonical(memory))
-    if result.get("schema") != MEMORY_SCHEMA:
-        raise ValueError("invalid_recursive_memory")
     episode = next((item for item in result.get("episodes", []) if item.get("episode_id") == episode_id), None)
     if episode is None:
         raise ValueError("episode_not_found")
@@ -155,6 +165,8 @@ def record_feedback(
     allowed = set(episode.get("proposal_ids", []))
     if not allowed:
         raise ValueError("episode_has_no_labelable_proposal_ids")
+    if episode.get("feedback"):
+        raise ValueError("feedback_already_recorded")
     if set(labels) - allowed:
         raise ValueError("feedback_references_unknown_proposal")
     if any(label not in LABELS for label in labels.values()):
