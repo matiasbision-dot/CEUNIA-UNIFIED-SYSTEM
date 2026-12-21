@@ -245,3 +245,4 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [Artefactos Colab recuperados de Potercia/MetaPotercia](CEUNIA_POTERCIA_SERENDIPITY_INTEGRATION_OMEGA1.md#8-recuperación-adicional-desde-la-biblioteca-ceunia): Poterciador Integrado v2 y MetaPotercia Ω v1.0 con reporte, CSV y runner.
 
 - [Selector Contextual Robusto CEUNIA Ω3.2](CEUNIA_CONTEXTUAL_SELECTOR_OMEGA32.md): promoción por contexto con límite inferior de confianza, consistencia entre semillas y fallback conservador a Core.
+- [Auditoría contextual Ω3.2 del benchmark sintético Ω40K](CEUNIA_OMEGA32_CONTEXT_AUDIT_40K.md): bootstrap pareado por semillas y abstención explícita por guardrails no medidos.
