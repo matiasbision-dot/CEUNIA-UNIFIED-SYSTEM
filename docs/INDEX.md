@@ -148,6 +148,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Evidencia y Punto Albedrío
 
 - [Demo end-to-end de evidencia + Punto Albedrío](CEUNIA_EVIDENCE_PA_DEMO_V1.md)
+- [Síntesis maestra y registro de evidencia de Punto Albedrío Ω1](CEUNIA_PA_MASTER_SYNTHESIS_OMEGA1.md)
 
 ## Meta-Administrador Universal Ω19
 
