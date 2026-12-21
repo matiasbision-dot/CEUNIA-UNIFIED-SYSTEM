@@ -1,0 +1,27 @@
+name: DOTS-TRIAD reproducibility
+on:
+  pull_request:
+    paths:
+      - "experiments/dots-triad/**"
+      - ".github/workflows/dots-triad.yml"
+  push:
+    branches: [main]
+    paths:
+      - "experiments/dots-triad/**"
+      - ".github/workflows/dots-triad.yml"
+permissions:
+  contents: read
+jobs:
+  synthetic-experiment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax check
+        run: node --check experiments/dots-triad/run.mjs
+      - name: Reproducibility and safety tests
+        run: node experiments/dots-triad/test.mjs
+      - name: Run baseline report
+        run: node experiments/dots-triad/run.mjs 20261221 20
