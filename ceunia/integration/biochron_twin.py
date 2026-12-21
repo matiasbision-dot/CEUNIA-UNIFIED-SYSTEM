@@ -14,6 +14,32 @@ def _canonical(value: Any) -> str:
 def _sha(value: Any) -> str:
     return hashlib.sha256(_canonical(value).encode("utf-8")).hexdigest()
 
+def _validate_event(event: Mapping[str, Any], *, twin_id: str) -> None:
+    if event.get("schema") != EVENT_SCHEMA or event.get("twin_id") != twin_id:
+        raise ValueError("invalid_event_schema_or_twin_id")
+    if event.get("evidence_type") not in EVIDENCE:
+        raise ValueError("invalid_event_evidence_type")
+    if not isinstance(event.get("event_id"), str) or not isinstance(event.get("event_sha256"), str):
+        raise ValueError("event_hashes_required")
+    identity = {k: v for k, v in event.items() if k not in {"event_id", "event_sha256"}}
+    if event["event_id"] != _sha(identity):
+        raise ValueError("event_id_integrity_check_failed")
+    without_event_hash = {k: v for k, v in event.items() if k != "event_sha256"}
+    if event["event_sha256"] != _sha(without_event_hash):
+        raise ValueError("event_integrity_check_failed")
+
+
+def _validate_ledger(ledger: Mapping[str, Any]) -> None:
+    if ledger.get("schema") != SCHEMA or not isinstance(ledger.get("events"), list):
+        raise ValueError("unsupported_or_invalid_ledger")
+    expected = _sha({k: v for k, v in ledger.items() if k != "ledger_sha256"})
+    if ledger.get("ledger_sha256") != expected:
+        raise ValueError("ledger_integrity_check_failed")
+    for event in ledger["events"]:
+        _validate_event(event, twin_id=ledger.get("twin_id"))
+
+
+
 def _utc(value: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise ValueError("timestamp_required")
@@ -55,10 +81,8 @@ def make_event(*, twin_id: str, actor_id: str, observed_at_utc: str, event_type:
     return body
 
 def append_event(ledger: Mapping[str, Any], event: Mapping[str, Any]) -> dict[str, Any]:
-    if ledger.get("schema") != SCHEMA or event.get("schema") != EVENT_SCHEMA:
-        raise ValueError("unsupported_schema")
-    if event.get("twin_id") != ledger.get("twin_id"):
-        raise ValueError("event_twin_id_mismatch")
+    _validate_ledger(ledger)
+    _validate_event(event, twin_id=ledger.get("twin_id"))
     events = list(ledger.get("events", []))
     existing = next((item for item in events if item.get("event_id") == event.get("event_id")), None)
     if existing is not None:
@@ -66,8 +90,6 @@ def append_event(ledger: Mapping[str, Any], event: Mapping[str, Any]) -> dict[st
             raise ValueError("event_id_collision")
         return dict(ledger)
     candidate = dict(event)
-    if candidate.get("event_sha256") != _sha({k: v for k, v in candidate.items() if k != "event_sha256"}):
-        raise ValueError("event_integrity_check_failed")
     events.append(candidate)
     events.sort(key=lambda item: (item["observed_at_utc"], item["actor_id"], item["sequence"], item["event_id"]))
     result = {**dict(ledger), "events": events}
@@ -99,8 +121,8 @@ def estimate_keratin_growth(*, baseline_at_utc: str, observed_at_utc: str,
 def reconcile_ledgers(local: Mapping[str, Any], remote: Mapping[str, Any], *,
                       synced_at_utc: str) -> dict[str, Any]:
     """Union immutable events, deduplicate, and surface collisions without LWW."""
-    if local.get("schema") != SCHEMA or remote.get("schema") != SCHEMA:
-        raise ValueError("unsupported_schema")
+    _validate_ledger(local)
+    _validate_ledger(remote)
     if local.get("twin_id") != remote.get("twin_id"):
         raise ValueError("twin_id_mismatch")
     merged: dict[str, dict[str, Any]] = {}
@@ -125,6 +147,7 @@ def reconcile_ledgers(local: Mapping[str, Any], remote: Mapping[str, Any], *,
     return body
 
 def latest_snapshot(ledger: Mapping[str, Any]) -> dict[str, Any] | None:
+    _validate_ledger(ledger)
     snapshots = [e for e in ledger.get("events", []) if e.get("event_type") == "twin.snapshot"]
     if not snapshots:
         return None
