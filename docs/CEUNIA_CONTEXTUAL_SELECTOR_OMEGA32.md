@@ -17,7 +17,7 @@ A candidate is eligible only in its exact predeclared context when all condition
 Defaults are provisional policy values, not validated universal constants. Eligible candidates are ranked by conservative lower confidence bound, then cross-seed consistency, mean gain, and lower incremental cost. If none qualifies, retain Core. If no evidence exists for the requested context, wait for evidence.
 
 ## Data contract
-Callers provide one ContextCandidateSummary per candidate and context: seed_count, sample_count, mean_relative_gain, ci_lower, ci_upper, positive_seed_fraction, incremental_cost, risk, inertia, and durable evidence_refs. Confidence intervals and seed consistency must be computed upstream from paired, independent seed-level OOS aggregates. The selector deliberately does not manufacture these quantities from pooled averages.
+Callers provide one ContextCandidateSummary per candidate and context: seed_count, sample_count, mean_relative_gain, ci_lower, ci_upper, explicit ci_confidence (must be 0.95), positive_seed_fraction, incremental_cost, risk, inertia, and at least one durable evidence_ref. Cost, risk, and inertia are mandatory, never silently defaulted to zero. Confidence intervals and seed consistency must be computed upstream from paired, independent seed-level OOS aggregates. The selector deliberately does not manufacture these quantities from pooled averages.
 
 ## Governance
 - Recommendation is not authorization; selection is not execution.
