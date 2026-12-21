@@ -30,6 +30,21 @@ def validate_memory(memory: Mapping[str, Any]) -> None:
         raise ValueError("memory_integrity_check_failed")
 
 
+def validate_temporal_cycle(cycle: Mapping[str, Any]) -> None:
+    _require_mapping(cycle, "invalid_temporal_cycle")
+    if cycle.get("schema") != CYCLE_SCHEMA:
+        raise ValueError("unsupported_temporal_cycle_schema")
+    required = ("past", "present", "future", "events")
+    if any(key not in cycle for key in required):
+        raise ValueError("temporal_cycle_identity_fields_required")
+    identity = {key: cycle[key] for key in ("schema", "past", "present", "future", "events")}
+    expected = sha256_json(identity)
+    if cycle.get("cycle_sha256") != expected:
+        raise ValueError("temporal_cycle_integrity_check_failed")
+    if cycle.get("cycle_id") != "temporal-cycle-" + expected[:20]:
+        raise ValueError("temporal_cycle_id_integrity_check_failed")
+
+
 def validate_recursive_cer(cer: Mapping[str, Any]) -> None:
     _require_mapping(cer, "invalid_recursive_cer")
     if cer.get("schema") != CER_SCHEMA:
@@ -59,9 +74,7 @@ class CEUNIAOmegaIntegrationBridge:
         episode_id: str,
         cer: Mapping[str, Any],
     ) -> dict[str, Any]:
-        _require_mapping(cycle, "invalid_temporal_cycle")
-        if cycle.get("schema") != CYCLE_SCHEMA:
-            raise ValueError("unsupported_temporal_cycle_schema")
+        validate_temporal_cycle(cycle)
         validate_memory(living_memory)
         validate_recursive_cer(cer)
 
