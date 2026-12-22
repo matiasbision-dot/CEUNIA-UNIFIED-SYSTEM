@@ -1,3 +1,4 @@
+import multiprocessing
 import os
 import tempfile
 import threading
@@ -6,6 +7,20 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 from ceunia.approval_replay_store import ApprovalReplayError, SQLiteApprovalReplayStore
+
+
+def _consume_in_process(path, barrier, outcomes, approval_id, task_id, expires_at):
+    store = SQLiteApprovalReplayStore(path)
+    barrier.wait(timeout=10)
+    try:
+        store.consume(
+            approval_id=approval_id, task_id=task_id, principal="operator",
+            provider_id="provider-a", scope="provider:invoke",
+            expires_at=datetime.fromisoformat(expires_at),
+        )
+        outcomes.put("won")
+    except ApprovalReplayError:
+        outcomes.put("rejected")
 
 
 class ApprovalReplayStoreTests(unittest.TestCase):
@@ -93,6 +108,27 @@ class ApprovalReplayStoreTests(unittest.TestCase):
                 now=datetime.now(timezone.utc),
             )
         self.assertFalse(self.store.is_consumed("approval-expired"))
+
+    def test_cross_process_consumption_has_exactly_one_winner(self):
+        ctx = multiprocessing.get_context("spawn")
+        barrier = ctx.Barrier(2)
+        outcomes = ctx.Queue()
+        expiry = (datetime.now(timezone.utc) + timedelta(minutes=5)).isoformat()
+        workers = [
+            ctx.Process(
+                target=_consume_in_process,
+                args=(self.path, barrier, outcomes, f"process-approval-{i}", "one-process-task", expiry),
+            )
+            for i in range(2)
+        ]
+        for worker in workers:
+            worker.start()
+        for worker in workers:
+            worker.join(timeout=20)
+        self.assertTrue(all(worker.exitcode == 0 for worker in workers))
+        results = [outcomes.get(timeout=2) for _ in workers]
+        self.assertEqual(results.count("won"), 1)
+        self.assertEqual(results.count("rejected"), 1)
 
     def test_parent_directory_is_created(self):
         nested_path = os.path.join(self.tmp.name, "nested", "ledger.sqlite3")
