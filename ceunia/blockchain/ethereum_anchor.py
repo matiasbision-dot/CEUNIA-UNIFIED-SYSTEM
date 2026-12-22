@@ -24,6 +24,7 @@ def prepare_ethereum_anchor(
     chain_id: int,
     network: str,
     contract_address: str | None = None,
+    artifact_type: str = "CEUNIA_CER_BUNDLE",
 ) -> dict[str, Any]:
     """Prepare a deterministic, offline manifest. No RPC, wallet, signing, or broadcast."""
     if not isinstance(cer_bundle, Mapping):
@@ -32,6 +33,8 @@ def prepare_ethereum_anchor(
         raise ValueError("chain_id_must_be_positive_integer")
     if not isinstance(network, str) or not network.strip():
         raise ValueError("network_required")
+    if not isinstance(artifact_type, str) or not artifact_type.strip():
+        raise ValueError("artifact_type_required")
     digest = _hash(cer_bundle.get("bundle_sha256"), "bundle_sha256")
     if contract_address is not None and (
         not isinstance(contract_address, str) or not _ADDRESS.fullmatch(contract_address)
@@ -41,7 +44,7 @@ def prepare_ethereum_anchor(
         "schema": "ceunia.ethereum.anchor.v1",
         "status": "PREPARED_NOT_BROADCAST",
         "artifact": {
-            "type": "CEUNIA_CER_BUNDLE",
+            "type": artifact_type.strip().upper(),
             "sha256": digest,
             "digest_bytes32": "0x" + digest,
         },

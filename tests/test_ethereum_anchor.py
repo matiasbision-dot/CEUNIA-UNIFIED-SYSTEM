@@ -16,7 +16,16 @@ class EthereumAnchorTests(unittest.TestCase):
             self.bundle, chain_id=1, network="ethereum-mainnet"
         )
         self.assertEqual(manifest["status"], "PREPARED_NOT_BROADCAST")
+        self.assertEqual(manifest["artifact"]["type"], "CEUNIA_CER_BUNDLE")
         self.assertIsNone(manifest["ethereum"]["transaction_hash"])
+
+    def test_supports_explicit_meta_nft_artifact_type(self):
+        manifest = prepare_ethereum_anchor(
+            self.bundle, chain_id=11155111, network="sepolia",
+            artifact_type="CEUNIA_META_NFT",
+        )
+        self.assertEqual(manifest["artifact"]["type"], "CEUNIA_META_NFT")
+        self.assertEqual(manifest["artifact"]["sha256"], "a" * 64)
 
     def test_rejects_bad_hash_and_chain(self):
         with self.assertRaises(ValueError):

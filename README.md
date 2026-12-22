@@ -42,6 +42,10 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - La sincronización GitHub → PostHog Data Warehouse es distinta de la telemetría SDK y no equivale a CI/CD.
 
 
+## Identidad, blockchain y activos evolutivos
+
+- [CEUNIA · Etheria · Blockchain · NFT · MetaNFT Ω v1](docs/CEUNIA_ETHERIA_BLOCKCHAIN_NFT_METANFT_OMEGA_V1.md): contrato local con adaptadores verificables CER/Ω12/Ω13, procedencia Etheria, MetaNFT y anclaje Ethereum. El manifiesto queda PREPARED_NOT_MINTED y el anclaje PREPARED_NOT_BROADCAST; no hay minteo ni transacción real.
+
 ## Arquitectura orbital, canales y Gate
 
 - [Arquitectura orbital de integración, anclaje y Gate](docs/CEUNIA_ORBITAL_ENTROPY_GATE_ARCHITECTURE_V0_1.md): especificación conceptual que distingue estados internos, macroestado compartido, anclajes, evidencia y Punto Albedrío. Trifid Loop y QMI quedan pendientes de recuperar sus definiciones canónicas.

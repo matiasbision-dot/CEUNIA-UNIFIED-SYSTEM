@@ -66,6 +66,11 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [CEUNIA Coherence, Meta-coherencia y Co-herencia — Contrato de integración v1.0](CEUNIA_COHERENCE_METACOHERENCE_COHERENCE_INTEGRATION_V1.md)
 - [CEUNIA Coherence — oferta canónica v1.0](CEUNIA_COHERENCE_OFERTA_CANONICA_V1.md)
 
+## Identidad, blockchain y activos evolutivos
+
+- [CEUNIA · Etheria · Blockchain · NFT · MetaNFT Ω v1](CEUNIA_ETHERIA_BLOCKCHAIN_NFT_METANFT_OMEGA_V1.md): integración conceptual y contrato local MetaNFT, enlazado con CER y el anclaje Ethereum existente. No implica minteo ni operación on-chain.
+- [Preparación de anclajes CER/MetaNFT en Ethereum](CEUNIA_BLOCKCHAIN_ETHEREUM_ANCHOR_V1.md): manifiesto offline tipado, sin RPC, firma ni broadcast.
+
 ## Productos, pilotos y desarrollo comercial
 
 - [CEUNIA_ATICMA_INSTITUTIONAL_BRIEF.md](CEUNIA_ATICMA_INSTITUTIONAL_BRIEF.md)
