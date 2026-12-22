@@ -50,7 +50,10 @@ memory.close()
 
 ## Límites y controles
 - Runtime de referencia local; no es un servicio desplegado ni una conexión MCP/A2A remota.
-- HumanApproval es un objeto local, no una credencial firmada. Producción requiere CEUNIA TRUST con identidad autenticada, firma, revocación y autorización server-side.
+- El modo legado `HumanApproval` es un objeto local y no una credencial firmada; se conserva solo para demos/tests.
+- El modo seguro `require_signed_approvals=True` exige un `SignedApprovalClaim`, un verificador Ed25519 confiable, emisor/controlador configurados y un `SQLiteApprovalReplayStore` persistente. Verifica la firma y los bindings exactos, consume durablemente `approval_id` + `task_id` y solo después solicita reserva de presupuesto al adaptador.
+- La firma vincula el digest SHA-256 del sobre completo de la tarea: ID, capacidad, principal, scope, recurso, límites y payload. El digest de payload separado se conserva para trazabilidad.
+- La configuración de registro de claves debe proceder de una fuente autenticada y administrada. La integración no resuelve por sí sola distribución autenticada, revocación inmediata entre instancias, KMS/HSM, cifrado/backup de SQLite ni aislamiento multi-tenant.
 - Los adaptadores pueden tener efectos externos; solo deben registrarse adaptadores confiables y limitar sus capacidades. Los tests usan proveedores simulados.
 - La memoria debe apuntar a un archivo SQLite persistente. Backups, cifrado, control de acceso, retención y anclaje externo siguen pendientes de despliegue.
 - SHA-256 demuestra integridad del contenido registrado, no verdad, autoría ni fecha externa.
