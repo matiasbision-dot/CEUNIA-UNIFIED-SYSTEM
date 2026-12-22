@@ -203,17 +203,41 @@ class EvolutionRuntime:
             if result.provider_id!=adapter.provider_id: raise ValueError("provider_identity_mismatch")
             if not isinstance(result.output,Mapping): raise ValueError("provider_output_must_be_object")
             output_hash=_digest(dict(result.output))
-            if not math.isfinite(float(result.cost_usd)) or result.cost_usd<0 or result.latency_ms<0:
+            actual_cost=float(result.cost_usd)
+            actual_latency=int(result.latency_ms)
+            if not math.isfinite(actual_cost) or actual_cost<0 or actual_latency<0:
                 raise ValueError("provider_usage_metadata_invalid")
         except Exception as exc:
             event=self._append(task.task_id,"EXECUTION_FAILED",{
                 "task_id":task.task_id,"provider_id":adapter.provider_id,"error_type":type(exc).__name__})
             return EvolutionResult(task.task_id,"FAILED",adapter.provider_id,None,None,
                                    (event["event_id"],),None,"provider_invocation_failed")
+
+        exceeded=[]
+        if task.max_cost_usd is not None and actual_cost>float(task.max_cost_usd):
+            exceeded.append("cost")
+        if task.max_latency_ms is not None and actual_latency>int(task.max_latency_ms):
+            exceeded.append("latency")
+        if exceeded:
+            event=self._append(task.task_id,"EXECUTION_LIMIT_EXCEEDED",{
+                "task_id":task.task_id,"provider_id":result.provider_id,"model_id":result.model_id,
+                "output_sha256":output_hash,"actual_cost_usd":actual_cost,
+                "actual_latency_ms":actual_latency,"exceeded_limits":exceeded,
+                "payload_sha256":plan.payload_sha256,
+                "note":"Invocation already completed; provider-side hard limits are required to prevent overruns."})
+            self.memory_engine.store(
+                content=f"Execution exceeded declared {' and '.join(exceeded)} limit(s) for capability {task.capability}",
+                memory_type="episode", source="CEUNIA Evolution Runtime", confidence=1.0,
+                tags=("runtime", task.capability, "execution-limit-breach"),
+                evidence_refs=(event["event_id"],), context=f"task_id={task.task_id}")
+            return EvolutionResult(task.task_id,"COMPLETED_WITH_LIMIT_BREACH",
+                result.provider_id,result.model_id,dict(result.output),(event["event_id"],),
+                output_hash,"provider invocation completed; actual usage exceeded declared limit(s)")
+
         event=self._append(task.task_id,"EXECUTION_COMPLETED",{
             "task_id":task.task_id,"provider_id":result.provider_id,"model_id":result.model_id,
-            "output_sha256":output_hash,"cost_usd":float(result.cost_usd),
-            "latency_ms":int(result.latency_ms),"payload_sha256":plan.payload_sha256})
+            "output_sha256":output_hash,"cost_usd":actual_cost,
+            "latency_ms":actual_latency,"payload_sha256":plan.payload_sha256})
         self.memory_engine.store(
             content=f"Execution completed for capability {task.capability}; output hash {output_hash}",
             memory_type="episode", source="CEUNIA Evolution Runtime", confidence=1.0,
