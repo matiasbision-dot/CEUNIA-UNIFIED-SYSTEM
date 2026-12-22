@@ -65,7 +65,7 @@ class Ed25519KeyRegistryVerifier:
         instant = now or datetime.now(timezone.utc)
         if instant.tzinfo is None or instant.utcoffset() is None:
             raise ValueError("now_timezone_required")
-        self._now = instant.astimezone(timezone.utc)
+        self._fixed_now = instant.astimezone(timezone.utc) if now is not None else None
         self._keys: dict[str, tuple[TrustedEd25519Key, bytes]] = {}
         for raw in entries:
             entry = raw if isinstance(raw, TrustedEd25519Key) else TrustedEd25519Key(**raw)
@@ -123,15 +123,18 @@ class Ed25519KeyRegistryVerifier:
         entry, raw_key = self._keys[key_id]
         if entry.status != "ACTIVE":
             raise ValueError("trusted_key_not_active")
+        if _claim_field(message, "key_id") != key_id:
+            raise ValueError("trusted_key_id_mismatch")
+        instant = self._fixed_now or datetime.now(timezone.utc)
         issued = _parse_time(_claim_field(message, "issued_at"), "issued_at")
         expires = _parse_time(_claim_field(message, "expires_at"), "expires_at")
-        if issued > self._now or expires <= self._now or expires <= issued:
+        if issued > instant or expires <= instant or expires <= issued:
             raise ValueError("claim_outside_key_verification_window")
         valid_from = _parse_time(entry.valid_from, "valid_from")
         valid_until = _parse_time(entry.valid_until, "valid_until") if entry.valid_until else None
         if issued < valid_from or (valid_until is not None and issued >= valid_until):
             raise ValueError("key_not_valid_at_claim_issuance")
-        if valid_until is not None and self._now >= valid_until:
+        if valid_until is not None and instant >= valid_until:
             raise ValueError("trusted_key_expired_at_verification")
         if _claim_field(message, "issuer") != entry.issuer:
             raise ValueError("trusted_key_issuer_mismatch")
