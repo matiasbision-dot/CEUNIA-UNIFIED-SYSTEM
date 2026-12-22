@@ -41,6 +41,12 @@ class EvolutionRuntimeTests(unittest.TestCase):
         self.task=EvolutionTask("task-001","summarize",{"question":"ceunia"},"human-operator",max_cost_usd=.10,max_latency_ms=200)
     def tearDown(self):
         self.memory.close(); self.tmp.cleanup()
+    def test_boolean_budget_values_are_rejected(self):
+        with self.assertRaisesRegex(ValueError,"max_cost_must_be_finite_nonnegative"):
+            EvolutionTask("task-bool-cost","summarize",{},"human",max_cost_usd=True).validate()
+        with self.assertRaisesRegex(ValueError,"max_latency_must_be_nonnegative"):
+            EvolutionTask("task-bool-latency","summarize",{},"human",max_latency_ms=True).validate()
+
     def test_plan_is_consultative_and_does_not_invoke(self):
         p=self.runtime.plan(self.task)
         self.assertEqual(p.selected_provider,"provider-cheap")
