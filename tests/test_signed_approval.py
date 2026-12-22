@@ -35,7 +35,7 @@ class SignedApprovalContractTests(unittest.TestCase):
             principal="user-01", task_id="task-01",
             provider_id="provider-01", capability="send_message",
             resource="account:123", scope="messages:create",
-            task_digest=self.digest, controller="controller-01",
+            task_digest=self.digest,
         )
         self.verifier = lambda key_id, message, signature: (
             key_id == "controller-key-01"
