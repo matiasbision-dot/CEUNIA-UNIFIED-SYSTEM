@@ -64,6 +64,21 @@ class LongitudinalLearningTests(unittest.TestCase):
         report = self.review.review()
         self.assertTrue(any("cohorts" in item for item in report[0].limitations))
 
+    def test_malformed_approved_learning_record_is_ignored(self):
+        record = self.memory.store(
+            content="Experiment MAE: positive result; baseline=broken",
+            memory_type="learning_candidate",
+            source="test",
+            evidence_refs=["run-a", "run-b"],
+            context="sample_count=12",
+        )
+        self.memory.consolidate(
+            record["memory_id"], reviewer="reviewer",
+            rationale="Malformed fixture must not crash the reader",
+            evidence_refs=["review-a", "review-b"],
+        )
+        self.assertEqual(self.review.review(), [])
+
 
 if __name__ == "__main__":
     unittest.main()
