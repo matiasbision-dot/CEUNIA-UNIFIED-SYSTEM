@@ -63,6 +63,18 @@ class EtheriaTrustTests(unittest.TestCase):
         self.assertEqual(verified["status"], "VERIFIED")
         self.assertTrue(verify_record_integrity(verified))
 
+    def test_eas_attester_must_be_the_controller(self):
+        authenticated = authenticate_identity(
+            self.record, challenge="n" * 40, signature="signature",
+            verifier=self.signature_verifier)
+        def wrong_attester(**kwargs):
+            result = self.eas_verifier(**kwargs)
+            result["attester"] = "0x" + "2" * 40
+            return result
+        with self.assertRaises(ValueError):
+            verify_identity_attestation(authenticated, attestation_uid="uid",
+                                         eas_verifier=wrong_attester)
+
     def test_eas_wrong_subject_fails_closed(self):
         authenticated = authenticate_identity(
             self.record, challenge="n" * 40, signature="signature",
