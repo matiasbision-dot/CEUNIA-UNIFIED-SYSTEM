@@ -252,3 +252,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 - [Selector Contextual Robusto CEUNIA Ω3.2](CEUNIA_CONTEXTUAL_SELECTOR_OMEGA32.md): promoción por contexto con límite inferior de confianza, consistencia entre semillas y fallback conservador a Core.
 - [Auditoría contextual Ω3.2 del benchmark sintético Ω40K](CEUNIA_OMEGA32_CONTEXT_AUDIT_40K.md): bootstrap pareado por semillas y abstención explícita por guardrails no medidos.
+
+## Aprendizaje y señales evolutivas Ω2
+
+- [CEUNIA Learning Engine Ω2.1](CEUNIA_LEARNING_ENGINE_OMEGA2_1.md): evaluación de experimentos como candidatos revisables, con aprobación explícita.
+- [CEUNIA Learning Signals Ω2.2](CEUNIA_LEARNING_SIGNALS_OMEGA2_2.md): detección de recurrencias y contradicciones entre resultados aprobados; análisis de solo lectura.
