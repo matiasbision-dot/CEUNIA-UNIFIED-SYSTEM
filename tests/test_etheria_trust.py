@@ -25,7 +25,7 @@ class EtheriaTrustTests(unittest.TestCase):
                 "attester": "0x" + "2" * 40, "chain_id": 11155111,
                 "transaction_hash": "c" * 64, "block_number": 12345,
                 "confirmed": True, "revoked": False,
-                "subject_id": kwargs["subject_id"]}
+                "subject_id": kwargs["subject_id"], "controller": kwargs["controller"]}
 
     def test_declaration_is_never_authentication(self):
         self.assertEqual(self.record["status"], "DECLARED")
@@ -45,6 +45,7 @@ class EtheriaTrustTests(unittest.TestCase):
     def test_cannot_promote_by_forging_record_status(self):
         forged = dict(self.record)
         forged["status"] = "VERIFIED"
+        forged["record_sha256"] = "0" * 64
         with self.assertRaises(ValueError):
             verify_identity_attestation(forged, attestation_uid="uid", eas_verifier=self.eas_verifier)
 
@@ -81,7 +82,8 @@ class EtheriaTrustTests(unittest.TestCase):
         revoked = revoke_identity(
             authenticated, revocation_uid="revocation-uid",
             revocation_verifier=lambda **_: {"verified": True, "transaction_hash": "e" * 64,
-                "block_number": 123, "chain_id": 11155111, "revoked": True, "confirmed": True})
+                "block_number": 123, "chain_id": 11155111, "revoked": True, "confirmed": True,
+                "controller": "0x" + "1" * 40})
         self.assertEqual(revoked["status"], "REVOKED")
         with self.assertRaises(ValueError):
             authenticate_identity(revoked, challenge="n" * 40, signature="sig",
