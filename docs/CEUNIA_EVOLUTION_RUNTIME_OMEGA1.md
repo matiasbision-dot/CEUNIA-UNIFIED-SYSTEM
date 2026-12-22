@@ -1,6 +1,6 @@
 # CEUNIA Evolution Runtime Ω1
 
-**Estado:** implementación de referencia local, pendiente de revisión y CI.  
+**Estado:** implementación de referencia local; CI del head `41059aeeec9283008074ca5b49f4e22a3b296cd6` aprobado (9/9 workflows); revisión de seguridad y staging pendientes.  
 **Propósito:** cerrar un primer circuito vertical entre INTER-IA, META-IA Router, Punto Albedrío, ejecución supervisada y Memoria Viva/CER.
 
 ## Flujo
