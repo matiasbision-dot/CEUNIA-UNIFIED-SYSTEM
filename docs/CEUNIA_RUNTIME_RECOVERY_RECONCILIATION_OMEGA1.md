@@ -25,7 +25,7 @@ RESERVATION_INTENT / RESERVED / DISPATCH_INTENT
 - `AUTHORIZED`: signed approval has been verified and durable anti-replay consumption completed.
 - `RESERVATION_INTENT`: runtime is about to ask the provider adapter for a budget reservation.
 - `RESERVED`: adapter returned a reservation matching the exact cap and deadline.
-- `DISPATCH_INTENT`: durable record written immediately before calling `invoke_reserved()`.
+- `DISPATCH_INTENT`: durable record written immediately before calling `invoke_reserved_idempotent()` with a stable task-bound key.
 - `COMPLETED`: provider returned a structurally valid result and result metadata was journaled.
 - `FAILED_PRE_DISPATCH`: failure occurred before provider invocation intent.
 - `OUTCOME_UNKNOWN`: invocation may have reached the provider; automatic retry is prohibited.
