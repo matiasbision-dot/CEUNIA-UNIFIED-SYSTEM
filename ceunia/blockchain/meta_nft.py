@@ -102,7 +102,7 @@ def prepare_meta_nft(*, asset_id: str, title: str, asset_type: str, version: str
         })
     normalized_attestations.sort(key=lambda x: (x["service"], x["uid"]))
     content = {
-        "schema": "ceunia.met nft.asset.v1".replace(" ", ""),
+        "schema": "ceunia.meta_nft.asset.v1",
         "asset_id": asset_id, "title": title, "asset_type": asset_type, "version": version,
         "parent_asset_id": _text(parent_asset_id, "parent_asset_id") if parent_asset_id is not None else None,
         "evidence_refs": _evidence_refs(evidence_refs), "contributors": normalized_contributors,
