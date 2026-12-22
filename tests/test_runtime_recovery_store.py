@@ -59,6 +59,17 @@ class RuntimeRecoveryStoreTests(unittest.TestCase):
         self.assertFalse(recovered["metadata"]["automatic_retry"])
         self.assertEqual(self.store.unresolved(), [])
 
+    def test_interrupted_during_reservation_requires_reconciliation(self):
+        self.create()
+        self.store.transition("task-1", expected_state="AUTHORIZED",
+                              new_state="RESERVATION_INTENT",
+                              metadata={"reservation_idempotency_key": "stable-key"})
+        recovered = self.store.mark_interrupted_as_unknown("task-1")
+        self.assertEqual(recovered["state"], "OUTCOME_UNKNOWN")
+        self.assertFalse(recovered["metadata"]["automatic_retry"])
+        self.assertEqual(recovered["metadata"]["recovery"],
+                         "interrupted_requires_reconciliation")
+
     def test_dispatch_intent_never_auto_retries(self):
         self.create()
         self.store.transition("task-1", expected_state="AUTHORIZED",
