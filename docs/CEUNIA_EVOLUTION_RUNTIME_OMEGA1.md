@@ -56,7 +56,9 @@ memory.close()
 - SHA-256 demuestra integridad del contenido registrado, no verdad, autoría ni fecha externa.
 - CER conserva hashes y metadatos, no prompts ni respuestas completas.
 - El ranking por costo y latencia es una política simple, no una evaluación de calidad del modelo.
-- Los límites de costo/latencia filtran estimaciones antes de invocar. El runtime registra `COMPLETED_WITH_LIMIT_BREACH` si el uso real excede esos valores, pero la invocación ya ocurrió: para impedir sobrecostos se necesitan límites duros aplicados por el proveedor/adaptador antes y durante la llamada.
+- Las estimaciones solo sirven para selección. Antes de invocar, el runtime exige límites explícitos de costo y latencia y un adaptador que implemente `reserve()` + `invoke_reserved()`. La reserva debe devolver proveedor, ID, límites exactos, deadline y `hard_enforced=True`; cualquier ausencia o discrepancia bloquea la invocación.
+- La declaración `hard_enforced=True` es un contrato del adaptador, no una prueba criptográfica de cumplimiento del proveedor. Cada adaptador real requiere certificación técnica específica, pruebas de cancelación/timeout y evidencia del proveedor.
+- El runtime conserva una auditoría post-invocación y registra `COMPLETED_WITH_LIMIT_BREACH` si el uso real supera los límites declarados. Esa comprobación posterior detecta incumplimientos, no evita por sí sola un gasto ya realizado.
 
 ## Validación
 ~~~bash
