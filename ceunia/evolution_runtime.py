@@ -109,7 +109,7 @@ class EvolutionRuntime:
         self.memory=memory
         self.adapters={a.provider_id:a for a in adapters}
         if len(self.adapters)!=len(adapters): raise ValueError("provider_ids_must_be_unique")
-        self._plans: dict[str,EvolutionPlan]={}
+        self._plans: dict[str,EvolutionPlan]={}\n        self._used_approval_ids: set[str]=set()
 
     def _append(self, task_id: str, event_type: str, payload: Mapping[str,Any]) -> Mapping[str,Any]:
         return self.memory.append(f"{task_id}:{uuid.uuid4()}",event_type,dict(payload))
@@ -170,7 +170,7 @@ class EvolutionRuntime:
         expiry=_utc(approval.expires_at,"approval_expires_at")
         if (approval.principal!=task.requested_by or approval.task_id!=task.task_id
             or approval.provider_id!=plan.selected_provider or approval.scope!=task.required_scope
-            or datetime.now(timezone.utc)>=expiry or not approval.approval_id.strip()):
+             or datetime.now(timezone.utc)>=expiry or not approval.approval_id.strip()\n            or approval.approval_id in self._used_approval_ids):
             self._append(task.task_id,"EXECUTION_REJECTED",{
                 "task_id":task.task_id,"approval_id":approval.approval_id,
                 "reason":"approval_scope_principal_provider_or_expiry_mismatch"})
