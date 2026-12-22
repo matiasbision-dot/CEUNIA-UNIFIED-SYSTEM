@@ -267,6 +267,34 @@ class EvolutionRuntimeTests(unittest.TestCase):
         self.assertTrue(completed["metadata"]["reservation_idempotency_key"])
         self.assertTrue(completed["metadata"]["invocation_idempotency_key"])
 
+    def test_secure_mode_rejects_provider_without_idempotency_contract_before_consuming(self):
+        class NonIdempotentProvider:
+            provider_id="non-idempotent"
+            def capabilities(self): return ("summarize",)
+            def estimate(self, task): return ProviderEstimate(.01,50)
+            def reserve(self, task, *, max_cost_usd, max_latency_ms, deadline_at):
+                raise AssertionError("reservation must not be attempted")
+            def invoke_reserved(self, task, reservation):
+                raise AssertionError("provider must not be invoked")
+        provider=NonIdempotentProvider()
+        replay=SQLiteApprovalReplayStore(os.path.join(self.tmp.name,"idempotency-replay.sqlite3"))
+        runtime=EvolutionRuntime(
+            self.memory,[provider],require_signed_approvals=True,
+            approval_verifier=lambda key_id,message,signature: True,
+            approval_replay_store=replay,
+            execution_recovery_store=SQLiteRuntimeRecoveryStore(
+                os.path.join(self.tmp.name,"idempotency-recovery.sqlite3")),
+            approval_issuer="issuer",approval_controller="controller")
+        task=EvolutionTask("task-no-idempotency","summarize",{"question":"x"},
+            "human",resource="resource:x",max_cost_usd=.1,max_latency_ms=200)
+        plan=runtime.plan(task)
+        legacy=HumanApproval("legacy","human",task.task_id,plan.selected_provider,
+            task.required_scope,datetime.now(timezone.utc)+timedelta(minutes=5))
+        with self.assertRaisesRegex(PermissionError,"provider_idempotency_contract_required"):
+            runtime.execute(task,plan,legacy)
+        self.assertFalse(replay.is_consumed("legacy"))
+        self.assertEqual(runtime.execution_recovery_store.get(task.task_id),None)
+
     def test_signed_mode_rejects_legacy_human_approval(self):
         private=Ed25519PrivateKey.generate()
         public=private.public_key().public_bytes(
