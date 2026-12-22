@@ -280,6 +280,7 @@ class EvolutionRuntime:
             approval_provider=approval.provider_id
             approval_scope=approval.scope
             approval_fingerprint=claim_fingerprint
+            replay_consumed_at=receipt["consumed_at"]
         else:
             if not isinstance(approval,HumanApproval):
                 raise PermissionError("legacy_human_approval_required")
@@ -299,13 +300,15 @@ class EvolutionRuntime:
             approval_provider=approval.provider_id
             approval_scope=approval.scope
             approval_fingerprint=None
+            replay_consumed_at=None
 
         self._append(task.task_id,"EXECUTION_AUTHORIZED",{
             "task_id":task.task_id,"approval_id":approval_id,
             "principal":approval_principal,"provider_id":approval_provider,
             "scope":approval_scope,"expires_at":expiry.isoformat(),
             "signed_claim_fingerprint":approval_fingerprint,
-            "durable_replay_consumed":self.require_signed_approvals})
+            "durable_replay_consumed":self.require_signed_approvals,
+            "replay_consumed_at":replay_consumed_at})
         # Estimated limits are not hard controls. Refuse external dispatch unless
         # the adapter can reserve and enforce both a cost cap and a deadline.
         if task.max_cost_usd is None or task.max_latency_ms is None:
