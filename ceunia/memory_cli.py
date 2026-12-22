@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import json
+import os
 
 from ceunia.omega12_verifiable_memory import VerifiableMemory
 from ceunia.living_memory_engine import LivingMemoryEngine
@@ -43,6 +44,8 @@ def main(argv=None) -> int:
     forget.add_argument("--reason", required=True)
 
     args = parser.parse_args(argv)
+    parent = os.path.dirname(os.path.abspath(args.db))
+    os.makedirs(parent, exist_ok=True)
     ledger = VerifiableMemory(args.db)
     try:
         engine = LivingMemoryEngine(ledger)
