@@ -116,6 +116,10 @@ Punto Albedrío sigue siendo consultivo: memoria y recuperación no autorizan ej
 - No hay sincronización federada Ω13 en esta etapa.
 - Para producción faltan identidad autenticada, control de acceso por usuario/tenant, cifrado y gestión de claves, backups/restauración probados, retención, concurrencia, migraciones y observabilidad.
 
+## Automatización de pruebas
+
+Se agregó `.github/workflows/ceunia-memory-ci.yml`. Se activa en pushes a esta rama y en pull requests dirigidos a `main`; compila sintácticamente `ceunia/` y `tests/` y ejecuta la suite completa con unittest en Python 3.11. La configuración ya está en la rama, pero no hay una corrida visible todavía. Confirmar en la pestaña Actions antes de considerar la validación aprobada.
+
 ## Pruebas
 
 ```bash
