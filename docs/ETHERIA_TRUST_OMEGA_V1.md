@@ -14,8 +14,8 @@ Separar identidad declarada, control criptográficamente autenticado y atestaci�
 ## Contrato implementado
 - `declare_identity`: genera identidad canónica y registro DECLARED con SHA-256.
 - `authenticate_identity`: solo permite DECLARED → AUTHENTICATED mediante verificador de firma inyectado, challenge de al menos 32 caracteres, firma y coincidencia de huella.
-- `verify_identity_attestation`: solo permite AUTHENTICATED → VERIFIED mediante verificador EAS, UID, subject coincidente, attester, chain ID, transacción confirmada y no revocada.
-- `revoke_identity`: permite pasar a REVOKED solo con prueba externa de revocación confirmada.
+- `verify_identity_attestation`: solo permite AUTHENTICATED → VERIFIED mediante verificador EAS, UID, subject coincidente, attester igual al controller, chain ID, transacción confirmada y no revocada.
+- `revoke_identity`: permite pasar de VERIFIED a REVOKED solo con prueba externa de revocación confirmada y vinculada al controller.
 - `set_unknown`: permite DECLARED → UNKNOWN sin promover evidencia.
 - `verify_record_integrity`: detecta alteraciones del registro local.
 
