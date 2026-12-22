@@ -142,3 +142,23 @@ def prepare_meta_nft_ethereum_anchor(manifest: Mapping[str, Any]) -> dict[str, A
         chain_id=manifest["tokenization_target"]["chain_id"],
         network=manifest["tokenization_target"]["network"],
     )
+
+def prepare_meta_nft_from_cer_bundle(*, cer_bundle: Mapping[str, Any], cer_record_id: str,
+                                     evidence_state: str, asset_id: str, title: str,
+                                     asset_type: str, version: str,
+                                     contributors: list[Mapping[str, Any]],
+                                     rights: Mapping[str, Any], **kwargs: Any) -> dict[str, Any]:
+    """Create a MetaNFT directly from a CER bundle digest, preserving its evidence state."""
+    if not isinstance(cer_bundle, Mapping):
+        raise ValueError("cer_bundle_must_be_mapping")
+    digest = cer_bundle.get("bundle_sha256")
+    if not isinstance(digest, str) or not _SHA256.fullmatch(digest.lower()):
+        raise ValueError("cer_bundle_sha256_invalid")
+    return prepare_meta_nft(
+        asset_id=asset_id, title=title, asset_type=asset_type, version=version,
+        evidence_refs=[{
+            "module": "CER/MetaCode", "record_id": _text(cer_record_id, "cer_record_id"),
+            "sha256": digest.lower(), "evidence_state": evidence_state,
+        }],
+        contributors=contributors, rights=rights, **kwargs,
+    )
