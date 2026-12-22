@@ -9,8 +9,8 @@ Task + plan
   -> recompute complete task-context digest
   -> verify signed approval (Ed25519 + trusted key registry)
   -> atomically consume approval_id + task_id (SQLite replay store)
-  -> reserve exact provider cost cap + deadline
-  -> invoke only through invoke_reserved()
+  -> reserve exact provider cost cap + deadline with a task-bound idempotency key
+  -> invoke only through invoke_reserved_idempotent() with a separate task-bound idempotency key
   -> append outcome and evidence metadata
 ```
 
@@ -26,7 +26,7 @@ The secure path is opt-in and requires all of:
 - `execution_recovery_store=SQLiteRuntimeRecoveryStore("/durable/path/runtime-recovery.sqlite3")`
 - configured trusted `approval_issuer` and `approval_controller`
 - an explicit `EvolutionTask.resource`
-- provider adapters implementing `reserve()` and `invoke_reserved()`
+- provider adapters implementing `reserve_idempotent()` and `invoke_reserved_idempotent()` in secure mode, forwarding and enforcing the supplied stable idempotency keys
 
 The task digest binds task ID, capability, requesting principal, required scope, resource, cost and latency caps, and canonical payload. Changing any of these after planning invalidates the plan before approval consumption.
 
