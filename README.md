@@ -30,6 +30,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 | Memoria Viva / CER | Registra eventos, decisiones, métricas y procedencia | Minimización de datos; no almacenar secretos |
 | INTER-IA | Orquesta capacidades mediante adaptadores reemplazables | Solo capacidades registradas, habilitadas y verificadas |
 | Evolution Audit | Permite revisar la cadena de eventos y su integridad | Integridad de hash no prueba por sí sola autoría u origen |
+| Runtime Recovery Ω1 | Registra autorización, reserva, intención de despacho y resultado | No reintenta llamadas inciertas; exige reconciliación externa |
 | ONECLICK | Explora flujos de intención, propuesta y confirmación | Las demos sandbox no son transacciones reales |
 
 ## Observabilidad e integraciones verificables
@@ -52,6 +53,12 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Temporal & Offline Continuum](docs/CEUNIA_TEMPORAL_OFFLINE_CONTINUUM_V1.md): separa relojes físico, orgánico, astronómico e informacional. El crecimiento de pelo/uñas solo puede ser una observación biológica lenta e incierta, nunca un cronómetro preciso.
 - [Temporal Learning Bridge](docs/CEUNIA_TEMPORAL_LEARNING_BRIDGE_V1.md): importa eventos locales como evidencia UNKNOWN, preservando hashes y sin sincronización remota automática.
 - [MetaTiempo Ω / TICE v2](docs/CEUNIA_METATIEMPO_TICE_V2.md): secuencias declaradas, anclajes de equinoccio con fuente e incertidumbre y métricas observables de interacción; no son leyes temporales ni predictores validados.
+
+## Runtime gobernado
+
+- [Evolution Runtime Ω1](docs/CEUNIA_EVOLUTION_RUNTIME_OMEGA1.md): planificación, Punto Albedrío consultivo y ejecución con aprobación explícita.
+- [Authorization Integration Ω1](docs/CEUNIA_RUNTIME_AUTHORIZATION_INTEGRATION_OMEGA1.md): claim firmado Ed25519, anti-replay durable y reserva previa de presupuesto.
+- [Recovery and Reconciliation Ω1](docs/CEUNIA_RUNTIME_RECOVERY_RECONCILIATION_OMEGA1.md): journal transaccional de ejecución y tratamiento conservador de resultados inciertos.
 
 ## Rutas de lectura
 
