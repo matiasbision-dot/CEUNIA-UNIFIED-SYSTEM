@@ -27,7 +27,7 @@ Integrar identidad y procedencia Etheria con el registro evolutivo CEUNIA, artef
 
 ## 3. Contrato MetaNFT
 
-El módulo ceunia/blockchain/meta_nft.py crea un manifiesto determinista con:
+El módulo ceunia/blockchain/meta_nft.py crea un manifiesto determinista y dispone de adaptadores directos desde CER, Ω12 y Ω13. Cada adaptador conserva la procedencia y el estado epistemológico; Ω12 vuelve a calcular la cadena exportada y Ω13 valida el bundle completo con el verificador nativo antes de aceptarlo. Ninguno convierte source_id o una cadena hash en identidad autenticada. El estado de evidencia predeterminado para memorias importadas es UNKNOWN.
 - Identidad del activo, tipo y versión.
 - Referencias a CER/módulos con SHA-256 y estado epistemológico: OBSERVED, REPORTED, SIMULATED, REPRODUCED, INDEPENDENTLY_REVIEWED, UNKNOWN o NEGATIVE.
 - Contribuyentes declarados y base de atribución.
@@ -74,7 +74,7 @@ CONCEPT → LOCAL_MANIFEST_PREPARED → PA_REVIEWED → HUMAN_AUTHORIZED → SIG
 
 Estados adicionales: REJECTED, REVOKED, SUPERSEDED, EXPIRED, UNKNOWN.
 
-El código entregado cubre preparación y verificación de integridad local. No implementa firma, broadcast, confirmación o verificación independiente.
+El código entregado cubre preparación local, verificación del manifiesto, adaptación desde CER, verificación de cadenas Ω12/Ω13 y preparación del anclaje tipado. No implementa firma, broadcast, confirmación o verificación independiente.
 
 ## 7. EAS, Ethereum y estándares
 
@@ -111,9 +111,9 @@ El código entregado cubre preparación y verificación de integridad local. No 
 
 ## 10. Pruebas locales
 
-python -m unittest tests.test_meta_nft -v
+python -m unittest tests.test_meta_nft tests.test_ethereum_anchor -v
 
-Las pruebas verifican preparación offline, integridad del manifiesto, rechazo de hashes inválidos y reutilización del anclaje Ethereum existente. No son prueba de minteo ni de operación on-chain.
+Las pruebas verifican preparación offline, integridad del manifiesto, adaptación CER, recálculo de cadena Ω12, validación de bundle Ω13, rechazo de manipulación, tipo de artefacto MetaNFT y compatibilidad del anclaje CER. No son prueba de minteo ni de operación on-chain.
 
 ## 11. Criterio de aceptación
 
