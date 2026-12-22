@@ -141,6 +141,7 @@ def prepare_meta_nft_ethereum_anchor(manifest: Mapping[str, Any]) -> dict[str, A
         {"bundle_sha256": manifest["meta_nft_sha256"]},
         chain_id=manifest["tokenization_target"]["chain_id"],
         network=manifest["tokenization_target"]["network"],
+        artifact_type="CEUNIA_META_NFT",
     )
 
 def prepare_meta_nft_from_cer_bundle(*, cer_bundle: Mapping[str, Any], cer_record_id: str,
