@@ -84,6 +84,13 @@ class Ed25519RegistryTests(unittest.TestCase):
         altered = message.replace(b'"scope":"exact:read"', b'"scope":"admin:all"')
         self.assertIs(self.verifier()("test-key-01", altered, signature), False)
 
+    def test_claim_key_id_must_match_selected_registry_entry(self) -> None:
+        payload = {**self.payload, "key_id": "other-key"}
+        message = self.signing_bytes(payload)
+        signature = self.private.sign(message)
+        with self.assertRaisesRegex(ValueError, "trusted_key_id_mismatch"):
+            self.verifier()("test-key-01", message, signature)
+
     def test_unknown_key_fails(self) -> None:
         with self.assertRaisesRegex(ValueError, "trusted_key_unknown"):
             self.verifier()("missing", self.signing_bytes(), b"x")
