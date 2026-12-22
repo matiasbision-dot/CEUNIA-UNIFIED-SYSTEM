@@ -178,7 +178,7 @@ class EvolutionRuntime:
             or not isinstance(approval_issuer,str) or not approval_issuer.strip()
             or not isinstance(approval_controller,str) or not approval_controller.strip()
         ):
-            raise ValueError("signed_approval_verifier_replay_store_issuer_controller_required")
+            raise ValueError("signed_approval_verifier_replay_store_recovery_journal_issuer_controller_required")
         if not require_signed_approvals and any(
             value is not None for value in
             (approval_verifier,approval_replay_store,execution_recovery_store,
@@ -351,6 +351,11 @@ class EvolutionRuntime:
         # Estimated limits are not hard controls. Refuse external dispatch unless
         # the adapter can reserve and enforce both a cost cap and a deadline.
         if task.max_cost_usd is None or task.max_latency_ms is None:
+            if self.require_signed_approvals:
+                self.execution_recovery_store.transition(
+                    task.task_id,expected_state="AUTHORIZED",new_state="FAILED_PRE_DISPATCH",
+                    metadata={"reason":"explicit_cost_and_latency_caps_required",
+                              "provider_dispatch_started":False})
             self._append(task.task_id,"PROVIDER_BUDGET_REJECTED",{
                 "task_id":task.task_id,"provider_id":adapter.provider_id,
                 "reason":"explicit_cost_and_latency_caps_required"})
