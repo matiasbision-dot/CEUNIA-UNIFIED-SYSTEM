@@ -1,6 +1,6 @@
 # CEUNIA · ETHERIA · Blockchain · NFT · MetaNFT Ω v1
 
-**Estado:** contrato local y manifiesto MetaNFT preparados en rama de integración. No hay minteo, firma, RPC, wallet, transacción ni despliegue de contrato.
+**Estado:** integración de código y documentación incorporada a `main` mediante PR #298; manifiestos MetaNFT y anclajes Ethereum operan en modo local/offline. No hay minteo, firma, RPC, wallet, transacción ni despliegue de contrato.
 
 ## 1. Propósito
 
