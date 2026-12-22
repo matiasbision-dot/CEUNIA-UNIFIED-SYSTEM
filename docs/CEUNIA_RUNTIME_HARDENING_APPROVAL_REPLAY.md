@@ -9,8 +9,9 @@
 - Atomic `BEGIN IMMEDIATE` transaction before recording a consumed approval.
 - Unique constraints on both `approval_id` and `task_id`.
 - One-time consumption that survives process restarts.
+- Durable receipt lookup by task ID to reconcile a timeout after commit.
 - Concurrent-worker test: exactly one worker can consume a task.
-- Expiry and timezone-aware timestamp validation.
+- Expiry and timezone-aware timestamp validation, including a second check at the SQLite write-transaction boundary.
 - Fail-closed rejection on duplicate approval or task identifiers.
 
 ## Security boundary
@@ -47,6 +48,6 @@ Run:
 python -m unittest tests.test_approval_replay_store -v
 ```
 
-The tests cover persistence, duplicate claims, task-level idempotency, expiry,
-timezone validation and concurrent consumption. They do not prove cryptographic
+The tests cover persistence, duplicate claims, task-level idempotency, durable receipt lookup, expiry,
+timezone validation and concurrent thread consumption. Cross-process stress testing and deployment-level file-permission/backup controls remain required. They do not prove cryptographic
 authentication, production hardening, or provider-side enforcement.
