@@ -112,6 +112,8 @@ class LivingMemoryEngine:
         matches = []
         for (event_id,) in rows:
             record = self.ledger.read(event_id)["payload"]
+            if not isinstance(record, dict):
+                continue
             try:
                 current = self.get(record["memory_id"])
             except KeyError:
