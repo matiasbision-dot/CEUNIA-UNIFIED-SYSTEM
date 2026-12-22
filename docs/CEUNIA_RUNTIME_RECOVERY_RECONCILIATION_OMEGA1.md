@@ -50,7 +50,8 @@ Secure mode requires a persistent `SQLiteRuntimeRecoveryStore`. The runtime jour
 ## Security and operational boundaries
 
 - This does not provide exactly-once execution across an arbitrary remote provider. Exactly-once effects require provider-side idempotency keys or authoritative request-status reconciliation.
-- The provider adapter interface currently does not expose a durable idempotency key or a provider request-status lookup.
+- Secure mode now requires `reserve_idempotent()` and `invoke_reserved_idempotent()` adapter methods and supplies deterministic task-bound idempotency keys for both operations. The adapter must forward these keys to the provider and enforce their uniqueness.
+- The journal records both idempotency keys, but cannot prove the remote provider honored them. A provider request-status lookup is still needed for authoritative reconciliation.
 - No process lease, fencing token, distributed lock, or multi-host leader election is included.
 - SQLite is not encrypted by this module and still requires OS-level permissions, backup/restore, retention and tenant isolation.
 - Journal metadata should not contain raw task payloads, secrets, private keys or signature bytes.
