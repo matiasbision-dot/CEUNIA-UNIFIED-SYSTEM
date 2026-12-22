@@ -196,14 +196,14 @@ components:
     integration_mode: "no-authentication-no-signature-no-network"
     pr: 240
   - id: "etheria-meta-nft"
-    pinned_commit: "5b65c8e90c3fe088f64e90b2206985265b1b1634"
+    pinned_commit: "94612b00732fb8a18831363ed81566d074078d29"
     repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
     branch: "feature/etheria-meta-nft-integration-v1"
     role: "versioned-asset-provenance-evidence-relationships-and-declared-rights"
     integration_mode: "local-content-addressed-manifest-no-minting-no-identity-claim"
     pr: 298
   - id: "ethereum-cer-meta-nft-anchor"
-    pinned_commit: "5b65c8e90c3fe088f64e90b2206985265b1b1634"
+    pinned_commit: "94612b00732fb8a18831363ed81566d074078d29"
     repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
     branch: "feature/etheria-meta-nft-integration-v1"
     role: "reuse-existing-offline-ethereum-anchor-for-cer-and-meta-nft-digests"
