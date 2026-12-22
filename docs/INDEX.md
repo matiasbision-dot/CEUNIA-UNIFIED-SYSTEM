@@ -106,6 +106,10 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [PULSO_OMEGA_1.0.md](PULSO_OMEGA_1.0.md)
 - [REGISTRO_MAESTRO_EXPERIMENTOS_EVIDENCIA.md](REGISTRO_MAESTRO_EXPERIMENTOS_EVIDENCIA.md)
 
+## Gobierno del repositorio y mantenimiento
+
+- [Plan de optimización GitHub Ω (22-12-2026)](GITHUB_OPTIMIZATION_OMEGA_2026-12-22.md): inventario de PR, CI, ramas, criterios de triage y consolidación segura.
+
 ## Evidencia, auditoría, trazabilidad y métricas
 
 - [Registro Maestro de Contribuciones CEUNIA Ω1](CEUNIA_CONTRIBUTIONS_MASTER_REGISTRY_OMEGA1.md): genealogía, atribución, madurez y evidencia de los aportes.
