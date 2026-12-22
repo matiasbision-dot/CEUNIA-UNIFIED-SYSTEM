@@ -13,6 +13,11 @@ class FakeProvider:
         self.calls+=1
         return ProviderOutput(self.provider_id,"fake-model",{"answer":str(task.payload["question"]).upper()},self.cost,self.latency)
 
+class OverrunProvider(FakeProvider):
+    def invoke(self, task):
+        self.calls+=1
+        return ProviderOutput(self.provider_id,"fake-model",{"answer":"done"},.25,250)
+
 class EvolutionRuntimeTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
@@ -102,6 +107,21 @@ class EvolutionRuntimeTests(unittest.TestCase):
         self.assertEqual(result.status, "COMPLETED")
         episodes = engine.retrieve("execution completed", tags=["execution-completed"])
         self.assertTrue(episodes)
+
+    def test_actual_provider_usage_overrun_is_explicitly_audited(self):
+        provider=OverrunProvider("provider-overrun",.01,100)
+        runtime=EvolutionRuntime(self.memory,[provider])
+        plan=runtime.plan(self.task)
+        approval=HumanApproval("approval-overrun","human-operator","task-001",
+            "provider-overrun","provider:invoke",
+            datetime.now(timezone.utc)+timedelta(minutes=5))
+        result=runtime.execute(self.task,plan,approval)
+        self.assertEqual(result.status,"COMPLETED_WITH_LIMIT_BREACH")
+        self.assertEqual(provider.calls,1)
+        event_types=[row[0] for row in self.memory.db.execute(
+            "SELECT event_type FROM events ORDER BY seq")]
+        self.assertIn("EXECUTION_LIMIT_EXCEEDED",event_types)
+        self.assertTrue(self.memory.verify()["valid"])
 
     def test_memory_persists_after_reopen(self):
         self.runtime.plan(self.task); self.memory.close()
