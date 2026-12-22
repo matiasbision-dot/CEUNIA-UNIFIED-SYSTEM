@@ -98,6 +98,12 @@ class ProviderAdapter(Protocol):
                 max_latency_ms: int, deadline_at: datetime) -> ProviderReservation: ...
     def invoke_reserved(self, task: EvolutionTask,
                         reservation: ProviderReservation) -> ProviderOutput: ...
+    def reserve_idempotent(self, task: EvolutionTask, *, max_cost_usd: float,
+                           max_latency_ms: int, deadline_at: datetime,
+                           idempotency_key: str) -> ProviderReservation: ...
+    def invoke_reserved_idempotent(self, task: EvolutionTask,
+                                   reservation: ProviderReservation,
+                                   *, idempotency_key: str) -> ProviderOutput: ...
 
 @dataclass(frozen=True)
 class CandidateAssessment:
@@ -261,6 +267,11 @@ class EvolutionRuntime:
         adapter=self.adapters.get(plan.selected_provider)
         if adapter is None or task.capability not in adapter.capabilities():
             raise PermissionError("selected_provider_no_longer_available")
+        if self.require_signed_approvals and (
+            not callable(getattr(adapter,"reserve_idempotent",None))
+            or not callable(getattr(adapter,"invoke_reserved_idempotent",None))
+        ):
+            raise PermissionError("provider_idempotency_contract_required")
 
         if self.require_signed_approvals:
             if not isinstance(approval,SignedApprovalClaim):
@@ -361,17 +372,31 @@ class EvolutionRuntime:
                 "reason":"explicit_cost_and_latency_caps_required"})
             raise PermissionError("provider_hard_budget_limits_required")
         deadline_at=datetime.now(timezone.utc)+timedelta(milliseconds=task.max_latency_ms)
+        reservation_key=_digest({"purpose":"ceunia-provider-reservation","task_id":task.task_id,
+                                 "task_context_sha256":plan.task_context_sha256})
+        invocation_key=_digest({"purpose":"ceunia-provider-invocation","task_id":task.task_id,
+                                "task_context_sha256":plan.task_context_sha256})
         if self.require_signed_approvals:
             self.execution_recovery_store.transition(
                 task.task_id,expected_state="AUTHORIZED",new_state="RESERVATION_INTENT",
-                metadata={"provider_id":adapter.provider_id,"deadline_at":deadline_at.isoformat()})
+                metadata={"provider_id":adapter.provider_id,"deadline_at":deadline_at.isoformat(),
+                          "reservation_idempotency_key":reservation_key,
+                          "invocation_idempotency_key":invocation_key})
         try:
             reserve=getattr(adapter,"reserve",None)
             invoke_reserved=getattr(adapter,"invoke_reserved",None)
+            if self.require_signed_approvals:
+                reserve=getattr(adapter,"reserve_idempotent",None)
+                invoke_reserved=getattr(adapter,"invoke_reserved_idempotent",None)
             if not callable(reserve) or not callable(invoke_reserved):
-                raise PermissionError("provider_hard_budget_contract_unavailable")
-            reservation=reserve(task,max_cost_usd=float(task.max_cost_usd),
-                                max_latency_ms=int(task.max_latency_ms),deadline_at=deadline_at)
+                raise PermissionError("provider_hard_budget_and_idempotency_contract_unavailable")
+            if self.require_signed_approvals:
+                reservation=reserve(task,max_cost_usd=float(task.max_cost_usd),
+                                    max_latency_ms=int(task.max_latency_ms),deadline_at=deadline_at,
+                                    idempotency_key=reservation_key)
+            else:
+                reservation=reserve(task,max_cost_usd=float(task.max_cost_usd),
+                                    max_latency_ms=int(task.max_latency_ms),deadline_at=deadline_at)
             if (not isinstance(reservation,ProviderReservation)
                 or reservation.provider_id!=adapter.provider_id
                 or not isinstance(reservation.reservation_id,str) or not reservation.reservation_id.strip()
@@ -391,6 +416,7 @@ class EvolutionRuntime:
                 self.execution_recovery_store.transition(
                     task.task_id,expected_state="RESERVATION_INTENT",new_state="RESERVED",
                     metadata={"reservation_id":reservation.reservation_id,
+                              "reservation_idempotency_key":reservation_key,
                               "max_cost_usd":reservation.max_cost_usd,
                               "max_latency_ms":reservation.max_latency_ms,
                               "deadline_at":deadline_at.isoformat()})
@@ -404,9 +430,13 @@ class EvolutionRuntime:
                 self.execution_recovery_store.transition(
                     task.task_id,expected_state="RESERVED",new_state="DISPATCH_INTENT",
                     metadata={"reservation_id":reservation.reservation_id,
+                              "invocation_idempotency_key":invocation_key,
                               "dispatch_intent_at":datetime.now(timezone.utc).isoformat(),
                               "automatic_retry":False})
-            result=invoke_reserved(task,reservation)
+            if self.require_signed_approvals:
+                result=invoke_reserved(task,reservation,idempotency_key=invocation_key)
+            else:
+                result=invoke_reserved(task,reservation)
             if result.provider_id!=adapter.provider_id: raise ValueError("provider_identity_mismatch")
             if not isinstance(result.output,Mapping): raise ValueError("provider_output_must_be_object")
             output_hash=_digest(dict(result.output))
