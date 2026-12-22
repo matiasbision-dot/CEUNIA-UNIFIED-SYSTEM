@@ -86,7 +86,7 @@ class LivingMemoryEngine:
                 continue
             if payload.get("memory_id") == memory_id:
                 if payload.get("schema") == "CEUNIA_MEMORY_RECORD_V1":
-                    current = {**payload, "event_id": event_id}
+                    current = {**payload, "event_id": event_id, "event_hash": self.ledger.read(event_id)["event_hash"]}
                 elif payload.get("schema") == "CEUNIA_MEMORY_STATUS_V1" and current:
                     current["status"] = payload["to_status"]
                     current["status_event_id"] = event_id
