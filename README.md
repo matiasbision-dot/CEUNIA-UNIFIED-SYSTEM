@@ -59,6 +59,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Evolution Runtime Ω1](docs/CEUNIA_EVOLUTION_RUNTIME_OMEGA1.md): planificación, Punto Albedrío consultivo y ejecución con aprobación explícita.
 - [Authorization Integration Ω1](docs/CEUNIA_RUNTIME_AUTHORIZATION_INTEGRATION_OMEGA1.md): claim firmado Ed25519, anti-replay durable y reserva previa de presupuesto.
 - [Recovery and Reconciliation Ω1](docs/CEUNIA_RUNTIME_RECOVERY_RECONCILIATION_OMEGA1.md): journal transaccional de ejecución y tratamiento conservador de resultados inciertos.
+- [Process Fencing Ω1](docs/CEUNIA_RUNTIME_PROCESS_FENCING_OMEGA1.md): leases persistentes y tokens monotónicos; el fencing efectivo requiere validación del token por el recurso protegido.
 
 ## Rutas de lectura
 
