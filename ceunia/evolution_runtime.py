@@ -451,10 +451,27 @@ class EvolutionRuntime:
                     self.execution_recovery_store.transition(
                         task.task_id,expected_state="DISPATCH_INTENT",new_state="OUTCOME_UNKNOWN",
                         metadata={"error_type":type(exc).__name__,"automatic_retry":False})
-                elif journal and journal["state"] in ("AUTHORIZED","RESERVATION_INTENT","RESERVED"):
+                elif journal and journal["state"] == "AUTHORIZED":
                     self.execution_recovery_store.transition(
-                        task.task_id,expected_state=journal["state"],new_state="FAILED_PRE_DISPATCH",
+                        task.task_id,expected_state="AUTHORIZED",new_state="FAILED_PRE_DISPATCH",
                         metadata={"error_type":type(exc).__name__,"provider_dispatch_started":False})
+                elif journal and journal["state"] == "RESERVATION_INTENT":
+                    # The reservation request may have reached the provider even
+                    # when the response was lost. Never label this a safe local
+                    # failure or issue a fresh reservation automatically.
+                    self.execution_recovery_store.transition(
+                        task.task_id,expected_state="RESERVATION_INTENT",new_state="OUTCOME_UNKNOWN",
+                        metadata={"error_type":type(exc).__name__,
+                                  "uncertain_external_operation":"provider_reservation",
+                                  "reservation_idempotency_key":reservation_key,
+                                  "automatic_retry":False})
+                elif journal and journal["state"] == "RESERVED":
+                    self.execution_recovery_store.transition(
+                        task.task_id,expected_state="RESERVED",new_state="OUTCOME_UNKNOWN",
+                        metadata={"error_type":type(exc).__name__,
+                                  "uncertain_external_operation":"reservation_cleanup_or_dispatch_boundary",
+                                  "reservation_id":journal["metadata"].get("reservation_id"),
+                                  "automatic_retry":False})
             event=self._append(task.task_id,"EXECUTION_FAILED",{
                 "task_id":task.task_id,"provider_id":adapter.provider_id,"error_type":type(exc).__name__})
             return EvolutionResult(task.task_id,"FAILED",adapter.provider_id,None,None,
