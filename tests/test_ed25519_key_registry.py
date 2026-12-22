@@ -96,7 +96,7 @@ class Ed25519RegistryTests(unittest.TestCase):
 
     def test_expired_registry_key_fails(self) -> None:
         entry = TrustedEd25519Key(**{**self.entry.__dict__, "valid_until": "2026-12-22T14:30:00Z"})
-        with self.assertRaisesRegex(ValueError, "key_not_valid_at_claim_issuance"):
+        with self.assertRaisesRegex(ValueError, "trusted_key_expired_at_verification"):
             verify_signed_approval(self.make_claim(), expected=self.expected, verifier=self.verifier(entry), now=NOW)
 
     def test_issuer_binding_fails(self) -> None:
