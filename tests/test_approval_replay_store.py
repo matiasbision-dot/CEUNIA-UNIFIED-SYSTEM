@@ -78,6 +78,13 @@ class ApprovalReplayStoreTests(unittest.TestCase):
         self.assertEqual(outcomes.count("won"), 1)
         self.assertEqual(outcomes.count("rejected"), 7)
 
+
+    def test_parent_directory_is_created(self):
+        nested_path = os.path.join(self.tmp.name, "nested", "ledger.sqlite3")
+        store = SQLiteApprovalReplayStore(nested_path)
+        self.assertTrue(os.path.exists(nested_path))
+        self.assertFalse(store.is_consumed("not-yet-consumed"))
+
     def test_memory_database_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "filesystem_path"):
             SQLiteApprovalReplayStore(":memory:")
