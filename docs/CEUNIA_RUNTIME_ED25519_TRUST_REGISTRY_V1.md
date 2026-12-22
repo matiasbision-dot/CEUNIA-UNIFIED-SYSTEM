@@ -22,7 +22,7 @@ Unknown, inactive, revoked, rotated, expired, malformed, fingerprint-mismatched,
 
 The registry is trusted configuration, not self-authenticating data. The deployment must authenticate its source, restrict write access, version and audit changes, and provide atomic distribution. A registry fetched from an untrusted caller or arbitrary repository path is not a trust anchor.
 
-The verifier uses the claim's issuance time to enforce the key validity interval and checks that the claim remains valid at verification time. Revocation is immediate when the registry status is changed to `REVOKED`.
+The verifier uses the claim's issuance time to enforce the key validity interval and checks that the claim remains valid at verification time. Its clock is refreshed for each verification unless a fixed clock is explicitly injected for deterministic tests. The verifier instance holds an immutable registry snapshot: revocation takes effect for new verifications only after a refreshed, authenticated registry snapshot is loaded. Deployments must bound cache lifetime and fail closed when refresh/authentication fails. The claim's signed `key_id` must also match the registry lookup key.
 
 ## Key lifecycle
 
