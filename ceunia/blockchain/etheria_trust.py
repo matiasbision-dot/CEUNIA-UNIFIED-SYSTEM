@@ -78,7 +78,16 @@ def _copy_valid_record(record: Mapping[str, Any]) -> dict[str, Any]:
     if not verify_record_integrity(record):
         raise ValueError("identity_record_integrity_failed")
     result = json.loads(canonical_json(record))
-    if result["status"] == "REVOKED":
+    status = result.get("status")
+    if status not in _STATES:
+        raise ValueError("identity_status_invalid")
+    if status in {"AUTHENTICATED", "VERIFIED", "REVOKED"} and not isinstance(result.get("authentication"), Mapping):
+        raise ValueError("authentication_proof_missing")
+    if status in {"VERIFIED", "REVOKED"} and not isinstance(result.get("attestation"), Mapping):
+        raise ValueError("attestation_proof_missing")
+    if status == "REVOKED" and not isinstance(result.get("revocation"), Mapping):
+        raise ValueError("revocation_proof_missing")
+    if status == "REVOKED":
         raise ValueError("identity_is_revoked")
     return result
 
@@ -88,7 +97,7 @@ def _verification_result(result: Any, *, required: tuple[str, ...]) -> dict[str,
         raise ValueError("verification_failed")
     for key in required:
         value = result.get(key)
-        if not isinstance(value, str) or not value.strip():
+        if value is None or (isinstance(value, str) and not value.strip()):
             raise ValueError(f"verification_{key}_missing")
     return dict(result)
 
@@ -138,13 +147,15 @@ def verify_identity_attestation(record: Mapping[str, Any], *, attestation_uid: s
     result = _verification_result(eas_verifier(
         uid=attestation_uid, subject_id=current["subject_id"],
         controller=current["controller"], evidence_hash=current["evidence_hash"],
-    ), required=("schema_uid", "attester", "chain_id", "transaction_hash", "block_number"))
+    ), required=("schema_uid", "attester", "chain_id", "transaction_hash", "block_number", "controller"))
     if not _ADDRESS.fullmatch(result["attester"]):
         raise ValueError("eas_attester_invalid")
     if result.get("revoked") is not False or result.get("confirmed") is not True:
         raise ValueError("eas_attestation_not_confirmed_or_revoked")
     if result.get("subject_id") != current["subject_id"]:
         raise ValueError("eas_subject_mismatch")
+    if not isinstance(result.get("controller"), str) or result["controller"].lower() != current["controller"]:
+        raise ValueError("eas_controller_mismatch")
     if isinstance(result["chain_id"], bool) or not isinstance(result["chain_id"], int) or result["chain_id"] <= 0:
         raise ValueError("eas_chain_id_invalid")
     if not _SHA256.fullmatch(result["transaction_hash"].removeprefix("0x").lower()):
@@ -175,7 +186,13 @@ def revoke_identity(record: Mapping[str, Any], *, revocation_uid: str,
     result = _verification_result(revocation_verifier(
         uid=revocation_uid, subject_id=current["subject_id"],
         previous_attestation=current["attestation"],
-    ), required=("transaction_hash", "block_number", "chain_id"))
+    ), required=("transaction_hash", "block_number", "chain_id", "controller"))
+    if not isinstance(result.get("controller"), str) or result["controller"].lower() != current["controller"]:
+        raise ValueError("revocation_controller_mismatch")
+    if not _SHA256.fullmatch(str(result["transaction_hash"]).removeprefix("0x").lower()):
+        raise ValueError("revocation_transaction_hash_invalid")
+    if isinstance(result["chain_id"], bool) or not isinstance(result["chain_id"], int) or result["chain_id"] <= 0:
+        raise ValueError("revocation_chain_id_invalid")
     if result.get("revoked") is not True or result.get("confirmed") is not True:
         raise ValueError("revocation_not_confirmed")
     current["revocation"] = {"uid": revocation_uid, **dict(result)}
