@@ -1,0 +1,70 @@
+import os, tempfile, unittest
+from datetime import datetime, timedelta, timezone
+from ceunia.evolution_runtime import EvolutionRuntime, EvolutionTask, HumanApproval, ProviderEstimate, ProviderOutput
+from ceunia.omega12_verifiable_memory import VerifiableMemory
+
+class FakeProvider:
+    def __init__(self, provider_id, cost, latency, supported=("summarize",)):
+        self.provider_id,self.cost,self.latency,self.supported=provider_id,cost,latency,supported
+        self.calls=0
+    def capabilities(self): return self.supported
+    def estimate(self, task): return ProviderEstimate(self.cost,self.latency)
+    def invoke(self, task):
+        self.calls+=1
+        return ProviderOutput(self.provider_id,"fake-model",{"answer":str(task.payload["question"]).upper()},self.cost,self.latency)
+
+class EvolutionRuntimeTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.path=os.path.join(self.tmp.name,"ceunia.sqlite3")
+        self.memory=VerifiableMemory(self.path)
+        self.fast,self.cheap=FakeProvider("provider-fast",.02,80),FakeProvider("provider-cheap",.01,120)
+        self.runtime=EvolutionRuntime(self.memory,[self.fast,self.cheap])
+        self.task=EvolutionTask("task-001","summarize",{"question":"ceunia"},"human-operator",max_cost_usd=.10,max_latency_ms=200)
+    def tearDown(self):
+        self.memory.close(); self.tmp.cleanup()
+    def test_plan_is_consultative_and_does_not_invoke(self):
+        p=self.runtime.plan(self.task)
+        self.assertEqual(p.selected_provider,"provider-cheap")
+        self.assertEqual(p.punto_albedrio.action,"REVIEW_CANDIDATE")
+        self.assertFalse(p.punto_albedrio.is_authorization); self.assertFalse(p.punto_albedrio.is_execution)
+        self.assertEqual((self.cheap.calls,self.fast.calls),(0,0))
+    def test_missing_approval_does_not_invoke(self):
+        p=self.runtime.plan(self.task); r=self.runtime.execute(self.task,p,None)
+        self.assertEqual(r.status,"AWAITING_HUMAN_APPROVAL"); self.assertEqual(self.cheap.calls,0)
+    def test_scoped_approval_executes_and_records(self):
+        p=self.runtime.plan(self.task)
+        a=HumanApproval("approval-1","human-operator","task-001","provider-cheap","provider:invoke",datetime.now(timezone.utc)+timedelta(minutes=5))
+        r=self.runtime.execute(self.task,p,a)
+        self.assertEqual(r.status,"COMPLETED"); self.assertEqual(r.provider_id,"provider-cheap")
+        self.assertEqual((self.cheap.calls,self.fast.calls),(1,0)); self.assertTrue(self.memory.verify()["valid"])
+        self.assertTrue(r.output_sha256)
+    def test_wrong_provider_or_scope_is_rejected(self):
+        p=self.runtime.plan(self.task)
+        a=HumanApproval("approval-2","human-operator","task-001","provider-fast","provider:invoke",datetime.now(timezone.utc)+timedelta(minutes=5))
+        with self.assertRaises(PermissionError): self.runtime.execute(self.task,p,a)
+        self.assertEqual(self.cheap.calls,0)
+    def test_expired_approval_is_rejected(self):
+        p=self.runtime.plan(self.task)
+        a=HumanApproval("approval-3","human-operator","task-001","provider-cheap","provider:invoke",datetime.now(timezone.utc)-timedelta(seconds=1))
+        with self.assertRaises(PermissionError): self.runtime.execute(self.task,p,a)
+        self.assertEqual(self.cheap.calls,0)
+    def test_no_candidate_abstains(self):
+        t=EvolutionTask("task-002","vision",{"question":"x"},"human-operator")
+        p=self.runtime.plan(t); self.assertEqual(p.status,"ABSTAINED")
+        self.assertEqual(p.punto_albedrio.action,"ABSTAIN")
+        with self.assertRaises(PermissionError): self.runtime.execute(t,p,None)
+    def test_task_payload_is_not_persisted(self):
+        p=self.runtime.plan(self.task)
+        serialized=" ".join(row[0] for row in self.memory.db.execute("SELECT payload_json FROM payloads"))
+        self.assertNotIn("ceunia",serialized.lower()); self.assertTrue(p.payload_sha256)
+    def test_duplicate_task_id_is_rejected(self):
+        self.runtime.plan(self.task)
+        with self.assertRaisesRegex(ValueError,"already_planned"): self.runtime.plan(self.task)
+    def test_memory_persists_after_reopen(self):
+        self.runtime.plan(self.task); self.memory.close()
+        self.memory=VerifiableMemory(self.path)
+        self.assertTrue(self.memory.verify()["valid"])
+        self.assertGreater(self.memory.verify()["events_checked"],0)
+
+if __name__=="__main__": unittest.main()
