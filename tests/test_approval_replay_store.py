@@ -31,6 +31,9 @@ class ApprovalReplayStoreTests(unittest.TestCase):
         reopened = SQLiteApprovalReplayStore(self.path)
         self.assertEqual(receipt["status"], "CONSUMED_ONCE")
         self.assertTrue(reopened.is_consumed("approval-1"))
+        reconciled = reopened.get_receipt_for_task("task-1")
+        self.assertEqual(reconciled["approval_id"], "approval-1")
+        self.assertEqual(reconciled["task_id"], "task-1")
         with self.assertRaisesRegex(ApprovalReplayError, "already_consumed"):
             reopened.consume(
                 approval_id="approval-1", task_id="task-1", principal="operator",
@@ -78,6 +81,18 @@ class ApprovalReplayStoreTests(unittest.TestCase):
         self.assertEqual(outcomes.count("won"), 1)
         self.assertEqual(outcomes.count("rejected"), 7)
 
+
+    def test_expiry_is_rechecked_at_transaction_boundary(self):
+        # A deterministic injected clock is evaluated at the consume boundary.
+        expired = datetime.now(timezone.utc) - timedelta(seconds=1)
+        with self.assertRaisesRegex(ApprovalReplayError, "expired"):
+            self.store.consume(
+                approval_id="approval-expired", task_id="task-expired",
+                principal="operator", provider_id="provider-a",
+                scope="provider:invoke", expires_at=expired,
+                now=datetime.now(timezone.utc),
+            )
+        self.assertFalse(self.store.is_consumed("approval-expired"))
 
     def test_parent_directory_is_created(self):
         nested_path = os.path.join(self.tmp.name, "nested", "ledger.sqlite3")
