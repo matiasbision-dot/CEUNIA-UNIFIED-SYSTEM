@@ -8,6 +8,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from ceunia.omega12_verifiable_memory import VerifiableMemory
 from ceunia.living_memory_engine import LivingMemoryEngine
 from ceunia.approval_replay_store import SQLiteApprovalReplayStore
+from ceunia.runtime_recovery_store import SQLiteRuntimeRecoveryStore
 from ceunia.signed_approval import (
     ApprovalExpectation, SignedApprovalClaim, SignatureVerifier, verify_signed_approval,
 )
@@ -158,6 +159,7 @@ class EvolutionRuntime:
                  require_signed_approvals: bool = False,
                  approval_verifier: SignatureVerifier | None = None,
                  approval_replay_store: SQLiteApprovalReplayStore | None = None,
+                 execution_recovery_store: SQLiteRuntimeRecoveryStore | None = None,
                  approval_issuer: str | None = None,
                  approval_controller: str | None = None):
         self.memory=memory
@@ -167,17 +169,20 @@ class EvolutionRuntime:
         self.require_signed_approvals=require_signed_approvals
         self.approval_verifier=approval_verifier
         self.approval_replay_store=approval_replay_store
+        self.execution_recovery_store=execution_recovery_store
         self.approval_issuer=approval_issuer
         self.approval_controller=approval_controller
         if require_signed_approvals and (
             not callable(approval_verifier) or approval_replay_store is None
+            or execution_recovery_store is None
             or not isinstance(approval_issuer,str) or not approval_issuer.strip()
             or not isinstance(approval_controller,str) or not approval_controller.strip()
         ):
             raise ValueError("signed_approval_verifier_replay_store_issuer_controller_required")
         if not require_signed_approvals and any(
             value is not None for value in
-            (approval_verifier,approval_replay_store,approval_issuer,approval_controller)
+            (approval_verifier,approval_replay_store,execution_recovery_store,
+             approval_issuer,approval_controller)
         ):
             raise ValueError("signed_approval_dependencies_require_secure_mode")
         self._plans: dict[str,EvolutionPlan]={}
@@ -301,6 +306,19 @@ class EvolutionRuntime:
             approval_scope=approval.scope
             approval_fingerprint=claim_fingerprint
             replay_consumed_at=receipt["consumed_at"]
+            try:
+                self.execution_recovery_store.create_authorized(
+                    task_id=task.task_id,
+                    task_context_sha256=plan.task_context_sha256,
+                    approval_id=approval_id,
+                    provider_id=approval_provider,
+                    metadata={"principal":approval_principal,"scope":approval_scope,
+                              "signed_claim_fingerprint":approval_fingerprint,
+                              "replay_consumed_at":replay_consumed_at})
+            except Exception as exc:
+                self._append(task.task_id,"RECOVERY_JOURNAL_REJECTED",{
+                    "task_id":task.task_id,"reason":type(exc).__name__})
+                raise PermissionError("durable_execution_journal_registration_failed") from exc
         else:
             if not isinstance(approval,HumanApproval):
                 raise PermissionError("legacy_human_approval_required")
@@ -338,6 +356,10 @@ class EvolutionRuntime:
                 "reason":"explicit_cost_and_latency_caps_required"})
             raise PermissionError("provider_hard_budget_limits_required")
         deadline_at=datetime.now(timezone.utc)+timedelta(milliseconds=task.max_latency_ms)
+        if self.require_signed_approvals:
+            self.execution_recovery_store.transition(
+                task.task_id,expected_state="AUTHORIZED",new_state="RESERVATION_INTENT",
+                metadata={"provider_id":adapter.provider_id,"deadline_at":deadline_at.isoformat()})
         try:
             reserve=getattr(adapter,"reserve",None)
             invoke_reserved=getattr(adapter,"invoke_reserved",None)
@@ -360,12 +382,25 @@ class EvolutionRuntime:
                 raise PermissionError("provider_hard_budget_reservation_invalid")
             if datetime.now(timezone.utc)>=deadline_at:
                 raise PermissionError("provider_budget_deadline_elapsed")
+            if self.require_signed_approvals:
+                self.execution_recovery_store.transition(
+                    task.task_id,expected_state="RESERVATION_INTENT",new_state="RESERVED",
+                    metadata={"reservation_id":reservation.reservation_id,
+                              "max_cost_usd":reservation.max_cost_usd,
+                              "max_latency_ms":reservation.max_latency_ms,
+                              "deadline_at":deadline_at.isoformat()})
             self._append(task.task_id,"PROVIDER_BUDGET_RESERVED",{
                 "task_id":task.task_id,"provider_id":adapter.provider_id,
                 "reservation_id":reservation.reservation_id,
                 "max_cost_usd":reservation.max_cost_usd,
                 "max_latency_ms":reservation.max_latency_ms,
                 "deadline_at":deadline_at.isoformat(),"hard_enforced":True})
+            if self.require_signed_approvals:
+                self.execution_recovery_store.transition(
+                    task.task_id,expected_state="RESERVED",new_state="DISPATCH_INTENT",
+                    metadata={"reservation_id":reservation.reservation_id,
+                              "dispatch_intent_at":datetime.now(timezone.utc).isoformat(),
+                              "automatic_retry":False})
             result=invoke_reserved(task,reservation)
             if result.provider_id!=adapter.provider_id: raise ValueError("provider_identity_mismatch")
             if not isinstance(result.output,Mapping): raise ValueError("provider_output_must_be_object")
@@ -375,11 +410,26 @@ class EvolutionRuntime:
             if not math.isfinite(actual_cost) or actual_cost<0 or actual_latency<0:
                 raise ValueError("provider_usage_metadata_invalid")
         except Exception as exc:
+            if self.require_signed_approvals:
+                journal=self.execution_recovery_store.get(task.task_id)
+                if journal and journal["state"]=="DISPATCH_INTENT":
+                    self.execution_recovery_store.transition(
+                        task.task_id,expected_state="DISPATCH_INTENT",new_state="OUTCOME_UNKNOWN",
+                        metadata={"error_type":type(exc).__name__,"automatic_retry":False})
+                elif journal and journal["state"] in ("AUTHORIZED","RESERVATION_INTENT","RESERVED"):
+                    self.execution_recovery_store.transition(
+                        task.task_id,expected_state=journal["state"],new_state="FAILED_PRE_DISPATCH",
+                        metadata={"error_type":type(exc).__name__,"provider_dispatch_started":False})
             event=self._append(task.task_id,"EXECUTION_FAILED",{
                 "task_id":task.task_id,"provider_id":adapter.provider_id,"error_type":type(exc).__name__})
             return EvolutionResult(task.task_id,"FAILED",adapter.provider_id,None,None,
                                    (event["event_id"],),None,"provider_invocation_failed")
 
+        if self.require_signed_approvals:
+            self.execution_recovery_store.transition(
+                task.task_id,expected_state="DISPATCH_INTENT",new_state="COMPLETED",
+                metadata={"model_id":result.model_id,"output_sha256":output_hash,
+                          "actual_cost_usd":actual_cost,"actual_latency_ms":actual_latency})
         exceeded=[]
         if task.max_cost_usd is not None and actual_cost>float(task.max_cost_usd):
             exceeded.append("cost")
