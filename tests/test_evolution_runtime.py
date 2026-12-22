@@ -1,6 +1,12 @@
 import os, tempfile, unittest
+import base64, hashlib
 from datetime import datetime, timedelta, timezone
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from ceunia.evolution_runtime import EvolutionRuntime, EvolutionTask, HumanApproval, ProviderEstimate, ProviderOutput, ProviderReservation
+from ceunia.approval_replay_store import SQLiteApprovalReplayStore
+from ceunia.ed25519_key_registry import Ed25519KeyRegistryVerifier, TrustedEd25519Key
+from ceunia.signed_approval import SignedApprovalClaim
 from ceunia.omega12_verifiable_memory import VerifiableMemory
 
 class FakeProvider:
@@ -188,6 +194,91 @@ class EvolutionRuntimeTests(unittest.TestCase):
             "SELECT event_type FROM events ORDER BY seq")]
         self.assertIn("EXECUTION_LIMIT_EXCEEDED",event_types)
         self.assertTrue(self.memory.verify()["valid"])
+
+    def test_signed_approval_durable_replay_and_budget_pipeline(self):
+        private=Ed25519PrivateKey.generate()
+        public=private.public_key().public_bytes(
+            encoding=serialization.Encoding.Raw,
+            format=serialization.PublicFormat.Raw)
+        public_b64=base64.b64encode(public).decode("ascii")
+        now=datetime.now(timezone.utc)
+        key=TrustedEd25519Key(
+            key_id="runtime-test-key",issuer="ceunia-controller",
+            controller="controller-01",public_key_b64=public_b64,
+            public_key_sha256=hashlib.sha256(public).hexdigest(),
+            status="ACTIVE",valid_from="2026-01-01T00:00:00Z",
+            valid_until="2027-01-01T00:00:00Z")
+        verifier=Ed25519KeyRegistryVerifier([key])
+        replay=SQLiteApprovalReplayStore(os.path.join(self.tmp.name,"secure-replay.sqlite3"))
+        provider=FakeProvider("provider-secure",.02,80)
+        runtime=EvolutionRuntime(
+            self.memory,[provider],require_signed_approvals=True,
+            approval_verifier=verifier,approval_replay_store=replay,
+            approval_issuer="ceunia-controller",approval_controller="controller-01")
+        task=EvolutionTask(
+            "task-secure","summarize",{"question":"ceunia"},"human-operator",
+            resource="resource:demo",max_cost_usd=.10,max_latency_ms=200)
+        plan=runtime.plan(task)
+        unsigned=SignedApprovalClaim(
+            issuer="ceunia-controller",controller="controller-01",
+            principal="human-operator",approval_id="approval-secure",
+            task_id=task.task_id,provider_id=plan.selected_provider,
+            capability=task.capability,resource="resource:demo",
+            scope=task.required_scope,
+            issued_at=(now-timedelta(minutes=1)).isoformat(),
+            expires_at=(now+timedelta(minutes=5)).isoformat(),
+            nonce="nonce-secure",key_id="runtime-test-key",
+            task_digest=plan.task_context_sha256,signature_b64="AA==")
+        signature=private.sign(unsigned.signing_bytes())
+        claim=SignedApprovalClaim(**{
+            **unsigned.__dict__,
+            "signature_b64":base64.b64encode(signature).decode("ascii")})
+        altered=EvolutionTask(
+            task.task_id,task.capability,dict(task.payload),task.requested_by,
+            required_scope="provider:invoke:admin",resource="resource:other",
+            max_cost_usd=task.max_cost_usd,max_latency_ms=task.max_latency_ms)
+        with self.assertRaisesRegex(PermissionError,"task_context_changed_after_planning"):
+            runtime.execute(altered,plan,claim)
+        result=runtime.execute(task,plan,claim)
+        self.assertEqual(result.status,"COMPLETED")
+        self.assertTrue(replay.is_consumed("approval-secure"))
+        self.assertEqual(provider.calls,1)
+        event_types=[row[0] for row in self.memory.db.execute(
+            "SELECT event_type FROM events ORDER BY seq")]
+        self.assertLess(event_types.index("EXECUTION_AUTHORIZED"),
+                        event_types.index("PROVIDER_BUDGET_RESERVED"))
+        with self.assertRaisesRegex(PermissionError,"signed_approval_verification_or_replay_rejected"):
+            runtime.execute(task,plan,claim)
+        self.assertEqual(provider.calls,1)
+        self.assertEqual(provider.reservation_calls,1)
+
+    def test_signed_mode_rejects_legacy_human_approval(self):
+        private=Ed25519PrivateKey.generate()
+        public=private.public_key().public_bytes(
+            encoding=serialization.Encoding.Raw,
+            format=serialization.PublicFormat.Raw)
+        key=TrustedEd25519Key(
+            key_id="runtime-test-key",issuer="ceunia-controller",
+            controller="controller-01",
+            public_key_b64=base64.b64encode(public).decode("ascii"),
+            public_key_sha256=hashlib.sha256(public).hexdigest(),
+            status="ACTIVE",valid_from="2026-01-01T00:00:00Z",
+            valid_until="2027-01-01T00:00:00Z")
+        runtime=EvolutionRuntime(
+            self.memory,[self.cheap],require_signed_approvals=True,
+            approval_verifier=Ed25519KeyRegistryVerifier([key]),
+            approval_replay_store=SQLiteApprovalReplayStore(
+                os.path.join(self.tmp.name,"secure-replay-legacy.sqlite3")),
+            approval_issuer="ceunia-controller",approval_controller="controller-01")
+        task=EvolutionTask("task-signed-required","summarize",{"question":"x"},
+            "human-operator",resource="resource:x",max_cost_usd=.1,max_latency_ms=200)
+        plan=runtime.plan(task)
+        legacy=HumanApproval("legacy-id","human-operator",task.task_id,
+            plan.selected_provider,task.required_scope,
+            datetime.now(timezone.utc)+timedelta(minutes=5))
+        with self.assertRaisesRegex(PermissionError,"signed_approval_claim_required"):
+            runtime.execute(task,plan,legacy)
+        self.assertEqual(self.cheap.calls,0)
 
     def test_memory_persists_after_reopen(self):
         self.runtime.plan(self.task); self.memory.close()
