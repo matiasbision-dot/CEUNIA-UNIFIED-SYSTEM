@@ -49,5 +49,5 @@ python -m unittest tests.test_approval_replay_store -v
 ```
 
 The tests cover persistence, duplicate claims, task-level idempotency, durable receipt lookup, expiry,
-timezone validation and concurrent thread consumption. Cross-process stress testing and deployment-level file-permission/backup controls remain required. They do not prove cryptographic
+timezone validation, and exactly-one-winner concurrency checks across both threads and independent spawned processes. Extended cross-process stress testing and deployment-level file-permission/backup controls remain required. They do not prove cryptographic
 authentication, production hardening, or provider-side enforcement.
