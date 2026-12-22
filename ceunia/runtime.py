@@ -1,7 +1,7 @@
-"""CEUNIA integrated runtime: compare, meta-observe, PA-review and audit.
+"""Integrated CEUNIA runtime: validation, routing, comparison, PA and audit.
 
-This is a model-agnostic orchestration layer. It does not call LLMs, external
-providers, merchants, payment systems, or execute consequential actions.
+Routing is advisory: this module does not invoke models or external providers.
+No order, payment, credential, or other consequential action is executed.
 """
 from __future__ import annotations
 
@@ -13,12 +13,14 @@ from pathlib import Path
 import sqlite3
 import threading
 import uuid
-from typing import Any, Iterable
+from typing import Any, Iterable, Mapping
 
 from core.adapters import ProviderAdapter
 from core.evolution import CEUNIAEvolution
 from core.meta_observer import CEUNIAMetaObserver
 from core.orchestrator import Decision, compare_providers
+from core.router import CEUNIARouter
+from core.validator import CEUNIAValidator
 
 
 def _canonical(value: Any) -> str:
@@ -35,6 +37,9 @@ class RuntimeResult:
     evolution_recommendation: str
     execution_performed: bool
     final_event_hash: str
+    validation_status: str
+    routing_status: str
+    selected_model: str | None
 
 
 class CEUNIALedger:
@@ -86,12 +91,9 @@ class CEUNIALedger:
                         raise ValueError("invalid_event")
                     event_id = str(uuid.uuid4())
                     envelope = {
-                        "event_id": event_id,
-                        "trace_id": trace_id,
-                        "event_type": event_type,
-                        "occurred_at": timestamp,
-                        "payload": payload,
-                        "previous_hash": previous_hash,
+                        "event_id": event_id, "trace_id": trace_id,
+                        "event_type": event_type, "occurred_at": timestamp,
+                        "payload": payload, "previous_hash": previous_hash,
                     }
                     event_hash = self._hash(envelope)
                     self._db.execute(
@@ -120,10 +122,8 @@ class CEUNIALedger:
                 return {"valid": False, "checked_events": expected_sequence - 1,
                         "reason": "sequence_gap"}
             envelope = {
-                "event_id": row["event_id"],
-                "trace_id": row["trace_id"],
-                "event_type": row["event_type"],
-                "occurred_at": row["occurred_at"],
+                "event_id": row["event_id"], "trace_id": row["trace_id"],
+                "event_type": row["event_type"], "occurred_at": row["occurred_at"],
                 "payload": json.loads(row["payload_json"]),
                 "previous_hash": previous_hash,
             }
@@ -134,8 +134,7 @@ class CEUNIALedger:
                 return {"valid": False, "checked_events": expected_sequence - 1,
                         "reason": "event_hash_mismatch"}
             previous_hash = row["event_hash"]
-        return {"valid": True, "checked_events": len(rows),
-                "final_hash": previous_hash}
+        return {"valid": True, "checked_events": len(rows), "final_hash": previous_hash}
 
     def trace(self, trace_id: str) -> list[dict[str, Any]]:
         with self._lock:
@@ -144,14 +143,11 @@ class CEUNIALedger:
                 (trace_id,),
             ).fetchall()
         return [{
-            "sequence": row["sequence"],
-            "event_id": row["event_id"],
-            "trace_id": row["trace_id"],
-            "event_type": row["event_type"],
+            "sequence": row["sequence"], "event_id": row["event_id"],
+            "trace_id": row["trace_id"], "event_type": row["event_type"],
             "occurred_at": row["occurred_at"],
             "payload": json.loads(row["payload_json"]),
-            "previous_hash": row["previous_hash"],
-            "event_hash": row["event_hash"],
+            "previous_hash": row["previous_hash"], "event_hash": row["event_hash"],
         } for row in rows]
 
     def close(self) -> None:
@@ -160,10 +156,14 @@ class CEUNIALedger:
 
 
 class CEUNIAEngine:
-    """One integrated, auditable decision path with a hard execution boundary."""
+    """One integrated path with explicit validation, routing and execution boundaries."""
 
-    def __init__(self, ledger: CEUNIALedger | None = None):
+    def __init__(self, ledger: CEUNIALedger | None = None, *,
+                 router: CEUNIARouter | None = None,
+                 validator: CEUNIAValidator | None = None):
         self.ledger = ledger or CEUNIALedger()
+        self.router = router or CEUNIARouter()
+        self.validator = validator or CEUNIAValidator()
         self.meta_observer = CEUNIAMetaObserver()
         self.evolution = CEUNIAEvolution()
 
@@ -171,86 +171,125 @@ class CEUNIAEngine:
                  adapters: list[ProviderAdapter],
                  price_weight: float = 0.5,
                  time_weight: float = 0.5,
-                 occurred_at: datetime | None = None) -> RuntimeResult:
-        if not isinstance(intent, str) or not intent.strip():
-            raise ValueError("intent_required")
-        if not isinstance(region, str) or not region.strip():
-            raise ValueError("region_required")
+                 occurred_at: datetime | None = None,
+                 task_type: str = "general",
+                 available_models: Mapping[str, bool] | None = None,
+                 preferred_models: tuple[str, ...] = (),
+                 excluded_models: tuple[str, ...] = (),
+                 require_model_route: bool = False) -> RuntimeResult:
         if not isinstance(adapters, list):
             raise ValueError("adapters_must_be_a_list")
+        if not isinstance(require_model_route, bool):
+            raise ValueError("require_model_route_must_be_boolean")
         timestamp = occurred_at or datetime.now(timezone.utc)
         if timestamp.tzinfo is None or timestamp.utcoffset() is None:
             raise ValueError("occurred_at_must_be_timezone_aware")
-
         trace_id = str(uuid.uuid4())
-        decision: Decision = compare_providers(
-            intent, region, adapters,
-            price_weight=price_weight, time_weight=time_weight,
+
+        validation = self.validator.evaluate(
+            {"intent": intent, "region": region},
+            expected_type=dict,
+            required_fields=("intent", "region"),
         )
+        if validation["valid"]:
+            validation_status = validation["status"]
+            if not isinstance(intent, str) or not isinstance(region, str):
+                validation = self.validator.evaluate(
+                    {"intent": str(intent) if intent is not None else "",
+                     "region": str(region) if region is not None else ""},
+                    required_fields=("intent", "region"),
+                )
+                validation_status = "rejected"
+        else:
+            validation_status = validation["status"]
+
+        selected_model = None
+        routing_status = "NOT_REQUESTED"
+        routing_reason = "no_model_availability_snapshot_supplied"
+        if available_models is not None:
+            if not isinstance(available_models, Mapping):
+                raise ValueError("available_models_must_be_a_mapping")
+            route = self.router.route(
+                task_type, available=available_models,
+                preferred=preferred_models, exclude=excluded_models,
+            )
+            selected_model = route["selected_model"]
+            routing_status = route["status"]
+            routing_reason = route["reason"]
+
+        if not validation["valid"]:
+            decision = Decision("ABSTAIN", "input_validation_failed", ())
+        elif require_model_route and selected_model is None:
+            decision = Decision("ABSTAIN", "required_model_route_unavailable", ())
+        else:
+            if not isinstance(intent, str) or not intent.strip():
+                decision = Decision("ABSTAIN", "intent_required", ())
+            elif not isinstance(region, str) or not region.strip():
+                decision = Decision("ABSTAIN", "region_required", ())
+            else:
+                decision = compare_providers(
+                    intent, region, adapters,
+                    price_weight=price_weight, time_weight=time_weight,
+                )
+
         ranked = tuple({
-            "provider": item.offer.provider,
-            "price": item.offer.price,
-            "currency": item.offer.currency,
-            "minutes": item.offer.minutes,
+            "provider": item.offer.provider, "price": item.offer.price,
+            "currency": item.offer.currency, "minutes": item.offer.minutes,
             "score": item.score,
         } for item in decision.ranked)
 
         if decision.status == "READY_FOR_USER_CONFIRMATION":
-            pa_recommendation = "RECONSIDER_AND_REQUEST_HUMAN_CONFIRMATION"
-            trend = "stable"
+            pa_recommendation, trend = "RECONSIDER_AND_REQUEST_HUMAN_CONFIRMATION", "stable"
         elif decision.status == "CONSULT":
-            pa_recommendation = "CONSULT_BEFORE_CONTINUING"
-            trend = "moderate"
+            pa_recommendation, trend = "CONSULT_BEFORE_CONTINUING", "moderate"
         else:
-            pa_recommendation = "ABSTAIN"
-            trend = "unstable"
+            pa_recommendation, trend = "ABSTAIN", "unstable"
 
         observation_state = {
-            "trace_id": trace_id,
-            "decision_status": decision.status,
-            "reason": decision.reason,
-            "ranked_count": len(ranked),
+            "trace_id": trace_id, "validation_status": validation_status,
+            "validation_score": validation["score"], "routing_status": routing_status,
+            "selected_model": selected_model, "decision_status": decision.status,
+            "reason": decision.reason, "ranked_count": len(ranked),
         }
         observation = self.meta_observer.observe(observation_state)
         evolution = self.evolution.evaluate({
-            "trend": trend,
-            "observation": observation,
-            "decision": decision.status,
+            "trend": trend, "observation": observation, "decision": decision.status,
         })
 
         events = [
             ("runtime.request_received", {
-                "intent_present": True,
-                "region": region,
+                "intent_present": isinstance(intent, str) and bool(intent.strip()),
+                "region": region if isinstance(region, str) else None,
                 "adapter_count": len(adapters),
             }),
+            ("runtime.input_validated", validation),
+            ("runtime.model_routed", {
+                "status": routing_status, "reason": routing_reason,
+                "selected_model": selected_model,
+                "model_invocation_performed": False,
+            }),
             ("runtime.providers_compared", {
-                "status": decision.status,
-                "reason": decision.reason,
-                "ranked_count": len(ranked),
-                "ranked": list(ranked),
+                "status": decision.status, "reason": decision.reason,
+                "ranked_count": len(ranked), "ranked": list(ranked),
             }),
             ("runtime.meta_observed", observation_state),
             ("runtime.point_albedrio_recommendation", {
                 "recommendation": pa_recommendation,
-                "execution_performed": False,
-                "authorization_granted": False,
+                "execution_performed": False, "authorization_granted": False,
             }),
             ("runtime.evolution_review", {
-                "trend": trend,
-                "recommendation": evolution["recommendation"],
+                "trend": trend, "recommendation": evolution["recommendation"],
+                "automatic_policy_change": False,
             }),
         ]
         final_hash = self.ledger.append_many(
             trace_id=trace_id, events=events, occurred_at=timestamp
         )
         return RuntimeResult(
-            trace_id=trace_id,
-            status=decision.status,
-            reason=decision.reason,
-            pa_recommendation=pa_recommendation,
-            ranked=ranked,
+            trace_id=trace_id, status=decision.status, reason=decision.reason,
+            pa_recommendation=pa_recommendation, ranked=ranked,
             evolution_recommendation=evolution["recommendation"],
-            execution_performed=False,
-            final_event_hash=final_hash,
+            execution_performed=False, final_event_hash=final_hash,
+            validation_status=validation_status, routing_status=routing_status,
+            selected_model=selected_model,
         )
