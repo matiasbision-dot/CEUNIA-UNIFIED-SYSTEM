@@ -96,7 +96,13 @@ class Ed25519KeyRegistryVerifier:
                     raise ValueError("key_validity_window_invalid")
             if entry.revoked_at is not None:
                 _parse_time(entry.revoked_at, "revoked_at")
-            if entry.status == "ROTATED" and not entry.successor_key_id:
+            if entry.status == "REVOKED" and entry.revoked_at is None:
+                raise ValueError("revoked_key_timestamp_required")
+            if entry.status != "REVOKED" and entry.revoked_at is not None:
+                raise ValueError("revocation_timestamp_status_mismatch")
+            if entry.status == "ROTATED" and (
+                not entry.successor_key_id or entry.successor_key_id == entry.key_id
+            ):
                 raise ValueError("rotated_key_successor_required")
             self._keys[entry.key_id] = (entry, raw_key)
 
