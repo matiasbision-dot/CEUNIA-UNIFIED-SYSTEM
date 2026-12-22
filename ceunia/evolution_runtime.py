@@ -7,6 +7,10 @@ import json, math, uuid
 from typing import Any, Mapping, Protocol, Sequence
 from ceunia.omega12_verifiable_memory import VerifiableMemory
 from ceunia.living_memory_engine import LivingMemoryEngine
+from ceunia.approval_replay_store import SQLiteApprovalReplayStore
+from ceunia.signed_approval import (
+    ApprovalExpectation, SignedApprovalClaim, SignatureVerifier, verify_signed_approval,
+)
 
 def _utc(value: datetime, field: str) -> datetime:
     if not isinstance(value, datetime) or value.tzinfo is None or value.utcoffset() is None:
@@ -19,6 +23,19 @@ def _canonical(value: Any) -> str:
 def _digest(value: Any) -> str:
     return sha256(_canonical(value).encode("utf-8")).hexdigest()
 
+def _task_context_digest(task: "EvolutionTask") -> str:
+    """Bind approval to the complete task envelope, not only its payload."""
+    return _digest({
+        "task_id":task.task_id,
+        "capability":task.capability,
+        "requested_by":task.requested_by,
+        "required_scope":task.required_scope,
+        "resource":task.resource,
+        "max_cost_usd":task.max_cost_usd,
+        "max_latency_ms":task.max_latency_ms,
+        "payload":dict(task.payload),
+    })
+
 @dataclass(frozen=True)
 class EvolutionTask:
     task_id: str
@@ -26,6 +43,7 @@ class EvolutionTask:
     payload: Mapping[str, Any]
     requested_by: str
     required_scope: str = "provider:invoke"
+    resource: str | None = None
     max_cost_usd: float | None = None
     max_latency_ms: int | None = None
     def validate(self) -> None:
@@ -33,6 +51,10 @@ class EvolutionTask:
             raise ValueError("task_identifiers_and_scope_required")
         if not isinstance(self.payload, Mapping): raise ValueError("task_payload_must_be_object")
         _canonical(dict(self.payload))
+        if self.resource is not None and (
+            not isinstance(self.resource,str) or not self.resource.strip()
+        ):
+            raise ValueError("resource_must_be_nonempty_text")
         if self.max_cost_usd is not None and (
             isinstance(self.max_cost_usd,bool) or not isinstance(self.max_cost_usd,(int,float))
             or not math.isfinite(float(self.max_cost_usd)) or float(self.max_cost_usd)<0
@@ -103,6 +125,7 @@ class EvolutionPlan:
     punto_albedrio: PuntoAlbedrioRecommendation
     status: str
     memory_ids: tuple[str, ...] = ()
+    task_context_sha256: str = ""
 
 @dataclass(frozen=True)
 class HumanApproval:
@@ -125,13 +148,38 @@ class EvolutionResult:
     reason: str
 
 class EvolutionRuntime:
-    """Local reference composition. Approval objects are not signed credentials."""
+    """Reference runtime with an opt-in signed-approval + durable replay path.
+
+    The legacy HumanApproval path is retained for isolated tests/local demos only.
+    Deployments must set require_signed_approvals=True.
+    """
     def __init__(self, memory: VerifiableMemory, adapters: Sequence[ProviderAdapter],
-                 memory_engine: LivingMemoryEngine | None = None):
+                 memory_engine: LivingMemoryEngine | None = None, *,
+                 require_signed_approvals: bool = False,
+                 approval_verifier: SignatureVerifier | None = None,
+                 approval_replay_store: SQLiteApprovalReplayStore | None = None,
+                 approval_issuer: str | None = None,
+                 approval_controller: str | None = None):
         self.memory=memory
         self.memory_engine=memory_engine or LivingMemoryEngine(memory)
         self.adapters={a.provider_id:a for a in adapters}
         if len(self.adapters)!=len(adapters): raise ValueError("provider_ids_must_be_unique")
+        self.require_signed_approvals=require_signed_approvals
+        self.approval_verifier=approval_verifier
+        self.approval_replay_store=approval_replay_store
+        self.approval_issuer=approval_issuer
+        self.approval_controller=approval_controller
+        if require_signed_approvals and (
+            not callable(approval_verifier) or approval_replay_store is None
+            or not isinstance(approval_issuer,str) or not approval_issuer.strip()
+            or not isinstance(approval_controller,str) or not approval_controller.strip()
+        ):
+            raise ValueError("signed_approval_verifier_replay_store_issuer_controller_required")
+        if not require_signed_approvals and any(
+            value is not None for value in
+            (approval_verifier,approval_replay_store,approval_issuer,approval_controller)
+        ):
+            raise ValueError("signed_approval_dependencies_require_secure_mode")
         self._plans: dict[str,EvolutionPlan]={}
         self._used_approval_ids: set[str]=set()
         self._consumed_task_ids: set[str]=set()
@@ -143,6 +191,7 @@ class EvolutionRuntime:
         task.validate()
         if task.task_id in self._plans: raise ValueError("task_id_already_planned")
         payload_hash=_digest(dict(task.payload))
+        task_context_hash=_task_context_digest(task)
         self._append(task.task_id,"TASK_OBSERVED",{
             "task_id":task.task_id,"requested_by":task.requested_by,
             "capability":task.capability,"payload_sha256":payload_hash,"payload_stored":False})
@@ -181,42 +230,104 @@ class EvolutionRuntime:
             "selected_provider":selected,"rationale":recommendation.rationale,
             "is_authorization":False,"is_execution":False})
         plan=EvolutionPlan(task.task_id,payload_hash,selected,tuple(assessments),recommendation,
-                           "AWAITING_HUMAN_APPROVAL" if selected else "ABSTAINED",recalled_ids)
+                           "AWAITING_HUMAN_APPROVAL" if selected else "ABSTAINED",
+                           recalled_ids,task_context_hash)
         self._plans[task.task_id]=plan
         return plan
 
     def execute(self, task: EvolutionTask, plan: EvolutionPlan,
-                approval: HumanApproval | None) -> EvolutionResult:
+                approval: HumanApproval | SignedApprovalClaim | None) -> EvolutionResult:
         task.validate()
         if self._plans.get(task.task_id)!=plan or plan.task_id!=task.task_id:
             raise PermissionError("plan_not_created_by_this_runtime")
         if plan.status!="AWAITING_HUMAN_APPROVAL" or not plan.selected_provider:
             raise PermissionError("plan_not_eligible_for_execution")
-        if task.task_id in self._consumed_task_ids:
+        if not self.require_signed_approvals and task.task_id in self._consumed_task_ids:
             raise PermissionError("task_execution_already_consumed")
         if _digest(dict(task.payload)) != plan.payload_sha256:
             raise PermissionError("task_payload_changed_after_planning")
+        if _task_context_digest(task) != plan.task_context_sha256:
+            raise PermissionError("task_context_changed_after_planning")
         if approval is None:
             self._append(task.task_id,"EXECUTION_NOT_AUTHORIZED",{"task_id":task.task_id,"reason":"explicit_approval_missing"})
             return EvolutionResult(task.task_id,"AWAITING_HUMAN_APPROVAL",None,None,None,(),None,"explicit_human_approval_required")
-        expiry=_utc(approval.expires_at,"approval_expires_at")
-        if (approval.principal!=task.requested_by or approval.task_id!=task.task_id
-            or approval.provider_id!=plan.selected_provider or approval.scope!=task.required_scope
-             or datetime.now(timezone.utc)>=expiry or not approval.approval_id.strip()
-            or approval.approval_id in self._used_approval_ids):
-            self._append(task.task_id,"EXECUTION_REJECTED",{
-                "task_id":task.task_id,"approval_id":approval.approval_id,
-                "reason":"approval_scope_principal_provider_or_expiry_mismatch"})
-            raise PermissionError("approval_scope_principal_provider_or_expiry_mismatch")
         adapter=self.adapters.get(plan.selected_provider)
         if adapter is None or task.capability not in adapter.capabilities():
             raise PermissionError("selected_provider_no_longer_available")
-        self._used_approval_ids.add(approval.approval_id)
-        self._consumed_task_ids.add(task.task_id)
+
+        if self.require_signed_approvals:
+            if not isinstance(approval,SignedApprovalClaim):
+                self._append(task.task_id,"EXECUTION_REJECTED",{
+                    "task_id":task.task_id,"reason":"signed_approval_claim_required"})
+                raise PermissionError("signed_approval_claim_required")
+            if task.resource is None:
+                raise PermissionError("signed_approval_resource_required")
+            expectation=ApprovalExpectation(
+                issuer=self.approval_issuer,
+                controller=self.approval_controller,
+                principal=task.requested_by,
+                task_id=task.task_id,
+                provider_id=plan.selected_provider,
+                capability=task.capability,
+                resource=task.resource,
+                scope=task.required_scope,
+                task_digest=plan.task_context_sha256,
+            )
+            try:
+                claim_fingerprint=verify_signed_approval(
+                    approval,expected=expectation,verifier=self.approval_verifier
+                )
+                expiry=_utc(datetime.fromisoformat(
+                    approval.expires_at.replace("Z","+00:00")
+                ),"approval_expires_at")
+                receipt=self.approval_replay_store.consume(
+                    approval_id=approval.approval_id,
+                    task_id=approval.task_id,
+                    principal=approval.principal,
+                    provider_id=approval.provider_id,
+                    scope=approval.scope,
+                    expires_at=expiry,
+                )
+            except Exception as exc:
+                self._append(task.task_id,"EXECUTION_REJECTED",{
+                    "task_id":task.task_id,"approval_id":getattr(approval,"approval_id",None),
+                    "reason":type(exc).__name__})
+                raise PermissionError("signed_approval_verification_or_replay_rejected") from exc
+            approval_id=approval.approval_id
+            approval_principal=approval.principal
+            approval_provider=approval.provider_id
+            approval_scope=approval.scope
+            approval_fingerprint=claim_fingerprint
+            replay_consumed_at=receipt["consumed_at"]
+        else:
+            if not isinstance(approval,HumanApproval):
+                raise PermissionError("legacy_human_approval_required")
+            expiry=_utc(approval.expires_at,"approval_expires_at")
+            if (approval.principal!=task.requested_by or approval.task_id!=task.task_id
+                or approval.provider_id!=plan.selected_provider or approval.scope!=task.required_scope
+                or datetime.now(timezone.utc)>=expiry or not approval.approval_id.strip()
+                or approval.approval_id in self._used_approval_ids):
+                self._append(task.task_id,"EXECUTION_REJECTED",{
+                    "task_id":task.task_id,"approval_id":approval.approval_id,
+                    "reason":"approval_scope_principal_provider_or_expiry_mismatch"})
+                raise PermissionError("approval_scope_principal_provider_or_expiry_mismatch")
+            self._used_approval_ids.add(approval.approval_id)
+            self._consumed_task_ids.add(task.task_id)
+            approval_id=approval.approval_id
+            approval_principal=approval.principal
+            approval_provider=approval.provider_id
+            approval_scope=approval.scope
+            approval_fingerprint=None
+            replay_consumed_at=None
+
         self._append(task.task_id,"EXECUTION_AUTHORIZED",{
-            "task_id":task.task_id,"approval_id":approval.approval_id,
-            "principal":approval.principal,"provider_id":approval.provider_id,
-            "scope":approval.scope,"expires_at":expiry.isoformat()})
+            "task_id":task.task_id,"approval_id":approval_id,
+            "principal":approval_principal,"provider_id":approval_provider,
+            "scope":approval_scope,"expires_at":expiry.isoformat(),
+            "signed_claim_fingerprint":approval_fingerprint,
+            "durable_replay_consumed":self.require_signed_approvals,
+            "replay_consumed_at":replay_consumed_at,
+            "task_context_sha256":plan.task_context_sha256})
         # Estimated limits are not hard controls. Refuse external dispatch unless
         # the adapter can reserve and enforce both a cost cap and a deadline.
         if task.max_cost_usd is None or task.max_latency_ms is None:
