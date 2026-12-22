@@ -61,7 +61,22 @@ class EvolutionRuntimeTests(unittest.TestCase):
     def test_duplicate_task_id_is_rejected(self):
         self.runtime.plan(self.task)
         with self.assertRaisesRegex(ValueError,"already_planned"): self.runtime.plan(self.task)
-    def test_memory_persists_after_reopen(self):
+
+    def test_payload_change_after_planning_is_rejected(self):
+        p=self.runtime.plan(self.task)
+        changed=EvolutionTask("task-001","summarize",{"question":"tampered"},"human-operator",max_cost_usd=.10,max_latency_ms=200)
+        a=HumanApproval("approval-payload","human-operator","task-001","provider-cheap","provider:invoke",datetime.now(timezone.utc)+timedelta(minutes=5))
+        with self.assertRaisesRegex(PermissionError,"payload_changed"):
+            self.runtime.execute(changed,p,a)
+        self.assertEqual(self.cheap.calls,0)
+    def test_approval_cannot_be_replayed(self):
+        p=self.runtime.plan(self.task)
+        a=HumanApproval("approval-replay","human-operator","task-001","provider-cheap","provider:invoke",datetime.now(timezone.utc)+timedelta(minutes=5))
+        self.assertEqual(self.runtime.execute(self.task,p,a).status,"COMPLETED")
+        with self.assertRaises(PermissionError):
+            self.runtime.execute(self.task,p,a)
+        self.assertEqual(self.cheap.calls,1)
+\n    def test_memory_persists_after_reopen(self):
         self.runtime.plan(self.task); self.memory.close()
         self.memory=VerifiableMemory(self.path)
         self.assertTrue(self.memory.verify()["valid"])
