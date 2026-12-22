@@ -22,7 +22,7 @@ class EtheriaTrustTests(unittest.TestCase):
 
     def eas_verifier(self, **kwargs):
         return {"verified": True, "schema_uid": "schema-uid-v1",
-                "attester": "0x" + "2" * 40, "chain_id": 11155111,
+                "attester": "0x" + "1" * 40, "chain_id": 11155111,
                 "transaction_hash": "c" * 64, "block_number": 12345,
                 "confirmed": True, "revoked": False,
                 "subject_id": kwargs["subject_id"], "controller": kwargs["controller"]}
@@ -79,8 +79,11 @@ class EtheriaTrustTests(unittest.TestCase):
         authenticated = authenticate_identity(
             self.record, challenge="n" * 40, signature="signature",
             verifier=self.signature_verifier)
+        verified = verify_identity_attestation(
+            authenticated, attestation_uid="0x" + "d" * 64,
+            eas_verifier=self.eas_verifier)
         revoked = revoke_identity(
-            authenticated, revocation_uid="revocation-uid",
+            verified, revocation_uid="revocation-uid",
             revocation_verifier=lambda **_: {"verified": True, "transaction_hash": "e" * 64,
                 "block_number": 123, "chain_id": 11155111, "revoked": True, "confirmed": True,
                 "controller": "0x" + "1" * 40})
