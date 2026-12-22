@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 from datetime import datetime, timezone
 import hashlib
+import json
 import unittest
 
 from cryptography.hazmat.primitives import serialization
@@ -12,11 +13,6 @@ from ceunia.ed25519_key_registry import (
     Ed25519KeyRegistryVerifier,
     TrustedEd25519Key,
     registry_document,
-)
-from ceunia.signed_approval import (
-    ApprovalExpectation,
-    SignedApprovalClaim,
-    verify_signed_approval,
 )
 
 
@@ -44,68 +40,87 @@ class Ed25519RegistryTests(unittest.TestCase):
             valid_from="2026-01-01T00:00:00Z",
             valid_until="2027-01-01T00:00:00Z",
         )
-        self.expected = ApprovalExpectation(
-            principal="principal-1", task_id="task-1", provider_id="provider-1",
-            capability="read", resource="resource-1", scope="exact:read",
-            task_digest="a" * 64, controller="ceunia-test-controller",
-        )
-
-    def make_claim(self, *, issuer: str = "ceunia-test-issuer",
-                   controller: str = "ceunia-test-controller") -> SignedApprovalClaim:
-        unsigned = SignedApprovalClaim(
-            issuer=issuer, controller=controller, principal="principal-1",
-            approval_id="approval-1", task_id="task-1", provider_id="provider-1",
-            capability="read", resource="resource-1", scope="exact:read",
-            issued_at=ISSUED, expires_at=EXPIRES, nonce="nonce-123",
-            key_id="test-key-01", task_digest="a" * 64, signature_b64="AA==",
-        )
-        signature = self.private.sign(unsigned.signing_bytes())
-        return SignedApprovalClaim(
-            **{**unsigned.__dict__, "signature_b64": base64.b64encode(signature).decode("ascii")}
-        )
+        self.payload = {
+            "version": 1,
+            "issuer": "ceunia-test-issuer",
+            "controller": "ceunia-test-controller",
+            "principal": "principal-1",
+            "approval_id": "approval-1",
+            "task_id": "task-1",
+            "provider_id": "provider-1",
+            "capability": "read",
+            "resource": "resource-1",
+            "scope": "exact:read",
+            "issued_at": ISSUED,
+            "expires_at": EXPIRES,
+            "nonce": "nonce-123",
+            "key_id": "test-key-01",
+            "task_digest": "a" * 64,
+        }
 
     def verifier(self, entry: TrustedEd25519Key | None = None) -> Ed25519KeyRegistryVerifier:
         return Ed25519KeyRegistryVerifier([entry or self.entry], now=NOW)
 
-    def test_valid_ed25519_signature_passes_signed_approval_contract(self) -> None:
-        claim = self.make_claim()
-        fingerprint = verify_signed_approval(
-            claim, expected=self.expected, verifier=self.verifier(), now=NOW,
-        )
-        self.assertEqual(len(fingerprint), 64)
+    def signing_bytes(self, payload: dict[str, object] | None = None) -> bytes:
+        return json.dumps(
+            payload or self.payload, sort_keys=True, separators=(",", ":"),
+            ensure_ascii=False, allow_nan=False,
+        ).encode("utf-8")
+
+    def signed_message(self) -> tuple[bytes, bytes]:
+        message = self.signing_bytes()
+        return message, self.private.sign(message)
+
+    def test_valid_ed25519_signature_passes(self) -> None:
+        message, signature = self.signed_message()
+        self.assertIs(self.verifier()("test-key-01", message, signature), True)
 
     def test_tampered_signature_fails(self) -> None:
-        claim = self.make_claim()
-        bad = SignedApprovalClaim(**{**claim.__dict__, "signature_b64": base64.b64encode(b"x" * 64).decode("ascii")})
-        with self.assertRaisesRegex(ValueError, "signature_invalid"):
-            verify_signed_approval(bad, expected=self.expected, verifier=self.verifier(), now=NOW)
+        message, _ = self.signed_message()
+        self.assertIs(self.verifier()("test-key-01", message, b"x" * 64), False)
+
+    def test_tampered_payload_fails_signature(self) -> None:
+        message, signature = self.signed_message()
+        altered = message.replace(b'"scope":"exact:read"', b'"scope":"admin:all"')
+        self.assertIs(self.verifier()("test-key-01", altered, signature), False)
 
     def test_unknown_key_fails(self) -> None:
         with self.assertRaisesRegex(ValueError, "trusted_key_unknown"):
-            self.verifier()("missing", b"{}", b"x")
+            self.verifier()("missing", self.signing_bytes(), b"x")
 
     def test_revoked_key_fails_closed(self) -> None:
         entry = TrustedEd25519Key(**{**self.entry.__dict__, "status": "REVOKED", "revoked_at": NOW.isoformat()})
         with self.assertRaisesRegex(ValueError, "trusted_key_not_active"):
-            self.verifier(entry)("test-key-01", b"{}", b"x")
+            self.verifier(entry)("test-key-01", self.signing_bytes(), b"x")
 
     def test_rotated_key_requires_successor_and_is_not_accepted(self) -> None:
         entry = TrustedEd25519Key(**{**self.entry.__dict__, "status": "ROTATED", "successor_key_id": "test-key-02"})
         with self.assertRaisesRegex(ValueError, "trusted_key_not_active"):
-            self.verifier(entry)("test-key-01", b"{}", b"x")
+            self.verifier(entry)("test-key-01", self.signing_bytes(), b"x")
 
-    def test_expired_registry_key_fails(self) -> None:
+    def test_expired_registry_key_fails_at_verification_time(self) -> None:
         entry = TrustedEd25519Key(**{**self.entry.__dict__, "valid_until": "2026-12-22T14:30:00Z"})
         with self.assertRaisesRegex(ValueError, "trusted_key_expired_at_verification"):
-            verify_signed_approval(self.make_claim(), expected=self.expected, verifier=self.verifier(entry), now=NOW)
+            self.verifier(entry)("test-key-01", self.signing_bytes(), b"x")
 
     def test_issuer_binding_fails(self) -> None:
+        payload = {**self.payload, "issuer": "other-issuer"}
+        message = self.signing_bytes(payload)
+        signature = self.private.sign(message)
         with self.assertRaisesRegex(ValueError, "trusted_key_issuer_mismatch"):
-            verify_signed_approval(self.make_claim(issuer="other-issuer"), expected=self.expected, verifier=self.verifier(), now=NOW)
+            self.verifier()("test-key-01", message, signature)
 
     def test_controller_binding_fails(self) -> None:
+        payload = {**self.payload, "controller": "other-controller"}
+        message = self.signing_bytes(payload)
+        signature = self.private.sign(message)
         with self.assertRaisesRegex(ValueError, "trusted_key_controller_mismatch"):
-            verify_signed_approval(self.make_claim(controller="other-controller"), expected=self.expected, verifier=self.verifier(), now=NOW)
+            self.verifier()("test-key-01", message, signature)
+
+    def test_public_key_fingerprint_mismatch_rejected_at_load(self) -> None:
+        entry = TrustedEd25519Key(**{**self.entry.__dict__, "public_key_sha256": "0" * 64})
+        with self.assertRaisesRegex(ValueError, "public_key_fingerprint_mismatch"):
+            self.verifier(entry)
 
     def test_revoked_status_requires_revocation_timestamp(self) -> None:
         entry = TrustedEd25519Key(**{**self.entry.__dict__, "status": "REVOKED"})
@@ -115,11 +130,6 @@ class Ed25519RegistryTests(unittest.TestCase):
     def test_active_status_rejects_revocation_timestamp(self) -> None:
         entry = TrustedEd25519Key(**{**self.entry.__dict__, "revoked_at": NOW.isoformat()})
         with self.assertRaisesRegex(ValueError, "revocation_timestamp_status_mismatch"):
-            self.verifier(entry)
-
-    def test_public_key_fingerprint_mismatch_rejected_at_load(self) -> None:
-        entry = TrustedEd25519Key(**{**self.entry.__dict__, "public_key_sha256": "0" * 64})
-        with self.assertRaisesRegex(ValueError, "public_key_fingerprint_mismatch"):
             self.verifier(entry)
 
     def test_registry_document_schema_is_versioned(self) -> None:
