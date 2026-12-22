@@ -194,7 +194,8 @@ class EvolutionRuntime:
         task_context_hash=_task_context_digest(task)
         self._append(task.task_id,"TASK_OBSERVED",{
             "task_id":task.task_id,"requested_by":task.requested_by,
-            "capability":task.capability,"payload_sha256":payload_hash,"payload_stored":False})
+            "capability":task.capability,"payload_sha256":payload_hash,
+            "task_context_sha256":task_context_hash,"payload_stored":False})
         recalled = self.memory_engine.retrieve(task.capability, limit=5)
         recalled_ids = tuple(item["memory_id"] for item in recalled)
         assessments=[]
@@ -221,6 +222,7 @@ class EvolutionRuntime:
             else "no provider passed capability, estimate and policy gates")
         self._append(task.task_id,"ROUTE_ASSESSED",{
             "task_id":task.task_id,"payload_sha256":payload_hash,
+            "task_context_sha256":task_context_hash,
             "assessments":[{"provider_id":a.provider_id,"eligible":a.eligible,"reason":a.reason,
             "estimated_cost_usd":a.estimated_cost_usd,"estimated_latency_ms":a.estimated_latency_ms} for a in assessments],
             "selected_provider":selected,"recalled_memory_ids":list(recalled_ids),
@@ -389,6 +391,7 @@ class EvolutionRuntime:
                 "output_sha256":output_hash,"actual_cost_usd":actual_cost,
                 "actual_latency_ms":actual_latency,"exceeded_limits":exceeded,
                 "payload_sha256":plan.payload_sha256,
+                "task_context_sha256":plan.task_context_sha256,
                 "note":"Invocation already completed; provider-side hard limits are required to prevent overruns."})
             self.memory_engine.store(
                 content=f"Execution exceeded declared {' and '.join(exceeded)} limit(s) for capability {task.capability}",
@@ -402,7 +405,8 @@ class EvolutionRuntime:
         event=self._append(task.task_id,"EXECUTION_COMPLETED",{
             "task_id":task.task_id,"provider_id":result.provider_id,"model_id":result.model_id,
             "output_sha256":output_hash,"cost_usd":actual_cost,
-            "latency_ms":actual_latency,"payload_sha256":plan.payload_sha256})
+            "latency_ms":actual_latency,"payload_sha256":plan.payload_sha256,
+            "task_context_sha256":plan.task_context_sha256})
         self.memory_engine.store(
             content=f"Execution completed for capability {task.capability}; output hash {output_hash}",
             memory_type="episode", source="CEUNIA Evolution Runtime", confidence=1.0,
