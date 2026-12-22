@@ -83,7 +83,15 @@ The PR inventory is not a quality score. Drafts may contain valuable experiments
 - Keep issues for outcomes and cross-PR work; use PRs for code changes. Link every PR to its issue and every issue to its evidence.
 - Publish releases only from reviewed `main` commits with a changelog and verified artifacts.
 
-## 7. Immediate execution queue
+## 7. Branch ruleset audit
+
+The active repository ruleset `C22` targets the default branch and currently includes deletion and non-fast-forward restrictions, Copilot code review, code-quality scanning, and a required-status-check rule with an **empty required-check list**. Therefore, CI may run and report success without being enforced as a merge prerequisite by this ruleset. The legacy branch-protection endpoint could not be inspected with the connected integration permissions; the branch metadata reported `protected=true` but legacy protection `enabled=false`.
+
+**Action required in GitHub settings:** configure explicit required status checks for the canonical CI workflows (core tests, integration quality gates, connector contracts, INTER-IA adapter, MCP Ω2, PostHog adapter, Metaintelligence Unification and synthetic benchmarks where appropriate). Prefer fast correctness checks as required checks and keep expensive benchmark jobs as a separate, documented gate when their runtime makes them unsuitable for every PR. Confirm the exact check-run names from a fresh PR before selecting them. Do not assume Copilot review is equivalent to a human approval policy.
+
+The available GitHub integration did not expose ruleset mutation or legacy branch-protection write permissions, so this report records the required change but does not claim to have applied it.
+
+## 8. Immediate execution queue
 
 1. Refresh current PR metadata and exact-head workflow results.
 2. Rebase #297 and #294 independently; do not combine them.
@@ -93,6 +101,6 @@ The PR inventory is not a quality score. Drafts may contain valuable experiments
 6. Audit branch protection, rulesets, workflow duplication and branch inventory.
 7. Produce a deletion candidate list only after commit ancestry and downstream references are checked.
 
-## 8. Explicitly not done
+## 9. Explicitly not done
 
 This document is a verified inventory and execution policy, not evidence that every open draft has been completed. No PR other than #300 was merged as part of this optimization pass. No branches were deleted, no issues were bulk-closed, no on-chain operations were performed, and no production deployment was made.
