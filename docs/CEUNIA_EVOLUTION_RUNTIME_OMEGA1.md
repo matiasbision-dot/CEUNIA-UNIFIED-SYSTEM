@@ -56,6 +56,7 @@ memory.close()
 - SHA-256 demuestra integridad del contenido registrado, no verdad, autoría ni fecha externa.
 - CER conserva hashes y metadatos, no prompts ni respuestas completas.
 - El ranking por costo y latencia es una política simple, no una evaluación de calidad del modelo.
+- Los límites de costo/latencia filtran estimaciones antes de invocar. El runtime registra `COMPLETED_WITH_LIMIT_BREACH` si el uso real excede esos valores, pero la invocación ya ocurrió: para impedir sobrecostos se necesitan límites duros aplicados por el proveedor/adaptador antes y durante la llamada.
 
 ## Validación
 ~~~bash
