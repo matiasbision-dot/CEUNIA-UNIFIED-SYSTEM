@@ -23,6 +23,19 @@ def _canonical(value: Any) -> str:
 def _digest(value: Any) -> str:
     return sha256(_canonical(value).encode("utf-8")).hexdigest()
 
+def _task_context_digest(task: "EvolutionTask") -> str:
+    """Bind approval to the complete task envelope, not only its payload."""
+    return _digest({
+        "task_id":task.task_id,
+        "capability":task.capability,
+        "requested_by":task.requested_by,
+        "required_scope":task.required_scope,
+        "resource":task.resource,
+        "max_cost_usd":task.max_cost_usd,
+        "max_latency_ms":task.max_latency_ms,
+        "payload":dict(task.payload),
+    })
+
 @dataclass(frozen=True)
 class EvolutionTask:
     task_id: str
@@ -112,6 +125,7 @@ class EvolutionPlan:
     punto_albedrio: PuntoAlbedrioRecommendation
     status: str
     memory_ids: tuple[str, ...] = ()
+    task_context_sha256: str = ""
 
 @dataclass(frozen=True)
 class HumanApproval:
@@ -177,6 +191,7 @@ class EvolutionRuntime:
         task.validate()
         if task.task_id in self._plans: raise ValueError("task_id_already_planned")
         payload_hash=_digest(dict(task.payload))
+        task_context_hash=_task_context_digest(task)
         self._append(task.task_id,"TASK_OBSERVED",{
             "task_id":task.task_id,"requested_by":task.requested_by,
             "capability":task.capability,"payload_sha256":payload_hash,"payload_stored":False})
@@ -215,7 +230,8 @@ class EvolutionRuntime:
             "selected_provider":selected,"rationale":recommendation.rationale,
             "is_authorization":False,"is_execution":False})
         plan=EvolutionPlan(task.task_id,payload_hash,selected,tuple(assessments),recommendation,
-                           "AWAITING_HUMAN_APPROVAL" if selected else "ABSTAINED",recalled_ids)
+                           "AWAITING_HUMAN_APPROVAL" if selected else "ABSTAINED",
+                           recalled_ids,task_context_hash)
         self._plans[task.task_id]=plan
         return plan
 
@@ -230,6 +246,8 @@ class EvolutionRuntime:
             raise PermissionError("task_execution_already_consumed")
         if _digest(dict(task.payload)) != plan.payload_sha256:
             raise PermissionError("task_payload_changed_after_planning")
+        if _task_context_digest(task) != plan.task_context_sha256:
+            raise PermissionError("task_context_changed_after_planning")
         if approval is None:
             self._append(task.task_id,"EXECUTION_NOT_AUTHORIZED",{"task_id":task.task_id,"reason":"explicit_approval_missing"})
             return EvolutionResult(task.task_id,"AWAITING_HUMAN_APPROVAL",None,None,None,(),None,"explicit_human_approval_required")
@@ -253,7 +271,7 @@ class EvolutionRuntime:
                 capability=task.capability,
                 resource=task.resource,
                 scope=task.required_scope,
-                task_digest=plan.payload_sha256,
+                task_digest=plan.task_context_sha256,
             )
             try:
                 claim_fingerprint=verify_signed_approval(
@@ -308,7 +326,8 @@ class EvolutionRuntime:
             "scope":approval_scope,"expires_at":expiry.isoformat(),
             "signed_claim_fingerprint":approval_fingerprint,
             "durable_replay_consumed":self.require_signed_approvals,
-            "replay_consumed_at":replay_consumed_at})
+            "replay_consumed_at":replay_consumed_at,
+            "task_context_sha256":plan.task_context_sha256})
         # Estimated limits are not hard controls. Refuse external dispatch unless
         # the adapter can reserve and enforce both a cost cap and a deadline.
         if task.max_cost_usd is None or task.max_latency_ms is None:
