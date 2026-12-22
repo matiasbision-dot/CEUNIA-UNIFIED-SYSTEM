@@ -58,6 +58,10 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Temporal Learning Bridge](docs/CEUNIA_TEMPORAL_LEARNING_BRIDGE_V1.md): importa eventos locales como evidencia UNKNOWN, preservando hashes y sin sincronización remota automática.
 - [MetaTiempo Ω / TICE v2](docs/CEUNIA_METATIEMPO_TICE_V2.md): secuencias declaradas, anclajes de equinoccio con fuente e incertidumbre y métricas observables de interacción; no son leyes temporales ni predictores validados.
 
+## Gobierno y mantenimiento del repositorio
+
+- [Plan de optimización GitHub Ω](docs/GITHUB_OPTIMIZATION_OMEGA_2026-12-22.md): inventario de PR abiertos, criterios de rescate/cierre, política de ramas, CI y secuencia de consolidación. No elimina ramas ni cierra trabajo sin revisión.
+
 ## Rutas de lectura
 
 ## Mapa documental
