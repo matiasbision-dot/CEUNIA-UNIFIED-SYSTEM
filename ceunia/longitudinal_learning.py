@@ -6,6 +6,8 @@ infer causality, statistical significance, or comparability across contexts.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
+import math
 import re
 import unicodedata
 
@@ -43,27 +45,67 @@ def _normalize(value: str) -> str:
 
 
 def _observation(record: dict) -> LearningObservation | None:
-    match = re.match(
-        r"^Experiment (.+?): (positive|negative|neutral) result; "
-        r"baseline=([-+0-9.eE]+); candidate=([-+0-9.eE]+); direction=(lower|higher);",
-        record.get("content", ""),
-    )
-    if not match:
+    """Parse only complete, well-formed Ω2.1 records; ignore malformed rows."""
+    if not isinstance(record, dict):
         return None
-    context = record.get("context", "")
+    content = record.get("content")
+    context = record.get("context")
+    memory_id = record.get("memory_id")
+    created_at = record.get("created_at")
+    refs = record.get("evidence_refs", [])
+    if not all(isinstance(value, str) and value.strip()
+               for value in (content, context, memory_id, created_at)):
+        return None
+    if not isinstance(refs, list) or any(
+        not isinstance(ref, str) or not ref.strip() for ref in refs
+    ):
+        return None
+
+    match = re.fullmatch(
+        r"Experiment (.+?): (positive|negative|neutral) result; "
+        r"baseline=([-+0-9.eE]+); candidate=([-+0-9.eE]+); "
+        r"direction=(lower|higher); improvement=([-+0-9.eE]+)\.",
+        content,
+    )
+    if not match or not _normalize(match.group(1)):
+        return None
     sample_match = re.search(r"(?:^|; )sample_count=(\d+)(?:;|$)", context)
     if not sample_match:
         return None
+    sample_count = int(sample_match.group(1))
+    if sample_count < 2:
+        return None
+
+    try:
+        baseline, candidate, improvement = (
+            float(match.group(index)) for index in (3, 4, 6)
+        )
+        timestamp = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if not all(math.isfinite(value) for value in (baseline, candidate, improvement)):
+        return None
+    expected = baseline - candidate if match.group(5) == "lower" else candidate - baseline
+    if not math.isclose(improvement, expected, rel_tol=1e-12, abs_tol=1e-12):
+        return None
+    expected_outcome = "positive" if expected > 0 else "negative" if expected < 0 else "neutral"
+    if match.group(2) != expected_outcome:
+        return None
+
+    # Canonical UTC ISO strings make the later lexical sort chronological.
+    if timestamp.tzinfo is None:
+        return None
+    created_at = timestamp.isoformat()
     return LearningObservation(
-        memory_id=record["memory_id"],
+        memory_id=memory_id,
         metric_name=_normalize(match.group(1)),
         outcome=match.group(2),
-        baseline=float(match.group(3)),
-        candidate=float(match.group(4)),
+        baseline=baseline,
+        candidate=candidate,
         direction=match.group(5),
-        sample_count=int(sample_match.group(1)),
-        created_at=record["created_at"],
-        evidence_refs=tuple(sorted(set(record.get("evidence_refs", [])))),
+        sample_count=sample_count,
+        created_at=created_at,
+        evidence_refs=tuple(sorted(set(refs))),
         context=context,
     )
 
