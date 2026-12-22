@@ -2,3 +2,5 @@
 # NumPy is used by META-CODE Omega and its core unit tests.
 numpy>=1.24,<3
 cryptography>=42
+pandas>=2.0,<4
+matplotlib>=3.7,<4
