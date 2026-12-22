@@ -25,6 +25,7 @@ class MetaNFTTests(unittest.TestCase):
         a = prepare_meta_nft_ethereum_anchor(m)
         self.assertEqual(a["schema"], "ceunia.ethereum.anchor.v1")
         self.assertEqual(a["artifact"]["sha256"], m["meta_nft_sha256"])
+        self.assertEqual(a["artifact"]["type"], "CEUNIA_META_NFT")
         self.assertEqual(a["status"], "PREPARED_NOT_BROADCAST")
     def test_cer_bundle_adapter_preserves_digest_and_state(self):
         m = prepare_meta_nft_from_cer_bundle(
