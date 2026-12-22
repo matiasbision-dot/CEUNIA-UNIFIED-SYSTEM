@@ -163,3 +163,93 @@ def prepare_meta_nft_from_cer_bundle(*, cer_bundle: Mapping[str, Any], cer_recor
         }],
         contributors=contributors, rights=rights, **kwargs,
     )
+
+def prepare_meta_nft_from_omega12_manifest(*, omega12_manifest: Mapping[str, Any],
+                                           asset_id: str, title: str, asset_type: str,
+                                           version: str, contributors: list[Mapping[str, Any]],
+                                           rights: Mapping[str, Any],
+                                           evidence_state: str = "UNKNOWN", **kwargs: Any) -> dict[str, Any]:
+    """Build MetaNFT evidence references from a fully verified Ω12 export manifest.
+
+    Recomputes the exported event hash chain. The source remains local/declarative;
+    this does not create a trusted timestamp or prove who produced the database.
+    """
+    if not isinstance(omega12_manifest, Mapping):
+        raise ValueError("omega12_manifest_must_be_mapping")
+    if omega12_manifest.get("format") != "CEUNIA_OMEGA12_MANIFEST_V1":
+        raise ValueError("unsupported_omega12_manifest")
+    verification = omega12_manifest.get("verification")
+    events = omega12_manifest.get("events")
+    if not isinstance(verification, Mapping) or verification.get("valid") is not True:
+        raise ValueError("omega12_manifest_not_verified")
+    if not isinstance(events, list) or not events:
+        raise ValueError("omega12_events_must_be_non_empty_list")
+    previous = "GENESIS"
+    evidence_refs = []
+    seen = set()
+    for seq, event in enumerate(events, 1):
+        if not isinstance(event, Mapping):
+            raise ValueError(f"omega12_event_{seq}_invalid")
+        event_id = _text(event.get("event_id"), f"omega12_event_{seq}_event_id")
+        event_type = _text(event.get("event_type"), f"omega12_event_{seq}_event_type")
+        created_at = _text(event.get("created_at"), f"omega12_event_{seq}_created_at")
+        payload_hash = _text(event.get("payload_hash"), f"omega12_event_{seq}_payload_hash").lower()
+        previous_hash = _text(event.get("previous_hash"), f"omega12_event_{seq}_previous_hash")
+        event_digest = _text(event.get("event_hash"), f"omega12_event_{seq}_event_hash").lower()
+        if event_id in seen:
+            raise ValueError("omega12_duplicate_event_id")
+        seen.add(event_id)
+        if not _SHA256.fullmatch(payload_hash) or not _SHA256.fullmatch(event_digest):
+            raise ValueError(f"omega12_event_{seq}_invalid_hash")
+        if previous_hash != previous:
+            raise ValueError(f"omega12_event_{seq}_previous_hash_mismatch")
+        expected = sha256_json({
+            "event_id": event_id, "event_type": event_type, "created_at": created_at,
+            "payload_hash": payload_hash, "previous_hash": previous_hash,
+        })
+        if expected != event_digest:
+            raise ValueError(f"omega12_event_{seq}_event_hash_mismatch")
+        evidence_refs.append({
+            "module": "Ω12", "record_id": event_id, "sha256": event_digest,
+            "evidence_state": evidence_state,
+        })
+        previous = event_digest
+    if verification.get("last_hash") != previous or verification.get("events_checked") != len(events):
+        raise ValueError("omega12_manifest_head_mismatch")
+    return prepare_meta_nft(
+        asset_id=asset_id, title=title, asset_type=asset_type, version=version,
+        evidence_refs=evidence_refs, contributors=contributors, rights=rights, **kwargs,
+    )
+
+
+def prepare_meta_nft_from_omega13_bundle(*, omega13_bundle: Mapping[str, Any],
+                                         asset_id: str, title: str, asset_type: str,
+                                         version: str, contributors: list[Mapping[str, Any]],
+                                         rights: Mapping[str, Any],
+                                         evidence_state: str = "UNKNOWN", **kwargs: Any) -> dict[str, Any]:
+    """Build MetaNFT references only after validating a complete Ω13 federation bundle."""
+    from ceunia.omega13_federated_memory import FederatedMemory
+
+    verifier = FederatedMemory(":memory:", instance_id="ceunia-meta-nft-verifier")
+    try:
+        checked = verifier.verify_bundle(dict(omega13_bundle)) if isinstance(omega13_bundle, Mapping) else {
+            "valid": False, "reason": "bundle_must_be_mapping"
+        }
+    finally:
+        verifier.close()
+    if checked.get("valid") is not True:
+        raise ValueError("omega13_bundle_verification_failed:" + str(checked.get("reason", "unknown")))
+    source_id = _text(checked.get("source_id"), "omega13_source_id")
+    events = omega13_bundle.get("events")
+    if not events:
+        raise ValueError("omega13_events_must_be_non_empty_list")
+    evidence_refs = [{
+        "module": "Ω13/" + source_id,
+        "record_id": _text(event.get("event_id"), "omega13_event_id"),
+        "sha256": _text(event.get("event_hash"), "omega13_event_hash").lower(),
+        "evidence_state": evidence_state,
+    } for event in events]
+    return prepare_meta_nft(
+        asset_id=asset_id, title=title, asset_type=asset_type, version=version,
+        evidence_refs=evidence_refs, contributors=contributors, rights=rights, **kwargs,
+    )
