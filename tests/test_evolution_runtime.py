@@ -76,6 +76,15 @@ class EvolutionRuntimeTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             self.runtime.execute(self.task,p,a)
         self.assertEqual(self.cheap.calls,1)
+\n
+    def test_task_cannot_be_dispatched_twice_with_new_approval(self):
+        p=self.runtime.plan(self.task)
+        a1=HumanApproval("approval-once","human-operator","task-001","provider-cheap","provider:invoke",datetime.now(timezone.utc)+timedelta(minutes=5))
+        self.assertEqual(self.runtime.execute(self.task,p,a1).status,"COMPLETED")
+        a2=HumanApproval("approval-second","human-operator","task-001","provider-cheap","provider:invoke",datetime.now(timezone.utc)+timedelta(minutes=5))
+        with self.assertRaisesRegex(PermissionError,"already_consumed"):
+            self.runtime.execute(self.task,p,a2)
+        self.assertEqual(self.cheap.calls,1)
 \n    def test_memory_persists_after_reopen(self):
         self.runtime.plan(self.task); self.memory.close()
         self.memory=VerifiableMemory(self.path)
