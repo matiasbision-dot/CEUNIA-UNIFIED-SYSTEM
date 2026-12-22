@@ -262,7 +262,10 @@ class EvolutionRuntimeTests(unittest.TestCase):
         self.assertEqual(provider.reservation_calls,1)
         journal=SQLiteRuntimeRecoveryStore(
             os.path.join(self.tmp.name,"secure-recovery.sqlite3"))
-        self.assertEqual(journal.get("task-secure")["state"],"COMPLETED")
+        completed=journal.get("task-secure")
+        self.assertEqual(completed["state"],"COMPLETED")
+        self.assertTrue(completed["metadata"]["reservation_idempotency_key"])
+        self.assertTrue(completed["metadata"]["invocation_idempotency_key"])
 
     def test_signed_mode_rejects_legacy_human_approval(self):
         private=Ed25519PrivateKey.generate()
