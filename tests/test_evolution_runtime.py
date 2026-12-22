@@ -29,6 +29,12 @@ class FakeProvider:
         )
     def invoke_reserved(self, task, reservation):
         return self.invoke(task)
+    def reserve_idempotent(self, task, *, max_cost_usd, max_latency_ms,
+                           deadline_at, idempotency_key):
+        return self.reserve(task,max_cost_usd=max_cost_usd,
+                            max_latency_ms=max_latency_ms,deadline_at=deadline_at)
+    def invoke_reserved_idempotent(self, task, reservation, *, idempotency_key):
+        return self.invoke_reserved(task,reservation)
     def invoke(self, task):
         self.calls+=1
         return ProviderOutput(self.provider_id,"fake-model",{"answer":str(task.payload["question"]).upper()},self.cost,self.latency)
