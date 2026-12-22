@@ -1,7 +1,7 @@
 """CEUNIA Evolution Runtime: governed routing, Punto Albedrío and CER composition."""
 from __future__ import annotations
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json, math, uuid
 from typing import Any, Mapping, Protocol, Sequence
@@ -44,6 +44,15 @@ class ProviderEstimate:
     latency_ms: int
 
 @dataclass(frozen=True)
+class ProviderReservation:
+    reservation_id: str
+    provider_id: str
+    max_cost_usd: float
+    max_latency_ms: int
+    deadline_at: datetime
+    hard_enforced: bool
+
+@dataclass(frozen=True)
 class ProviderOutput:
     provider_id: str
     model_id: str
@@ -52,10 +61,14 @@ class ProviderOutput:
     latency_ms: int
 
 class ProviderAdapter(Protocol):
+    """Adapter contract requiring enforceable budget reservation before invocation."""
     provider_id: str
     def capabilities(self) -> Sequence[str]: ...
     def estimate(self, task: EvolutionTask) -> ProviderEstimate: ...
-    def invoke(self, task: EvolutionTask) -> ProviderOutput: ...
+    def reserve(self, task: EvolutionTask, *, max_cost_usd: float,
+                max_latency_ms: int, deadline_at: datetime) -> ProviderReservation: ...
+    def invoke_reserved(self, task: EvolutionTask,
+                        reservation: ProviderReservation) -> ProviderOutput: ...
 
 @dataclass(frozen=True)
 class CandidateAssessment:
@@ -198,8 +211,38 @@ class EvolutionRuntime:
             "task_id":task.task_id,"approval_id":approval.approval_id,
             "principal":approval.principal,"provider_id":approval.provider_id,
             "scope":approval.scope,"expires_at":expiry.isoformat()})
+        # Estimated limits are not hard controls. Refuse external dispatch unless
+        # the adapter can reserve and enforce both a cost cap and a deadline.
+        if task.max_cost_usd is None or task.max_latency_ms is None:
+            self._append(task.task_id,"PROVIDER_BUDGET_REJECTED",{
+                "task_id":task.task_id,"provider_id":adapter.provider_id,
+                "reason":"explicit_cost_and_latency_caps_required"})
+            raise PermissionError("provider_hard_budget_limits_required")
+        deadline_at=datetime.now(timezone.utc)+timedelta(milliseconds=task.max_latency_ms)
         try:
-            result=adapter.invoke(task)
+            reserve=getattr(adapter,"reserve",None)
+            invoke_reserved=getattr(adapter,"invoke_reserved",None)
+            if not callable(reserve) or not callable(invoke_reserved):
+                raise PermissionError("provider_hard_budget_contract_unavailable")
+            reservation=reserve(task,max_cost_usd=float(task.max_cost_usd),
+                                max_latency_ms=int(task.max_latency_ms),deadline_at=deadline_at)
+            if (not isinstance(reservation,ProviderReservation)
+                or reservation.provider_id!=adapter.provider_id
+                or not isinstance(reservation.reservation_id,str) or not reservation.reservation_id.strip()
+                or reservation.hard_enforced is not True
+                or float(reservation.max_cost_usd)!=float(task.max_cost_usd)
+                or reservation.max_latency_ms!=int(task.max_latency_ms)
+                or _utc(reservation.deadline_at,"reservation_deadline")!=deadline_at):
+                raise PermissionError("provider_hard_budget_reservation_invalid")
+            if datetime.now(timezone.utc)>=deadline_at:
+                raise PermissionError("provider_budget_deadline_elapsed")
+            self._append(task.task_id,"PROVIDER_BUDGET_RESERVED",{
+                "task_id":task.task_id,"provider_id":adapter.provider_id,
+                "reservation_id":reservation.reservation_id,
+                "max_cost_usd":reservation.max_cost_usd,
+                "max_latency_ms":reservation.max_latency_ms,
+                "deadline_at":deadline_at.isoformat(),"hard_enforced":True})
+            result=invoke_reserved(task,reservation)
             if result.provider_id!=adapter.provider_id: raise ValueError("provider_identity_mismatch")
             if not isinstance(result.output,Mapping): raise ValueError("provider_output_must_be_object")
             output_hash=_digest(dict(result.output))
