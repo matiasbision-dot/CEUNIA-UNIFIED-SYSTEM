@@ -82,6 +82,8 @@ class LivingMemoryEngine:
         current = None
         for (event_id,) in rows:
             payload = self.ledger.read(event_id)["payload"]
+            if not isinstance(payload, dict):
+                continue
             if payload.get("memory_id") == memory_id:
                 if payload.get("schema") == "CEUNIA_MEMORY_RECORD_V1":
                     current = {**payload, "event_id": event_id}
