@@ -5,6 +5,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from ceunia.evolution_runtime import EvolutionRuntime, EvolutionTask, HumanApproval, ProviderEstimate, ProviderOutput, ProviderReservation
 from ceunia.approval_replay_store import SQLiteApprovalReplayStore
+from ceunia.runtime_recovery_store import SQLiteRuntimeRecoveryStore
 from ceunia.ed25519_key_registry import Ed25519KeyRegistryVerifier, TrustedEd25519Key
 from ceunia.signed_approval import SignedApprovalClaim
 from ceunia.omega12_verifiable_memory import VerifiableMemory
@@ -214,6 +215,8 @@ class EvolutionRuntimeTests(unittest.TestCase):
         runtime=EvolutionRuntime(
             self.memory,[provider],require_signed_approvals=True,
             approval_verifier=verifier,approval_replay_store=replay,
+            execution_recovery_store=SQLiteRuntimeRecoveryStore(
+                os.path.join(self.tmp.name,"secure-recovery.sqlite3")),
             approval_issuer="ceunia-controller",approval_controller="controller-01")
         task=EvolutionTask(
             "task-secure","summarize",{"question":"ceunia"},"human-operator",
@@ -269,6 +272,8 @@ class EvolutionRuntimeTests(unittest.TestCase):
             approval_verifier=Ed25519KeyRegistryVerifier([key]),
             approval_replay_store=SQLiteApprovalReplayStore(
                 os.path.join(self.tmp.name,"secure-replay-legacy.sqlite3")),
+            execution_recovery_store=SQLiteRuntimeRecoveryStore(
+                os.path.join(self.tmp.name,"secure-recovery-legacy.sqlite3")),
             approval_issuer="ceunia-controller",approval_controller="controller-01")
         task=EvolutionTask("task-signed-required","summarize",{"question":"x"},
             "human-operator",resource="resource:x",max_cost_usd=.1,max_latency_ms=200)
