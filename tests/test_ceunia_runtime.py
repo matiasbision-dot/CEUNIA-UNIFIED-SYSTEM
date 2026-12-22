@@ -1,4 +1,3 @@
-import sqlite3
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -19,18 +18,57 @@ class CEUNIAEngineTests(unittest.TestCase):
 
     def test_integrated_pipeline_records_all_stages_and_never_executes(self):
         ledger = CEUNIALedger()
-        engine = CEUNIAEngine(ledger)
-        result = engine.evaluate(
+        result = CEUNIAEngine(ledger).evaluate(
             intent="pizza", region="Mar del Plata",
             adapters=[self.adapter("A", 8500, 25), self.adapter("B", 9200, 18)],
             occurred_at=self.now,
         )
         self.assertEqual(result.status, "READY_FOR_USER_CONFIRMATION")
         self.assertEqual(result.pa_recommendation, "RECONSIDER_AND_REQUEST_HUMAN_CONFIRMATION")
+        self.assertEqual(result.validation_status, "accepted_within_declared_checks")
+        self.assertEqual(result.routing_status, "NOT_REQUESTED")
         self.assertFalse(result.execution_performed)
         trace = ledger.trace(result.trace_id)
-        self.assertEqual(len(trace), 5)
+        self.assertEqual(len(trace), 7)
+        self.assertEqual(trace[1]["event_type"], "runtime.input_validated")
+        self.assertEqual(trace[2]["event_type"], "runtime.model_routed")
         self.assertEqual(trace[-1]["event_type"], "runtime.evolution_review")
+        self.assertTrue(ledger.verify_chain()["valid"])
+        ledger.close()
+
+    def test_router_is_consumed_and_model_is_only_selected_not_invoked(self):
+        ledger = CEUNIALedger()
+        result = CEUNIAEngine(ledger).evaluate(
+            intent="pizza", region="Mar del Plata",
+            adapters=[self.adapter("A", 8500, 25)],
+            available_models={"openai": True, "claude": True},
+            preferred_models=("claude",), require_model_route=True,
+            occurred_at=self.now,
+        )
+        self.assertEqual(result.routing_status, "ROUTED")
+        self.assertEqual(result.selected_model, "claude")
+        route_event = ledger.trace(result.trace_id)[2]
+        self.assertFalse(route_event["payload"]["model_invocation_performed"])
+        self.assertFalse(result.execution_performed)
+        ledger.close()
+
+    def test_required_route_unavailable_abstains(self):
+        result = CEUNIAEngine().evaluate(
+            intent="taxi", region="Mar del Plata", adapters=[],
+            available_models={"openai": False, "claude": False},
+            require_model_route=True, occurred_at=self.now,
+        )
+        self.assertEqual(result.status, "ABSTAIN")
+        self.assertEqual(result.reason, "required_model_route_unavailable")
+
+    def test_invalid_input_is_rejected_and_audited(self):
+        ledger = CEUNIALedger()
+        result = CEUNIAEngine(ledger).evaluate(
+            intent=" ", region="Mar del Plata", adapters=[], occurred_at=self.now
+        )
+        self.assertEqual(result.status, "ABSTAIN")
+        self.assertEqual(result.validation_status, "rejected")
+        self.assertEqual(result.reason, "input_validation_failed")
         self.assertTrue(ledger.verify_chain()["valid"])
         ledger.close()
 
@@ -45,32 +83,31 @@ class CEUNIAEngineTests(unittest.TestCase):
         self.assertTrue(ledger.verify_chain()["valid"])
         ledger.close()
 
-    def test_invalid_input_rejected(self):
-        engine = CEUNIAEngine()
+    def test_invalid_timestamp_rejected(self):
         with self.assertRaises(ValueError):
-            engine.evaluate(intent=" ", region="Mar del Plata", adapters=[])
-        with self.assertRaises(ValueError):
-            engine.evaluate(intent="taxi", region="Mar del Plata", adapters=[],
-                            occurred_at=datetime(2026, 12, 21))
+            CEUNIAEngine().evaluate(
+                intent="taxi", region="Mar del Plata", adapters=[],
+                occurred_at=datetime(2026, 12, 21),
+            )
 
     def test_ledger_persists_across_reopen(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "ceunia.sqlite"
             ledger = CEUNIALedger(path)
-            engine = CEUNIAEngine(ledger)
-            result = engine.evaluate(
+            result = CEUNIAEngine(ledger).evaluate(
                 intent="taxi", region="Mar del Plata", adapters=[], occurred_at=self.now
             )
             ledger.close()
             reopened = CEUNIALedger(path)
-            self.assertEqual(len(reopened.trace(result.trace_id)), 5)
+            self.assertEqual(len(reopened.trace(result.trace_id)), 7)
             self.assertTrue(reopened.verify_chain()["valid"])
             reopened.close()
 
     def test_tampering_is_detected(self):
         ledger = CEUNIALedger()
-        engine = CEUNIAEngine(ledger)
-        engine.evaluate(intent="taxi", region="Mar del Plata", adapters=[], occurred_at=self.now)
+        CEUNIAEngine(ledger).evaluate(
+            intent="taxi", region="Mar del Plata", adapters=[], occurred_at=self.now
+        )
         ledger._db.execute(
             "UPDATE runtime_events SET payload_json=? WHERE sequence=1",
             ('{"tampered":true}',),
