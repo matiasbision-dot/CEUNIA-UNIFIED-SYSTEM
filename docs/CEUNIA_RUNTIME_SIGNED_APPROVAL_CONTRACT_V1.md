@@ -20,12 +20,12 @@ The signing representation is UTF-8 canonical JSON: sorted keys, compact separat
 
 - Strict version and required-field validation.
 - Timezone-aware issuance and expiry checks.
-- Exact matching of principal, task, provider, capability, resource, scope and task digest.
-- Optional controller binding.
+- Exact matching of trusted issuer, controller, principal, task, provider, capability, resource, scope and task digest.
+- Issuer and controller are mandatory expected values; no unbound issuer/controller path is accepted.
 - Signature decoding and mandatory injected verifier.
 - Fail-closed behavior when the verifier is absent, rejects, or raises.
 - Stable SHA-256 fingerprint of the unsigned claim.
-- Unit tests for positive path, mismatches, expiry, future issue time, invalid signature and verifier outage.
+- Unit tests for positive path, issuer/controller mismatches, scope/provider/task mismatches, invalid clock input, expiry, future issue time, invalid signature and verifier outage.
 
 ## Explicitly not implemented
 
