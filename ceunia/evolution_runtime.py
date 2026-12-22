@@ -6,6 +6,7 @@ from hashlib import sha256
 import json, math, uuid
 from typing import Any, Mapping, Protocol, Sequence
 from ceunia.omega12_verifiable_memory import VerifiableMemory
+from ceunia.living_memory_engine import LivingMemoryEngine
 
 def _utc(value: datetime, field: str) -> datetime:
     if not isinstance(value, datetime) or value.tzinfo is None or value.utcoffset() is None:
@@ -149,13 +150,13 @@ class EvolutionRuntime:
             "task_id":task.task_id,"payload_sha256":payload_hash,
             "assessments":[{"provider_id":a.provider_id,"eligible":a.eligible,"reason":a.reason,
             "estimated_cost_usd":a.estimated_cost_usd,"estimated_latency_ms":a.estimated_latency_ms} for a in assessments],
-            "selected_provider":selected})
+            "selected_provider":selected,"recalled_memory_ids":list(recalled_ids),\n            "recalled_memory_hashes":[item.get("event_hash") for item in recalled if item.get("event_hash")]})
         self._append(task.task_id,"PUNTO_ALBEDRIO_RECOMMENDATION",{
             "recommendation_id":recommendation.recommendation_id,"action":recommendation.action,
             "selected_provider":selected,"rationale":recommendation.rationale,
             "is_authorization":False,"is_execution":False})
         plan=EvolutionPlan(task.task_id,payload_hash,selected,tuple(assessments),recommendation,
-                           "AWAITING_HUMAN_APPROVAL" if selected else "ABSTAINED")
+                           "AWAITING_HUMAN_APPROVAL" if selected else "ABSTAINED",recalled_ids)
         self._plans[task.task_id]=plan
         return plan
 
