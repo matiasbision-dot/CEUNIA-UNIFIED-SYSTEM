@@ -103,7 +103,7 @@ El código entregado cubre preparación local, verificación del manifiesto, ada
 3. Contrato inteligente de anclaje auditado que emita el digest exacto.
 4. Adaptador RPC con allowlist de redes y verificación contra fuentes independientes.
 5. Firma segura, nonce, anti-replay, multisig/custodia y revocación.
-6. Puente de eventos Ω12/Ω13/CER a MetaNFT con minimización y aislamiento por principal.
+6. Extender los adaptadores locales CER/Ω12/Ω13 con aislamiento por principal, consentimiento y procedencia autenticada antes de intercambiar datos reales.
 7. Integración PA y política de publicación con autorización autenticada.
 8. Pruebas de contrato, testnet, auditoría externa y runbook de recuperación.
 9. Marco jurídico de titularidad, licencias, atribución y derechos de contribución.
