@@ -23,6 +23,7 @@ The secure path is opt-in and requires all of:
 - `require_signed_approvals=True`
 - `approval_verifier=Ed25519KeyRegistryVerifier(...)`
 - `approval_replay_store=SQLiteApprovalReplayStore("/durable/path/approvals.sqlite3")`
+- `execution_recovery_store=SQLiteRuntimeRecoveryStore("/durable/path/runtime-recovery.sqlite3")`
 - configured trusted `approval_issuer` and `approval_controller`
 - an explicit `EvolutionTask.resource`
 - provider adapters implementing `reserve()` and `invoke_reserved()`
@@ -36,6 +37,9 @@ The task digest binds task ID, capability, requesting principal, required scope,
 - A bad signature, wrong issuer/controller, wrong principal/task/provider/capability/resource/scope/digest, expiry, unknown/inactive key, or replayed ID blocks execution.
 - Replay consumption commits before budget reservation and provider invocation. If the SQLite write fails, no provider reservation or invocation occurs.
 - An approval is consumed even if later budget reservation fails. The operator must issue a new approval for a retry.
+- The execution journal records `AUTHORIZED → RESERVATION_INTENT → RESERVED → DISPATCH_INTENT → COMPLETED`. Failures before dispatch become `FAILED_PRE_DISPATCH`; failures after dispatch intent become `OUTCOME_UNKNOWN`.
+- A process restart never triggers automatic provider retry. An unresolved `DISPATCH_INTENT` must be reconciled against provider-side request/status evidence before any new task or approval is issued.
+- `unresolved()` lists incomplete journal entries. `mark_interrupted_as_unknown(task_id)` conservatively marks a journal entry for operator reconciliation. It must not be run against a task that may still be executing in another live process.
 - The adapter must reserve the exact configured cost cap and deadline and affirm `hard_enforced=True`. This is an interface assertion, not cryptographic proof of remote enforcement.
 
 ## Evidence and privacy
@@ -47,8 +51,9 @@ CER/Ω12 records approval ID, principal, provider, scope, expiry, signed-claim f
 1. Authenticated registry distribution, bounded refresh/cache, durable revocation and key rotation.
 2. SQLite encryption at rest, OS-level access controls, backups/restore, retention and multi-tenant isolation.
 3. Provider-specific proof and tests for hard budget enforcement, cancellation and deadline handling.
-4. Durable plan recovery and reconciliation after process restart.
-5. End-to-end concurrency and fault-injection tests across separate runtime processes.
-6. Independent security review and deployment-specific threat model.
+4. Provider status lookup and idempotency-key support, so an operator can resolve `OUTCOME_UNKNOWN` from authoritative provider evidence.
+5. Process leases/fencing before automated stale-task recovery; this implementation deliberately does not auto-mark possibly live work as interrupted.
+6. End-to-end multi-process concurrency and fault-injection tests, including crash points around reserve and dispatch.
+7. Independent security review and deployment-specific threat model.
 
 No production signing keys, KMS/HSM, live provider credentials, provider calls, deployment, or external publication are included.
