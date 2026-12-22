@@ -228,7 +228,7 @@ class EvolutionRuntimeTests(unittest.TestCase):
             issued_at=(now-timedelta(minutes=1)).isoformat(),
             expires_at=(now+timedelta(minutes=5)).isoformat(),
             nonce="nonce-secure",key_id="runtime-test-key",
-            task_digest=plan.payload_sha256,signature_b64="AA==")
+            task_digest=plan.task_context_sha256,signature_b64="AA==")
         signature=private.sign(unsigned.signing_bytes())
         claim=SignedApprovalClaim(**{
             **unsigned.__dict__,
