@@ -6,7 +6,7 @@ infer causality, statistical significance, or comparability across contexts.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 import math
 import re
 import unicodedata
@@ -95,7 +95,7 @@ def _observation(record: dict) -> LearningObservation | None:
     # Canonical UTC ISO strings make the later lexical sort chronological.
     if timestamp.tzinfo is None:
         return None
-    created_at = timestamp.isoformat()
+    created_at = timestamp.astimezone(timezone.utc).isoformat()
     return LearningObservation(
         memory_id=memory_id,
         metric_name=_normalize(match.group(1)),
