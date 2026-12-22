@@ -1,5 +1,5 @@
 # ETHERIA TRUST Ω v1.0
-**Estado:** implementación local fail-closed propuesta en PR; adaptadores criptográficos y EAS son interfaces inyectables. No hay firma, RPC, registro EAS ni transacción real.
+**Estado:** implementación local fail-closed fusionada en `main` mediante PR #300. Los adaptadores criptográficos y EAS son interfaces inyectables. No hay firma de producción, RPC, registro EAS ni transacción real.
 
 ## Objetivo
 Separar identidad declarada, control criptográficamente autenticado y atestación externa verificada. Etheria no debe aceptar que un módulo cambie por sí mismo el estado a AUTHENTICATED o VERIFIED.
@@ -36,4 +36,4 @@ CEUNIA/CER aporta el digest de evidencia; Etheria resuelve identidad y procedenc
 - Derechos de autor, licencias y derechos comerciales requieren acuerdos jurídicos externos.
 
 ## Pruebas
-`python -m unittest tests.test_etheria_trust -v`
+`python -m unittest discover -s tests -p 'test_etheria_trust.py' -v`

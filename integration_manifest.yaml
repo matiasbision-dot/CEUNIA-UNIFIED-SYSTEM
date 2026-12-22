@@ -210,11 +210,11 @@ components:
     integration_mode: "prepared-not-broadcast-no-rpc-no-wallet-no-signature"
     pr: 298
   - id: "etheria-trust-omega"
-    pinned_commit: "a3164ae880df7f7f3921649daa604e0f751a7eec"
+    pinned_commit: "508a014affb0f276df22f9f362dcc5a770fd37c8"
     repository: "matiasbision-dot/CEUNIA-UNIFIED-SYSTEM"
-    branch: "feature/etheria-trust-omega-v1"
+    branch: "main"
     role: "fail-closed-identity-provenance-and-eas-attestation-verification-boundary"
-    integration_mode: "local-state-machine-injected-verifiers-no-keys-no-rpc-no-attestation"
+    integration_mode: "merged-local-state-machine-injected-verifiers-no-production-keys-no-rpc-no-attestation"
     pr: 300
 quality_gates:
   - "source_commit_is_pinned"
