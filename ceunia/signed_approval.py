@@ -89,6 +89,8 @@ class SignedApprovalClaim:
 
 @dataclass(frozen=True)
 class ApprovalExpectation:
+    issuer: str
+    controller: str
     principal: str
     task_id: str
     provider_id: str
@@ -96,7 +98,6 @@ class ApprovalExpectation:
     resource: str
     scope: str
     task_digest: str
-    controller: str | None = None
 
 
 # A trusted adapter must resolve key_id against an authenticated public-key
@@ -138,6 +139,8 @@ def verify_signed_approval(
     issued = _utc(claim.issued_at, "issued_at")
     expires = _utc(claim.expires_at, "expires_at")
     instant = now or datetime.now(timezone.utc)
+    if not isinstance(instant, datetime):
+        raise ValueError("now_datetime_required")
     if instant.tzinfo is None or instant.utcoffset() is None:
         raise ValueError("now_timezone_required")
     instant = instant.astimezone(timezone.utc)
@@ -149,6 +152,8 @@ def verify_signed_approval(
         raise ValueError("claim_expired")
 
     bindings = {
+        "issuer": expected.issuer,
+        "controller": expected.controller,
         "principal": expected.principal,
         "task_id": expected.task_id,
         "provider_id": expected.provider_id,
@@ -162,9 +167,6 @@ def verify_signed_approval(
             raise ValueError(f"expected_{field}_required")
         if getattr(claim, field) != wanted:
             raise ValueError(f"claim_{field}_mismatch")
-    if expected.controller is not None and claim.controller != expected.controller:
-        raise ValueError("claim_controller_mismatch")
-
     try:
         signature = base64.b64decode(claim.signature_b64, validate=True)
     except (ValueError, TypeError) as exc:
