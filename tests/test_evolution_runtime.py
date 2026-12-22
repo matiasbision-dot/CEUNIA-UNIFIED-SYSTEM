@@ -15,6 +15,7 @@ class FakeProvider:
         self.provider_id,self.cost,self.latency,self.supported=provider_id,cost,latency,supported
         self.calls=0
         self.reservation_calls=0
+        self.idempotency_keys=[]
     def capabilities(self): return self.supported
     def estimate(self, task): return ProviderEstimate(self.cost,self.latency)
     def reserve(self, task, *, max_cost_usd, max_latency_ms, deadline_at):
@@ -31,9 +32,11 @@ class FakeProvider:
         return self.invoke(task)
     def reserve_idempotent(self, task, *, max_cost_usd, max_latency_ms,
                            deadline_at, idempotency_key):
+        self.idempotency_keys.append(("reserve",idempotency_key))
         return self.reserve(task,max_cost_usd=max_cost_usd,
                             max_latency_ms=max_latency_ms,deadline_at=deadline_at)
     def invoke_reserved_idempotent(self, task, reservation, *, idempotency_key):
+        self.idempotency_keys.append(("invoke",idempotency_key))
         return self.invoke_reserved(task,reservation)
     def invoke(self, task):
         self.calls+=1
@@ -266,6 +269,8 @@ class EvolutionRuntimeTests(unittest.TestCase):
         self.assertEqual(completed["state"],"COMPLETED")
         self.assertTrue(completed["metadata"]["reservation_idempotency_key"])
         self.assertTrue(completed["metadata"]["invocation_idempotency_key"])
+        self.assertEqual([kind for kind,key in provider.idempotency_keys],["reserve","invoke"])
+        self.assertNotEqual(provider.idempotency_keys[0][1],provider.idempotency_keys[1][1])
 
     def test_secure_mode_rejects_provider_without_idempotency_contract_before_consuming(self):
         class NonIdempotentProvider:
