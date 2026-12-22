@@ -96,7 +96,11 @@ El código entregado cubre preparación local, verificación del manifiesto, ada
 - Datos sensibles off-chain sujetos a minimización, consentimiento, retención y borrado.
 - Hashes no prueban autoría, fecha histórica, originalidad ni veracidad.
 
-## 9. Brechas pendientes
+## 9. Etheria Trust Ω v1
+
+La implementación local de la capa de identidad y procedencia se documenta en [ETHERIA TRUST Ω v1.0](ETHERIA_TRUST_OMEGA_V1.md). Distingue DECLARED, AUTHENTICATED, VERIFIED, REVOKED y UNKNOWN; no permite elevar un registro por simple declaración. Los verificadores de firma y EAS son adaptadores externos obligatorios. El schema EAS está en borrador y no fue registrado.
+
+## 10. Brechas pendientes
 
 1. Adaptador autenticado Etheria Identity / Origin.
 2. Esquemas EAS versionados, UID resolver y verificación de emisor/recipiente/revocación.

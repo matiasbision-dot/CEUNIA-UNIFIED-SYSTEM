@@ -69,6 +69,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Identidad, blockchain y activos evolutivos
 
 - [CEUNIA · Etheria · Blockchain · NFT · MetaNFT Ω v1](CEUNIA_ETHERIA_BLOCKCHAIN_NFT_METANFT_OMEGA_V1.md): integración conceptual y contrato local MetaNFT, enlazado con CER y el anclaje Ethereum existente. No implica minteo ni operación on-chain.
+- [ETHERIA TRUST Ω v1.0](ETHERIA_TRUST_OMEGA_V1.md): máquina de estados de identidad, verificación criptográfica mediante adaptadores y schema EAS candidato.
 - [Preparación de anclajes CER/MetaNFT en Ethereum](CEUNIA_BLOCKCHAIN_ETHEREUM_ANCHOR_V1.md): manifiesto offline tipado, sin RPC, firma ni broadcast.
 
 ## Productos, pilotos y desarrollo comercial

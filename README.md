@@ -44,7 +44,8 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 
 ## Identidad, blockchain y activos evolutivos
 
-- [CEUNIA · Etheria · Blockchain · NFT · MetaNFT Ω v1](docs/CEUNIA_ETHERIA_BLOCKCHAIN_NFT_METANFT_OMEGA_V1.md): contrato local con adaptadores verificables CER/Ω12/Ω13, procedencia Etheria, MetaNFT y anclaje Ethereum. El manifiesto queda PREPARED_NOT_MINTED y el anclaje PREPARED_NOT_BROADCAST; no hay minteo ni transacción real.
+- [CEUNIA · Etheria · Blockchain · NFT · MetaNFT Ω v1](docs/CEUNIA_ETHERIA_BLOCKCHAIN_NFT_METANFT_OMEGA_V1.md): contrato local con adaptadores CER/Ω12/Ω13, MetaNFT y anclaje Ethereum. Sin minteo ni transacción real.
+- [ETHERIA TRUST Ω v1.0](docs/ETHERIA_TRUST_OMEGA_V1.md): estados DECLARED/AUTHENTICATED/VERIFIED/REVOKED/UNKNOWN, transiciones fail-closed y schema EAS candidato aún no registrado.
 
 ## Arquitectura orbital, canales y Gate
 
