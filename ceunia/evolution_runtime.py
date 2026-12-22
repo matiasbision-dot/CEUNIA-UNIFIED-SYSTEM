@@ -83,6 +83,7 @@ class EvolutionPlan:
     assessments: tuple[CandidateAssessment, ...]
     punto_albedrio: PuntoAlbedrioRecommendation
     status: str
+    memory_ids: tuple[str, ...] = ()
 
 @dataclass(frozen=True)
 class HumanApproval:
@@ -106,8 +107,10 @@ class EvolutionResult:
 
 class EvolutionRuntime:
     """Local reference composition. Approval objects are not signed credentials."""
-    def __init__(self, memory: VerifiableMemory, adapters: Sequence[ProviderAdapter]):
+    def __init__(self, memory: VerifiableMemory, adapters: Sequence[ProviderAdapter],
+                 memory_engine: LivingMemoryEngine | None = None):
         self.memory=memory
+        self.memory_engine=memory_engine or LivingMemoryEngine(memory)
         self.adapters={a.provider_id:a for a in adapters}
         if len(self.adapters)!=len(adapters): raise ValueError("provider_ids_must_be_unique")
         self._plans: dict[str,EvolutionPlan]={}
@@ -124,6 +127,8 @@ class EvolutionRuntime:
         self._append(task.task_id,"TASK_OBSERVED",{
             "task_id":task.task_id,"requested_by":task.requested_by,
             "capability":task.capability,"payload_sha256":payload_hash,"payload_stored":False})
+        recalled = self.memory_engine.retrieve(task.capability, limit=5)
+        recalled_ids = tuple(item["memory_id"] for item in recalled)
         assessments=[]
         for provider_id,adapter in sorted(self.adapters.items()):
             if task.capability not in adapter.capabilities():
@@ -150,7 +155,8 @@ class EvolutionRuntime:
             "task_id":task.task_id,"payload_sha256":payload_hash,
             "assessments":[{"provider_id":a.provider_id,"eligible":a.eligible,"reason":a.reason,
             "estimated_cost_usd":a.estimated_cost_usd,"estimated_latency_ms":a.estimated_latency_ms} for a in assessments],
-            "selected_provider":selected,"recalled_memory_ids":list(recalled_ids),\n            "recalled_memory_hashes":[item.get("event_hash") for item in recalled if item.get("event_hash")]})
+            "selected_provider":selected,"recalled_memory_ids":list(recalled_ids),
+            "recalled_memory_hashes":[item.get("event_hash") for item in recalled if item.get("event_hash")]})
         self._append(task.task_id,"PUNTO_ALBEDRIO_RECOMMENDATION",{
             "recommendation_id":recommendation.recommendation_id,"action":recommendation.action,
             "selected_provider":selected,"rationale":recommendation.rationale,
@@ -208,6 +214,11 @@ class EvolutionRuntime:
             "task_id":task.task_id,"provider_id":result.provider_id,"model_id":result.model_id,
             "output_sha256":output_hash,"cost_usd":float(result.cost_usd),
             "latency_ms":int(result.latency_ms),"payload_sha256":plan.payload_sha256})
+        self.memory_engine.store(
+            content=f"Execution completed for capability {task.capability}; output hash {output_hash}",
+            memory_type="episode", source="CEUNIA Evolution Runtime", confidence=1.0,
+            tags=("runtime", task.capability, "execution-completed"),
+            evidence_refs=(event["event_id"],), context=f"task_id={task.task_id}")
         return EvolutionResult(task.task_id,"COMPLETED",result.provider_id,result.model_id,
             dict(result.output),(event["event_id"],),output_hash,
             "explicit approval checked; result recorded as metadata and hash")
