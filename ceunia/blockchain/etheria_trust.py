@@ -150,6 +150,8 @@ def verify_identity_attestation(record: Mapping[str, Any], *, attestation_uid: s
     ), required=("schema_uid", "attester", "chain_id", "transaction_hash", "block_number", "controller"))
     if not _ADDRESS.fullmatch(result["attester"]):
         raise ValueError("eas_attester_invalid")
+    if result["attester"].lower() != current["controller"]:
+        raise ValueError("eas_attester_must_match_controller")
     if result.get("revoked") is not False or result.get("confirmed") is not True:
         raise ValueError("eas_attestation_not_confirmed_or_revoked")
     if result.get("subject_id") != current["subject_id"]:
@@ -177,8 +179,8 @@ def revoke_identity(record: Mapping[str, Any], *, revocation_uid: str,
                     revocation_verifier: Callable[..., Mapping[str, Any]]) -> dict[str, Any]:
     """Advance an existing identity to REVOKED only after external revocation is verified."""
     current = _copy_valid_record(record)
-    if current["status"] not in {"AUTHENTICATED", "VERIFIED"}:
-        raise ValueError("revocation_requires_authenticated_identity")
+    if current["status"] != "VERIFIED":
+        raise ValueError("revocation_requires_verified_identity")
     if not isinstance(revocation_uid, str) or not revocation_uid.strip():
         raise ValueError("revocation_uid_required")
     if not callable(revocation_verifier):
