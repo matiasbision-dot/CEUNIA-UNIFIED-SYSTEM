@@ -33,9 +33,15 @@ class EvolutionTask:
             raise ValueError("task_identifiers_and_scope_required")
         if not isinstance(self.payload, Mapping): raise ValueError("task_payload_must_be_object")
         _canonical(dict(self.payload))
-        if self.max_cost_usd is not None and (not math.isfinite(float(self.max_cost_usd)) or float(self.max_cost_usd)<0):
+        if self.max_cost_usd is not None and (
+            isinstance(self.max_cost_usd,bool) or not isinstance(self.max_cost_usd,(int,float))
+            or not math.isfinite(float(self.max_cost_usd)) or float(self.max_cost_usd)<0
+        ):
             raise ValueError("max_cost_must_be_finite_nonnegative")
-        if self.max_latency_ms is not None and int(self.max_latency_ms)<0:
+        if self.max_latency_ms is not None and (
+            isinstance(self.max_latency_ms,bool) or not isinstance(self.max_latency_ms,int)
+            or self.max_latency_ms<0
+        ):
             raise ValueError("max_latency_must_be_nonnegative")
 
 @dataclass(frozen=True)
@@ -230,8 +236,13 @@ class EvolutionRuntime:
                 or reservation.provider_id!=adapter.provider_id
                 or not isinstance(reservation.reservation_id,str) or not reservation.reservation_id.strip()
                 or reservation.hard_enforced is not True
+                or isinstance(reservation.max_cost_usd,bool)
+                or not isinstance(reservation.max_cost_usd,(int,float))
+                or not math.isfinite(float(reservation.max_cost_usd))
                 or float(reservation.max_cost_usd)!=float(task.max_cost_usd)
-                or reservation.max_latency_ms!=int(task.max_latency_ms)
+                or isinstance(reservation.max_latency_ms,bool)
+                or not isinstance(reservation.max_latency_ms,int)
+                or reservation.max_latency_ms!=task.max_latency_ms
                 or _utc(reservation.deadline_at,"reservation_deadline")!=deadline_at):
                 raise PermissionError("provider_hard_budget_reservation_invalid")
             if datetime.now(timezone.utc)>=deadline_at:
