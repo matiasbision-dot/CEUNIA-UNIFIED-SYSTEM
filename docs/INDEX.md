@@ -257,3 +257,4 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 - [CEUNIA Learning Engine Ω2.1](CEUNIA_LEARNING_ENGINE_OMEGA2_1.md): evaluación de experimentos como candidatos revisables, con aprobación explícita.
 - [CEUNIA Learning Signals Ω2.2](CEUNIA_LEARNING_SIGNALS_OMEGA2_2.md): detección de recurrencias y contradicciones entre resultados aprobados; análisis de solo lectura.
+- [CEUNIA Longitudinal Learning Ω2.3](CEUNIA_LONGITUDINAL_LEARNING_OMEGA2_3.md): historial cronológico de experimentos aprobados, señales descriptivas de cambio y límites de comparabilidad.
