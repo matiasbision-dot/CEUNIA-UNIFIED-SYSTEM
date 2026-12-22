@@ -1,0 +1,23 @@
+{
+  "schema_name": "CEUNIA Etheria Identity & Evolution Evidence v1",
+  "version": "1.0.0",
+  "eas_schema": "bytes32 subjectId,address controller,bytes32 evidenceHash,uint32 version,uint8 status,bytes32 parentUid",
+  "fields": [
+    {"name": "subjectId", "type": "bytes32", "meaning": "Hash of the canonical Etheria identity subject"},
+    {"name": "controller", "type": "address", "meaning": "Ethereum address whose control was cryptographically checked"},
+    {"name": "evidenceHash", "type": "bytes32", "meaning": "SHA-256 digest represented as bytes32; no source truth implied"},
+    {"name": "version", "type": "uint32", "meaning": "Schema payload version"},
+    {"name": "status", "type": "uint8", "meaning": "0 DECLARED, 1 AUTHENTICATED, 2 VERIFIED, 3 REVOKED, 4 UNKNOWN"},
+    {"name": "parentUid", "type": "bytes32", "meaning": "Prior EAS attestation UID, zero bytes32 when absent"}
+  ],
+  "policy": {
+    "attester_must_be_allowlisted": true,
+    "subject_must_match_identity_digest": true,
+    "require_confirmed_chain_receipt": true,
+    "check_revocation": true,
+    "no_personal_or_private_payloads_onchain": true,
+    "attestation_is_a_claim_not_truth": true,
+    "production_network": null,
+    "deployment_status": "SCHEMA_DRAFT_NOT_REGISTERED"
+  }
+}
