@@ -1,5 +1,5 @@
-"Prepare content-addressed CEUNIA MetaNFT records.
-Offline-only: no minting, signing, key handling, RPC, or rights transfer."
+"""Prepare content-addressed CEUNIA MetaNFT records.
+Offline-only: no minting, signing, key handling, RPC, or rights transfer."""
 from __future__ import annotations
 import hashlib, json, re
 from typing import Any, Mapping
