@@ -22,8 +22,9 @@ The PR inventory is not a quality score. Drafts may contain valuable experiments
 
 ## 2. Current verified completion
 
-- PR #300 ETHERIA TRUST Ω v1 was merged to `main` after all 8/8 `pull_request` workflows completed successfully.
-- Merge commit: `508a014affb0f276df22f9f362dcc5a770fd37c8`.
+- PR #300 ETHERIA TRUST Ω v1 was merged to `main` after all 8/8 `pull_request` workflows completed successfully. Merge commit: `508a014affb0f276df22f9f362dcc5a770fd37c8`.
+- PR #301 GitHub optimization documentation was merged after all 7/7 `pull_request` workflows completed successfully. Merge commit: `0d514ab260dd51d35265ae543d8fb2d9ac28a2d0`.
+- PR #294 Ω3.3 cost/risk/inertia guardrails was merged after all 9/9 `pull_request` workflows completed successfully. Merge commit: `8425731c21ef403db087647ea30196378f7199f7`.
 - The implementation is local and fail-closed. It does not register an EAS schema, perform production signatures, call RPC, issue attestations, mint NFTs, or broadcast transactions.
 - This plan refreshes the integration manifest to pin the merged commit and changes the Etheria Trust branch reference to `main`.
 
@@ -35,7 +36,7 @@ The PR inventory is not a quality score. Drafts may contain valuable experiments
 |---|---|---|
 | #297 | Runtime + Living Memory + PA + CER | Rebase onto current `main`; inspect the 46-commit/18-file diff; validate durable-memory behavior, approval scope, anti-replay, hard provider limits and SQLite security; require fresh full CI. Do not infer production readiness from mocks. |
 | #266 | Living Memory/CER/PA integration bridge | Rebase only after #297 dependency decision; compare its 3-file bridge contract with the merged runtime; retain only non-duplicated adapters and tests. |
-| #294 | Ω3.3 cost/risk/inertia guardrails | Review benchmark methodology and missingness; require CI; keep the 2,000-seed/family benchmark as a separately recorded post-merge run, not a claimed result. |
+| #294 | Ω3.3 cost/risk/inertia guardrails | **Merged** after 9/9 workflows succeeded. The 2,000-seed/family benchmark remains a separately recorded post-merge experiment, not a claimed result. |
 
 ### P1 — scientific and platform capabilities
 
@@ -94,13 +95,31 @@ The available GitHub integration did not expose ruleset mutation or legacy branc
 ## 8. Immediate execution queue
 
 1. Refresh current PR metadata and exact-head workflow results.
-2. Rebase #297 and #294 independently; do not combine them.
-3. Resolve the #297 → #266 dependency and duplication.
-4. Reproduce #264 and validate #263/#262.
-5. Consolidate documentation PRs and update the canonical index.
-6. Audit branch protection, rulesets, workflow duplication and branch inventory.
+2. Keep #297 in draft until approval authentication, durable anti-replay, provider-side hard limits and SQLite deployment controls are implemented and reviewed.
+3. Resolve the #297 → #266 dependency and duplication; #266 is 36 commits behind `main`.
+4. Reproduce #264 and validate #263/#262 after controlled integration with current `main`.
+5. Consolidate remaining documentation PRs and update the canonical index.
+6. Configure required status checks manually in GitHub settings; C22 still has an empty required-check list.
 7. Produce a deletion candidate list only after commit ancestry and downstream references are checked.
 
 ## 9. Explicitly not done
 
-This document is a verified inventory and execution policy, not evidence that every open draft has been completed. No PR other than #300 was merged as part of this optimization pass. No branches were deleted, no issues were bulk-closed, no on-chain operations were performed, and no production deployment was made.
+This document is a verified inventory and execution policy, not evidence that every open draft has been completed. PRs #300, #301 and #294 were merged in this optimization pass. No branches were deleted, no issues were bulk-closed, no on-chain operations were performed, and no production deployment was made.
+
+## 10. Post-merge refresh — 22 December 2026
+
+After merging #301 and #294, branch comparisons were recalculated against the current `main` head. These counts supersede the earlier triage figures for the listed branches:
+
+| PR | Branch commits ahead of `main` | Commits behind `main` | Current disposition |
+|---|---:|---:|---|
+| #297 | 46 | 4 | Draft; 9/9 exact-head workflows successful; security hardening still blocks provider staging. |
+| #266 | 6 | 36 | Draft; defer until #297 dependency and duplication are resolved. |
+| #264 | 8 | 54 | Ready; stale base, controlled rebase/replay and reproducibility review required. |
+| #263 | 4 | 54 | Ready; stale base, offline reconciliation and privacy review required. |
+| #262 | 11 | 55 | Ready; stale base and dependency review required. |
+| #250 | 43 | 92 | Ready; major base divergence, treat as a standard proposal rather than approved certification. |
+| #274 | 9 | 29 | Draft; manual HTTPS/mobile/permissions/export/delete tests remain outstanding. |
+
+PR #297 exact head `21af550d83d516c563c84e15e8bc0e742f7e5afd` completed all 9/9 `pull_request` workflows successfully. Its code remains a local reference implementation: approval objects are not authenticated credentials, anti-replay state is process-local, and provider overrun detection occurs after invocation. Do not enable real provider calls until those controls are replaced with authenticated, durable, atomic and provider-enforced mechanisms.
+
+The connected GitHub tools do not expose a safe rebase/cherry-pick operation. No branch was rewritten or force-pushed in this pass. Mergeability and ahead/behind counts must be refreshed again before each subsequent merge.
