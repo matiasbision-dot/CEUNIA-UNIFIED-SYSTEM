@@ -84,13 +84,18 @@ class SQLiteApprovalReplayStore:
         provider_id = _required(provider_id, "provider_id")
         scope = _required(scope, "scope")
         expiry = _aware_utc(expires_at, "expires_at")
-        consumed = _aware_utc(now or datetime.now(timezone.utc), "now")
+        consumed = _aware_utc(now if now is not None else datetime.now(timezone.utc), "now")
         if consumed >= expiry:
             raise ApprovalReplayError("approval_expired")
 
         db = self._connect()
         try:
             db.execute("BEGIN IMMEDIATE")
+            # Recheck at the serialization point so a claim that expires while
+            # waiting for the write lock cannot be consumed after its deadline.
+            consumed = _aware_utc(now if now is not None else datetime.now(timezone.utc), "now")
+            if consumed >= expiry:
+                raise ApprovalReplayError("approval_expired")
             try:
                 db.execute(
                     """INSERT INTO consumed_approvals
@@ -120,6 +125,23 @@ class SQLiteApprovalReplayStore:
             "consumed_at": consumed.isoformat(),
             "status": "CONSUMED_ONCE",
         }
+
+    def get_receipt_for_task(self, task_id: str) -> dict | None:
+        """Return the durable consumption receipt for timeout reconciliation."""
+        task_id = _required(task_id, "task_id")
+        with closing(self._connect()) as db:
+            row = db.execute(
+                """SELECT approval_id, task_id, principal, provider_id, scope,
+                          expires_at, consumed_at
+                   FROM consumed_approvals WHERE task_id = ?""",
+                (task_id,),
+            ).fetchone()
+        if row is None:
+            return None
+        return dict(zip(
+            ("approval_id", "task_id", "principal", "provider_id", "scope",
+             "expires_at", "consumed_at"), row
+        ))
 
     def is_consumed(self, approval_id: str) -> bool:
         approval_id = _required(approval_id, "approval_id")
