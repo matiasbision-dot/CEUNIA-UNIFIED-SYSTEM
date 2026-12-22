@@ -1,14 +1,27 @@
 import os, tempfile, unittest
 from datetime import datetime, timedelta, timezone
-from ceunia.evolution_runtime import EvolutionRuntime, EvolutionTask, HumanApproval, ProviderEstimate, ProviderOutput
+from ceunia.evolution_runtime import EvolutionRuntime, EvolutionTask, HumanApproval, ProviderEstimate, ProviderOutput, ProviderReservation
 from ceunia.omega12_verifiable_memory import VerifiableMemory
 
 class FakeProvider:
     def __init__(self, provider_id, cost, latency, supported=("summarize",)):
         self.provider_id,self.cost,self.latency,self.supported=provider_id,cost,latency,supported
         self.calls=0
+        self.reservation_calls=0
     def capabilities(self): return self.supported
     def estimate(self, task): return ProviderEstimate(self.cost,self.latency)
+    def reserve(self, task, *, max_cost_usd, max_latency_ms, deadline_at):
+        self.reservation_calls+=1
+        return ProviderReservation(
+            reservation_id=f"reservation-{self.provider_id}",
+            provider_id=self.provider_id,
+            max_cost_usd=max_cost_usd,
+            max_latency_ms=max_latency_ms,
+            deadline_at=deadline_at,
+            hard_enforced=True,
+        )
+    def invoke_reserved(self, task, reservation):
+        return self.invoke(task)
     def invoke(self, task):
         self.calls+=1
         return ProviderOutput(self.provider_id,"fake-model",{"answer":str(task.payload["question"]).upper()},self.cost,self.latency)
@@ -107,6 +120,53 @@ class EvolutionRuntimeTests(unittest.TestCase):
         self.assertEqual(result.status, "COMPLETED")
         episodes = engine.retrieve("execution completed", tags=["execution-completed"])
         self.assertTrue(episodes)
+
+    def test_provider_without_hard_budget_contract_is_not_invoked(self):
+        class LegacyProvider:
+            provider_id="legacy-provider"
+            def capabilities(self): return ("summarize",)
+            def estimate(self, task): return ProviderEstimate(.01,50)
+            def invoke(self, task):
+                raise AssertionError("legacy invoke must never be called")
+        provider=LegacyProvider()
+        runtime=EvolutionRuntime(self.memory,[provider])
+        plan=runtime.plan(self.task)
+        approval=HumanApproval("approval-legacy","human-operator","task-001",
+            "legacy-provider","provider:invoke",
+            datetime.now(timezone.utc)+timedelta(minutes=5))
+        result=runtime.execute(self.task,plan,approval)
+        self.assertEqual(result.status,"FAILED")
+        self.assertEqual(result.reason,"provider_invocation_failed")
+
+    def test_provider_reservation_must_attest_hard_enforcement(self):
+        class UnboundedProvider(FakeProvider):
+            def reserve(self, task, *, max_cost_usd, max_latency_ms, deadline_at):
+                self.reservation_calls+=1
+                return ProviderReservation("reservation-unbounded",self.provider_id,
+                    max_cost_usd,max_latency_ms,deadline_at,False)
+        provider=UnboundedProvider("provider-unbounded",.01,50)
+        runtime=EvolutionRuntime(self.memory,[provider])
+        plan=runtime.plan(self.task)
+        approval=HumanApproval("approval-unbounded","human-operator","task-001",
+            "provider-unbounded","provider:invoke",
+            datetime.now(timezone.utc)+timedelta(minutes=5))
+        result=runtime.execute(self.task,plan,approval)
+        self.assertEqual(result.status,"FAILED")
+        self.assertEqual(provider.calls,0)
+        self.assertEqual(provider.reservation_calls,1)
+
+    def test_missing_explicit_budget_limits_prevents_dispatch(self):
+        provider=FakeProvider("provider-unbounded",.01,50)
+        runtime=EvolutionRuntime(self.memory,[provider])
+        task=EvolutionTask("task-no-budget","summarize",{"question":"x"},"human-operator")
+        plan=runtime.plan(task)
+        approval=HumanApproval("approval-no-budget","human-operator","task-no-budget",
+            "provider-unbounded","provider:invoke",
+            datetime.now(timezone.utc)+timedelta(minutes=5))
+        with self.assertRaisesRegex(PermissionError,"provider_hard_budget_limits_required"):
+            runtime.execute(task,plan,approval)
+        self.assertEqual(provider.calls,0)
+        self.assertEqual(provider.reservation_calls,0)
 
     def test_actual_provider_usage_overrun_is_explicitly_audited(self):
         provider=OverrunProvider("provider-overrun",.01,100)
