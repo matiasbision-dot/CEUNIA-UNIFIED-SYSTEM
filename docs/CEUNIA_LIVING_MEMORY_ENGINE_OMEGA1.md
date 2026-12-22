@@ -40,6 +40,45 @@ print(memory.verify())
 ledger.close()
 ```
 
+## Operación por terminal
+
+Desde la raíz del repositorio:
+
+```bash
+# 1. Inicializar y verificar la base persistente
+python -m ceunia.memory_cli init
+
+# 2. Guardar un episodio
+python -m ceunia.memory_cli store \
+  --content "La revisión humana precede a la ejecución" \
+  --source "operador-ceunia" \
+  --type procedure --tag governance --tag approval
+
+# 3. Recuperar recuerdos
+python -m ceunia.memory_cli search "revisión humana" --tag governance
+
+# 4. Registrar un candidato de aprendizaje
+python -m ceunia.memory_cli store \
+  --content "La estrategia A mejoró el resultado en el experimento E" \
+  --source "experimento-E" --type learning_candidate \
+  --evidence run-E-01 --evidence run-E-02
+
+# 5. Revisar y aprobar explícitamente ese candidato
+python -m ceunia.memory_cli search "estrategia A" --include-candidates
+python -m ceunia.memory_cli review ID_DEL_RECUERDO \
+  --decision approve --reviewer operador \
+  --rationale "Evidencia reproducida y revisada" \
+  --evidence run-E-01 --evidence run-E-02
+
+# 6. Verificar integridad
+python -m ceunia.memory_cli init
+
+# 7. Redactar contenido cuando corresponda
+python -m ceunia.memory_cli forget ID_DEL_RECUERDO --reason "solicitud de eliminación"
+```
+
+La base por defecto queda en `data/ceunia_memory.sqlite3`. Se puede cambiar con `--db /ruta/absoluta/memoria.sqlite3` antes del subcomando. No sincronizar ni versionar el archivo SQLite en Git. Protegerlo con permisos del sistema operativo y backups cifrados gestionados fuera del repositorio.
+
 ## Aprendizaje con control
 
 ```python
