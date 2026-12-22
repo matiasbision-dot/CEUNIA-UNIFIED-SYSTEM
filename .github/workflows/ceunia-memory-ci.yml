@@ -5,10 +5,12 @@ on:
     branches:
       - feature/evolution-runtime-vertical-slice
       - feature/runtime-signed-approval-replay-integration-v2
+      - feature/runtime-recovery-reconciliation-omega1
   pull_request:
     branches:
       - main
       - feature/evolution-runtime-vertical-slice
+      - feature/runtime-signed-approval-replay-integration-v2
   workflow_dispatch:
 
 permissions:
