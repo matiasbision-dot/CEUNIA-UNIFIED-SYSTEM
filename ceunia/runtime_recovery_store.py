@@ -194,6 +194,31 @@ class SQLiteRuntimeRecoveryStore:
             "created_at": r[6], "updated_at": r[7],
         } for r in rows]
 
+    def reconciliation_required(self) -> list[dict]:
+        """Return terminal records whose external outcome still needs an operator/provider lookup.
+
+        OUTCOME_UNKNOWN is terminal for automatic execution, but not resolved
+        operationally. Keep it visible in a separate reconciliation queue.
+        """
+        with closing(self._connect()) as db:
+            rows = db.execute(
+                """SELECT task_id,task_context_sha256,approval_id,provider_id,state,
+                          metadata_json,created_at,updated_at
+                   FROM runtime_execution_journal
+                   WHERE state='OUTCOME_UNKNOWN'
+                   ORDER BY updated_at,task_id"""
+            ).fetchall()
+        items = []
+        for r in rows:
+            metadata = json.loads(r[5])
+            if metadata.get("automatic_retry") is False or metadata.get("uncertain_external_operation"):
+                items.append({
+                    "task_id": r[0], "task_context_sha256": r[1],
+                    "approval_id": r[2], "provider_id": r[3], "state": r[4],
+                    "metadata": metadata, "created_at": r[6], "updated_at": r[7],
+                })
+        return items
+
     def mark_interrupted_as_unknown(self, task_id: str) -> dict:
         current = self.get(task_id)
         if current is None:
