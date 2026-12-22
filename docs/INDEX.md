@@ -48,6 +48,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [CEUNIA Evolution Runtime Ω1](CEUNIA_EVOLUTION_RUNTIME_OMEGA1.md): composición ejecutable de routing, recomendación PA, aprobación explícita y CER/Ω12; runtime local de referencia.
 - [CEUNIA Runtime Authorization Integration Ω1](CEUNIA_RUNTIME_AUTHORIZATION_INTEGRATION_OMEGA1.md): aprobación firmada, verificación Ed25519, consumo durable anti-replay y reserva previa de presupuesto.
 - [CEUNIA Runtime Recovery and Reconciliation Ω1](CEUNIA_RUNTIME_RECOVERY_RECONCILIATION_OMEGA1.md): diario durable de estados, recuperación conservadora y reconciliación sin reintentos automáticos.
+- [CEUNIA Runtime Process Fencing Ω1](CEUNIA_RUNTIME_PROCESS_FENCING_OMEGA1.md): leases SQLite y tokens de fencing monotónicos; primitiva local, aún no integrada con el despacho ni con proveedores.
 - [CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md](CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md)
 - [CEUNIA_GLOBAL_INTEGRATION_OMEGA1_OPTIMIZATION_PLAN.md](CEUNIA_GLOBAL_INTEGRATION_OMEGA1_OPTIMIZATION_PLAN.md)
 - [CEUNIA_GLOBAL_INTEGRATION_READINESS_2026-12-16.md](CEUNIA_GLOBAL_INTEGRATION_READINESS_2026-12-16.md)
