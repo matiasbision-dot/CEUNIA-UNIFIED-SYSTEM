@@ -112,5 +112,20 @@ class RuntimeRecoveryStoreTests(unittest.TestCase):
             SQLiteRuntimeRecoveryStore(":memory:")
 
 
+    def test_uncertain_reservation_is_visible_in_reconciliation_queue(self):
+        self.create()
+        self.store.transition("task-1", expected_state="AUTHORIZED",
+                              new_state="RESERVATION_INTENT",
+                              metadata={"reservation_idempotency_key":"stable-key"})
+        self.store.transition("task-1", expected_state="RESERVATION_INTENT",
+                              new_state="OUTCOME_UNKNOWN",
+                              metadata={"uncertain_external_operation":"provider_reservation",
+                                        "automatic_retry":False})
+        queue = self.store.reconciliation_required()
+        self.assertEqual(len(queue), 1)
+        self.assertEqual(queue[0]["task_id"], "task-1")
+        self.assertEqual(queue[0]["metadata"]["reservation_idempotency_key"], "stable-key")
+        self.assertEqual(self.store.unresolved(), [])
+
 if __name__ == "__main__":
     unittest.main()
