@@ -38,11 +38,15 @@ class SQLiteApprovalReplayStore:
     """
 
     def __init__(self, path: str | Path, *, timeout_seconds: float = 10.0):
-        if str(path) == ":memory:":
+        if not isinstance(path, (str, Path)) or not str(path).strip():
+            raise ValueError("persistent_filesystem_path_required")
+        if str(path).strip() == ":memory:":
             raise ValueError("persistent_filesystem_path_required")
         if isinstance(timeout_seconds, bool) or not isinstance(timeout_seconds, (int, float)) or not math.isfinite(float(timeout_seconds)) or timeout_seconds <= 0:
             raise ValueError("timeout_seconds_must_be_finite_and_positive")
-        self.path = str(path)
+        db_path = Path(path).expanduser()
+        db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.path = str(db_path)
         self.timeout_seconds = float(timeout_seconds)
         with closing(self._connect()) as db:
             db.execute("""
