@@ -41,6 +41,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Integraciones, proveedores e interoperabilidad
 
 - [CEUNIA_CONNECTOR_IMPLEMENTATION_PLAN_V1.md](CEUNIA_CONNECTOR_IMPLEMENTATION_PLAN_V1.md)
+- [CEUNIA Evolution Runtime Ω1](CEUNIA_EVOLUTION_RUNTIME_OMEGA1.md): composición ejecutable de routing, recomendación PA, aprobación explícita y CER/Ω12; runtime local de referencia.
 - [CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md](CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md)
 - [CEUNIA_GLOBAL_INTEGRATION_OMEGA1_OPTIMIZATION_PLAN.md](CEUNIA_GLOBAL_INTEGRATION_OMEGA1_OPTIMIZATION_PLAN.md)
 - [CEUNIA_GLOBAL_INTEGRATION_READINESS_2026-12-16.md](CEUNIA_GLOBAL_INTEGRATION_READINESS_2026-12-16.md)
