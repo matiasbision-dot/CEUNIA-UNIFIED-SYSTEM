@@ -1,5 +1,5 @@
 import unittest
-from ceunia.blockchain.meta_nft import prepare_meta_nft, prepare_meta_nft_ethereum_anchor, verify_meta_nft_manifest
+from ceunia.blockchain.meta_nft import (prepare_meta_nft, prepare_meta_nft_ethereum_anchor, prepare_meta_nft_from_cer_bundle, verify_meta_nft_manifest)
 
 class MetaNFTTests(unittest.TestCase):
     def setUp(self):
@@ -26,6 +26,22 @@ class MetaNFTTests(unittest.TestCase):
         self.assertEqual(a["schema"], "ceunia.ethereum.anchor.v1")
         self.assertEqual(a["artifact"]["sha256"], m["meta_nft_sha256"])
         self.assertEqual(a["status"], "PREPARED_NOT_BROADCAST")
+    def test_cer_bundle_adapter_preserves_digest_and_state(self):
+        m = prepare_meta_nft_from_cer_bundle(
+            cer_bundle={"bundle_sha256": "b" * 64},
+            cer_record_id="cer-bundle-7",
+            evidence_state="REPORTED",
+            asset_id="ceunia-experiment-7",
+            title="Experiment 7",
+            asset_type="experiment",
+            version="1.0.0",
+            contributors=self.kwargs["contributors"],
+            rights=self.kwargs["rights"],
+        )
+        self.assertEqual(m["evidence_refs"][0]["module"], "CER/MetaCode")
+        self.assertEqual(m["evidence_refs"][0]["sha256"], "b" * 64)
+        self.assertEqual(m["evidence_refs"][0]["evidence_state"], "REPORTED")
+
     def test_rejects_bad_evidence_hash(self):
         kw = dict(self.kwargs)
         kw["evidence_refs"] = [{"module":"CER","record_id":"bad","sha256":"no","evidence_state":"REPORTED"}]
