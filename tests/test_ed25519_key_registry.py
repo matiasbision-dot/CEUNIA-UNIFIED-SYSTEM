@@ -107,6 +107,16 @@ class Ed25519RegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "trusted_key_controller_mismatch"):
             verify_signed_approval(self.make_claim(controller="other-controller"), expected=self.expected, verifier=self.verifier(), now=NOW)
 
+    def test_revoked_status_requires_revocation_timestamp(self) -> None:
+        entry = TrustedEd25519Key(**{**self.entry.__dict__, "status": "REVOKED"})
+        with self.assertRaisesRegex(ValueError, "revoked_key_timestamp_required"):
+            self.verifier(entry)
+
+    def test_active_status_rejects_revocation_timestamp(self) -> None:
+        entry = TrustedEd25519Key(**{**self.entry.__dict__, "revoked_at": NOW.isoformat()})
+        with self.assertRaisesRegex(ValueError, "revocation_timestamp_status_mismatch"):
+            self.verifier(entry)
+
     def test_public_key_fingerprint_mismatch_rejected_at_load(self) -> None:
         entry = TrustedEd25519Key(**{**self.entry.__dict__, "public_key_sha256": "0" * 64})
         with self.assertRaisesRegex(ValueError, "public_key_fingerprint_mismatch"):
