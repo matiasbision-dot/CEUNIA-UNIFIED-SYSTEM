@@ -33,6 +33,10 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [CLUB_SINGULARS_CHARTER_V1.md](CLUB_SINGULARS_CHARTER_V1.md)
 - [PUNTO_ALBEDRIO_ESTANDAR_EVOLUTIVO.md](PUNTO_ALBEDRIO_ESTANDAR_EVOLUTIVO.md)
 
+## Memoria, conocimiento y aprendizaje
+
+- [CEUNIA Living Memory Engine Ω1](CEUNIA_LIVING_MEMORY_ENGINE_OMEGA1.md): memoria episódica persistente, recuperación textual local, relaciones, correcciones trazables y consolidación humana de candidatos.
+
 ## Conocimiento, grafos y descubrimiento
 
 - [CEUNIA Living Graph Ω — Arquitectura y MVP v1.0](CEUNIA_LIVING_GRAPH_OMEGA_V1.md)
