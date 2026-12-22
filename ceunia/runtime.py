@@ -186,22 +186,15 @@ class CEUNIAEngine:
             raise ValueError("occurred_at_must_be_timezone_aware")
         trace_id = str(uuid.uuid4())
 
+        validation_input = {
+            "intent": intent if isinstance(intent, str) else None,
+            "region": region if isinstance(region, str) else None,
+        }
         validation = self.validator.evaluate(
-            {"intent": intent, "region": region},
-            expected_type=dict,
+            validation_input, expected_type=dict,
             required_fields=("intent", "region"),
         )
-        if validation["valid"]:
-            validation_status = validation["status"]
-            if not isinstance(intent, str) or not isinstance(region, str):
-                validation = self.validator.evaluate(
-                    {"intent": str(intent) if intent is not None else "",
-                     "region": str(region) if region is not None else ""},
-                    required_fields=("intent", "region"),
-                )
-                validation_status = "rejected"
-        else:
-            validation_status = validation["status"]
+        validation_status = validation["status"]
 
         selected_model = None
         routing_status = "NOT_REQUESTED"
