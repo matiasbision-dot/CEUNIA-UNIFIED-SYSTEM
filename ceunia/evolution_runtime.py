@@ -110,7 +110,7 @@ class EvolutionRuntime:
         self.adapters={a.provider_id:a for a in adapters}
         if len(self.adapters)!=len(adapters): raise ValueError("provider_ids_must_be_unique")
         self._plans: dict[str,EvolutionPlan]={}
-        self._used_approval_ids: set[str]=set()
+        self._used_approval_ids: set[str]=set()\n        self._consumed_task_ids: set[str]=set()
 
     def _append(self, task_id: str, event_type: str, payload: Mapping[str,Any]) -> Mapping[str,Any]:
         return self.memory.append(f"{task_id}:{uuid.uuid4()}",event_type,dict(payload))
