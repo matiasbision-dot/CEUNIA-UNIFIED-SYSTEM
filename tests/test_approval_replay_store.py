@@ -1,0 +1,87 @@
+import os
+import tempfile
+import threading
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+
+from ceunia.approval_replay_store import ApprovalReplayError, SQLiteApprovalReplayStore
+
+
+class ApprovalReplayStoreTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self.tmp.name, "approval-replay.sqlite3")
+        self.store = SQLiteApprovalReplayStore(self.path)
+        self.expiry = datetime.now(timezone.utc) + timedelta(minutes=5)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def claim(self, approval_id="approval-1", task_id="task-1", **overrides):
+        values = dict(
+            approval_id=approval_id, task_id=task_id, principal="operator",
+            provider_id="provider-a", scope="provider:invoke", expires_at=self.expiry,
+        )
+        values.update(overrides)
+        return self.store.consume(**values)
+
+    def test_consumption_is_persisted_after_reopen(self):
+        receipt = self.claim()
+        reopened = SQLiteApprovalReplayStore(self.path)
+        self.assertEqual(receipt["status"], "CONSUMED_ONCE")
+        self.assertTrue(reopened.is_consumed("approval-1"))
+        with self.assertRaisesRegex(ApprovalReplayError, "already_consumed"):
+            reopened.consume(
+                approval_id="approval-1", task_id="task-1", principal="operator",
+                provider_id="provider-a", scope="provider:invoke", expires_at=self.expiry,
+            )
+
+    def test_same_task_cannot_be_consumed_with_a_second_approval(self):
+        self.claim()
+        with self.assertRaisesRegex(ApprovalReplayError, "already_consumed"):
+            self.claim(approval_id="approval-2")
+
+    def test_same_approval_cannot_be_reused_for_another_task(self):
+        self.claim()
+        with self.assertRaisesRegex(ApprovalReplayError, "already_consumed"):
+            self.claim(task_id="task-2")
+
+    def test_expired_approval_is_rejected_without_consumption(self):
+        expired = datetime.now(timezone.utc) - timedelta(seconds=1)
+        with self.assertRaisesRegex(ApprovalReplayError, "expired"):
+            self.claim(expires_at=expired)
+        self.assertFalse(self.store.is_consumed("approval-1"))
+
+    def test_naive_expiry_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "timezone_aware"):
+            self.claim(expires_at=datetime.now())
+
+    def test_concurrent_consumption_has_exactly_one_winner(self):
+        barrier = threading.Barrier(8)
+
+        def attempt(index):
+            local = SQLiteApprovalReplayStore(self.path)
+            barrier.wait()
+            try:
+                local.consume(
+                    approval_id=f"approval-{index}", task_id="one-task",
+                    principal="operator", provider_id="provider-a",
+                    scope="provider:invoke", expires_at=self.expiry,
+                )
+                return "won"
+            except ApprovalReplayError:
+                return "rejected"
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            outcomes = list(pool.map(attempt, range(8)))
+        self.assertEqual(outcomes.count("won"), 1)
+        self.assertEqual(outcomes.count("rejected"), 7)
+
+    def test_memory_database_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "filesystem_path"):
+            SQLiteApprovalReplayStore(":memory:")
+
+
+if __name__ == "__main__":
+    unittest.main()
