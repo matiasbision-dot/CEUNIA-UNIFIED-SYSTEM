@@ -87,6 +87,22 @@ class EvolutionRuntimeTests(unittest.TestCase):
             self.runtime.execute(self.task,p,a2)
         self.assertEqual(self.cheap.calls,1)
 
+    def test_runtime_recalls_and_records_memory_episode(self):
+        from ceunia.living_memory_engine import LivingMemoryEngine
+        engine = LivingMemoryEngine(self.memory)
+        prior = engine.store(content="summarize tasks should preserve governance context",
+                             source="test", tags=["runtime"])
+        self.runtime = EvolutionRuntime(self.memory, [self.fast, self.cheap], memory_engine=engine)
+        plan = self.runtime.plan(self.task)
+        self.assertIn(prior["memory_id"], plan.memory_ids)
+        approval = HumanApproval("approval-memory", "human-operator", "task-001",
+                                 "provider-cheap", "provider:invoke",
+                                 datetime.now(timezone.utc)+timedelta(minutes=5))
+        result = self.runtime.execute(self.task, plan, approval)
+        self.assertEqual(result.status, "COMPLETED")
+        episodes = engine.retrieve("execution completed", tags=["execution-completed"])
+        self.assertTrue(episodes)
+
     def test_memory_persists_after_reopen(self):
         self.runtime.plan(self.task); self.memory.close()
         self.memory=VerifiableMemory(self.path)
