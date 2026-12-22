@@ -1,0 +1,63 @@
+name: CEUNIA MetaPotercia Omega33 Guardrails
+
+on:
+  workflow_dispatch:
+    inputs:
+      seeds:
+        description: Seeds per synthetic family
+        required: true
+        default: "2000"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: metapotercia-omega33-guardrails-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy pandas matplotlib
+      - name: Run instrumented benchmark
+        env:
+          SEEDS: ${{ inputs.seeds || '2000' }}
+        run: |
+          case "$SEEDS" in ''|*[!0-9]*) echo "seeds must be a positive integer"; exit 2;; esac
+          if [ "$SEEDS" -lt 2 ]; then echo "seeds must be >= 2"; exit 2; fi
+          python experiments/CEUNIA_METAPOTERCIA_OMEGA33_GUARDRAIL_RUNNER.py --seeds "$SEEDS" --steps 520 --out artifacts/omega33_guardrails
+      - name: Verify paired evidence and abstention semantics
+        env:
+          SEEDS: ${{ inputs.seeds || '2000' }}
+        run: |
+          python - <<'PY'
+          import os
+          import pandas as pd
+          from pathlib import Path
+          out = Path("artifacts/omega33_guardrails")
+          raw = pd.read_csv(out / "episode_results_guardrails.csv")
+          evidence = pd.read_csv(out / "omega32_guardrail_evidence.csv")
+          assert len(raw) == int(os.environ["SEEDS"]) * 4 * 5
+          assert not raw.duplicated(["family", "seed", "arm"]).any()
+          assert (evidence["seed_count"] >= 2).all()
+          assert evidence["incremental_cost"].notna().all()
+          assert evidence["risk"].notna().all()
+          smooth = evidence[evidence.family == "smooth"]
+          assert smooth["inertia"].isna().all()
+          assert (smooth["selector_status"] == "ABSTAIN_MISSING_INERTIA").all()
+          print(f"PASS: {len(raw)} episodes; {len(evidence)} context-candidate summaries")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CEUNIA-MetaPotercia-Omega33-Guardrails-${{ github.run_number }}
+          path: artifacts/omega33_guardrails/
+          if-no-files-found: error
+          retention-days: 90

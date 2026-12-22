@@ -215,6 +215,7 @@ def score_episode(y, changes, arm, seed, family):
     event_actions = [s for s in model.change_steps if s >= start]
     true_events = [c for c in changes if c >= start]
     matched_actions, delays = set(), []
+    response_lags = []
     detected = 0
     for c in true_events:
         candidates = [s for s in event_actions
@@ -224,6 +225,13 @@ def score_episode(y, changes, arm, seed, family):
             detected += 1
             matched_actions.add(first)
             delays.append(first - c)
+            response_lags.append(first - c)
+        else:
+            # A missed response receives the full detection window as a conservative lag.
+            response_lags.append(CONFIG["timeliness_window"])
+    mean_response_lag = (float(np.mean(response_lags)) if response_lags else float("nan"))
+    inertia_ratio = (mean_response_lag / CONFIG["timeliness_window"]
+                     if response_lags else float("nan"))
     tp = detected
     fp = max(0, len(event_actions) - len(matched_actions))
     fn = max(0, len(true_events) - detected)
@@ -261,6 +269,8 @@ def score_episode(y, changes, arm, seed, family):
         "switches": len(event_actions),
         "mean_alpha": float(np.mean(alphas[start:])),
         "true_shift_count": len(true_events),
+        "mean_response_lag_steps": mean_response_lag,
+        "inertia_ratio": inertia_ratio,
     }
 
 
