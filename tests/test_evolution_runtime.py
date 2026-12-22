@@ -233,6 +233,12 @@ class EvolutionRuntimeTests(unittest.TestCase):
         claim=SignedApprovalClaim(**{
             **unsigned.__dict__,
             "signature_b64":base64.b64encode(signature).decode("ascii")})
+        altered=EvolutionTask(
+            task.task_id,task.capability,dict(task.payload),task.requested_by,
+            required_scope="provider:invoke:admin",resource="resource:other",
+            max_cost_usd=task.max_cost_usd,max_latency_ms=task.max_latency_ms)
+        with self.assertRaisesRegex(PermissionError,"task_context_changed_after_planning"):
+            runtime.execute(altered,plan,claim)
         result=runtime.execute(task,plan,claim)
         self.assertEqual(result.status,"COMPLETED")
         self.assertTrue(replay.is_consumed("approval-secure"))
