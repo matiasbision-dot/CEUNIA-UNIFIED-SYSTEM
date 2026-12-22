@@ -110,7 +110,8 @@ class EvolutionRuntime:
         self.adapters={a.provider_id:a for a in adapters}
         if len(self.adapters)!=len(adapters): raise ValueError("provider_ids_must_be_unique")
         self._plans: dict[str,EvolutionPlan]={}
-        self._used_approval_ids: set[str]=set()\n        self._consumed_task_ids: set[str]=set()
+        self._used_approval_ids: set[str]=set()
+        self._consumed_task_ids: set[str]=set()
 
     def _append(self, task_id: str, event_type: str, payload: Mapping[str,Any]) -> Mapping[str,Any]:
         return self.memory.append(f"{task_id}:{uuid.uuid4()}",event_type,dict(payload))
@@ -165,6 +166,8 @@ class EvolutionRuntime:
             raise PermissionError("plan_not_created_by_this_runtime")
         if plan.status!="AWAITING_HUMAN_APPROVAL" or not plan.selected_provider:
             raise PermissionError("plan_not_eligible_for_execution")
+        if task.task_id in self._consumed_task_ids:
+            raise PermissionError("task_execution_already_consumed")
         if _digest(dict(task.payload)) != plan.payload_sha256:
             raise PermissionError("task_payload_changed_after_planning")
         if approval is None:
@@ -182,6 +185,8 @@ class EvolutionRuntime:
         adapter=self.adapters.get(plan.selected_provider)
         if adapter is None or task.capability not in adapter.capabilities():
             raise PermissionError("selected_provider_no_longer_available")
+        self._used_approval_ids.add(approval.approval_id)
+        self._consumed_task_ids.add(task.task_id)
         self._append(task.task_id,"EXECUTION_AUTHORIZED",{
             "task_id":task.task_id,"approval_id":approval.approval_id,
             "principal":approval.principal,"provider_id":approval.provider_id,
