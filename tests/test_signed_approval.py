@@ -31,6 +31,7 @@ class SignedApprovalContractTests(unittest.TestCase):
             signature_b64=base64.b64encode(b"test-signature").decode("ascii"),
         )
         self.expected = ApprovalExpectation(
+            issuer="ceunia-controller", controller="controller-01",
             principal="user-01", task_id="task-01",
             provider_id="provider-01", capability="send_message",
             resource="account:123", scope="messages:create",
@@ -89,6 +90,21 @@ class SignedApprovalContractTests(unittest.TestCase):
             raise RuntimeError("registry unavailable")
         with self.assertRaisesRegex(ValueError, "signature_verification_failed_closed"):
             verify_signed_approval(self.claim, expected=self.expected, verifier=broken, now=self.now)
+
+
+    def test_rejects_wrong_issuer(self):
+        wrong = ApprovalExpectation(**{**self.expected.__dict__, "issuer": "untrusted-issuer"})
+        with self.assertRaisesRegex(ValueError, "issuer_mismatch"):
+            verify_signed_approval(self.claim, expected=wrong, verifier=self.verifier, now=self.now)
+
+    def test_rejects_wrong_controller(self):
+        wrong = ApprovalExpectation(**{**self.expected.__dict__, "controller": "other-controller"})
+        with self.assertRaisesRegex(ValueError, "controller_mismatch"):
+            verify_signed_approval(self.claim, expected=wrong, verifier=self.verifier, now=self.now)
+
+    def test_rejects_non_datetime_clock(self):
+        with self.assertRaisesRegex(ValueError, "now_datetime_required"):
+            verify_signed_approval(self.claim, expected=self.expected, verifier=self.verifier, now="2026-12-22T12:00:00Z")
 
     def test_signature_covers_all_claim_fields(self):
         changed = SignedApprovalClaim(**{**self.claim.__dict__, "resource": "account:999"})
