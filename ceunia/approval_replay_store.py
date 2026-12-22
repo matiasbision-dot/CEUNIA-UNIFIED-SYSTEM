@@ -6,7 +6,9 @@ must verify the approval cryptographically and authorize its scope first.
 """
 from __future__ import annotations
 
+import math
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -38,11 +40,11 @@ class SQLiteApprovalReplayStore:
     def __init__(self, path: str | Path, *, timeout_seconds: float = 10.0):
         if str(path) == ":memory:":
             raise ValueError("persistent_filesystem_path_required")
-        if timeout_seconds <= 0:
-            raise ValueError("timeout_seconds_must_be_positive")
+        if isinstance(timeout_seconds, bool) or not isinstance(timeout_seconds, (int, float)) or not math.isfinite(float(timeout_seconds)) or timeout_seconds <= 0:
+            raise ValueError("timeout_seconds_must_be_finite_and_positive")
         self.path = str(path)
         self.timeout_seconds = float(timeout_seconds)
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             db.execute("""
                 CREATE TABLE IF NOT EXISTS consumed_approvals (
                     approval_id TEXT PRIMARY KEY,
@@ -54,7 +56,6 @@ class SQLiteApprovalReplayStore:
                     consumed_at TEXT NOT NULL
                 )
             """)
-            db.execute("CREATE INDEX IF NOT EXISTS idx_consumed_approvals_task ON consumed_approvals(task_id)")
 
     def _connect(self) -> sqlite3.Connection:
         db = sqlite3.connect(self.path, timeout=self.timeout_seconds, isolation_level=None)
@@ -118,7 +119,7 @@ class SQLiteApprovalReplayStore:
 
     def is_consumed(self, approval_id: str) -> bool:
         approval_id = _required(approval_id, "approval_id")
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             row = db.execute(
                 "SELECT 1 FROM consumed_approvals WHERE approval_id = ?", (approval_id,)
             ).fetchone()
