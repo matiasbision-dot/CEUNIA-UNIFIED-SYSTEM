@@ -1,0 +1,206 @@
+"""CEUNIA Evolution Runtime: governed routing, Punto Albedrío and CER composition."""
+from __future__ import annotations
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from hashlib import sha256
+import json, math, uuid
+from typing import Any, Mapping, Protocol, Sequence
+from ceunia.omega12_verifiable_memory import VerifiableMemory
+
+def _utc(value: datetime, field: str) -> datetime:
+    if not isinstance(value, datetime) or value.tzinfo is None or value.utcoffset() is None:
+        raise ValueError(f"{field}_must_be_timezone_aware")
+    return value.astimezone(timezone.utc)
+
+def _canonical(value: Any) -> str:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+
+def _digest(value: Any) -> str:
+    return sha256(_canonical(value).encode("utf-8")).hexdigest()
+
+@dataclass(frozen=True)
+class EvolutionTask:
+    task_id: str
+    capability: str
+    payload: Mapping[str, Any]
+    requested_by: str
+    required_scope: str = "provider:invoke"
+    max_cost_usd: float | None = None
+    max_latency_ms: int | None = None
+    def validate(self) -> None:
+        if not all(isinstance(v, str) and v.strip() for v in (self.task_id,self.capability,self.requested_by,self.required_scope)):
+            raise ValueError("task_identifiers_and_scope_required")
+        if not isinstance(self.payload, Mapping): raise ValueError("task_payload_must_be_object")
+        _canonical(dict(self.payload))
+        if self.max_cost_usd is not None and (not math.isfinite(float(self.max_cost_usd)) or float(self.max_cost_usd)<0):
+            raise ValueError("max_cost_must_be_finite_nonnegative")
+        if self.max_latency_ms is not None and int(self.max_latency_ms)<0:
+            raise ValueError("max_latency_must_be_nonnegative")
+
+@dataclass(frozen=True)
+class ProviderEstimate:
+    cost_usd: float
+    latency_ms: int
+
+@dataclass(frozen=True)
+class ProviderOutput:
+    provider_id: str
+    model_id: str
+    output: Mapping[str, Any]
+    cost_usd: float
+    latency_ms: int
+
+class ProviderAdapter(Protocol):
+    provider_id: str
+    def capabilities(self) -> Sequence[str]: ...
+    def estimate(self, task: EvolutionTask) -> ProviderEstimate: ...
+    def invoke(self, task: EvolutionTask) -> ProviderOutput: ...
+
+@dataclass(frozen=True)
+class CandidateAssessment:
+    provider_id: str
+    eligible: bool
+    reason: str
+    estimated_cost_usd: float | None
+    estimated_latency_ms: int | None
+
+@dataclass(frozen=True)
+class PuntoAlbedrioRecommendation:
+    recommendation_id: str
+    task_id: str
+    action: str
+    selected_provider: str | None
+    rationale: str
+    is_authorization: bool = False
+    is_execution: bool = False
+
+@dataclass(frozen=True)
+class EvolutionPlan:
+    task_id: str
+    payload_sha256: str
+    selected_provider: str | None
+    assessments: tuple[CandidateAssessment, ...]
+    punto_albedrio: PuntoAlbedrioRecommendation
+    status: str
+
+@dataclass(frozen=True)
+class HumanApproval:
+    approval_id: str
+    principal: str
+    task_id: str
+    provider_id: str
+    scope: str
+    expires_at: datetime
+
+@dataclass(frozen=True)
+class EvolutionResult:
+    task_id: str
+    status: str
+    provider_id: str | None
+    model_id: str | None
+    output: Mapping[str, Any] | None
+    cer_event_ids: tuple[str, ...]
+    output_sha256: str | None
+    reason: str
+
+class EvolutionRuntime:
+    """Local reference composition. Approval objects are not signed credentials."""
+    def __init__(self, memory: VerifiableMemory, adapters: Sequence[ProviderAdapter]):
+        self.memory=memory
+        self.adapters={a.provider_id:a for a in adapters}
+        if len(self.adapters)!=len(adapters): raise ValueError("provider_ids_must_be_unique")
+        self._plans: dict[str,EvolutionPlan]={}
+
+    def _append(self, task_id: str, event_type: str, payload: Mapping[str,Any]) -> Mapping[str,Any]:
+        return self.memory.append(f"{task_id}:{uuid.uuid4()}",event_type,dict(payload))
+
+    def plan(self, task: EvolutionTask) -> EvolutionPlan:
+        task.validate()
+        if task.task_id in self._plans: raise ValueError("task_id_already_planned")
+        payload_hash=_digest(dict(task.payload))
+        self._append(task.task_id,"TASK_OBSERVED",{
+            "task_id":task.task_id,"requested_by":task.requested_by,
+            "capability":task.capability,"payload_sha256":payload_hash,"payload_stored":False})
+        assessments=[]
+        for provider_id,adapter in sorted(self.adapters.items()):
+            if task.capability not in adapter.capabilities():
+                assessments.append(CandidateAssessment(provider_id,False,"capability_not_supported",None,None)); continue
+            try:
+                estimate=adapter.estimate(task); cost=float(estimate.cost_usd); latency=int(estimate.latency_ms)
+                if not math.isfinite(cost) or cost<0 or latency<0: raise ValueError("invalid_estimate")
+            except Exception:
+                assessments.append(CandidateAssessment(provider_id,False,"estimate_unavailable_or_invalid",None,None)); continue
+            if task.max_cost_usd is not None and cost>float(task.max_cost_usd):
+                eligible,reason=False,"cost_limit_exceeded"
+            elif task.max_latency_ms is not None and latency>int(task.max_latency_ms):
+                eligible,reason=False,"latency_limit_exceeded"
+            else: eligible,reason=True,"eligible"
+            assessments.append(CandidateAssessment(provider_id,eligible,reason,cost,latency))
+        eligible=sorted((a for a in assessments if a.eligible),
+                        key=lambda a:(a.estimated_cost_usd,a.estimated_latency_ms,a.provider_id))
+        selected=eligible[0].provider_id if eligible else None
+        recommendation=PuntoAlbedrioRecommendation(
+            str(uuid.uuid4()),task.task_id,"REVIEW_CANDIDATE" if selected else "ABSTAIN",
+            selected,"lowest estimated cost then latency; human review required" if selected
+            else "no provider passed capability, estimate and policy gates")
+        self._append(task.task_id,"ROUTE_ASSESSED",{
+            "task_id":task.task_id,"payload_sha256":payload_hash,
+            "assessments":[{"provider_id":a.provider_id,"eligible":a.eligible,"reason":a.reason,
+            "estimated_cost_usd":a.estimated_cost_usd,"estimated_latency_ms":a.estimated_latency_ms} for a in assessments],
+            "selected_provider":selected})
+        self._append(task.task_id,"PUNTO_ALBEDRIO_RECOMMENDATION",{
+            "recommendation_id":recommendation.recommendation_id,"action":recommendation.action,
+            "selected_provider":selected,"rationale":recommendation.rationale,
+            "is_authorization":False,"is_execution":False})
+        plan=EvolutionPlan(task.task_id,payload_hash,selected,tuple(assessments),recommendation,
+                           "AWAITING_HUMAN_APPROVAL" if selected else "ABSTAINED")
+        self._plans[task.task_id]=plan
+        return plan
+
+    def execute(self, task: EvolutionTask, plan: EvolutionPlan,
+                approval: HumanApproval | None) -> EvolutionResult:
+        task.validate()
+        if self._plans.get(task.task_id)!=plan or plan.task_id!=task.task_id:
+            raise PermissionError("plan_not_created_by_this_runtime")
+        if plan.status!="AWAITING_HUMAN_APPROVAL" or not plan.selected_provider:
+            raise PermissionError("plan_not_eligible_for_execution")
+        if approval is None:
+            self._append(task.task_id,"EXECUTION_NOT_AUTHORIZED",{"task_id":task.task_id,"reason":"explicit_approval_missing"})
+            return EvolutionResult(task.task_id,"AWAITING_HUMAN_APPROVAL",None,None,None,(),None,"explicit_human_approval_required")
+        expiry=_utc(approval.expires_at,"approval_expires_at")
+        if (approval.principal!=task.requested_by or approval.task_id!=task.task_id
+            or approval.provider_id!=plan.selected_provider or approval.scope!=task.required_scope
+            or datetime.now(timezone.utc)>=expiry or not approval.approval_id.strip()):
+            self._append(task.task_id,"EXECUTION_REJECTED",{
+                "task_id":task.task_id,"approval_id":approval.approval_id,
+                "reason":"approval_scope_principal_provider_or_expiry_mismatch"})
+            raise PermissionError("approval_scope_principal_provider_or_expiry_mismatch")
+        adapter=self.adapters.get(plan.selected_provider)
+        if adapter is None or task.capability not in adapter.capabilities():
+            raise PermissionError("selected_provider_no_longer_available")
+        self._append(task.task_id,"EXECUTION_AUTHORIZED",{
+            "task_id":task.task_id,"approval_id":approval.approval_id,
+            "principal":approval.principal,"provider_id":approval.provider_id,
+            "scope":approval.scope,"expires_at":expiry.isoformat()})
+        try:
+            result=adapter.invoke(task)
+            if result.provider_id!=adapter.provider_id: raise ValueError("provider_identity_mismatch")
+            if not isinstance(result.output,Mapping): raise ValueError("provider_output_must_be_object")
+            output_hash=_digest(dict(result.output))
+            if not math.isfinite(float(result.cost_usd)) or result.cost_usd<0 or result.latency_ms<0:
+                raise ValueError("provider_usage_metadata_invalid")
+        except Exception as exc:
+            event=self._append(task.task_id,"EXECUTION_FAILED",{
+                "task_id":task.task_id,"provider_id":adapter.provider_id,"error_type":type(exc).__name__})
+            return EvolutionResult(task.task_id,"FAILED",adapter.provider_id,None,None,
+                                   (event["event_id"],),None,"provider_invocation_failed")
+        event=self._append(task.task_id,"EXECUTION_COMPLETED",{
+            "task_id":task.task_id,"provider_id":result.provider_id,"model_id":result.model_id,
+            "output_sha256":output_hash,"cost_usd":float(result.cost_usd),
+            "latency_ms":int(result.latency_ms),"payload_sha256":plan.payload_sha256})
+        return EvolutionResult(task.task_id,"COMPLETED",result.provider_id,result.model_id,
+            dict(result.output),(event["event_id"],),output_hash,
+            "explicit approval checked; result recorded as metadata and hash")
+
+    def verify_evidence(self) -> Mapping[str,Any]:
+        return self.memory.verify()
