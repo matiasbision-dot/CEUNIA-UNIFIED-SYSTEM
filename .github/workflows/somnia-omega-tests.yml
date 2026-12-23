@@ -1,0 +1,30 @@
+name: CEUNIA SOMNIA Omega tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'META-BODY/SOMNIA-OMEGA/**'
+      - '.github/workflows/somnia-omega-tests.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'META-BODY/SOMNIA-OMEGA/**'
+      - '.github/workflows/somnia-omega-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  somnia-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run isolated SOMNIA tests
+        run: |
+          PYTHONPATH=META-BODY/SOMNIA-OMEGA python -m unittest discover -s META-BODY/SOMNIA-OMEGA/tests -v
