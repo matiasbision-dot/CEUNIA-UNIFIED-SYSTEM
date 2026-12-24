@@ -32,7 +32,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 | Evolution Audit | Permite revisar la cadena de eventos y su integridad | Integridad de hash no prueba por sí sola autoría u origen |
 | ONECLICK | Explora flujos de intención, propuesta y confirmación | Las demos sandbox no son transacciones reales |
 
-## Observabilidad e integraciones verificables
+## Sistema de Metainteligencia y META-COHERENCIA Ω\n\nCEUNIA regula la relación bidireccional entre intención y atención: la intención orienta qué observar y la evidencia puede confirmar o reformular la intención. META-COHERENCIA Ω evalúa por separado la correspondencia atención–intención, intención–acción, acción–resultado y trayectoria, sin score global ni inferencia de éxito o conciencia subjetiva. La especificación y el kernel inicial están en [META-COHERENCIA Ω v1.0](docs/CEUNIA_META_COHERENCE_OMEGA_V1.md) y `core/meta_coherence.py`.\n\n## Observabilidad e integraciones verificables
 
 - [Contrato de observabilidad PostHog v1.0](docs/CEUNIA_POSTHOG_OBSERVABILITY_V1.md): allowlist de eventos, minimización, datos prohibidos, Session Replay/autocapture desactivados por defecto y despliegue gradual. Especificación, no conexión productiva.
 
@@ -60,7 +60,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 
 ## Gobierno y mantenimiento del repositorio
 
-- [Plan de optimización GitHub Ω](docs/GITHUB_OPTIMIZATION_OMEGA_2026-12-22.md): inventario de PR abiertos, criterios de rescate/cierre, política de ramas, CI y secuencia de consolidación. No elimina ramas ni cierra trabajo sin revisión.
+- [Plan de optimización GitHub Ω](docs/GITHUB_OPTIMIZATION_OMEGA_2026-12-24.md): inventario de PR abiertos, criterios de rescate/cierre, política de ramas, CI y secuencia de consolidación. No elimina ramas ni cierra trabajo sin revisión.
 
 ## Rutas de lectura
 
