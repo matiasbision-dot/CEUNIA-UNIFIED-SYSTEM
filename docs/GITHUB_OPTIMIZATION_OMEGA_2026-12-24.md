@@ -45,7 +45,7 @@ Ambos podían desplegar independientemente al mismo sitio de Pages sin un único
 - Living Graph en `/living-graph/`;
 - Business Scanner en `/business-scanner/`.
 
-El workflow secundario queda manual y de validación, sin permisos de Pages ni despliegue. El workflow canónico valida PRs y solo despliega en pushes a main o ejecución manual. Esta corrección requiere merge y ejecución posterior para convertirse en publicación efectiva.
+El workflow secundario queda manual y de validación, sin permisos de Pages ni despliegue. El workflow canónico valida PRs y solo despliega cuando la referencia es `main`; un dispatch manual desde otra rama no publica. La concurrencia de cada PR queda aislada de la cola de producción para que una validación no cancele un deployment real. Esta corrección requiere merge y ejecución posterior para convertirse en publicación efectiva.
 
 ## 4. Hallazgos adicionales de las páginas
 
