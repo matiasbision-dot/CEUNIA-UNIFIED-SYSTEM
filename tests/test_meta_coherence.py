@@ -90,6 +90,18 @@ class MetaCoherenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "attention_relevance"):
             assess_meta_coherence(data)
 
+    def test_naive_method_timestamp_is_rejected(self):
+        data = sample()
+        data["method"]["created_at"] = "2026-12-24T14:00:00"
+        with self.assertRaisesRegex(ValueError, "timezone_aware"):
+            assess_meta_coherence(data)
+
+    def test_current_intent_version_must_appear_in_trajectory(self):
+        data = sample()
+        data["trajectory"][-1]["intent_version"] = 1
+        result = assess_meta_coherence(data)
+        self.assertIn("CURRENT_INTENT_VERSION_NOT_IN_TRAJECTORY", {x["code"] for x in result["findings"]})
+
     def test_non_monotonic_sequence_is_reported(self):
         data = sample()
         data["trajectory"][4]["sequence"] = 2
