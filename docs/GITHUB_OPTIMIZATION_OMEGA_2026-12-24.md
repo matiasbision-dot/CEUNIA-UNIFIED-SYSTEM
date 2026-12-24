@@ -64,7 +64,11 @@ La integración disponible permitió inspeccionar los workflows y el contenido f
 
 - 62 PR abiertos requieren clasificación RESCUE / REBASE / SUPERSEDE / CLOSE con revisión de contenido, dependencia y procedencia.
 - No se hizo merge masivo, cierre de PR ni borrado de ramas.
-- El plan del 22-12 documentó que el ruleset C22 tenía una lista vacía de required checks. Este punto no pudo revalidarse por la interfaz de lectura utilizada; revisar manualmente antes de confiar en que CI sea requisito de merge.
+- **C22 fue revalidado por lectura de GitHub API:** está activo sobre la rama por defecto, pero su lista `required_status_checks` está vacía y `strict_required_status_checks_policy=false`. También declara `required_deployments` vacío, restricciones de borrado y non-fast-forward, Code Quality y Copilot Code Review en push y drafts.
+- La regla C22 tiene un actor de bypass de tipo Integration, ID `1144995`, con modo `always`. Su identidad y necesidad deben verificarse en GitHub antes de conservar ese bypass.
+- La metadata de `main` informa `protected=true`, pero la protección clásica aparece `enabled=false`; el endpoint de protección clásica devolvió 403. C22 no muestra una regla explícita de aprobación humana obligatoria. No se debe asumir que existe una revisión humana requerida.
+- **Acción manual recomendada en Settings → Rules → Rulesets → C22:** añadir como required checks los workflows que se ejecutan en todos los PR: `CEUNIA core tests`, `CEUNIA integration quality gates` y `CEUNIA Metaintelligence Unification`. No convertir workflows con filtros de rutas en checks obligatorios globales, porque podrían quedar omitidos en PRs no relacionados.
+- Revisar el bypass Integration y configurar aprobación humana obligatoria antes de permitir merges a `main`. La integración disponible solo permitió lectura; no se modificó C22 ni la protección de ramas.
 - Priorizar #297 y sus dependencias runtime; mantener #313 y #314 en draft hasta revisar su evidencia, aunque sus workflows consultados estén verdes.
 - Consolidar documentación y actualizar el índice canónico; evitar nuevos documentos duplicados.
 
