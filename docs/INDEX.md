@@ -40,6 +40,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Integraciones, proveedores e interoperabilidad
 
+- [CEUNIA / ZEUNIA Integración Sensorial Ω1](CEUNIA_ZEUNIA_SENSORIAL_INTEGRATION_OMEGA1.md): contrato de observaciones, comparación MQTT/SensorThings/OPC UA/Sparkplug/Node-RED/ThingsBoard, Metaobservador, PA y CER.
+
 - [CEUNIA_CONNECTOR_IMPLEMENTATION_PLAN_V1.md](CEUNIA_CONNECTOR_IMPLEMENTATION_PLAN_V1.md)
 - [CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md](CEUNIA_ECOSYSTEM_INTEGRATIONS_V1.md)
 - [CEUNIA_GLOBAL_INTEGRATION_OMEGA1_OPTIMIZATION_PLAN.md](CEUNIA_GLOBAL_INTEGRATION_OMEGA1_OPTIMIZATION_PLAN.md)
