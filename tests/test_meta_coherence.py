@@ -94,7 +94,7 @@ class MetaCoherenceTests(unittest.TestCase):
         result = assess_meta_coherence(data)
         self.assertIn("NON_MONOTONIC_SEQUENCE", {x["code"] for x in result["findings"]})
 
-    def test_duplicate_action_ids_fail_closed(self):
+    def test_empty_intent_criteria_is_not_called_coherent(self):\n        data = sample()\n        data["intent"]["criteria"] = []\n        result = assess_meta_coherence(data)\n        self.assertIn("NO_INTENT_CRITERIA", {x["code"] for x in result["findings"]})\n\n    def test_missing_initial_intent_event_is_reported(self):\n        data = sample()\n        data["trajectory"] = data["trajectory"][1:]\n        result = assess_meta_coherence(data)\n        self.assertIn("INTENT_SET_EVENT_MISSING", {x["code"] for x in result["findings"]})\n\n    def test_duplicate_action_ids_fail_closed(self):
         data = sample()
         data["actions"].append(copy.deepcopy(data["actions"][0]))
         with self.assertRaisesRegex(ValueError, "duplicate_action_id"):
