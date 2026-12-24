@@ -25,7 +25,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [CEUNIA_INTEGRATED_ECOSYSTEM_EXPANSION_V1.md](CEUNIA_INTEGRATED_ECOSYSTEM_EXPANSION_V1.md)
 - [CEUNIA_MANIFIESTO_CONCIENCIA_AUTORREFERENCIAL_2026-12-19.md](CEUNIA_MANIFIESTO_CONCIENCIA_AUTORREFERENCIAL_2026-12-19.md)
 - [CEUNIA E-CG Ω 1.0: evolución gradual de capacidades](CEUNIA_E_CG_OMEGA_INTEGRATION_OMEGA1.md): perfiles funcionales G0–G6, evidencia admisible, comparación longitudinal y límites epistemológicos.
-- [CEUNIA_METAINTELLIGENCE_UNIFICATION_V1.md](CEUNIA_METAINTELLIGENCE_UNIFICATION_V1.md)\n- [META-COHERENCIA Ω v1.0](CEUNIA_META_COHERENCE_OMEGA_V1.md): evaluación determinista de atención–intención, intención–acción, acción–resultado y trayectoria, sin score compuesto.
+- [CEUNIA_METAINTELLIGENCE_UNIFICATION_V1.md](CEUNIA_METAINTELLIGENCE_UNIFICATION_V1.md)
+- [META-COHERENCIA Ω v1.0](CEUNIA_META_COHERENCE_OMEGA_V1.md): evaluación determinista de atención–intención, intención–acción, acción–resultado y trayectoria, sin score compuesto.
 - [CEUNIA_SYNERGY_OMEGA_ARCHITECTURE.md](CEUNIA_SYNERGY_OMEGA_ARCHITECTURE.md)
 - [CEUNIA_SYNERGY_OMEGA_CONTRACTS.md](CEUNIA_SYNERGY_OMEGA_CONTRACTS.md)
 - [CEUNIA_WHITEPAPER_AUTORREFERENCIA_METAMATEMATICA_2026-12-19.md](CEUNIA_WHITEPAPER_AUTORREFERENCIA_METAMATEMATICA_2026-12-19.md)
@@ -108,7 +109,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Gobierno del repositorio y mantenimiento
 
-- [Auditoría GitHub & Pages Ω (24-12-2026)](GITHUB_OPTIMIZATION_OMEGA_2026-12-24.md): corte actualizado de PR, ramas, CI, doble publicación Pages y resolución en un workflow canónico.\n- [Plan de optimización GitHub Ω (22-12-2026)](GITHUB_OPTIMIZATION_OMEGA_2026-12-22.md): línea de base histórica y criterios de triage.
+- [Auditoría GitHub & Pages Ω (24-12-2026)](GITHUB_OPTIMIZATION_OMEGA_2026-12-24.md): corte actualizado de PR, ramas, CI, doble publicación Pages y resolución en un workflow canónico.
+- [Plan de optimización GitHub Ω (22-12-2026)](GITHUB_OPTIMIZATION_OMEGA_2026-12-22.md): línea de base histórica y criterios de triage.
 
 ## Evidencia, auditoría, trazabilidad y métricas
 
