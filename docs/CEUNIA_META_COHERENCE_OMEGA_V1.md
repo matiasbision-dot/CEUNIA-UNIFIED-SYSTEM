@@ -27,13 +27,13 @@ El circuito es recurrente. La trayectoria conserva el orden lógico declarado y 
 | Atención–intención | Cobertura de criterios de intención con observaciones respaldadas por referencia de evidencia; relevancia media de las observaciones respaldadas. |
 | Intención–acción | Acciones, ejecuciones y ejecuciones declaradas como autorizadas; referencias a observaciones atendidas. |
 | Acción–resultado | Cobertura de resultados registrados para acciones ejecutadas y resultados con referencias de evidencia. |
-| Trayectoria | Eventos ordenados, revisiones de intención, secuencia y continuidad de versiones. |
+| Trayectoria | Eventos ordenados, revisiones de intención, secuencia y continuidad de versiones. |\n| Metaevaluación | Identidad/versionado del método, revisor y fecha declarada de evaluación. |
 
 No se calcula un score global. Un promedio podría ocultar una ejecución no autorizada, evidencia ausente o una revisión de intención sin fundamento.
 
 ## 4. Contrato de entrada
 
-- `assessment_id`: identificador de evaluación.
+- `assessment_id`: identificador de evaluación.\n- `method`: `method_id`, `method_version`, `reviewer_id` y `created_at` para que el método de evaluación también sea auditable.
 - `intent`: `intent_id`, versión positiva, propósito y criterios `criterion_id/description`.
 - `attention[]`: `observation_id`, `criterion_id`, `intent_version`, relevancia entre 0 y 1, `observed` y `evidence_ref`.
 - `actions[]`: `action_id`, versión de intención, `attention_refs[]`, estado PROPOSED/AUTHORIZED/EXECUTED/ABSTAINED y booleano `authorized`.
@@ -51,7 +51,7 @@ Las referencias son identificadores de fuentes administradas por el sistema llam
 - Una acción ejecutada sin resultado queda pendiente, no se presume exitosa.
 - Un resultado OBSERVED sin evidencia no se promueve como resultado respaldado.
 - Una revisión de intención requiere motivo y evidencia; las versiones no pueden retroceder.
-- Una trayectoria ausente o con secuencia no monótona requiere revisión.
+- Una trayectoria ausente, sin evento inicial de intención o con secuencia no monótona requiere revisión. Una evaluación sin criterios tampoco puede declararse estructuralmente coherente.
 
 ## 6. Salida y límites epistemológicos
 
