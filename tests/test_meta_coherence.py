@@ -98,7 +98,7 @@ class MetaCoherenceTests(unittest.TestCase):
 
     def test_current_intent_version_must_appear_in_trajectory(self):
         data = sample()
-        data["trajectory"][-1]["intent_version"] = 1
+        data["intent"]["version"] = 3
         result = assess_meta_coherence(data)
         self.assertIn("CURRENT_INTENT_VERSION_NOT_IN_TRAJECTORY", {x["code"] for x in result["findings"]})
 
