@@ -3,7 +3,10 @@ name: CEUNIA Coherence Kernel CI
 on:
   pull_request:
     paths:
-      - "core/coherence_kernel.py"\n      - "core/meta_coherence.py"\n      - "tests/test_meta_coherence.py"\n      - "docs/CEUNIA_META_COHERENCE_OMEGA_V1.md"
+      - "core/coherence_kernel.py"
+      - "core/meta_coherence.py"
+      - "tests/test_meta_coherence.py"
+      - "docs/CEUNIA_META_COHERENCE_OMEGA_V1.md"
       - "tests/test_coherence_kernel.py"
       - "docs/CEUNIA_COHERENCE_METACOHERENCE_COHERENCE_INTEGRATION_V1.md"
       - "docs/CEUNIA_COHERENCE_OFERTA_CANONICA_V1.md"
@@ -14,7 +17,10 @@ on:
       - "integration/coherence-metacoherence-coherence-v1"
     paths:
       - "core/coherence_kernel.py"
+      - "core/meta_coherence.py"
       - "tests/test_coherence_kernel.py"
+      - "tests/test_meta_coherence.py"
+      - "docs/CEUNIA_META_COHERENCE_OMEGA_V1.md"
       - ".github/workflows/coherence-kernel-ci.yml"
 
 permissions:
@@ -31,3 +37,5 @@ jobs:
           python-version: "3.11"
       - name: Run coherence kernel tests
         run: python -m unittest discover -s tests -p "test_coherence_kernel.py" -v
+      - name: Run META-COHERENCIA Ω tests
+        run: python -m unittest discover -s tests -p "test_meta_coherence.py" -v
