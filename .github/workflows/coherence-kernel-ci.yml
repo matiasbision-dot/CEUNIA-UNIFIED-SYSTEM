@@ -3,7 +3,7 @@ name: CEUNIA Coherence Kernel CI
 on:
   pull_request:
     paths:
-      - "core/coherence_kernel.py"
+      - "core/coherence_kernel.py"\n      - "core/meta_coherence.py"\n      - "tests/test_meta_coherence.py"\n      - "docs/CEUNIA_META_COHERENCE_OMEGA_V1.md"
       - "tests/test_coherence_kernel.py"
       - "docs/CEUNIA_COHERENCE_METACOHERENCE_COHERENCE_INTEGRATION_V1.md"
       - "docs/CEUNIA_COHERENCE_OFERTA_CANONICA_V1.md"
