@@ -59,7 +59,7 @@ def assess_meta_coherence(assessment: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(assessment, dict):
         raise ValueError("assessment_must_be_an_object")
     assessment_id = _required_text(assessment.get("assessment_id"), "assessment_id")
-    intent = assessment.get("intent")
+    method = assessment.get("method")\n    if not isinstance(method, dict):\n        raise ValueError("method_must_be_an_object")\n    method_id = _required_text(method.get("method_id"), "method_id")\n    method_version = _required_text(method.get("method_version"), "method_version")\n    reviewer_id = _required_text(method.get("reviewer_id"), "reviewer_id")\n    created_at = _required_text(method.get("created_at"), "created_at")\n    intent = assessment.get("intent")
     if not isinstance(intent, dict):
         raise ValueError("intent_must_be_an_object")
     intent_id = _required_text(intent.get("intent_id"), "intent_id")
