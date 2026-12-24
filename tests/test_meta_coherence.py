@@ -7,6 +7,8 @@ from core.meta_coherence import assess_meta_coherence
 def sample():
     return {
         "assessment_id": "MC-001",
+        "method": {"method_id": "META-COHERENCE-OMEGA", "method_version": "1.0.0",
+                   "reviewer_id": "reviewer-test", "created_at": "2026-12-24T14:00:00Z"},
         "intent": {
             "intent_id": "I-1",
             "version": 2,
@@ -94,7 +96,19 @@ class MetaCoherenceTests(unittest.TestCase):
         result = assess_meta_coherence(data)
         self.assertIn("NON_MONOTONIC_SEQUENCE", {x["code"] for x in result["findings"]})
 
-    def test_empty_intent_criteria_is_not_called_coherent(self):\n        data = sample()\n        data["intent"]["criteria"] = []\n        result = assess_meta_coherence(data)\n        self.assertIn("NO_INTENT_CRITERIA", {x["code"] for x in result["findings"]})\n\n    def test_missing_initial_intent_event_is_reported(self):\n        data = sample()\n        data["trajectory"] = data["trajectory"][1:]\n        result = assess_meta_coherence(data)\n        self.assertIn("INTENT_SET_EVENT_MISSING", {x["code"] for x in result["findings"]})\n\n    def test_duplicate_action_ids_fail_closed(self):
+    def test_empty_intent_criteria_is_not_called_coherent(self):
+        data = sample()
+        data["intent"]["criteria"] = []
+        result = assess_meta_coherence(data)
+        self.assertIn("NO_INTENT_CRITERIA", {x["code"] for x in result["findings"]})
+
+    def test_missing_initial_intent_event_is_reported(self):
+        data = sample()
+        data["trajectory"] = data["trajectory"][1:]
+        result = assess_meta_coherence(data)
+        self.assertIn("INTENT_SET_EVENT_MISSING", {x["code"] for x in result["findings"]})
+
+    def test_duplicate_action_ids_fail_closed(self):
         data = sample()
         data["actions"].append(copy.deepcopy(data["actions"][0]))
         with self.assertRaisesRegex(ValueError, "duplicate_action_id"):
