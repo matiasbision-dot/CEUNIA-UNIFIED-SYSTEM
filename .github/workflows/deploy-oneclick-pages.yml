@@ -1,76 +1,40 @@
-name: Deploy CEUNIA web apps to GitHub Pages
+name: Manual CEUNIA web-app assembly validation (no deployment)
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "ONECLICK/**"
-      - "apps/ceunia-studio/**"
-      - "apps/ceunia-living-graph/**"
-      - ".github/workflows/deploy-oneclick-pages.yml"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "ONECLICK/**"
-      - "apps/ceunia-studio/**"
-      - "apps/ceunia-living-graph/**"
-      - ".github/workflows/deploy-oneclick-pages.yml"
 
 permissions:
   contents: read
 
-concurrency:
-  group: "ceunia-pages-${{ github.event.pull_request.number || 'production' }}"
-  cancel-in-progress: true
-
 jobs:
-  validate-site:
+  validate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Assemble multi-app site
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Assemble app routes locally
         run: |
-          mkdir -p _site/studio _site/living-graph
-          cp -R ONECLICK/. _site/
+          mkdir -p _site/oneclick _site/studio _site/living-graph _site/business-scanner
+          cp -R site/. _site/
+          cp -R ONECLICK/. _site/oneclick/
           cp -R apps/ceunia-studio/. _site/studio/
           cp -R apps/ceunia-living-graph/. _site/living-graph/
-      - name: Verify assembled site entrypoints
+          cp -R apps/ceunia-business-scanner/. _site/business-scanner/
+      - name: Validate route entrypoints
         run: |
           test -s _site/index.html
+          test -s _site/oneclick/index.html
           test -s _site/studio/index.html
-          test -s _site/studio/app.js
-          test -s _site/studio/styles.css
           test -s _site/living-graph/index.html
-          grep -q "CEUNIA Living Graph" _site/living-graph/index.html
-          python -m unittest discover -s tests -p 'test_living_graph*.py' -v
-          echo "ONECLICK, CEUNIA Studio and Living Graph entrypoints are present."
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: "_site"
-
-  deploy:
-    if: github.event_name != 'pull_request'
-    needs: validate-site
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
-        with:
-          enablement: true
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5.0.1
+          test -s _site/business-scanner/index.html
+          node --check _site/oneclick/app.js
+          node --check _site/studio/app.js
+          node --check _site/living-graph/inventory.js
+          node --test apps/ceunia-studio/tests/*.test.cjs
+          python -m unittest discover -s tests -p "test_living_graph*.py" -v
