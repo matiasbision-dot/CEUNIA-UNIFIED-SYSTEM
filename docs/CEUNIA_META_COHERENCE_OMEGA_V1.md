@@ -48,7 +48,7 @@ Las referencias son identificadores de fuentes administradas por el sistema llam
 
 ## 5. Reglas fail-closed y hallazgos
 
-- Los identificadores duplicados, tipos inválidos, relevancia no finita o fuera de rango y estados desconocidos se rechazan.
+- Los identificadores duplicados, descripciones vacías, tipos inválidos, relevancia no finita o fuera de rango, fechas sin zona horaria y estados desconocidos se rechazan.
 - Los criterios sin observación respaldada quedan como no atendidos.
 - Una observación sin referencia no aumenta la cobertura basada en evidencia.
 - Una acción ejecutada sin autorización declarada genera UNAUTHORIZED_EXECUTION; el kernel no bloquea ni revierte acciones externas.
