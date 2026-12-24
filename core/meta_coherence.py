@@ -59,7 +59,14 @@ def assess_meta_coherence(assessment: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(assessment, dict):
         raise ValueError("assessment_must_be_an_object")
     assessment_id = _required_text(assessment.get("assessment_id"), "assessment_id")
-    method = assessment.get("method")\n    if not isinstance(method, dict):\n        raise ValueError("method_must_be_an_object")\n    method_id = _required_text(method.get("method_id"), "method_id")\n    method_version = _required_text(method.get("method_version"), "method_version")\n    reviewer_id = _required_text(method.get("reviewer_id"), "reviewer_id")\n    created_at = _required_text(method.get("created_at"), "created_at")\n    intent = assessment.get("intent")
+    method = assessment.get("method")
+    if not isinstance(method, dict):
+        raise ValueError("method_must_be_an_object")
+    method_id = _required_text(method.get("method_id"), "method_id")
+    method_version = _required_text(method.get("method_version"), "method_version")
+    reviewer_id = _required_text(method.get("reviewer_id"), "reviewer_id")
+    created_at = _required_text(method.get("created_at"), "created_at")
+    intent = assessment.get("intent")
     if not isinstance(intent, dict):
         raise ValueError("intent_must_be_an_object")
     intent_id = _required_text(intent.get("intent_id"), "intent_id")
@@ -78,6 +85,8 @@ def assess_meta_coherence(assessment: dict[str, Any]) -> dict[str, Any]:
     outcome_index = _unique(outcomes, "action_id", "outcome")
 
     findings: list[dict[str, str]] = []
+    if not criterion_index:
+        findings.append({"dimension": "attention_intention", "code": "NO_INTENT_CRITERIA", "subject": intent_id})
 
     # Attention is evaluated against declared intent criteria, not against volume.
     observed_criteria: set[str] = set()
@@ -125,6 +134,12 @@ def assess_meta_coherence(assessment: dict[str, Any]) -> dict[str, Any]:
         for ref in refs:
             if ref not in attention_index:
                 findings.append({"dimension": "intention_action", "code": "ACTION_REFERENCES_UNKNOWN_ATTENTION", "subject": f"{action_id}:{ref}"})
+            elif not attention_index[ref].get("observed") or not str(attention_index[ref].get("evidence_ref", "")).strip():
+                findings.append({"dimension": "intention_action", "code": "ACTION_REFERENCES_UNSUPPORTED_ATTENTION", "subject": f"{action_id}:{ref}"})
+        if status == "AUTHORIZED" and not authorized:
+            findings.append({"dimension": "intention_action", "code": "AUTHORIZATION_STATE_MISMATCH", "subject": action_id})
+        if status == "PROPOSED" and authorized:
+            findings.append({"dimension": "intention_action", "code": "PROPOSED_ACTION_MARKED_AUTHORIZED", "subject": action_id})
         if status == "EXECUTED":
             executed_action_ids.add(action_id)
             if not authorized:
@@ -156,6 +171,7 @@ def assess_meta_coherence(assessment: dict[str, Any]) -> dict[str, Any]:
     last_version = 0
     revisions = 0
     event_ids: set[str] = set()
+    intent_set_seen = False
     for event in trajectory:
         event_id = _required_text(event.get("event_id"), "trajectory_event_id")
         if event_id in event_ids:
@@ -172,6 +188,10 @@ def assess_meta_coherence(assessment: dict[str, Any]) -> dict[str, Any]:
         version = _positive_int(event.get("intent_version"), "trajectory_intent_version")
         if version > current_version or version < last_version:
             findings.append({"dimension": "trajectory", "code": "NON_MONOTONIC_INTENT_VERSION", "subject": event_id})
+        if kind == "INTENT_SET":
+            intent_set_seen = True
+            if version != 1:
+                findings.append({"dimension": "trajectory", "code": "INITIAL_INTENT_VERSION_NOT_ONE", "subject": event_id})
         if kind == "INTENT_REVISED":
             revisions += 1
             reason = event.get("reason")
@@ -186,6 +206,8 @@ def assess_meta_coherence(assessment: dict[str, Any]) -> dict[str, Any]:
 
     if not trajectory:
         findings.append({"dimension": "trajectory", "code": "TRAJECTORY_NOT_RECORDED", "subject": assessment_id})
+    elif not intent_set_seen:
+        findings.append({"dimension": "trajectory", "code": "INTENT_SET_EVENT_MISSING", "subject": assessment_id})
 
     criteria_total = len(criterion_index)
     coverage = (len(observed_criteria) / criteria_total) if criteria_total else None
@@ -211,6 +233,12 @@ def assess_meta_coherence(assessment: dict[str, Any]) -> dict[str, Any]:
             "outcomes_recorded": len(executed_action_ids & set(outcome_index)),
             "outcome_coverage": outcome_coverage,
             "evidence_backed_outcomes": evidence_backed_outcomes,
+        },
+        "meta_evaluation": {
+            "method_id": method_id,
+            "method_version": method_version,
+            "reviewer_id": reviewer_id,
+            "created_at": created_at,
         },
         "trajectory": {
             "events_total": len(trajectory),
