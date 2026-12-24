@@ -6,6 +6,7 @@ or subjective consciousness, and deliberately emits no composite score.
 """
 from __future__ import annotations
 
+from datetime import datetime
 from math import isfinite
 from typing import Any
 
@@ -66,6 +67,12 @@ def assess_meta_coherence(assessment: dict[str, Any]) -> dict[str, Any]:
     method_version = _required_text(method.get("method_version"), "method_version")
     reviewer_id = _required_text(method.get("reviewer_id"), "reviewer_id")
     created_at = _required_text(method.get("created_at"), "created_at")
+    try:
+        parsed_created_at = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError("created_at_must_be_iso8601") from exc
+    if parsed_created_at.tzinfo is None:
+        raise ValueError("created_at_must_be_timezone_aware")
     intent = assessment.get("intent")
     if not isinstance(intent, dict):
         raise ValueError("intent_must_be_an_object")
@@ -80,6 +87,8 @@ def assess_meta_coherence(assessment: dict[str, Any]) -> dict[str, Any]:
     trajectory = _objects(assessment, "trajectory")
 
     criterion_index = _unique(criteria, "criterion_id", "criterion")
+    for criterion_id, criterion in criterion_index.items():
+        _required_text(criterion.get("description"), f"criterion_description:{criterion_id}")
     attention_index = _unique(attention, "observation_id", "observation")
     action_index = _unique(actions, "action_id", "action")
     outcome_index = _unique(outcomes, "action_id", "outcome")
@@ -208,6 +217,8 @@ def assess_meta_coherence(assessment: dict[str, Any]) -> dict[str, Any]:
         findings.append({"dimension": "trajectory", "code": "TRAJECTORY_NOT_RECORDED", "subject": assessment_id})
     elif not intent_set_seen:
         findings.append({"dimension": "trajectory", "code": "INTENT_SET_EVENT_MISSING", "subject": assessment_id})
+    if trajectory and last_version != current_version:
+        findings.append({"dimension": "trajectory", "code": "CURRENT_INTENT_VERSION_NOT_IN_TRAJECTORY", "subject": assessment_id})
 
     criteria_total = len(criterion_index)
     coverage = (len(observed_criteria) / criteria_total) if criteria_total else None
