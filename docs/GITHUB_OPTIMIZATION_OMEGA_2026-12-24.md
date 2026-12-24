@@ -1,5 +1,5 @@
 # CEUNIA GitHub & Pages — auditoría de estado
-## Corte verificable: 24 de diciembre de 2026
+## Corte verificable: 24 de diciembre de 2026, 14:30 UTC
 
 **Repositorio:** `matiasbision-dot/CEUNIA-UNIFIED-SYSTEM`  
 **Rama canónica observada:** `main`  
@@ -11,16 +11,16 @@
 
 | Indicador | Estado observado |
 |---|---:|
-| PR abiertos | 61 |
-| PR en borrador | 53 |
+| PR abiertos | 62 |
+| PR en borrador | 54 |
 | PR listos para revisión | 8 |
 | PR sin actualización durante más de 7 días | 33 |
 | PR sin actualización durante más de 14 días | 14 |
 | Issues abiertos no-PR | 15 |
-| Ramas enumeradas mediante paginación | 415 |
+| Ramas únicas enumeradas mediante paginación | 316 |
 | Workflows en `.github/workflows` | 27 |
 
-Los conteos son una fotografía de la consulta del 24-12-2026. No equivalen a calidad, prioridad ni deuda técnica automáticamente. La edad de una rama o PR no justifica eliminarlo: puede contener procedencia, experimentos o dependencias.
+Los conteos son una fotografía de la consulta del 24-12-2026 a las 14:30 UTC, después de crear el PR #315. No equivalen a calidad, prioridad ni deuda técnica automáticamente. La edad de una rama o PR no justifica eliminarlo: puede contener procedencia, experimentos o dependencias.
 
 ## 2. Estado de CI observado
 
@@ -62,7 +62,7 @@ La integración disponible permitió inspeccionar los workflows y el contenido f
 
 ## 6. Gobierno y deuda de integración
 
-- 61 PR abiertos requieren clasificación RESCUE / REBASE / SUPERSEDE / CLOSE con revisión de contenido, dependencia y procedencia.
+- 62 PR abiertos requieren clasificación RESCUE / REBASE / SUPERSEDE / CLOSE con revisión de contenido, dependencia y procedencia.
 - No se hizo merge masivo, cierre de PR ni borrado de ramas.
 - El plan del 22-12 documentó que el ruleset C22 tenía una lista vacía de required checks. Este punto no pudo revalidarse por la interfaz de lectura utilizada; revisar manualmente antes de confiar en que CI sea requisito de merge.
 - Priorizar #297 y sus dependencias runtime; mantener #313 y #314 en draft hasta revisar su evidencia, aunque sus workflows consultados estén verdes.
