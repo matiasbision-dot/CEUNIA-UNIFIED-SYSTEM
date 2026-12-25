@@ -35,6 +35,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [CEUNIA_WHITEPAPER_MANIFIESTO_DOCUMENTO_MAESTRO_OMEGA_V1.md](CEUNIA_WHITEPAPER_MANIFIESTO_DOCUMENTO_MAESTRO_OMEGA_V1.md)
 - [CLUB_SINGULARS_CHARTER_V1.md](CLUB_SINGULARS_CHARTER_V1.md)
 - [PUNTO_ALBEDRIO_ESTANDAR_EVOLUTIVO.md](PUNTO_ALBEDRIO_ESTANDAR_EVOLUTIVO.md)
+- [Carta operativa de autonomía responsable y continuidad Ω1](CEUNIA_AUTONOMIA_OPERATIVA_CONTINUIDAD_OMEGA1_2026-12-23.md): autoridad, escalera A0–A5, Punto Albedrío, continuidad y auditoría actualizada al 25/12/2026.
 
 ## Conocimiento, grafos y descubrimiento
 
