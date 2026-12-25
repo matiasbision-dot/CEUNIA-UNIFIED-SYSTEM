@@ -1,11 +1,13 @@
 """Typed linkage across Living Memory, recursive CER and Punto Albedrío.
 
 This adapter links already-produced artifacts. It does not create proposals,
-make decisions, authorize actions, execute work, or provide durable storage.
+make decisions, authorize actions, or execute work. An optional adapter persists
+links through the local SQLite-backed Ω12 Living Memory ledger.
 """
 from __future__ import annotations
 
 from typing import Any, Mapping
+import json
 
 from ceunia.metacode.evolution import sha256_json
 
@@ -58,6 +60,49 @@ def validate_recursive_cer(cer: Mapping[str, Any]) -> None:
         raise ValueError("cer_decision_required")
 
 
+
+
+class Omega12LivingMemoryStoreAdapter:
+    """Persist bridge records through LivingMemoryEngine and its Ω12 ledger.
+
+    The adapter stores the serialized link as an observed relation record. The
+    bridge payload digest remains distinct from the ledger event hash.
+    """
+
+    def __init__(self, *, engine: Any) -> None:
+        if not callable(getattr(engine, "store", None)) or not callable(getattr(engine, "verify", None)):
+            raise TypeError("living_memory_engine_store_and_verify_required")
+        self.engine = engine
+
+    def store(self, record: Mapping[str, Any]) -> dict[str, Any]:
+        _require_mapping(record, "invalid_integration_link_record")
+        link_digest = record.get("link_sha256")
+        if (not isinstance(link_digest, str) or len(link_digest) != 64
+                or any(char not in "0123456789abcdef" for char in link_digest)):
+            raise ValueError("integration_link_digest_required")
+        content = json.dumps(dict(record), ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        stored = self.engine.store(
+            content=content,
+            memory_type="relation",
+            source="CEUNIA_OMEGA_INTEGRATION_BRIDGE",
+            confidence=1.0,
+            tags=("integration_link", "temporal_cycle", "living_memory", "cer"),
+            evidence_refs=(link_digest,),
+            status="observed",
+            context="Persistent artifact linkage; link_sha256 covers the bridge payload.",
+        )
+        if not isinstance(stored, Mapping) or not stored.get("event_id") or not stored.get("event_hash"):
+            raise RuntimeError("living_memory_persistence_reference_missing")
+        verification = self.engine.verify()
+        if verification.get("valid") is not True:
+            raise RuntimeError("living_memory_ledger_verification_failed")
+        return {
+            "memory_id": stored.get("memory_id"),
+            "event_id": stored["event_id"],
+            "event_hash": stored["event_hash"],
+            "ledger_verified": True,
+        }
+
 class CEUNIAOmegaIntegrationBridge:
     """Validate and persist a reference link between existing CEUNIA artifacts."""
 
@@ -97,8 +142,10 @@ class CEUNIAOmegaIntegrationBridge:
         review_required = bool(cer.get("human_review_required")) or decision_status in {
             "human_review", "abstain"
         }
+        persistent_store = isinstance(self.memory_store, Omega12LivingMemoryStoreAdapter)
         payload = {
             "schema": LINK_SCHEMA,
+            "persistence_mode": "omega12_sqlite_hash_chain" if persistent_store else "injected_store_unspecified",
             "cycle_id": cycle.get("cycle_id"),
             "cycle_sha256": cycle.get("cycle_sha256"),
             "episode_id": episode_id,
@@ -117,13 +164,21 @@ class CEUNIAOmegaIntegrationBridge:
             },
             "limitations": [
                 "linkage_validates_artifact_references_not_source_truth",
-                "memory_store_may_be_volatile",
+                "omega12_hash_chain_is_not_a_signature_or_trusted_timestamp" if persistent_store
+                else "injected_memory_store_may_be_volatile",
                 "human_authorization_is_not_granted_by_this_bridge",
                 "no_action_is_executed",
             ],
         }
         record = {**payload, "link_sha256": sha256_json(payload)}
         stored = self.memory_store.store({"record_type": "ceunia_omega_integration_link", **record})
-        if stored is False:
+        if stored is False or stored is None:
             raise RuntimeError("integration_link_store_rejected")
+        if isinstance(stored, Mapping) and stored.get("event_id") and stored.get("event_hash"):
+            record["storage_ref"] = {
+                "memory_id": stored.get("memory_id"),
+                "event_id": stored["event_id"],
+                "event_hash": stored["event_hash"],
+                "ledger_verified": stored.get("ledger_verified") is True,
+            }
         return record

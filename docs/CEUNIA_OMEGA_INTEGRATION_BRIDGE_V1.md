@@ -31,7 +31,11 @@ It then stores a content-addressed linkage record in the injected `memory_store`
 
 ## Persistence boundary
 
-The injected store currently may be `core.memory.CEUNIAMemory`, which is in-process and volatile. This release does not claim durable storage, crash recovery, encryption, multi-user synchronization, or rollback.
+The bridge accepts an injected store. The compatibility path using `core.memory.CEUNIAMemory` is in-process and volatile.
+
+`Omega12LivingMemoryStoreAdapter` persists the serialized link as an observed relation record through `LivingMemoryEngine` and its SQLite-backed Ω12 hash chain. It returns a storage reference (memory ID, event ID and event hash) separately from `link_sha256`, which continues to cover only the bridge payload.
+
+The Ω12 ledger is locally tamper-evident, not a digital signature or trusted timestamp. This adapter does not provide encryption, backup, secure deletion, multi-user synchronization, distributed transactions, or rollback. Those remain deployment responsibilities and require separate evidence.
 
 ## Verification
 
@@ -41,4 +45,4 @@ Run:
 python -m unittest tests.test_omega_integration_bridge
 ```
 
-The contract tests cover successful linkage, memory tampering, cycle-reference mismatch, and CER tampering. Full repository CI remains the merge gate.
+The contract tests cover successful linkage, durable Ω12 persistence/reopen, memory tampering, cycle-reference mismatch, and CER tampering. Full repository CI remains the merge gate.
