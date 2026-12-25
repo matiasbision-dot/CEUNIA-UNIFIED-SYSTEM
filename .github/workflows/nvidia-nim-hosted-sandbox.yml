@@ -1,0 +1,96 @@
+name: NVIDIA NIM Hosted Sandbox Probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Connectivity/model discovery is the default. Inference is a separate paid step."
+        required: true
+        type: choice
+        options:
+          - models
+          - inference
+        default: models
+      allow_inference:
+        description: "Explicitly authorize one synthetic inference request (requires environment approval)."
+        required: true
+        type: boolean
+        default: false
+      model:
+        description: "Exact model ID returned by the models operation; required for inference."
+        required: false
+        type: string
+      cost_estimate_usd:
+        description: "Positive conservative estimate for this single request, USD."
+        required: false
+        type: string
+      per_run_cap_usd:
+        description: "Hard per-run estimate ceiling, USD. Not a monthly ledger."
+        required: false
+        type: string
+      max_tokens:
+        description: "Maximum completion tokens (1-128)."
+        required: true
+        type: number
+        default: 64
+
+permissions:
+  contents: read
+
+jobs:
+  nvidia-nim-sandbox:
+    name: Hosted NIM sandbox probe
+    runs-on: ubuntu-latest
+    environment: nvidia-nim-sandbox
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate approval and inputs
+        shell: bash
+        env:
+          OPERATION: ${{ inputs.operation }}
+          ALLOW_INFERENCE: ${{ inputs.allow_inference }}
+          MODEL: ${{ inputs.model }}
+          ESTIMATE: ${{ inputs.cost_estimate_usd }}
+          CAP: ${{ inputs.per_run_cap_usd }}
+          MAX_TOKENS: ${{ inputs.max_tokens }}
+        run: |
+          set -euo pipefail
+          if [[ "$OPERATION" == "inference" ]]; then
+            [[ "$ALLOW_INFERENCE" == "true" ]] || { echo "Inference requires explicit allow_inference=true"; exit 1; }
+            [[ -n "$MODEL" && -n "$ESTIMATE" && -n "$CAP" ]] || { echo "Model, estimate and cap are required"; exit 1; }
+            python - <<'PY'
+          from decimal import Decimal
+          import os
+          estimate, cap = Decimal(os.environ["ESTIMATE"]), Decimal(os.environ["CAP"])
+          assert estimate.is_finite() and cap.is_finite() and estimate > 0 and cap > 0 and estimate <= cap
+          tokens = int(os.environ["MAX_TOKENS"])
+          assert 1 <= tokens <= 128
+          PY
+          else
+            [[ "$ALLOW_INFERENCE" == "false" ]] || { echo "Do not set inference approval for models-only probe"; exit 1; }
+          fi
+
+      - name: Run NIM sandbox probe
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NIM_BASE_URL: ${{ vars.NIM_BASE_URL }}
+          NIM_OPERATION: ${{ inputs.operation }}
+          ALLOW_INFERENCE: ${{ inputs.allow_inference }}
+          NIM_MODEL: ${{ inputs.model }}
+          COST_ESTIMATE_USD: ${{ inputs.cost_estimate_usd }}
+          PER_RUN_CAP_USD: ${{ inputs.per_run_cap_usd }}
+          MAX_TOKENS: ${{ inputs.max_tokens }}
+          NIM_SYNTHETIC_PROMPT: "Return exactly: CEUNIA-NIM-SANDBOX-OK"
+        run: python scripts/nvidia_nim_sandbox_probe.py
+
+      - name: Upload metadata-only CER
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nvidia-nim-sandbox-cer
+          path: artifacts/nvidia-nim-sandbox-cer.json
+          if-no-files-found: ignore
+          retention-days: 30
