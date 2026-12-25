@@ -11,7 +11,7 @@ from datetime import datetime
 import hashlib
 import json
 import math
-from typing import Any, Literal, Mapping
+from typing import Any, Mapping
 
 DIMENSIONS = {
     "geometry", "merkaba", "earth_unfolding", "digital_heart",
@@ -169,16 +169,22 @@ def create_meta_observation(
 
 
 def analyze_model(snapshot: ModelSnapshot) -> dict[str, Any]:
-    """Return graph coverage and explicit third-order readiness diagnostics."""
+    """Return graph coverage and explicit third-order readiness diagnostics.
+
+    Connectivity and density use unique undirected endpoint pairs. Relation
+    records remain directional and individually countable in relation_count.
+    """
     snapshot.validate()
     ids = {item.dimension_id for item in snapshot.dimensions}
     adjacency = {item: set() for item in ids}
-    active_edges = 0
+    active_pairs: set[tuple[str, str]] = set()
+    active_relations = 0
     for relation in snapshot.relations:
         if relation.status != "rejected":
             adjacency[relation.source].add(relation.target)
             adjacency[relation.target].add(relation.source)
-            active_edges += 1
+            active_pairs.add(tuple(sorted((relation.source, relation.target))))
+            active_relations += 1
 
     components: list[list[str]] = []
     unseen = set(ids)
@@ -196,7 +202,7 @@ def analyze_model(snapshot: ModelSnapshot) -> dict[str, Any]:
         components.append(sorted(component))
 
     possible_edges = len(ids) * (len(ids) - 1) // 2
-    coverage = active_edges / possible_edges if possible_edges else 0.0
+    coverage = len(active_pairs) / possible_edges if possible_edges else 0.0
     digest = model_digest(snapshot)
     third_order = False
     if snapshot.meta_observation is not None:
@@ -219,7 +225,9 @@ def analyze_model(snapshot: ModelSnapshot) -> dict[str, Any]:
         "model_digest": digest,
         "dimension_count": len(ids),
         "relation_count": len(snapshot.relations),
-        "active_relation_count": active_edges,
+        "active_relation_count": active_relations,
+        "active_undirected_edge_count": len(active_pairs),
+        "possible_undirected_edge_count": possible_edges,
         "undirected_edge_density": coverage,
         "connected_components": components,
         "isolated_dimensions": sorted(node for node, links in adjacency.items() if not links),
