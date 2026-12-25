@@ -1,45 +1,103 @@
-name: CEUNIA public website
+name: CEUNIA unified public website and apps
+
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "ONECLICK/**"
+      - "apps/ceunia-studio/**"
+      - "apps/ceunia-living-graph/**"
+      - "apps/ceunia-business-scanner/**"
+      - ".github/workflows/ceunia-public-website.yml"
+      - ".github/workflows/deploy-oneclick-pages.yml"
   push:
     branches: [main]
     paths:
-      - 'site/**'
-      - 'apps/ceunia-business-scanner/**'
-      - '.github/workflows/ceunia-public-website.yml'
+      - "site/**"
+      - "ONECLICK/**"
+      - "apps/ceunia-studio/**"
+      - "apps/ceunia-living-graph/**"
+      - "apps/ceunia-business-scanner/**"
+      - ".github/workflows/ceunia-public-website.yml"
+      - ".github/workflows/deploy-oneclick-pages.yml"
   workflow_dispatch:
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
 concurrency:
-  group: pages
+  group: ceunia-pages-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
+
 jobs:
   build:
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Assemble website
-        run: |
-          mkdir -p site/business-scanner
-          cp apps/ceunia-business-scanner/index.html site/business-scanner/index.html
-          cp apps/ceunia-business-scanner/styles.css site/business-scanner/styles.css
-          cp apps/ceunia-business-scanner/app.js site/business-scanner/app.js
-          cp apps/ceunia-business-scanner/README.md site/business-scanner/README.md
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/checkout@v7
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
-          path: site
+          node-version: "20"
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Assemble one canonical site artifact
+        run: |
+          rm -rf _site
+          mkdir -p _site/oneclick _site/studio _site/living-graph _site/business-scanner
+          cp -R site/. _site/
+          cp -R ONECLICK/. _site/oneclick/
+          cp -R apps/ceunia-studio/. _site/studio/
+          cp -R apps/ceunia-living-graph/. _site/living-graph/
+          cp -R apps/ceunia-business-scanner/. _site/business-scanner/
+      - name: Verify all published entrypoints and assets
+        run: |
+          test -s _site/index.html
+          test -s _site/brief/index.html
+          test -s _site/oneclick/index.html
+          test -s _site/oneclick/app.js
+          test -s _site/studio/index.html
+          test -s _site/studio/app.js
+          test -s _site/studio/styles.css
+          test -s _site/living-graph/index.html
+          test -s _site/living-graph/inventory.js
+          test -s _site/business-scanner/index.html
+          test -s _site/business-scanner/app.js
+          grep -q "CEUNIA Living Graph" _site/living-graph/index.html
+          grep -q "ONECLICK" _site/oneclick/index.html
+          grep -q "Business Scanner" _site/business-scanner/index.html
+          node --check _site/oneclick/app.js
+          node --check _site/studio/app.js
+          node --check _site/living-graph/inventory.js
+          node --test apps/ceunia-studio/tests/*.test.cjs
+          python -m unittest discover -s tests -p "test_living_graph*.py" -v
+      - name: Upload unified Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
   deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy unified site
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1

@@ -32,6 +32,10 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 | Evolution Audit | Permite revisar la cadena de eventos y su integridad | Integridad de hash no prueba por sí sola autoría u origen |
 | ONECLICK | Explora flujos de intención, propuesta y confirmación | Las demos sandbox no son transacciones reales |
 
+## Sistema de Metainteligencia y META-COHERENCIA Ω
+
+CEUNIA regula la relación bidireccional entre intención y atención: la intención orienta qué observar y la evidencia puede confirmar o reformular la intención. META-COHERENCIA Ω evalúa por separado la correspondencia atención–intención, intención–acción, acción–resultado y trayectoria, sin score global ni inferencia de éxito o conciencia subjetiva. La especificación y el kernel inicial están en [META-COHERENCIA Ω v1.0](docs/CEUNIA_META_COHERENCE_OMEGA_V1.md) y `core/meta_coherence.py`.
+
 ## Observabilidad e integraciones verificables
 
 - [Contrato de observabilidad PostHog v1.0](docs/CEUNIA_POSTHOG_OBSERVABILITY_V1.md): allowlist de eventos, minimización, datos prohibidos, Session Replay/autocapture desactivados por defecto y despliegue gradual. Especificación, no conexión productiva.
@@ -60,7 +64,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 
 ## Gobierno y mantenimiento del repositorio
 
-- [Plan de optimización GitHub Ω](docs/GITHUB_OPTIMIZATION_OMEGA_2026-12-22.md): inventario de PR abiertos, criterios de rescate/cierre, política de ramas, CI y secuencia de consolidación. No elimina ramas ni cierra trabajo sin revisión.
+- [Plan de optimización GitHub Ω](docs/GITHUB_OPTIMIZATION_OMEGA_2026-12-24.md): inventario de PR abiertos, criterios de rescate/cierre, política de ramas, CI y secuencia de consolidación. No elimina ramas ni cierra trabajo sin revisión.
 
 ## Rutas de lectura
 
@@ -69,6 +73,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 - [Índice de documentación CEUNIA](docs/INDEX.md): navegación por arquitectura, integraciones, productos, investigación, evidencia y registros.
 
 **Para entender CEUNIA**
+- [Executive Brief CEUNIA Ω∞ × ONECLICK (25-12-2026)](docs/CEUNIA_OMEGA_ONECLICK_EXECUTIVE_BRIEF_V1_1_2026-12-25.md): síntesis pública de identidad, arquitectura, madurez, decisiones y hoja de ruta.
 - [Documento Maestro Evolutivo del Ecosistema (archivo conceptual 14-12-2026)](docs/CEUNIA_DOCUMENTO_MAESTRO_EVOLUTIVO_OMEGA_V1.md): conserva conceptos, vocabulario y líneas de investigación previas a la edición integral vigente.
 - [Carta de Consolidación Arquitectónica Ω](docs/CEUNIA_CARTA_DE_CONSOLIDACION_ARQUITECTONICA_OMEGA_V1.md): jerarquía de autoridad, contratos de módulos y brechas de integración, con corte documental al 14-12-2026.
 - [Expediente histórico: Néstor de la Peña, Llavallol y auditoría de hipótesis](docs/EXPEDIENTE_HISTORICO_NESTOR_DE_LA_PENA_LLAVALLOL_V0_1.md): investigación documental que separa fuentes de época, corroboración secundaria, recuerdos e hipótesis; no afirma un encuentro con Einstein.
