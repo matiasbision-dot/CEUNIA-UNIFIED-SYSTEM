@@ -31,6 +31,7 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 | INTER-IA | Orquesta capacidades mediante adaptadores reemplazables | Solo capacidades registradas, habilitadas y verificadas |
 | Evolution Audit | Permite revisar la cadena de eventos y su integridad | Integridad de hash no prueba por sí sola autoría u origen |
 | ONECLICK | Explora flujos de intención, propuesta y confirmación | Las demos sandbox no son transacciones reales |
+| Evolution Runtime Ω | Planifica tareas con memoria, recomendación PA, aprobación explícita y ejecución gobernada | No autoriza por sí mismo; el despacho seguro requiere firma, anti-replay, presupuesto y controles del proveedor |
 
 ## Sistema de Metainteligencia y META-COHERENCIA Ω
 
@@ -65,6 +66,15 @@ CEUNIA regula la relación bidireccional entre intención y atención: la intenc
 ## Gobierno y mantenimiento del repositorio
 
 - [Plan de optimización GitHub Ω](docs/GITHUB_OPTIMIZATION_OMEGA_2026-12-24.md): inventario de PR abiertos, criterios de rescate/cierre, política de ramas, CI y secuencia de consolidación. No elimina ramas ni cierra trabajo sin revisión.
+
+## Runtime gobernado, memoria y aprendizaje
+
+- [Evolution Runtime Ω1](docs/CEUNIA_EVOLUTION_RUNTIME_OMEGA1.md): routing, Punto Albedrío consultivo, aprobación explícita y registro CER.
+- [Living Memory Engine Ω1](docs/CEUNIA_LIVING_MEMORY_ENGINE_OMEGA1.md): memoria persistente local, recuperación, relaciones, correcciones y revisión de candidatos.
+- [Learning Engine Ω2.1](docs/CEUNIA_LEARNING_ENGINE_OMEGA2_1.md), [Learning Signals Ω2.2](docs/CEUNIA_LEARNING_SIGNALS_OMEGA2_2.md) y [Longitudinal Learning Ω2.3](docs/CEUNIA_LONGITUDINAL_LEARNING_OMEGA2_3.md): señales y aprendizaje revisable sin promoción automática de hipótesis.
+- [Authorization Integration Ω1](docs/CEUNIA_RUNTIME_AUTHORIZATION_INTEGRATION_OMEGA1.md): claims firmados, Ed25519, anti-replay y presupuesto.
+- [Recovery and Reconciliation Ω1](docs/CEUNIA_RUNTIME_RECOVERY_RECONCILIATION_OMEGA1.md): journal durable y tratamiento conservador de resultados inciertos.
+- [Process Fencing Ω1](docs/CEUNIA_RUNTIME_PROCESS_FENCING_OMEGA1.md): leases SQLite y tokens monotónicos; el recurso protegido debe validar el token para que el fencing sea efectivo.
 
 ## Rutas de lectura
 
