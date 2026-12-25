@@ -62,7 +62,7 @@ The sequence (3,6,9,15,24,39,63) follows the recurrence (a_{n+2}=a_{n+1}+a_n), w
 
 ## Temporal analysis companion
 
-The Chronocrystal companion reports descriptive mean, population variance, bounded normalized lagged autocorrelation, dominant positive lag and recurrence rate under an explicit absolute tolerance. Constant or zero-energy lag slices return null. Error metrics supplied to the consultative Punto Albedrío gate must be finite and non-negative. The gate never authorizes an external action.
+The Chronocrystal companion reports descriptive mean, population variance, bounded normalized lagged autocorrelation coefficient (global-mean-centered cosine normalization), dominant positive lag and recurrence rate under an explicit absolute tolerance. Constant or zero-energy lag slices return null. Error metrics supplied to the consultative Punto Albedrío gate must be finite and non-negative. The gate never authorizes an external action.
 
 ## Dynamic interpretation
 
