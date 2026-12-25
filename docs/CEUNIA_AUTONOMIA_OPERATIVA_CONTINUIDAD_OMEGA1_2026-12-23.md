@@ -212,3 +212,44 @@ Los PR #313, #317, #318, #320, #324 y #325 completaron sus suites de PR sobre su
 - Triage de los PR restantes por dependencia, vigencia, duplicación y evidencia. No realizar fusiones masivas.
 
 **Criterio operativo:** continuar iterando matemáticamente en ramas limpias basadas en main; promover cada capacidad solo con pruebas del HEAD exacto, límites explícitos y trazabilidad de merge.
+
+
+## 15. Addendum de integración persistente Ω12 — 25/12/2026
+
+### PR #328 integrado
+
+- PR #328, `CEUNIA Ω: persist artifact bridge links in Living Memory Ω12`, fue fusionado mediante squash.
+- Commit de integración: `afb62f6dee70e1dadf0a7b0bd1da1b17b3095672`.
+- HEAD de `main` al corte: el mismo commit.
+- Validación del HEAD exacto del PR: **10/10 workflows exitosos**.
+- Comparación previa: 5 commits por delante, 0 por detrás de `main`; sin conflictos reportados.
+- Sin revisiones ni hilos de revisión pendientes en GitHub al momento de la auditoría.
+
+### Cambio técnico
+
+El puente de artefactos puede persistir enlaces mediante `Omega12LivingMemoryStoreAdapter`, usando `LivingMemoryEngine` y el ledger SQLite Ω12. La escritura devuelve referencias separadas para memoria, evento y hash del evento; el hash del enlace sigue cubriendo únicamente el payload del puente.
+
+Se agregó una prueba de cierre y reapertura de SQLite que recupera el mismo enlace y vuelve a verificar la cadena. Se conserva el modo de store inyectado para compatibilidad.
+
+### Límites y controles
+
+- La cadena hash local aporta evidencia de alteración detectable, no firma digital ni timestamp confiable.
+- No se declara cifrado, backup, borrado seguro, sincronización multiusuario, transacción distribuida ni rollback.
+- La persistencia local no equivale a despliegue productivo ni a servicio compartido.
+- El puente no autoriza ni ejecuta acciones; los estados propuesto, evaluado, autorizado y ejecutado permanecen separados.
+
+### CI post-merge
+
+Al corte, los workflows de push del nuevo HEAD de `main` estaban en cola: synthetic benchmark suite, INTER-IA Universal Adapter y core tests. Los diez workflows del PR habían terminado exitosamente antes del merge. La validación post-merge queda pendiente de resultado final.
+
+### Priorización de ramas abiertas
+
+El inventario visible contiene 47 PR abiertos. No se hará integración masiva. El siguiente triage debe agruparlos por:
+1. seguridad y persistencia (GUARDIÁN, Ω12–Ω14);
+2. núcleo de ejecución y Punto Albedrío (Runtime, LIBÉLULA, E-CG);
+3. experimentos reproducibles y métricas (VES, Learning Ω, benchmarks);
+4. interoperabilidad y sandbox externo (NVIDIA NIM, INTER-IA);
+5. producto y pilotos (ONECLICK, Coherence, Studio);
+6. documentación y ramas históricas posiblemente duplicadas.
+
+Cada rama debe compararse con `main` vigente, revisar su diff real, pruebas, dependencias y solapamientos. Solo se promueve la rama óptima por capacidad; las alternativas obsoletas se cierran con comentario de trazabilidad, nunca se fusionan a ciegas.
