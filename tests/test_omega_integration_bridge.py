@@ -1,8 +1,15 @@
 """Contract tests for the CEUNIA Ω integration bridge."""
 import unittest
+import json
+import os
+import tempfile
 
 from ceunia.integration.recursive_living_memory import append_episode
-from ceunia.integration.omega_integration_bridge import CEUNIAOmegaIntegrationBridge
+from ceunia.integration.omega_integration_bridge import (
+    CEUNIAOmegaIntegrationBridge, Omega12LivingMemoryStoreAdapter,
+)
+from ceunia.omega12_verifiable_memory import VerifiableMemory
+from ceunia.living_memory_engine import LivingMemoryEngine
 from core.memory import CEUNIAMemory
 from core.meic_staff import MEICStaff
 from core.meta_autonomy import ActionKind, Alternative, SelfModel
@@ -75,6 +82,33 @@ class OmegaIntegrationBridgeTests(unittest.TestCase):
         self.assertEqual(
             self.store.last()["record_type"], "ceunia_omega_integration_link"
         )
+
+    def test_persists_bridge_link_in_omega12_living_memory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "ceunia-memory.sqlite3")
+            ledger = VerifiableMemory(path)
+            engine = LivingMemoryEngine(ledger)
+            persistent_bridge = CEUNIAOmegaIntegrationBridge(
+                memory_store=Omega12LivingMemoryStoreAdapter(engine=engine)
+            )
+            result = persistent_bridge.link_assessment(
+                cycle=self.cycle, living_memory=self.living_memory,
+                episode_id=self.episode_id, cer=self.cer(),
+            )
+            self.assertTrue(result["storage_ref"]["ledger_verified"])
+            self.assertTrue(engine.verify()["valid"])
+            memory_id = result["storage_ref"]["memory_id"]
+            stored = engine.get(memory_id)
+            persisted = json.loads(stored["content"])
+            self.assertEqual(persisted["link_sha256"], result["link_sha256"])
+            ledger.close()
+
+            reopened_ledger = VerifiableMemory(path)
+            reopened_engine = LivingMemoryEngine(reopened_ledger)
+            recovered = reopened_engine.get(memory_id)
+            self.assertEqual(json.loads(recovered["content"])["link_sha256"], result["link_sha256"])
+            self.assertTrue(reopened_engine.verify()["valid"])
+            reopened_ledger.close()
 
     def test_rejects_memory_tampering(self):
         import copy
