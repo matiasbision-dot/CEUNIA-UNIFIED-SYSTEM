@@ -16,6 +16,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Fundamentos, arquitectura y gobierno
 
+- [Executive Brief CEUNIA Ω∞ × ONECLICK (25-12-2026)](CEUNIA_OMEGA_ONECLICK_EXECUTIVE_BRIEF_V1_1_2026-12-25.md): síntesis ejecutiva, estado verificable, decisiones y hoja de ruta.
+
 - [Marco de Metaexperiencia, Singularidad Objetiva e Introspección Metacognitiva](../METAEXPERIENCIA-SINGULAR-OBJECTIVITY.md)
 - [Plantilla de registro de validación reflexiva](templates/CEUNIA_REFLEXIVE_VALIDATION_RECORD_TEMPLATE.md)
 - [Informe de implementación de validación reflexiva](CEUNIA_REFLEXIVE_VALIDATION_IMPLEMENTATION_REPORT_2026-12-20.md)
