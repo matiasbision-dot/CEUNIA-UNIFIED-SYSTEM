@@ -47,6 +47,19 @@ class MetaOmega3Tests(unittest.TestCase):
         self.assertEqual(len(report["connected_components"]), 1)
         self.assertEqual(report["status"], "REVIEW")
 
+    def test_reverse_relation_does_not_double_count_undirected_density(self):
+        base = self.snapshot()
+        reverse = Relation("space", "time", "reverse_candidate_mapping", "candidate")
+        snapshot = ModelSnapshot(
+            base.snapshot_id, base.dimensions, base.relations + (reverse,)
+        )
+        report = analyze_model(snapshot)
+        self.assertEqual(report["active_relation_count"], 8)
+        self.assertEqual(report["active_undirected_edge_count"], 7)
+        self.assertEqual(report["possible_undirected_edge_count"], 21)
+        self.assertAlmostEqual(report["undirected_edge_density"], 7 / 21)
+        self.assertLessEqual(report["undirected_edge_density"], 1.0)
+
     def test_third_order_requires_explicit_self_model_and_digest(self):
         report = analyze_model(self.snapshot(with_meta=True))
         self.assertTrue(report["third_order_observed"])
