@@ -96,6 +96,14 @@ class OmegaIntegrationBridgeTests(unittest.TestCase):
                 episode_id=self.episode_id, cer=self.cer(),
             )
             self.assertTrue(result["storage_ref"]["ledger_verified"])
+            self.assertEqual(result["persistence_mode"], "omega12_sqlite_hash_chain")
+            self.assertIn("omega12_hash_chain_is_not_a_signature_or_trusted_timestamp", result["limitations"])
+            self.assertNotIn("injected_memory_store_may_be_volatile", result["limitations"])
+            expected_link_hash = sha256_json({
+                key: value for key, value in result.items()
+                if key not in {"link_sha256", "storage_ref"}
+            })
+            self.assertEqual(result["link_sha256"], expected_link_hash)
             self.assertTrue(engine.verify()["valid"])
             memory_id = result["storage_ref"]["memory_id"]
             stored = engine.get(memory_id)
