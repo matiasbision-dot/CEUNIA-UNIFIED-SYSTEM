@@ -1,0 +1,39 @@
+name: CEUNIA Memory and Runtime Tests
+
+on:
+  push:
+    branches:
+      - feature/evolution-runtime-vertical-slice
+      - feature/runtime-signed-approval-replay-integration-v2
+      - feature/runtime-recovery-reconciliation-omega1
+      - feature/runtime-process-fencing-omega1
+  pull_request:
+    branches:
+      - main
+      - feature/evolution-runtime-vertical-slice
+      - feature/runtime-signed-approval-replay-integration-v2
+      - feature/runtime-recovery-reconciliation-omega1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-ci.txt
+      - name: Verify Python syntax
+        run: python -m compileall -q ceunia tests
+      - name: Run complete unit test suite
+        run: python -m unittest discover -s tests -v
