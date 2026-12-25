@@ -1,7 +1,8 @@
 """Typed linkage across Living Memory, recursive CER and Punto Albedrío.
 
 This adapter links already-produced artifacts. It does not create proposals,
-make decisions, authorize actions, execute work, or provide durable storage.
+make decisions, authorize actions, or execute work. An optional adapter persists
+links through the local SQLite-backed Ω12 Living Memory ledger.
 """
 from __future__ import annotations
 
@@ -76,7 +77,8 @@ class Omega12LivingMemoryStoreAdapter:
     def store(self, record: Mapping[str, Any]) -> dict[str, Any]:
         _require_mapping(record, "invalid_integration_link_record")
         link_digest = record.get("link_sha256")
-        if not isinstance(link_digest, str) or len(link_digest) != 64:
+        if (not isinstance(link_digest, str) or len(link_digest) != 64
+                or any(char not in "0123456789abcdef" for char in link_digest)):
             raise ValueError("integration_link_digest_required")
         content = json.dumps(dict(record), ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
         stored = self.engine.store(
@@ -140,8 +142,10 @@ class CEUNIAOmegaIntegrationBridge:
         review_required = bool(cer.get("human_review_required")) or decision_status in {
             "human_review", "abstain"
         }
+        persistent_store = isinstance(self.memory_store, Omega12LivingMemoryStoreAdapter)
         payload = {
             "schema": LINK_SCHEMA,
+            "persistence_mode": "omega12_sqlite_hash_chain" if persistent_store else "injected_store_unspecified",
             "cycle_id": cycle.get("cycle_id"),
             "cycle_sha256": cycle.get("cycle_sha256"),
             "episode_id": episode_id,
@@ -160,7 +164,8 @@ class CEUNIAOmegaIntegrationBridge:
             },
             "limitations": [
                 "linkage_validates_artifact_references_not_source_truth",
-                "memory_store_may_be_volatile",
+                "omega12_hash_chain_is_not_a_signature_or_trusted_timestamp" if persistent_store
+                else "injected_memory_store_may_be_volatile",
                 "human_authorization_is_not_granted_by_this_bridge",
                 "no_action_is_executed",
             ],
