@@ -62,6 +62,7 @@ jobs:
       - name: Verify all published entrypoints and assets
         run: |
           test -s _site/index.html
+          test -s _site/brief/index.html
           test -s _site/oneclick/index.html
           test -s _site/oneclick/app.js
           test -s _site/studio/index.html
