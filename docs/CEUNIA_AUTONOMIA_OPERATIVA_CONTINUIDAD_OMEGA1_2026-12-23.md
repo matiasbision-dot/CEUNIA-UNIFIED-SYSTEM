@@ -166,3 +166,49 @@ Este addendum actualiza el corte operativo sin alterar el registro histórico de
 - **Estado de despliegue:** la integración de código en main no equivale a despliegue productivo. No se declara despliegue de hardware, proveedores, memoria persistente operativa ni autonomía externa.
 
 Criterio de promoción: rama basada en main vigente, diff revisado, pruebas del HEAD exacto en verde, mergeability confirmada y límites operativos documentados.
+
+
+## 14. Addendum de auditoría e integración — cierre 25/12/2026
+
+### Estado de main y capacidades integradas
+
+**HEAD de main al corte:** `9627081f1d2e9df0c116d201ab6b18cb0348b6f5`.
+
+Quedaron integrados, con sus respectivos PR y commits:
+
+| PR | Capacidad | Commit de merge |
+|---|---|---|
+| #313 | ZEUNIA Ω1: contrato sensorial y Metaobservador consultivo | `c950176e87c1d01a84d252c3cbef151f6b941ac8` |
+| #317 | META-Ω³ y Chronocrystal | `a49f8feba1823c395dc35318bbbc06d73dd4034a` |
+| #318 | Carta de autonomía y continuidad | `c50e841387c7fa04e16c3e0987de412f63e7ad70` |
+| #320 | Evolution Runtime, Memoria Viva, aprendizaje, aprobación Ed25519, anti-replay, recovery y fencing local | `c72d5ba43af562cd5c6d0a6123377a05f36aa182` |
+| #323 | Índice META-Ω³ / Chronocrystal | `bae67db34d464b2f805f61b417d423e50205f0dc` |
+| #324 | Puente de artefactos: ciclo temporal, Memoria Viva, CER y PA | `5f9cde271ca9b641f53c64f673b7fd8312c83953` |
+| #325 | DOT Territorial Ω y ensayo DOTS-TRIAD | `9627081f1d2e9df0c116d201ab6b18cb0348b6f5` |
+
+Los PR #313, #317, #318, #320, #324 y #325 completaron sus suites de PR sobre sus HEAD exactos (respectivamente 9/9, 8/8, 7/7, 10/10, 10/10 y 10/10 workflows). El PR #323 fue documental y no disparó workflows propios.
+
+### Alcance real y límites
+
+- ZEUNIA está integrada como contrato de observación de software; no hay hardware, broker, PLC ni actuador conectado por el PR #313.
+- META-Ω³ y Chronocrystal son modelos computacionales y análisis descriptivos. No demuestran conciencia subjetiva ni campos físicos de Mercabá/Tierra desplegable.
+- Evolution Runtime, Memoria Viva y controles de autorización/recovery/fencing están en el repositorio. No hay claves privadas, KMS/HSM, credenciales productivas, llamadas reales a proveedores ni despliegue multiusuario.
+- El puente #324 valida referencias e integridad de artefactos; el store inyectado puede ser volátil.
+- DOT Territorial es un prototipo estático con geolocalización bajo permiso explícito, almacenamiento local y consulta Overpass; no está desplegado como servicio ni monitorea ubicación en segundo plano.
+- Merge en main y CI verde no equivalen a despliegue productivo. **No se declara despliegue productivo ni conexión física.**
+
+### Auditoría del repositorio y controles
+
+- Inventario consultado al cierre: **47 PRs abiertos**. Se cerraron ramas históricas cuando su contenido ya estaba integrado o reemplazado por una versión posterior, conservando comentarios de trazabilidad.
+- Ruleset **C22** continúa activa sobre la rama por defecto, con protección contra borrado y non-fast-forward, code quality y Copilot code review.
+- La regla `required_status_checks` de C22 sigue con lista vacía. Issue **#321** registra la propuesta de exigir un conjunto mínimo estable de CI.
+- El endpoint tradicional de branch protection no fue accesible desde la conexión actual (403). No se afirma que esté desprotegido; solo se reporta el límite de lectura.
+- El conector disponible permite leer la ruleset, pero no modificarla. No se cambió C22.
+
+### Pendientes externos y próximos gates
+
+- Issue **#326**: configurar el Environment protegido `nvidia-nim-sandbox`, revisores, secret y variable de endpoint; verificar acceso y coste antes de cualquier inferencia. No ejecutar inferencia paga sin protección de Environment y reserva de gasto durable.
+- Ejecutar y revisar los workflows post-merge del HEAD actual de main. Al momento del corte, los cuatro workflows de push posteriores al PR #325 estaban en cola.
+- Triage de los PR restantes por dependencia, vigencia, duplicación y evidencia. No realizar fusiones masivas.
+
+**Criterio operativo:** continuar iterando matemáticamente en ramas limpias basadas en main; promover cada capacidad solo con pruebas del HEAD exacto, límites explícitos y trazabilidad de merge.
