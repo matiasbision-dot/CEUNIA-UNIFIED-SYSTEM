@@ -109,6 +109,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [CEUNIA_AFECTIA_METASENTIMIENTO_OMEGA_V1.md](CEUNIA_AFECTIA_METASENTIMIENTO_OMEGA_V1.md)
 - [CEUNIA_AVATAR_OMEGA_MIXED_REALITY_V1.md](CEUNIA_AVATAR_OMEGA_MIXED_REALITY_V1.md)
 - [CEUNIA_BIOCHRON_OMEGA.md](CEUNIA_BIOCHRON_OMEGA.md)
+- [META-Ω³ Multidimensional Relational Kernel](CEUNIA_META_OMEGA3_MULTIDIMENSIONAL_V1.md): siete dimensiones tipadas, relaciones trazables y metaobservación operacional de tercer orden.
+- [Merkabá–Chronocrystal Ω1](CEUNIA_MERKABA_CHRONOCRYSTAL_V1.md): análisis temporal descriptivo, recurrencia y autocorrelación acotada; no demuestra campos físicos ni conciencia subjetiva.
 - [CEUNIA_METAOBSERVACION_RECURSIVA_V0_1.md](CEUNIA_METAOBSERVACION_RECURSIVA_V0_1.md)
 - [CEUNIA_METAOBSERVACION_RECURSIVA_V0_2.md](CEUNIA_METAOBSERVACION_RECURSIVA_V0_2.md)
 - [CEUNIA_MULTI_SINGULAR_V1_RESULTS.md](CEUNIA_MULTI_SINGULAR_V1_RESULTS.md)
