@@ -71,6 +71,17 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [CEUNIA Coherence, Meta-coherencia y Co-herencia — Contrato de integración v1.0](CEUNIA_COHERENCE_METACOHERENCE_COHERENCE_INTEGRATION_V1.md)
 - [CEUNIA Coherence — oferta canónica v1.0](CEUNIA_COHERENCE_OFERTA_CANONICA_V1.md)
 
+## Memoria, aprendizaje y runtime gobernado
+
+- [CEUNIA Evolution Runtime Ω1](CEUNIA_EVOLUTION_RUNTIME_OMEGA1.md): runtime componible con routing, Punto Albedrío consultivo, aprobación y registro.
+- [CEUNIA Living Memory Engine Ω1](CEUNIA_LIVING_MEMORY_ENGINE_OMEGA1.md): memoria episódica persistente local, relaciones, correcciones y revisión de candidatos.
+- [CEUNIA Learning Engine Ω2.1](CEUNIA_LEARNING_ENGINE_OMEGA2_1.md): evaluación de experimentos como candidatos revisables.
+- [CEUNIA Learning Signals Ω2.2](CEUNIA_LEARNING_SIGNALS_OMEGA2_2.md): señales de recurrencia y contradicción, de solo lectura.
+- [CEUNIA Longitudinal Learning Ω2.3](CEUNIA_LONGITUDINAL_LEARNING_OMEGA2_3.md): comparación temporal de experimentos aprobados.
+- [Runtime Authorization Integration Ω1](CEUNIA_RUNTIME_AUTHORIZATION_INTEGRATION_OMEGA1.md): aprobación firmada, Ed25519, anti-replay y presupuesto.
+- [Runtime Recovery and Reconciliation Ω1](CEUNIA_RUNTIME_RECOVERY_RECONCILIATION_OMEGA1.md): diario durable y reconciliación conservadora.
+- [Runtime Process Fencing Ω1](CEUNIA_RUNTIME_PROCESS_FENCING_OMEGA1.md): leases y tokens monotónicos con límite de enforcement externo.
+
 ## Identidad, blockchain y activos evolutivos
 
 - [CEUNIA · Etheria · Blockchain · NFT · MetaNFT Ω v1](CEUNIA_ETHERIA_BLOCKCHAIN_NFT_METANFT_OMEGA_V1.md): integración conceptual y contrato local MetaNFT, enlazado con CER y el anclaje Ethereum existente. No implica minteo ni operación on-chain.
