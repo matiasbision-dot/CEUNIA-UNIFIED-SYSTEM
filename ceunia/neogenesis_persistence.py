@@ -280,6 +280,13 @@ class NeogenesisLedgerAdapter:
              and p.get("adopted_pattern_key") == pattern_key),
             None,
         )
+        unresolved_pending = [
+            record for _, record, payload in catalogs
+            if record.get("status") == "observed"
+            and payload.get("candidate_memory_id") != memory_id
+        ]
+        if unresolved_pending:
+            raise RuntimeError("unresolved_neogenesis_catalog_version")
         if pending:
             version, catalog_record, catalog_payload = pending
         else:
