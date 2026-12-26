@@ -118,6 +118,16 @@ class NeogenesisLedgerAdapter:
         refs = tuple(evidence_refs)
         if any(not isinstance(ref, str) or not ref.strip() for ref in refs):
             raise ValueError("evidence_refs_must_be_nonempty_strings")
+        for existing in self.list_candidates(
+            statuses=("candidate", "approved", "quarantined", "deprecated"),
+            limit=10000,
+        ):
+            try:
+                existing_payload = json.loads(existing["content"])
+            except (TypeError, json.JSONDecodeError):
+                continue
+            if existing_payload.get("base_event_id") == base_event_id:
+                return existing
         payload = {
             "schema": CANDIDATE_SCHEMA,
             "pattern_key": pattern_key,
@@ -161,7 +171,7 @@ class NeogenesisLedgerAdapter:
             evidence_refs=tuple(evidence_refs),
         )
 
-    def list_candidates(self, *, statuses=("candidate", "approved", "quarantined"),
+    def list_candidates(self, *, statuses=("candidate", "approved", "quarantined", "deprecated"),
                         limit: int = 1000) -> list[dict]:
         return self.memory_engine.retrieve(
             CANDIDATE_SCHEMA,
