@@ -404,12 +404,13 @@ class NeogenesisEngine:
     ) -> dict:
         if self.persistence is None:
             raise RuntimeError("persistent_living_memory_required")
+        refs = tuple(evidence_refs)
         result = self.persistence.adopt_candidate(
             memory_id,
             reviewer=reviewer,
             rationale=rationale,
             occurred_at=occurred_at,
-            evidence_refs=evidence_refs,
+            evidence_refs=refs,
         )
         self.reference_patterns = frozenset(
             set(self.reference_patterns) | set(result["pattern_keys"])
@@ -433,7 +434,7 @@ class NeogenesisEngine:
                 content=json.dumps(payload, sort_keys=True, separators=(",", ":"),
                                    ensure_ascii=False, allow_nan=False),
                 evidence_level=EvidenceLevel.PROVISIONAL,
-                evidence_refs=tuple(evidence_refs),
+                evidence_refs=refs,
             )
         return result
 
