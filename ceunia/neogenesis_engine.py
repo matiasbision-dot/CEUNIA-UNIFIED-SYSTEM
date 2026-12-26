@@ -162,6 +162,11 @@ class NeogenesisEngine:
                     continue
                 if payload.get("component") != "neogenesis_engine_omega3":
                     continue
+                if payload.get("event") == "candidate_persisted":
+                    base_id = payload.get("base_event_id")
+                    if isinstance(base_id, str) and base_id:
+                        candidate_base_ids.add(base_id)
+                    continue
                 source_event_id = payload.get("source_event_id")
                 if not isinstance(source_event_id, str) or not source_event_id:
                     continue
@@ -355,12 +360,30 @@ class NeogenesisEngine:
                         alternatives=("retain_as_candidate", "request_review", "reject_candidate"),
                     )
                 if self.persistence is not None:
-                    self.persistence.store_candidate(
+                    candidate = self.persistence.store_candidate(
                         pattern_key=key,
                         assessment=assessment.to_dict(),
                         base_event_id=base_id,
                         evidence_refs=refs,
                     )
+                    if f"{base_id}-candidate-memory" not in existing_event_ids:
+                        link_payload = {
+                            "component": "neogenesis_engine_omega3",
+                            "event": "candidate_persisted",
+                            "base_event_id": base_id,
+                            "pattern_key": key,
+                            "candidate_memory_id": candidate["memory_id"],
+                            "promotion_authorized": False,
+                            "execution_status": "not_executed",
+                        }
+                        self.runtime.observe(
+                            event_id=f"{base_id}-candidate-memory",
+                            occurred_at=occurred_at,
+                            content=json.dumps(link_payload, sort_keys=True, separators=(",", ":"),
+                                               ensure_ascii=False, allow_nan=False),
+                            evidence_level=EvidenceLevel.PROVISIONAL,
+                            evidence_refs=refs,
+                        )
             self._assessment_ids.add(base_id)
         return tuple(assessments)
 
