@@ -1,37 +1,27 @@
-"""
-CEUNIA Validator
-Módulo de evaluación de coherencia, riesgo y calidad.
+"""CEUNIA basic input validator.
+
+These checks establish only basic input acceptance. They do not establish
+semantic correctness, low risk, factual accuracy or external validation.
 """
 
 
 class CEUNIAValidator:
-
     def __init__(self):
         self.history = []
 
     def evaluate(self, data):
-
+        nonempty = data is not None and data != ""
         result = {
-            "coherence": self._coherence_check(data),
-            "risk": self._risk_check(data),
-            "status": "validated"
+            "input_nonempty": bool(nonempty),
+            "status": "BASIC_INPUT_CHECKS_PASSED" if nonempty else "REJECTED_EMPTY_INPUT",
+            "validation_scope": "basic_presence_only",
+            "risk": "NOT_ASSESSED",
         }
-
         self.history.append(result)
-
         return result
 
-    def _coherence_check(self, data):
-        if data is None or data == "":
-            return 0
-
-        return 1
-
-    def _risk_check(self, data):
-        return "low"
-
     def get_history(self):
-        return self.history
+        return list(self.history)
 
 
 validator = CEUNIAValidator()

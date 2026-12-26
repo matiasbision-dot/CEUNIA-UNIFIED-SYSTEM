@@ -1,44 +1,30 @@
+"""Conservative CEUNIA route selection.
 
+Only local intake is registered by default. External model names are not
+advertised as available until real adapters are configured and verified.
 """
-CEUNIA Core Router
-Módulo encargado de seleccionar la ruta de procesamiento.
-"""
-
-import random
-from datetime import datetime
+from datetime import datetime, timezone
 
 
-AVAILABLE_MODELS = {
-    "openai": 1.0,
-    "claude": 1.0
-}
+AVAILABLE_MODELS = {"local_intake": 1.0}
 
 
 class CEUNIARouter:
-
     def __init__(self):
         self.history = []
 
     def select_model(self, task_type="general"):
-        models = list(AVAILABLE_MODELS.keys())
-        weights = list(AVAILABLE_MODELS.values())
-
-        selected = random.choices(
-            models,
-            weights=weights,
-            k=1
-        )[0]
-
+        selected = "local_intake"
         self.history.append({
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "task_type": task_type,
-            "selected_model": selected
+            "selected_model": selected,
+            "external_model_invoked": False,
         })
-
         return selected
 
     def get_history(self):
-        return self.history
+        return list(self.history)
 
 
 router = CEUNIARouter()
