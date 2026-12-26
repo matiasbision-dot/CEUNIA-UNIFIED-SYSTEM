@@ -1,6 +1,6 @@
 # CEUNIA Ω³ — Motor de Neogénesis
 
-**Estado:** primera implementación local propuesta, pendiente de revisión e integración en main.  
+**Estado:** primera capa integrada en main mediante PR #335; extensión persistente en revisión en la rama de esta iteración.  
 **Componente:** `ceunia/neogenesis_engine.py`  
 **Runtime compartido:** `ceunia/neogenesis_runtime.py`  
 **Fecha:** 26 de diciembre de 2026.
@@ -59,7 +59,7 @@ La conexión con el runtime de ejecución (`EvolutionRuntime`) permanece separad
 - Los identificadores de entidades no se escriben en el payload compartido del CER; se registra una clave SHA-256 del patrón y el número de entidades.
 - Esa clave es seudónima, no anónima. No debe tratarse como protección de identidad, especialmente en grupos pequeños.
 - El ledger de eventos compartido no sustituye una bóveda de identidades, control de acceso, cifrado ni gestión de revocación.
-- El prototipo mantiene observaciones en memoria. No implementa persistencia durable, revocación de consentimiento, sincronización distribuida ni detección de equipos con solapamiento parcial.
+- En modo predeterminado, el motor es volátil. Con `memory_engine=LivingMemoryEngine(...)`, el runtime persiste y se reconstruye desde el ledger Ω12 compartido mediante el adaptador de persistencia. La revocación de consentimiento, sincronización distribuida y detección de equipos con solapamiento parcial siguen pendientes.
 - La detección de recurrencia no demuestra causalidad, beneficio colectivo ni experiencia subjetiva.
 - La expansión del espacio de posibilidades es un estado candidato: el catálogo de referencia no se modifica automáticamente.
 
@@ -76,12 +76,11 @@ La conexión con el runtime de ejecución (`EvolutionRuntime`) permanece separad
 
 ## Próximas dependencias para completar el motor
 
-1. Persistencia durable y transaccional del ledger y de las instantáneas de evaluación.
+1. Catálogo versionado de patrones conocidos y adopción explícita de candidatos aprobados.
 2. Gestión de consentimiento con revocación efectiva y políticas de retención.
-3. Catálogo versionado de patrones conocidos y decisiones humanas de adopción/rechazo.
-4. Detección de relaciones con solapamiento parcial y evolución temporal de grupos.
-5. Integración tipada con Living Graph, Metaobservador Ω16, aprendizaje Ω17, emergencia Ω18/Ω19 y runtime MVP.
-6. Pruebas de carga, concurrencia, recuperación, falsos positivos, falsos negativos y acuerdo entre revisores.
+3. Detección de relaciones con solapamiento parcial y evolución temporal de grupos.
+4. Puente tipado con el runtime MVP `CEUNIAEngine` y Metaobservador Ω³.
+5. Pruebas de carga, concurrencia multi-proceso, recuperación, falsos positivos, falsos negativos y acuerdo entre revisores.
 7. CI sobre el HEAD exacto de la rama y revisión del diff antes de merge.
 
 **Resultado esperado:** un motor coordinador que transforma señales relacionales en candidatos investigables, registra cómo llegaron a existir y permite ampliar el catálogo de posibilidades únicamente mediante revisión y evidencia.
