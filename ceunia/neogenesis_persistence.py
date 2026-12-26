@@ -248,6 +248,21 @@ class NeogenesisLedgerAdapter:
         approved = [(v, r, p) for v, r, p in catalogs if r.get("status") == "approved"]
         latest_approved = max(approved, key=lambda item: item[0]) if approved else None
         current_patterns = set(latest_approved[2].get("pattern_keys", ())) if latest_approved else set()
+        prior_adoption = min(
+            ((v, r, p) for v, r, p in approved
+             if p.get("adopted_pattern_key") == pattern_key),
+            key=lambda item: item[0],
+            default=None,
+        )
+        if prior_adoption is not None:
+            return {
+                "catalog_memory_id": prior_adoption[1]["memory_id"],
+                "version": prior_adoption[0],
+                "pattern_key": pattern_key,
+                "pattern_keys": tuple(sorted(prior_adoption[2].get("pattern_keys", current_patterns))),
+                "candidate_memory_id": prior_adoption[2].get("candidate_memory_id", memory_id),
+                "already_adopted": True,
+            }
         if pattern_key in current_patterns:
             return {
                 "catalog_memory_id": latest_approved[1]["memory_id"],
