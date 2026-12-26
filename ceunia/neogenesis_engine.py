@@ -14,6 +14,7 @@ import hashlib
 import json
 from typing import Iterable
 
+from .neogenesis_persistence import NeogenesisLedgerAdapter
 from .neogenesis_runtime import (
     EvidenceLevel, EvolutionDecision, NeogenesisRuntime, PAInitiative,
 )
@@ -106,6 +107,7 @@ class NeogenesisEngine:
         reference_patterns: Iterable[str] = (),
         minimum_events: int = 3,
         minimum_contexts: int = 2,
+        memory_engine=None,
     ) -> None:
         for name, value in (("minimum_events", minimum_events),
                             ("minimum_contexts", minimum_contexts)):
@@ -115,12 +117,16 @@ class NeogenesisEngine:
         if any(not isinstance(ref, str) or not ref.strip() for ref in refs):
             raise ValueError("reference_patterns_must_be_nonempty_strings")
         self.runtime = runtime or NeogenesisRuntime()
+        self.persistence = NeogenesisLedgerAdapter(memory_engine) if memory_engine is not None else None
+        if self.persistence is not None:
+            self.persistence.restore_runtime(self.runtime)
         self.reference_patterns = frozenset(refs)
         self.minimum_events = minimum_events
         self.minimum_contexts = minimum_contexts
-        self._observations: list[NeogenesisObservation] = []
+        self._observations: list[StoredObservation] = []
         self._ids: set[str] = set()
         self._assessment_ids: set[str] = set()
+        self._restore_engine_state()
 
     @staticmethod
     def pattern_key(entity_ids: Iterable[str], relation_type: str) -> str:
