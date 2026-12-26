@@ -133,7 +133,10 @@ class NeogenesisEngine:
         self.persistence = NeogenesisLedgerAdapter(memory_engine) if memory_engine is not None else None
         if self.persistence is not None:
             self.persistence.restore_runtime(self.runtime)
-        self.reference_patterns = frozenset(refs)
+        persisted_patterns = (
+            self.persistence.load_reference_patterns() if self.persistence is not None else frozenset()
+        )
+        self.reference_patterns = frozenset(set(refs) | set(persisted_patterns))
         self.minimum_events = minimum_events
         self.minimum_contexts = minimum_contexts
         self._observations: list[StoredObservation] = []
@@ -389,6 +392,56 @@ class NeogenesisEngine:
                         )
             self._assessment_ids.add(base_id)
         return tuple(assessments)
+
+    def adopt_candidate(
+        self,
+        memory_id: str,
+        *,
+        reviewer: str,
+        rationale: str,
+        occurred_at: str,
+        evidence_refs: Iterable[str] = (),
+    ) -> dict:
+        if self.persistence is None:
+            raise RuntimeError("persistent_living_memory_required")
+        result = self.persistence.adopt_candidate(
+            memory_id,
+            reviewer=reviewer,
+            rationale=rationale,
+            occurred_at=occurred_at,
+            evidence_refs=evidence_refs,
+        )
+        self.reference_patterns = frozenset(
+            set(self.reference_patterns) | set(result["pattern_keys"])
+        )
+        event_id = f"neogenesis-catalog-v{result['version']}-{result['pattern_key'][:12]}"
+        if not any(event.event_id == event_id for event in self.runtime.events):
+            payload = {
+                "component": "neogenesis_engine_omega3",
+                "event": "reference_catalog_adopted",
+                "catalog_version": result["version"],
+                "catalog_memory_id": result["catalog_memory_id"],
+                "candidate_memory_id": result["candidate_memory_id"],
+                "pattern_key": result["pattern_key"],
+                "promotion_authorized": True,
+                "execution_status": "not_executed",
+                "rationale": rationale,
+            }
+            self.runtime.evaluate(
+                event_id=event_id,
+                occurred_at=occurred_at,
+                content=json.dumps(payload, sort_keys=True, separators=(",", ":"),
+                                   ensure_ascii=False, allow_nan=False),
+                evidence_level=EvidenceLevel.PROVISIONAL,
+                evidence_refs=tuple(evidence_refs),
+            )
+        return result
+
+    def list_reference_catalog(self, *, statuses=("observed", "approved"),
+                               limit: int = 1000) -> list[dict]:
+        if self.persistence is None:
+            raise RuntimeError("persistent_living_memory_required")
+        return self.persistence.list_catalogs(statuses=statuses, limit=limit)
 
     def list_candidates(self, *, statuses=("candidate", "approved", "quarantined", "deprecated"),
                         limit: int = 1000) -> list[dict]:
