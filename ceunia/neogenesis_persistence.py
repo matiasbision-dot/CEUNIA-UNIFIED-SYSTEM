@@ -75,6 +75,9 @@ class NeogenesisLedgerAdapter:
     def restore_runtime(self, runtime: NeogenesisRuntime) -> NeogenesisRuntime:
         if not isinstance(runtime, NeogenesisRuntime):
             raise ValueError("runtime_must_be_NeogenesisRuntime")
+        verification = self.verify()
+        if verification.get("valid") is not True:
+            raise RuntimeError("living_memory_ledger_integrity_failed")
         records = self.load_events()
         if runtime.events:
             if len(runtime.events) != len(records):
