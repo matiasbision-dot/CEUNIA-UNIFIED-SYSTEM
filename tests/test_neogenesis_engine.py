@@ -107,6 +107,17 @@ class NeogenesisEngineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "entity_ids_must_be_an_iterable"):
             NeogenesisEngine.pattern_key("agent-a", "co_creation")
 
+    def test_candidate_assessment_remains_idempotent_when_runtime_is_reused(self):
+        runtime = NeogenesisRuntime()
+        first = NeogenesisEngine(runtime)
+        for i, context in enumerate(("ctx-a", "ctx-b", "ctx-c"), 1):
+            first.ingest(observation(i, context))
+        first.assess(occurred_at="2026-12-26T20:01:00+00:00")
+        count = len(runtime.events)
+        second = NeogenesisEngine(runtime)
+        second.assess(occurred_at="2026-12-26T20:02:00+00:00")
+        self.assertEqual(len(runtime.events), count)
+
     def test_invalid_threshold_rejected(self):
         with self.assertRaisesRegex(ValueError, "minimum_events_must_be_positive_integer"):
             NeogenesisEngine(minimum_events=True)
