@@ -42,6 +42,14 @@ jobs:
         run: python -m compileall -q core ceunia examples experiments mvp tests
       - name: Run platform core tests
         run: python -m unittest discover -s tests -v
+      - name: Run GUARDIÁN Ω provenance and concurrent-ledger tests
+        run: python -m unittest discover -s tests -p 'test_guardian_omega.py' -v
+      - name: Run GUARDIÁN Ω sensitive-access gate tests
+        run: python -m unittest discover -s tests -p 'test_guardian_access.py' -v
+      - name: Run GUARDIÁN Ω concept-comparison tests
+        run: python -m unittest discover -s tests -p 'test_guardian_compare.py' -v
+      - name: Run GUARDIÁN Ω v0.2 synthetic review benchmark
+        run: python experiments/guardian_omega/run_review_benchmark.py
       - name: Run CEUNIA SYNERGY Ω synthetic contract rehearsal
         run: python -m examples.ceunia_synergy_contract
       - name: Run ONECLICK sandbox demonstration
