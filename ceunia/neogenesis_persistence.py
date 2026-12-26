@@ -6,6 +6,7 @@ VerifiableMemory ledger already used by LivingMemoryEngine and EvolutionRuntime.
 from __future__ import annotations
 
 from dataclasses import asdict
+from datetime import datetime
 import json
 from typing import Iterable, Mapping
 
@@ -222,6 +223,18 @@ class NeogenesisLedgerAdapter:
         evidence_refs: Iterable[str] = (),
         baseline_patterns: Iterable[str] = (),
     ) -> dict:
+        if not isinstance(occurred_at, str) or not occurred_at.strip() or occurred_at != occurred_at.strip():
+            raise ValueError("occurred_at_required_and_trimmed")
+        try:
+            stamp = datetime.fromisoformat(occurred_at.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise ValueError("occurred_at_must_be_iso8601") from exc
+        if stamp.tzinfo is None or stamp.utcoffset() is None:
+            raise ValueError("occurred_at_must_include_timezone")
+        if not isinstance(reviewer, str) or not reviewer.strip():
+            raise ValueError("reviewer_required")
+        if not isinstance(rationale, str) or not rationale.strip():
+            raise ValueError("rationale_required")
         extra_refs = tuple(evidence_refs)
         baseline = tuple(baseline_patterns)
         if any(not isinstance(item, str) or not item.strip() for item in baseline):
