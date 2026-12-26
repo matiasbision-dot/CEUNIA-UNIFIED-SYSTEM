@@ -220,8 +220,12 @@ class NeogenesisLedgerAdapter:
         rationale: str,
         occurred_at: str,
         evidence_refs: Iterable[str] = (),
+        baseline_patterns: Iterable[str] = (),
     ) -> dict:
         extra_refs = tuple(evidence_refs)
+        baseline = tuple(baseline_patterns)
+        if any(not isinstance(item, str) or not item.strip() for item in baseline):
+            raise ValueError("baseline_patterns_must_be_nonempty_strings")
         if any(not isinstance(ref, str) or not ref.strip() for ref in extra_refs):
             raise ValueError("evidence_refs_must_be_nonempty_strings")
         candidate = self.memory_engine.get(memory_id)
@@ -247,7 +251,7 @@ class NeogenesisLedgerAdapter:
                 catalogs.append((payload["version"], record, payload))
         approved = [(v, r, p) for v, r, p in catalogs if r.get("status") == "approved"]
         latest_approved = max(approved, key=lambda item: item[0]) if approved else None
-        current_patterns = set(latest_approved[2].get("pattern_keys", ())) if latest_approved else set()
+        current_patterns = (set(latest_approved[2].get("pattern_keys", ())) if latest_approved else set()) | set(baseline)
         prior_adoption = min(
             ((v, r, p) for v, r, p in approved
              if p.get("adopted_pattern_key") == pattern_key),
@@ -263,7 +267,7 @@ class NeogenesisLedgerAdapter:
                 "candidate_memory_id": prior_adoption[2].get("candidate_memory_id", memory_id),
                 "already_adopted": True,
             }
-        if pattern_key in current_patterns:
+        if pattern_key in current_patterns and latest_approved is not None:
             return {
                 "catalog_memory_id": latest_approved[1]["memory_id"],
                 "version": latest_approved[0],
