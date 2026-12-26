@@ -124,6 +124,8 @@ class NeogenesisEngine:
 
     @staticmethod
     def pattern_key(entity_ids: Iterable[str], relation_type: str) -> str:
+        if isinstance(entity_ids, (str, bytes)):
+            raise ValueError("entity_ids_must_be_an_iterable_of_identifiers")
         raw_entities = tuple(entity_ids)
         if any(not isinstance(x, str) or not x.strip() or x != x.strip()
                for x in raw_entities):
