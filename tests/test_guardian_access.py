@@ -56,8 +56,18 @@ class GuardianAccessTests(unittest.TestCase):
         self.assertIn("INDEPENDENT_APPROVAL_REQUIRED", result["reason_codes"])
 
     def test_invalid_classification_rejected(self):
-        with self.assertRaises(ValueError):
-            self.baseline(classification="S4")
+        for classification in ("S4", [], None):
+            with self.subTest(classification=classification):
+                with self.assertRaises(ValueError):
+                    self.baseline(classification=classification)
+
+    def test_non_boolean_authorization_assertions_fail_closed(self):
+        for field in ("identity_match", "authenticated", "session_fresh", "authorized",
+                      "consent_recorded", "purpose_match", "context_consistent",
+                      "step_up_verified", "independent_approval"):
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(ValueError, "must be boolean"):
+                    self.baseline(**{field: "true"})
 
     def test_no_mental_state_inference_or_automatic_release(self):
         result = self.baseline()
