@@ -145,7 +145,7 @@ class NeogenesisPersistenceTests(unittest.TestCase):
         self.ledger.close()
         ledger2 = VerifiableMemory(self.path)
         memory2 = LivingMemoryEngine(ledger2)
-        with self.assertRaisesRegex(RuntimeError, "neogenesis_runtime_event_hash_mismatch"):
+        with self.assertRaisesRegex(RuntimeError, "living_memory_ledger_integrity_failed"):
             NeogenesisEngine(memory_engine=memory2)
         ledger2.close()
         self.ledger = VerifiableMemory(self.path)
