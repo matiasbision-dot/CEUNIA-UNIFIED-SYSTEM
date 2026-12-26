@@ -175,15 +175,21 @@ Safeguards:
 
 ## 12. Current implementation status
 
-The branch contains:
-- Phase A local artifact registry and hash-chained JSONL ledger;
-- policy-only sensitive-access gate;
-- Phase B deterministic lexical/structural concept comparison;
-- tests for registry, access decisions and comparison abstention/candidate behavior;
-- six-case hand-curated synthetic retrieval benchmark and CI runner.
+The mainline candidate contains:
+- Phase A local metadata-only artifact registry, root containment, incremental SHA-256, post-registration file verification and append-only JSONL hash chain.
+- Duplicate artifact-ID rejection, full-chain verification before append, POSIX cross-process writer locking and fsync.
+- Strict classification and boolean input checks; non-POSIX ledger writers fail closed until a platform-specific lock is implemented.
+- Policy-only sensitive-access gate with S2 step-up and S3 independent approval requirements. It evaluates trusted assertions but does not authenticate or release data.
+- Phase B deterministic lexical/structural candidate retrieval with abstention and alternative-explanation requirements.
+- Nine-case v0.2 hand-curated synthetic benchmark. The runner separates candidate coverage and abstentions; specificity remains unavailable because the comparator has no explicit negative-decision state.
+- Dedicated tests for tamper detection, duplicate IDs, malformed ledgers, same-size file changes, concurrent POSIX writers, strict input types and access-gate boundaries.
 
-CI run `48887220842` passed on commit `988c568e177ee1dfe5830e7b4cd6152ee1e9b1b9`, including the core suite, all three GUARDIÁN Ω test modules and existing repository demonstrations/benchmarks. The first benchmark CI attempt (`48911696680`) reached the new benchmark step after all 216 core tests and all GUARDIÁN Ω tests passed, but failed because the standalone runner could not resolve the repository package import. The runner was corrected to add the repository root to its import path in commit `250cb22a85286c3de4e41356fe52038e365908c1`. A fresh CI run for that corrective commit is still required.
+The benchmark remains synthetic, tiny, hand-curated, non-held-out and not independently adjudicated. It is a tuning fixture, not a performance claim. Translation without shared vocabulary remains a known limitation.
 
-These are experimental components. They do not constitute production security, legal authorship verification, true semantic understanding, or an independently validated metasemantic engine.
+## 13. Security and deployment boundary
+
+GUARDIÁN Ω is an experimental local-first integrity and review aid, not a production security boundary. A local hash chain is tamper-evident only relative to its retained data; it does not provide external immutability, identity, authorship proof or trusted time. The artifact registry does not encrypt, back up, securely delete or enforce permissions on stored files. The access gate does not authenticate users or enforce resource access. Those controls require trusted identity, key custody, storage and deployment infrastructure.
+
+**Acceptance gate:** fresh CI on the mainline-based branch, inspection of benchmark output, and review of the concurrency tests before integration. Keep the component advisory and fail closed where platform locking is unavailable.
 
 **CEUNIA GUARDIÁN Ω — proteger la procedencia, preservar la evidencia, decidir con prudencia.**
