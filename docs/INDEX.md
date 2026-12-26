@@ -201,6 +201,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Emergencia singular y relacional
 
 - [Motor de Neogénesis Ω³](CEUNIA_NEOGENESIS_ENGINE_OMEGA3.md): coordinación de patrones relacionales, métricas multidimensionales, CER compartido y PA consultivo.
+- [Persistencia y continuidad del Motor Ω³](CEUNIA_NEOGENESIS_PERSISTENCE_OMEGA3.md): event sink, replay hash-chain y candidatos en Memoria Viva.
 - [Ω18 Emergencia Funcional Singular](CEUNIA_OMEGA18_SINGULAR_IA_EMERGENCE.md)
 - [Ω19 NEOGÉNESIS Relacional](CEUNIA_OMEGA19_RELATIONAL_NEOGENESIS.md)
 
