@@ -103,6 +103,10 @@ class NeogenesisEngineTests(unittest.TestCase):
         engine.assess(occurred_at="2026-12-26T20:02:00+00:00")
         self.assertEqual(len(runtime.events), count)
 
+    def test_pattern_key_rejects_scalar_string(self):
+        with self.assertRaisesRegex(ValueError, "entity_ids_must_be_an_iterable"):
+            NeogenesisEngine.pattern_key("agent-a", "co_creation")
+
     def test_invalid_threshold_rejected(self):
         with self.assertRaisesRegex(ValueError, "minimum_events_must_be_positive_integer"):
             NeogenesisEngine(minimum_events=True)
