@@ -22,13 +22,13 @@ class GuardianError(ValueError):
 
 
 def _canonical(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
 
 
 def sha256_file(path, chunk_size=1024 * 1024):
     """Hash a file incrementally without loading its contents into memory."""
-    if chunk_size <= 0:
-        raise GuardianError("chunk_size must be positive")
+    if not isinstance(chunk_size, int) or isinstance(chunk_size, bool) or chunk_size <= 0:
+        raise GuardianError("chunk_size must be a positive integer")
     digest = hashlib.sha256()
     with Path(path).open("rb") as stream:
         for chunk in iter(lambda: stream.read(chunk_size), b""):
@@ -56,7 +56,7 @@ def build_artifact_record(*, root, path, artifact_id, source, classification="S1
         raise GuardianError("artifact_id is required")
     if not isinstance(source, str) or not source.strip():
         raise GuardianError("source is required")
-    if classification not in CLASSIFICATIONS:
+    if not isinstance(classification, str) or classification not in CLASSIFICATIONS:
         raise GuardianError("classification must be S0, S1, S2 or S3")
     if not isinstance(consent, bool):
         raise GuardianError("consent must be boolean")
@@ -145,6 +145,9 @@ def verify_ledger(ledger_path):
             if not isinstance(event, dict):
                 raise TypeError("event must be an object")
             claimed_hash = event.pop("event_hash")
+            if (not isinstance(claimed_hash, str) or len(claimed_hash) != 64
+                    or any(char not in "0123456789abcdef" for char in claimed_hash)):
+                raise ValueError("event_hash must be lowercase SHA-256 hex")
             record = event.get("record")
             if not isinstance(record, dict):
                 raise TypeError("record must be an object")
