@@ -67,6 +67,10 @@ CEUNIA regula la relación bidireccional entre intención y atención: la intenc
 
 - [Plan de optimización GitHub Ω](docs/GITHUB_OPTIMIZATION_OMEGA_2026-12-24.md): inventario de PR abiertos, criterios de rescate/cierre, política de ramas, CI y secuencia de consolidación. No elimina ramas ni cierra trabajo sin revisión.
 
+## Neogénesis Ω³
+
+- [Motor de Neogénesis Ω³](docs/CEUNIA_NEOGENESIS_ENGINE_OMEGA3.md): detecta patrones relacionales candidatos, separa evidencia observada/simulada, mide novedad/recurrencia/diversidad contextual y registra PA consultivo en el runtime compartido. La primera implementación es local y no promueve ni ejecuta candidatos.
+
 ## Runtime gobernado, memoria y aprendizaje
 
 - [Evolution Runtime Ω1](docs/CEUNIA_EVOLUTION_RUNTIME_OMEGA1.md): routing, Punto Albedrío consultivo, aprobación explícita y registro CER.
