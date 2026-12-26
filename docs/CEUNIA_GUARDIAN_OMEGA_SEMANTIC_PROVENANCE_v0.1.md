@@ -54,7 +54,7 @@ Each artifact record includes:
 - provenance gaps/flags;
 - authorship conclusion fixed to NOT_ASSESSED.
 
-The JSONL ledger chains events by digest and verifies internal consistency. It is not externally immutable, does not authenticate a custodian and cannot prove original creation time. Current hardening gaps include artifact-ID uniqueness across a registry, file re-hashing against prior records, cross-process append locking and external anchoring.
+The JSONL ledger chains events by digest, verifies the full chain before append, rejects duplicate artifact IDs, uses POSIX cross-process writer locking and fsync, and verifies registered files against their recorded size and SHA-256. These controls improve local integrity but do not provide external immutability, custodian authentication, trusted creation time, external anchoring, encryption, backup or secure deletion.
 
 ## 5. Phase B: explainable local concept comparison
 
@@ -80,14 +80,12 @@ Every result includes per-field scores, matched terms, evidence-token count and 
 
 ## 6. Hand-curated retrieval benchmark
 
-Fixture: `experiments/guardian_omega/guardian_review_benchmark_v0_1.json`  
+Fixture: `experiments/guardian_omega/guardian_review_benchmark_v0_2.json` (nine cases)  
 Runner: `experiments/guardian_omega/run_review_benchmark.py`
 
-The fixture contains six illustrative pairs covering distinctive overlap, related paraphrase with shared structure, generic-vocabulary false-positive probing, unrelated domains, translation without shared vocabulary and a common public concept.
+The v0.2 fixture covers distinctive overlap, paraphrase with shared structure, generic-vocabulary false-positive probes, unrelated domains, translation without shared vocabulary, public/common concepts, independent parallel design and licensed reuse. The runner reports candidate precision/recall, candidate coverage, positive and negative abstentions, per-case evidence and matched terms. It deliberately leaves specificity unavailable because the comparator has no explicit negative-decision state; abstention is not a negative verdict.
 
-The runner reports a confusion matrix, precision, recall, specificity, abstention count/rate and per-case matched terms. The labels mean only "candidate retrieval expected for human review"; they do not mean common authorship or copying.
-
-**Critical limitation:** this is a tiny, hand-curated synthetic fixture, not an independently labelled, representative or externally validated dataset. Its metrics are descriptive smoke-test outputs only. They must not be presented as real-world performance, calibrated confidence or evidence of authorship. The fixture is designed to reveal failure modes, not to certify the detector.
+**Observed CI result for the exact PR head `d77ef702481b0c1b526ccde036b6459596a02ad4`:** 9 cases; 5 true-positive candidate retrievals; 2 false-positive candidate retrievals; 0 positive abstentions; 2 negative abstentions; precision 0.7143; recall 1.0; candidate coverage 0.7778; specificity unavailable. These figures describe only this tiny synthetic tuning fixture. They are not externally validated, independently adjudicated, held-out, calibrated or representative. They must not be presented as real-world performance, confidence, authorship evidence or proof of copying. The fixture is designed to expose behavior and failure modes, not certify the detector.
 
 Next benchmark expansion must include independent reviewers, adjudicated disagreements, larger samples, held-out evaluation, paraphrases, translations, common/public-domain material, collaboration, licensed derivatives and independently created examples. Report precision@k, recall, false-positive rate, false-negative rate, abstention, reviewer agreement and subgroup/language performance. Do not tune and report on the same examples.
 
@@ -151,10 +149,10 @@ Safeguards:
 ## 11. Acceptance criteria and roadmap
 
 **Phase A hardening**
-- enforce artifact-ID uniqueness;
-- verify current file digest against its registered record;
-- handle malformed ledgers and concurrent writes safely;
-- define external anchoring and key custody.
+- [x] enforce artifact-ID uniqueness;
+- [x] verify current file digest against its registered record;
+- [x] reject malformed ledgers and serialize POSIX concurrent writes safely;
+- [ ] define external anchoring and key custody.
 
 **Phase B validation**
 - expand the hand-curated fixture into a reviewer-adjudicated benchmark;
