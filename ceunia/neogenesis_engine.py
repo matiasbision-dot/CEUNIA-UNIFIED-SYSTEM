@@ -184,14 +184,17 @@ class NeogenesisEngine:
                 ))
                 self._ids.add(source_event_id)
             if event.kind == "evaluation" and event.event_id.endswith("-evaluation"):
-                base_id = event.event_id[:-len("-evaluation")]
                 try:
                     summary = json.loads(event.content)
                 except json.JSONDecodeError:
                     summary = {}
-                is_candidate = summary.get("status") == PatternStatus.CANDIDATE_REQUIRES_HUMAN_REVIEW.value
-                if not is_candidate or base_id in candidate_base_ids:
-                    self._assessment_ids.add(base_id)
+                if "pattern_key" in summary and summary.get("status") in {
+                    item.value for item in PatternStatus
+                }:
+                    base_id = event.event_id[:-len("-evaluation")]
+                    is_candidate = summary.get("status") == PatternStatus.CANDIDATE_REQUIRES_HUMAN_REVIEW.value
+                    if not is_candidate or base_id in candidate_base_ids:
+                        self._assessment_ids.add(base_id)
 
     def review_candidate(
         self, memory_id: str, *, reviewer: str, decision: str,
