@@ -7,12 +7,12 @@ from ceunia.neogenesis_engine import NeogenesisEngine, NeogenesisObservation
 from ceunia.omega12_verifiable_memory import VerifiableMemory
 
 
-def add_candidate(engine, prefix, entities, start_second):
+def add_candidate(engine, prefix, entities, start_second, minute=1):
     for offset, context in enumerate(("catalog-a", "catalog-b", "catalog-c")):
         second = start_second + offset
         engine.ingest(NeogenesisObservation(
             event_id=f"{prefix}-{offset}",
-            occurred_at=f"2026-12-26T20:01:{second:02d}+00:00",
+            occurred_at=f"2026-12-26T20:{minute:02d}:{second:02d}+00:00",
             entity_ids=entities,
             relation_type="co_creation",
             context_id=f"{prefix}-{context}",
@@ -22,7 +22,7 @@ def add_candidate(engine, prefix, entities, start_second):
             provenance="observed",
         ))
     return engine.assess(
-        occurred_at=f"2026-12-26T20:02:{start_second:02d}+00:00"
+        occurred_at=f"2026-12-26T20:{minute + 1:02d}:{start_second:02d}+00:00"
     )[0]
 
 
@@ -114,14 +114,14 @@ class NeogenesisCatalogTests(unittest.TestCase):
             first_id, reviewer="reviewer-omega",
             rationale="Adopt first pattern.", occurred_at="2026-12-26T20:03:00+00:00",
         )
-        add_candidate(self.engine, "candidate-two", ("agent-c", "agent-d"), 10)
+        add_candidate(self.engine, "candidate-two", ("agent-c", "agent-d"), 10, minute=5)
         candidates = self.engine.list_candidates(statuses=("candidate",))
         second_id = next(item["memory_id"] for item in candidates
                          if item["memory_id"] != first_id)
         self.approve(second_id)
         second = self.engine.adopt_candidate(
             second_id, reviewer="reviewer-omega",
-            rationale="Adopt second pattern.", occurred_at="2026-12-26T20:04:00+00:00",
+            rationale="Adopt second pattern.", occurred_at="2026-12-26T20:07:00+00:00",
         )
         self.assertEqual(second["version"], 2)
         self.assertEqual(set(second["pattern_keys"]),
