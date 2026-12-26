@@ -102,6 +102,28 @@ class NeogenesisPersistenceTests(unittest.TestCase):
         self.assertEqual(stored, 2)
         self.assertTrue(self.ledger.verify()["valid"])
 
+    def test_runtime_sink_failure_blocks_in_memory_append(self):
+        def fail_sink(event, sequence):
+            raise OSError("ledger unavailable")
+        runtime = NeogenesisRuntime(event_sink=fail_sink)
+        with self.assertRaisesRegex(OSError, "ledger unavailable"):
+            runtime.observe(
+                event_id="sink-failure", occurred_at="2026-12-26T20:00:00+00:00",
+                content="must not append without durable write",
+                evidence_level=EvidenceLevel.PROVISIONAL,
+            )
+        self.assertEqual(runtime.events, ())
+
+    def test_persisting_same_runtime_event_is_idempotent(self):
+        engine = NeogenesisEngine(memory_engine=self.memory)
+        engine.ingest(observation(1, "context-a"))
+        event = engine.runtime.events[0]
+        engine.persistence.persist_event(event, 0)
+        count = self.ledger.db.execute(
+            "SELECT COUNT(*) FROM events WHERE event_type='NEOGENESIS_RUNTIME_EVENT'"
+        ).fetchone()[0]
+        self.assertEqual(count, 1)
+
     def test_candidate_review_uses_living_memory_status(self):
         engine = NeogenesisEngine(memory_engine=self.memory)
         self.make_candidate(engine)
