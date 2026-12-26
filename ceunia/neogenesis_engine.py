@@ -220,6 +220,7 @@ class NeogenesisEngine:
         # Entity identifiers never enter the shared CER payload.
         payload = {
             "component": "neogenesis_engine_omega3",
+            "source_event_id": observation.event_id,
             "pattern_key": key,
             "relation_type": observation.relation_type,
             "context_id": observation.context_id,
@@ -238,7 +239,17 @@ class NeogenesisEngine:
             evidence_level=level,
             evidence_refs=(observation.evidence_ref,),
         )
-        self._observations.append(observation)
+        self._observations.append(StoredObservation(
+            event_id=observation.event_id,
+            occurred_at=observation.occurred_at,
+            pattern_key=key,
+            relation_type=observation.relation_type,
+            context_id=observation.context_id,
+            outcome=observation.outcome,
+            evidence_ref=observation.evidence_ref,
+            provenance=observation.provenance,
+            entity_count=len(observation.entity_ids),
+        ))
         self._ids.add(observation.event_id)
 
     def assess(self, *, occurred_at: str,
@@ -247,8 +258,7 @@ class NeogenesisEngine:
             raise ValueError("event_prefix_required_and_trimmed")
         groups: dict[str, list[NeogenesisObservation]] = {}
         for item in self._observations:
-            key = self.pattern_key(item.entity_ids, item.relation_type)
-            groups.setdefault(key, []).append(item)
+            groups.setdefault(item.pattern_key, []).append(item)
 
         assessments = []
         for key, records in sorted(groups.items()):
