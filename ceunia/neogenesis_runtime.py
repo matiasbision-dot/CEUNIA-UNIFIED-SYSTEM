@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from enum import Enum
 import hashlib
 import json
-from typing import Iterable
+from typing import Callable, Iterable
 
 GENESIS_HASH = "0" * 64
 
@@ -84,9 +84,28 @@ def _canonical_hash(fields: dict) -> str:
 class NeogenesisRuntime:
     """Append-only, hash-chained evolution log with chronological PA checkpoints."""
 
-    def __init__(self) -> None:
+    def __init__(self, event_sink: Callable[[EvolutionEvent, int], None] | None = None) -> None:
+        if event_sink is not None and not callable(event_sink):
+            raise ValueError("event_sink_must_be_callable")
         self._events: list[EvolutionEvent] = []
         self._ids: set[str] = set()
+        self._event_sink = event_sink
+
+    def attach_event_sink(
+        self,
+        event_sink: Callable[[EvolutionEvent, int], None],
+        *,
+        replay_existing: bool = False,
+    ) -> None:
+        """Attach a durable event sink; existing events are replayed only when requested."""
+        if not callable(event_sink):
+            raise ValueError("event_sink_must_be_callable")
+        if self._event_sink is not None and self._event_sink != event_sink:
+            raise ValueError("event_sink_already_attached")
+        if replay_existing:
+            for sequence, event in enumerate(self._events):
+                event_sink(event, sequence)
+        self._event_sink = event_sink
 
     @property
     def events(self) -> tuple[EvolutionEvent, ...]:
@@ -139,6 +158,9 @@ class NeogenesisRuntime:
         }
         digest = _canonical_hash(fields)
         event = EvolutionEvent(**fields, digest=digest)
+        # Persist before mutating the in-memory chain. A sink failure blocks the append.
+        if self._event_sink is not None:
+            self._event_sink(event, len(self._events))
         self._events.append(event)
         self._ids.add(event_id)
         return event
