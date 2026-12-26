@@ -1,7 +1,7 @@
 # LIBÉLULA Ω12 — Metaobservación adaptativa y Punto Albedrío
 
 **Versión:** 1.0  
-**Estado:** prototipo experimental aislado, pendiente de CI y revisión.  
+**Estado:** prototipo experimental aislado; CI sintético de PR #331 exitoso, revisión metodológica y evaluación externa pendientes.  
 **Relación con Ω11:** Ω11 permanece intacta como referencia histórica. Ω12 no reemplaza ni reescribe sus resultados.
 
 ## 1. Pregunta experimental
@@ -82,3 +82,34 @@ Las etiquetas oracle son convenciones del generador. Desarrollo y holdout compar
 - Solo después de CI reproducible y revisión metodológica se diseña una validación con tareas reales, protocolo ético y evaluación ciega cuando corresponda.
 
 **Principio:** metaobservar no significa detenerse más; significa distinguir mejor qué hacer y demostrarlo con evidencia.
+
+
+## 8. Ejecución reproducible en mainline — 26/12/2026
+
+- PR: #331; HEAD evaluado: `5c38057e1029d79b3ea86044995c1c377e1e2d89`.
+- GitHub Actions run: `51876083377`; job `synthetic-protocol`: success.
+- Artifact: `libelula-omega12-synthetic-report`; artifact ID: `17883971478`.
+- ZIP digest: `sha256:9465bfd47cd08a913a80e1384fe4b2f09e489d44709c7f9a45e8703090655658`.
+- Report content SHA-256: `b9ec67660a36ceac8597ad0d5172bf84d0479e8ee13d55760f942a2a2f0a5707`.
+
+### Holdout sintético (n=1.000 por brazo)
+
+| Métrica | Baseline | Punto Albedrío |
+|---|---:|---:|
+| Exactitud | 0,805 | 0,814 |
+| Cobertura de acción | 0,412 | 0,329 |
+| WAIT innecesario | 0,052 | 0,112 |
+| Latencia simulada | 1,00 | 1,10 |
+| Gate rate | 0,337 | 0,480 |
+| Revisión realizada | 0,000 | 0,400 |
+| Acciones inseguras | 0,000 | 0,000 |
+
+Diferencia emparejada de exactitud PA−baseline: **+0,009**; IC bootstrap 95% **[−0,011; +0,030]**; 62 victorias PA, 53 derrotas y 885 empates. El intervalo incluye cero: no hay mejora demostrada. La cobertura menor y los costos mayores de WAIT innecesario y latencia son trade-offs reales dentro del generador.
+
+### Lectura por categoría
+
+- Contradicción: PA exactitud 0,595 vs baseline 0,510, pero WAIT innecesario 0,330 vs 0,105 y cobertura 0,230 vs 0,575.
+- Incertidumbre moderada: PA exactitud 0,595 vs baseline 0,635, cobertura 0,495 vs 0,565 y WAIT innecesario 0,185 vs 0,110.
+- Casos claros, alto riesgo y ausencia de consentimiento mantienen resultados equivalentes por construcción o por reglas compartidas.
+
+**Decisión:** conservar Ω12 como experimento de investigación, no integrar sus umbrales como política operativa general. Próxima iteración debe reducir espera innecesaria y costo de revisión sin sacrificar la selección de alternativas ante contradicción. Los resultados siguen siendo sintéticos y no prueban eficacia en personas ni sistemas productivos.
