@@ -77,6 +77,19 @@ class NeogenesisObservation:
 
 
 @dataclass(frozen=True)
+class StoredObservation:
+    event_id: str
+    occurred_at: str
+    pattern_key: str
+    relation_type: str
+    context_id: str
+    outcome: str
+    evidence_ref: str
+    provenance: str
+    entity_count: int
+
+
+@dataclass(frozen=True)
 class PatternAssessment:
     pattern_key: str
     status: PatternStatus
@@ -127,6 +140,52 @@ class NeogenesisEngine:
         self._ids: set[str] = set()
         self._assessment_ids: set[str] = set()
         self._restore_engine_state()
+
+    def _restore_engine_state(self) -> None:
+        for event in self.runtime.events:
+            if event.kind == "observation":
+                try:
+                    payload = json.loads(event.content)
+                except json.JSONDecodeError:
+                    continue
+                if payload.get("component") != "neogenesis_engine_omega3":
+                    continue
+                if payload.get("event") == "candidate_persisted":
+                    continue
+                source_event_id = payload.get("source_event_id")
+                if not isinstance(source_event_id, str) or not source_event_id:
+                    continue
+                evidence_ref = event.evidence_refs[0] if event.evidence_refs else ""
+                self._observations.append(StoredObservation(
+                    event_id=source_event_id,
+                    occurred_at=event.occurred_at,
+                    pattern_key=payload["pattern_key"],
+                    relation_type=payload["relation_type"],
+                    context_id=payload["context_id"],
+                    outcome=payload["outcome"],
+                    evidence_ref=evidence_ref,
+                    provenance=payload["provenance"],
+                    entity_count=payload["entity_count"],
+                ))
+                self._ids.add(source_event_id)
+            if event.kind == "evaluation" and event.event_id.endswith("-evaluation"):
+                self._assessment_ids.add(event.event_id[:-len("-evaluation")])
+
+    def review_candidate(
+        self, memory_id: str, *, reviewer: str, decision: str,
+        rationale: str, evidence_refs: Iterable[str] = (),
+    ) -> dict:
+        if self.persistence is None:
+            raise RuntimeError("persistent_living_memory_required")
+        return self.persistence.review_candidate(
+            memory_id, reviewer=reviewer, decision=decision,
+            rationale=rationale, evidence_refs=evidence_refs,
+        )
+
+    def verify_persistence(self) -> dict:
+        if self.persistence is None:
+            raise RuntimeError("persistent_living_memory_required")
+        return self.persistence.verify()
 
     @staticmethod
     def pattern_key(entity_ids: Iterable[str], relation_type: str) -> str:
