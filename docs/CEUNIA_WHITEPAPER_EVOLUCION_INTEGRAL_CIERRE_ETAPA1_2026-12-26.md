@@ -498,7 +498,7 @@ La primera etapa no debe definirse como “tener todos los módulos”. Debe def
 | G7 Despliegue | Staging/producción, healthcheck, observabilidad y rollback | Verificación pendiente |
 | G8 Evidencia | Informe de aceptación con hashes, logs, versiones y limitaciones | Este documento inicia la consolidación; falta ejecución final |
 
-**No se declara etapa 1 cerrada mientras G2, G4, G5, G6 y G7 no tengan evidencia suficiente.**
+**No se declara etapa 1 cerrada hasta que los ocho gates estén aceptados con evidencia suficiente. En particular, G2, G4, G5, G6 y G7 son brechas de cierre prioritarias; G1, G3 y G8 también deben pasar de parcial a aceptación documentada.**
 
 ## 10.3 Orden de ejecución recomendado
 
