@@ -333,6 +333,29 @@ class NeogenesisEngine:
                     trigger="neogenesis_engine_omega3_candidate",
                     alternatives=("retain_as_candidate", "request_review", "reject_candidate"),
                 )
+                if self.persistence is not None:
+                    candidate = self.persistence.store_candidate(
+                        pattern_key=key,
+                        assessment=assessment.to_dict(),
+                        base_event_id=base_id,
+                        evidence_refs=refs,
+                    )
+                    link_payload = {
+                        "component": "neogenesis_engine_omega3",
+                        "event": "candidate_persisted",
+                        "pattern_key": key,
+                        "candidate_memory_id": candidate["memory_id"],
+                        "promotion_authorized": False,
+                        "execution_status": "not_executed",
+                    }
+                    self.runtime.observe(
+                        event_id=f"{base_id}-candidate-memory",
+                        occurred_at=occurred_at,
+                        content=json.dumps(link_payload, sort_keys=True, separators=(",", ":"),
+                                           ensure_ascii=False, allow_nan=False),
+                        evidence_level=EvidenceLevel.PROVISIONAL,
+                        evidence_refs=refs,
+                    )
             self._assessment_ids.add(base_id)
         return tuple(assessments)
 
