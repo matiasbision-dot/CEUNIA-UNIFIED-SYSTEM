@@ -1,8 +1,18 @@
 import hashlib
+import os
 import json
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
 import unittest
 from pathlib import Path
+
+
+def _append_concurrent_event(args):
+    ledger_path, artifact_id = args
+    from ceunia.guardian_omega import append_ledger_event
+    return append_ledger_event(
+        ledger_path, {"artifact_id": artifact_id, "source": "concurrency-test"}
+    )["event_hash"]
 
 from ceunia.guardian_omega import (
     GuardianError, append_ledger_event, build_artifact_record,
@@ -51,8 +61,16 @@ class GuardianOmegaTests(unittest.TestCase):
             outside.unlink(missing_ok=True)
 
     def test_invalid_classification_is_rejected(self):
-        with self.assertRaises(GuardianError):
-            self.make_record(classification="S4")
+        for classification in ("S4", [], None):
+            with self.subTest(classification=classification):
+                with self.assertRaises(GuardianError):
+                    self.make_record(classification=classification)
+
+    def test_invalid_chunk_size_is_rejected(self):
+        for chunk_size in (0, -1, True, 1.5):
+            with self.subTest(chunk_size=chunk_size):
+                with self.assertRaises(GuardianError):
+                    sha256_file(self.root / "original.txt", chunk_size=chunk_size)
 
     def test_registered_file_integrity_and_post_registration_change(self):
         record = self.make_record()
@@ -81,6 +99,18 @@ class GuardianOmegaTests(unittest.TestCase):
         ledger.write_text('{"broken": true}\n', encoding="utf-8")
         with self.assertRaises(GuardianError):
             append_ledger_event(ledger, self.make_record())
+
+    def test_concurrent_writers_preserve_unique_hash_chain(self):
+        if os.name != "posix":
+            self.skipTest("cross-process fcntl lock is POSIX-only")
+        ledger = self.root / "cer" / "concurrent.jsonl"
+        tasks = [(str(ledger), f"parallel-{index}") for index in range(8)]
+        with ProcessPoolExecutor(max_workers=4) as pool:
+            hashes = list(pool.map(_append_concurrent_event, tasks))
+        self.assertEqual(len(set(hashes)), 8)
+        self.assertEqual(
+            verify_ledger(ledger), {"valid": True, "events": 8, "error": None}
+        )
 
     def test_hash_chain_and_tamper_detection(self):
         ledger = self.root / "cer" / "guardian.jsonl"
