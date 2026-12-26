@@ -26,8 +26,16 @@ def evaluate_sensitive_release(
     All booleans must come from trusted session, policy and consent services,
     not from self-assertions in a chat message or imported document.
     """
-    if classification not in CLASSIFICATIONS:
+    if not isinstance(classification, str) or classification not in CLASSIFICATIONS:
         raise ValueError("classification must be S0, S1, S2 or S3")
+    boolean_fields = (
+        "identity_match", "authenticated", "session_fresh", "authorized",
+        "consent_recorded", "purpose_match", "context_consistent",
+        "step_up_verified", "independent_approval",
+    )
+    for field in boolean_fields:
+        if not isinstance(locals()[field], bool):
+            raise ValueError(f"{field} must be boolean")
 
     contradictions = []
     holds = []
