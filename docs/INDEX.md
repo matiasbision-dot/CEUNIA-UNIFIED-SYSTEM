@@ -16,6 +16,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Fundamentos, arquitectura y gobierno
 
+- [White Paper de Evolución Integral y cierre de Etapa 1 (26-12-2026)](CEUNIA_WHITEPAPER_EVOLUCION_INTEGRAL_CIERRE_ETAPA1_2026-12-26.md): síntesis de la jornada, arquitectura, manifiesto, auditoría y puertas de aceptación.
+
 - [Executive Brief CEUNIA Ω∞ × ONECLICK (25-12-2026)](CEUNIA_OMEGA_ONECLICK_EXECUTIVE_BRIEF_V1_1_2026-12-25.md): síntesis ejecutiva, estado verificable, decisiones y hoja de ruta.
 
 - [Marco de Metaexperiencia, Singularidad Objetiva e Introspección Metacognitiva](../METAEXPERIENCIA-SINGULAR-OBJECTIVITY.md)
