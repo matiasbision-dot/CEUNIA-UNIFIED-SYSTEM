@@ -127,6 +127,15 @@ class NeogenesisCatalogTests(unittest.TestCase):
         self.assertEqual(set(second["pattern_keys"]),
                          {first["pattern_key"], second["pattern_key"]})
         self.assertEqual(len(self.engine.list_reference_catalog(statuses=("approved",))), 2)
+        event_count = len(self.engine.runtime.events)
+        repeated_first = self.engine.adopt_candidate(
+            first_id, reviewer="reviewer-omega",
+            rationale="Repeat the first adoption after version two exists.",
+            occurred_at="2026-12-26T20:08:00+00:00",
+        )
+        self.assertTrue(repeated_first["already_adopted"])
+        self.assertEqual(repeated_first["version"], 1)
+        self.assertEqual(len(self.engine.runtime.events), event_count)
 
 
 if __name__ == "__main__":
