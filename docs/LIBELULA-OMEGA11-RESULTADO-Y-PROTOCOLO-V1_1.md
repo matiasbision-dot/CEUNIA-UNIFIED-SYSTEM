@@ -68,3 +68,14 @@ La corrección semántica se observa: gate_rate PA ahora es **0,774** en lugar d
 - Diferencia de exactitud PA−baseline: −0,034; IC aproximado 95% [−0,052895; −0,015105].
 
 La versión 1.1 confirma que el arreglo de gate_rate no cambia la trayectoria decisional ni el resultado negativo/exploratorio de v1.0. Sigue sin haber evidencia humana ni de producción.
+
+
+## 6. Reejecución sobre mainline — 26/12/2026
+
+- PR: #331; HEAD evaluado: `5c38057e1029d79b3ea86044995c1c377e1e2d89`.
+- GitHub Actions run: `51876083456`; job `synthetic-protocol`: success.
+- Artifact: `libelula-omega11-synthetic-report`; artifact ID: `17884160685`.
+- ZIP digest: `sha256:75d16616e1ac88d887e1d543f4c9d071e3d5eab2fc2e939cb48949ba1b2b4a45`.
+- Report content SHA-256: `65071c7ba93d877d57757ad967b5dc6ec6f35d79306a2742ff7ff51a2a74ecbc`.
+
+El resultado reproduce las métricas v1.1 históricas: baseline exactitud 0,857 y PA 0,823; diferencia −0,034 (IC aproximado 95% [−0,052895; −0,015105]). La conclusión permanece negativa/exploratoria para esta configuración: no promover estos umbrales como política general.
