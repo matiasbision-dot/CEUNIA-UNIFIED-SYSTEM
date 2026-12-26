@@ -92,6 +92,32 @@ class NeogenesisCatalogTests(unittest.TestCase):
         ledger2.close()
         self.ledger = VerifiableMemory(self.path)
 
+    def test_first_catalog_version_preserves_configured_baseline_patterns(self):
+        self.engine = NeogenesisEngine(
+            memory_engine=self.memory,
+            reference_patterns=("baseline-pattern-omega",),
+        )
+        memory_id, candidate_content = self.candidate_memory_id()
+        self.approve(memory_id)
+        import json
+        candidate_pattern = json.loads(candidate_content)["pattern_key"]
+        result = self.engine.adopt_candidate(
+            memory_id,
+            reviewer="reviewer-omega",
+            rationale="Preserve the configured historical reference baseline.",
+            occurred_at="2026-12-26T20:03:00+00:00",
+        )
+        self.assertEqual(set(result["pattern_keys"]),
+                         {"baseline-pattern-omega", candidate_pattern})
+        self.ledger.close()
+        ledger2 = VerifiableMemory(self.path)
+        memory2 = LivingMemoryEngine(ledger2)
+        restored = NeogenesisEngine(memory_engine=memory2)
+        self.assertIn("baseline-pattern-omega", restored.reference_patterns)
+        self.assertIn(candidate_pattern, restored.reference_patterns)
+        ledger2.close()
+        self.ledger = VerifiableMemory(self.path)
+
     def test_adoption_is_idempotent(self):
         memory_id, _ = self.candidate_memory_id()
         self.approve(memory_id)
