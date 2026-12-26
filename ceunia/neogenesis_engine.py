@@ -160,7 +160,7 @@ class NeogenesisEngine:
                     payload = json.loads(event.content)
                 except json.JSONDecodeError:
                     continue
-                if payload.get("component") != "neogenesis_engine_omega3":
+                if not isinstance(payload, dict) or payload.get("component") != "neogenesis_engine_omega3":
                     continue
                 if payload.get("event") == "candidate_persisted":
                     base_id = payload.get("base_event_id")
@@ -188,7 +188,7 @@ class NeogenesisEngine:
                     summary = json.loads(event.content)
                 except json.JSONDecodeError:
                     summary = {}
-                if "pattern_key" in summary and summary.get("status") in {
+                if isinstance(summary, dict) and "pattern_key" in summary and summary.get("status") in {
                     item.value for item in PatternStatus
                 }:
                     base_id = event.event_id[:-len("-evaluation")]
