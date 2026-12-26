@@ -202,6 +202,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 - [Motor de Neogénesis Ω³](CEUNIA_NEOGENESIS_ENGINE_OMEGA3.md): coordinación de patrones relacionales, métricas multidimensionales, CER compartido y PA consultivo.
 - [Persistencia y continuidad del Motor Ω³](CEUNIA_NEOGENESIS_PERSISTENCE_OMEGA3.md): event sink, replay hash-chain y candidatos en Memoria Viva.
+- [Catálogo y adopción neogenética Ω³](CEUNIA_NEOGENESIS_CATALOG_OMEGA3.md): aprobación separada de adopción, versiones append-only y carga del catálogo aprobado.
 - [Ω18 Emergencia Funcional Singular](CEUNIA_OMEGA18_SINGULAR_IA_EMERGENCE.md)
 - [Ω19 NEOGÉNESIS Relacional](CEUNIA_OMEGA19_RELATIONAL_NEOGENESIS.md)
 
