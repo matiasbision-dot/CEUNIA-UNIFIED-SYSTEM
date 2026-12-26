@@ -193,7 +193,7 @@ class NeogenesisEngine:
                 }:
                     base_id = event.event_id[:-len("-evaluation")]
                     is_candidate = summary.get("status") == PatternStatus.CANDIDATE_REQUIRES_HUMAN_REVIEW.value
-                    if not is_candidate or base_id in candidate_base_ids:
+                    if not is_candidate or self.persistence is None or base_id in candidate_base_ids:
                         self._assessment_ids.add(base_id)
 
     def review_candidate(
