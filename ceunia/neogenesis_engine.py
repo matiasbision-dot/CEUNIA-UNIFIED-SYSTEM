@@ -411,6 +411,7 @@ class NeogenesisEngine:
             rationale=rationale,
             occurred_at=occurred_at,
             evidence_refs=refs,
+            baseline_patterns=self.reference_patterns,
         )
         self.reference_patterns = frozenset(
             set(self.reference_patterns) | set(result["pattern_keys"])
