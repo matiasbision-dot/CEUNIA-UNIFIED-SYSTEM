@@ -221,6 +221,9 @@ class NeogenesisLedgerAdapter:
         occurred_at: str,
         evidence_refs: Iterable[str] = (),
     ) -> dict:
+        extra_refs = tuple(evidence_refs)
+        if any(not isinstance(ref, str) or not ref.strip() for ref in extra_refs):
+            raise ValueError("evidence_refs_must_be_nonempty_strings")
         candidate = self.memory_engine.get(memory_id)
         if candidate.get("status") != "approved":
             raise ValueError("candidate_must_be_approved_before_adoption")
@@ -251,6 +254,7 @@ class NeogenesisLedgerAdapter:
                 "version": latest_approved[0],
                 "pattern_key": pattern_key,
                 "pattern_keys": tuple(sorted(current_patterns)),
+                "candidate_memory_id": memory_id,
                 "already_adopted": True,
             }
 
@@ -268,7 +272,7 @@ class NeogenesisLedgerAdapter:
             version = max_version + 1
             pattern_keys = sorted(current_patterns | {pattern_key})
             refs = tuple(dict.fromkeys(
-                tuple(candidate.get("evidence_refs", ())) + tuple(evidence_refs)
+                tuple(candidate.get("evidence_refs", ())) + extra_refs
             ))
             catalog_payload = {
                 "schema": CATALOG_SCHEMA,
@@ -297,13 +301,14 @@ class NeogenesisLedgerAdapter:
             reviewer=reviewer,
             decision="approve",
             rationale=rationale,
-            evidence_refs=tuple(evidence_refs),
+            evidence_refs=extra_refs,
         )
         return {
             "catalog_memory_id": catalog_record["memory_id"],
             "version": version,
             "pattern_key": pattern_key,
             "pattern_keys": tuple(sorted(current_patterns | {pattern_key})),
+            "candidate_memory_id": memory_id,
             "already_adopted": False,
             "record": approved_record,
         }
