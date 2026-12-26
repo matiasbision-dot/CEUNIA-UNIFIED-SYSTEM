@@ -390,5 +390,26 @@ class NeogenesisEngine:
             self._assessment_ids.add(base_id)
         return tuple(assessments)
 
+    def list_candidates(self, *, statuses=("candidate", "approved", "quarantined", "deprecated"),
+                        limit: int = 1000) -> list[dict]:
+        if self.persistence is None:
+            raise RuntimeError("persistent_living_memory_required")
+        return self.persistence.list_candidates(statuses=statuses, limit=limit)
+
+    def verify_integrity(self) -> dict:
+        runtime_valid = self.runtime.verify_chain()
+        if self.persistence is None:
+            return {
+                "valid": runtime_valid,
+                "runtime_chain_valid": runtime_valid,
+                "persistence": "not_configured",
+            }
+        ledger = self.persistence.verify()
+        return {
+            "valid": runtime_valid and ledger.get("valid") is True,
+            "runtime_chain_valid": runtime_valid,
+            "ledger": ledger,
+        }
+
     def verify_chain(self) -> bool:
         return self.runtime.verify_chain()
