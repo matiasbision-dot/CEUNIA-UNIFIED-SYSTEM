@@ -14,6 +14,7 @@ from .neogenesis_runtime import NeogenesisRuntime
 
 RUNTIME_EVENT_SCHEMA = "CEUNIA_NEOGENESIS_RUNTIME_EVENT_V1"
 CANDIDATE_SCHEMA = "CEUNIA_NEOGENESIS_CANDIDATE_V1"
+CATALOG_SCHEMA = "CEUNIA_NEOGENESIS_REFERENCE_CATALOG_V1"
 
 
 def _canonical(value: object) -> str:
@@ -183,6 +184,129 @@ class NeogenesisLedgerAdapter:
             statuses=tuple(statuses),
             limit=limit,
         )
+
+    def list_catalogs(self, *, statuses=("observed", "approved"),
+                      limit: int = 1000) -> list[dict]:
+        return self.memory_engine.retrieve(
+            CATALOG_SCHEMA,
+            tags=("neogenesis_omega3", "reference_catalog"),
+            memory_types=("fact",),
+            statuses=tuple(statuses),
+            limit=limit,
+        )
+
+    def load_reference_patterns(self) -> frozenset[str]:
+        catalogs = []
+        for record in self.list_catalogs(statuses=("approved",), limit=10000):
+            try:
+                payload = json.loads(record["content"])
+            except (TypeError, json.JSONDecodeError):
+                continue
+            if payload.get("schema") == CATALOG_SCHEMA and isinstance(payload.get("version"), int):
+                catalogs.append((payload["version"], payload))
+        if not catalogs:
+            return frozenset()
+        _, latest = max(catalogs, key=lambda item: item[0])
+        patterns = latest.get("pattern_keys", ())
+        if not isinstance(patterns, list) or any(not isinstance(x, str) or not x for x in patterns):
+            raise RuntimeError("invalid_neogenesis_reference_catalog")
+        return frozenset(patterns)
+
+    def adopt_candidate(
+        self,
+        memory_id: str,
+        *,
+        reviewer: str,
+        rationale: str,
+        occurred_at: str,
+        evidence_refs: Iterable[str] = (),
+    ) -> dict:
+        candidate = self.memory_engine.get(memory_id)
+        if candidate.get("status") != "approved":
+            raise ValueError("candidate_must_be_approved_before_adoption")
+        try:
+            candidate_payload = json.loads(candidate["content"])
+        except (TypeError, json.JSONDecodeError) as exc:
+            raise ValueError("candidate_payload_unavailable_or_invalid") from exc
+        if not isinstance(candidate_payload, dict) or candidate_payload.get("schema") != CANDIDATE_SCHEMA:
+            raise ValueError("memory_record_is_not_a_neogenesis_candidate")
+        pattern_key = candidate_payload.get("pattern_key")
+        if not isinstance(pattern_key, str) or not pattern_key:
+            raise ValueError("candidate_pattern_key_required")
+
+        catalogs = []
+        for record in self.list_catalogs(statuses=("observed", "approved"), limit=10000):
+            try:
+                payload = json.loads(record["content"])
+            except (TypeError, json.JSONDecodeError):
+                continue
+            if payload.get("schema") == CATALOG_SCHEMA and isinstance(payload.get("version"), int):
+                catalogs.append((payload["version"], record, payload))
+        approved = [(v, r, p) for v, r, p in catalogs if r.get("status") == "approved"]
+        latest_approved = max(approved, key=lambda item: item[0]) if approved else None
+        current_patterns = set(latest_approved[2].get("pattern_keys", ())) if latest_approved else set()
+        if pattern_key in current_patterns:
+            return {
+                "catalog_memory_id": latest_approved[1]["memory_id"],
+                "version": latest_approved[0],
+                "pattern_key": pattern_key,
+                "pattern_keys": tuple(sorted(current_patterns)),
+                "already_adopted": True,
+            }
+
+        pending = next(
+            ((v, r, p) for v, r, p in catalogs
+             if r.get("status") == "observed"
+             and p.get("candidate_memory_id") == memory_id
+             and p.get("adopted_pattern_key") == pattern_key),
+            None,
+        )
+        if pending:
+            version, catalog_record, catalog_payload = pending
+        else:
+            max_version = max((v for v, _, _ in catalogs), default=0)
+            version = max_version + 1
+            pattern_keys = sorted(current_patterns | {pattern_key})
+            refs = tuple(dict.fromkeys(
+                tuple(candidate.get("evidence_refs", ())) + tuple(evidence_refs)
+            ))
+            catalog_payload = {
+                "schema": CATALOG_SCHEMA,
+                "version": version,
+                "previous_version": latest_approved[0] if latest_approved else 0,
+                "pattern_keys": pattern_keys,
+                "adopted_pattern_key": pattern_key,
+                "candidate_memory_id": memory_id,
+                "occurred_at": occurred_at,
+                "rationale": rationale,
+                "promotion_authorized": True,
+                "execution_status": "not_executed",
+            }
+            catalog_record = self.memory_engine.store(
+                content=_canonical(catalog_payload),
+                memory_type="fact",
+                source="CEUNIA_NEOGENESIS_REFERENCE_CATALOG",
+                confidence=1.0,
+                tags=("neogenesis_omega3", "reference_catalog", f"version_{version}"),
+                evidence_refs=refs,
+                status="observed",
+                context="Versioned reference catalog; adoption is explicit and review-gated.",
+            )
+        approved_record = self.memory_engine.evaluate(
+            catalog_record["memory_id"],
+            reviewer=reviewer,
+            decision="approve",
+            rationale=rationale,
+            evidence_refs=tuple(evidence_refs),
+        )
+        return {
+            "catalog_memory_id": catalog_record["memory_id"],
+            "version": version,
+            "pattern_key": pattern_key,
+            "pattern_keys": tuple(sorted(current_patterns | {pattern_key})),
+            "already_adopted": False,
+            "record": approved_record,
+        }
 
     def verify(self) -> dict:
         return self.memory_engine.verify()
