@@ -142,6 +142,18 @@ class NeogenesisEngine:
         self._restore_engine_state()
 
     def _restore_engine_state(self) -> None:
+        candidate_base_ids = set()
+        if self.persistence is not None:
+            for record in self.persistence.list_candidates(
+                statuses=("candidate", "approved", "quarantined", "deprecated"),
+                limit=10000,
+            ):
+                try:
+                    payload = json.loads(record["content"])
+                except (TypeError, json.JSONDecodeError):
+                    continue
+                if payload.get("schema") == "CEUNIA_NEOGENESIS_CANDIDATE_V1":
+                    candidate_base_ids.add(payload.get("base_event_id"))
         for event in self.runtime.events:
             if event.kind == "observation":
                 try:
@@ -149,8 +161,6 @@ class NeogenesisEngine:
                 except json.JSONDecodeError:
                     continue
                 if payload.get("component") != "neogenesis_engine_omega3":
-                    continue
-                if payload.get("event") == "candidate_persisted":
                     continue
                 source_event_id = payload.get("source_event_id")
                 if not isinstance(source_event_id, str) or not source_event_id:
@@ -169,7 +179,14 @@ class NeogenesisEngine:
                 ))
                 self._ids.add(source_event_id)
             if event.kind == "evaluation" and event.event_id.endswith("-evaluation"):
-                self._assessment_ids.add(event.event_id[:-len("-evaluation")])
+                base_id = event.event_id[:-len("-evaluation")]
+                try:
+                    summary = json.loads(event.content)
+                except json.JSONDecodeError:
+                    summary = {}
+                is_candidate = summary.get("status") == PatternStatus.CANDIDATE_REQUIRES_HUMAN_REVIEW.value
+                if not is_candidate or base_id in candidate_base_ids:
+                    self._assessment_ids.add(base_id)
 
     def review_candidate(
         self, memory_id: str, *, reviewer: str, decision: str,
@@ -207,7 +224,7 @@ class NeogenesisEngine:
         return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
     @property
-    def observations(self) -> tuple[NeogenesisObservation, ...]:
+    def observations(self) -> tuple[StoredObservation, ...]:
         return tuple(self._observations)
 
     def ingest(self, observation: NeogenesisObservation) -> None:
@@ -256,7 +273,7 @@ class NeogenesisEngine:
                event_prefix: str = "neogenesis-omega3") -> tuple[PatternAssessment, ...]:
         if not isinstance(event_prefix, str) or not event_prefix.strip() or event_prefix != event_prefix.strip():
             raise ValueError("event_prefix_required_and_trimmed")
-        groups: dict[str, list[NeogenesisObservation]] = {}
+        groups: dict[str, list[StoredObservation]] = {}
         for item in self._observations:
             groups.setdefault(item.pattern_key, []).append(item)
 
@@ -306,54 +323,42 @@ class NeogenesisEngine:
             base_id = f"{event_prefix}-{key[:12]}-{fingerprint}"
             if base_id in self._assessment_ids:
                 continue
+            existing_event_ids = {event.event_id for event in self.runtime.events}
             content = json.dumps(assessment.to_dict(), sort_keys=True,
                                  separators=(",", ":"), ensure_ascii=False,
                                  allow_nan=False)
-            self.runtime.evaluate(
-                event_id=f"{base_id}-evaluation",
-                occurred_at=occurred_at,
-                content=content,
-                evidence_level=EvidenceLevel.PROVISIONAL,
-                evidence_refs=refs,
-            )
+            if f"{base_id}-evaluation" not in existing_event_ids:
+                self.runtime.evaluate(
+                    event_id=f"{base_id}-evaluation",
+                    occurred_at=occurred_at,
+                    content=content,
+                    evidence_level=EvidenceLevel.PROVISIONAL,
+                    evidence_refs=refs,
+                )
             if status == PatternStatus.CANDIDATE_REQUIRES_HUMAN_REVIEW:
-                self.runtime.hypothesize(
-                    event_id=f"{base_id}-hypothesis",
-                    occurred_at=occurred_at,
-                    content="A new recurring relation pattern may expand CEUNIA's possibility space.",
-                    evidence_refs=refs,
-                )
-                self.runtime.punto_albedrio(
-                    event_id=f"{base_id}-pa",
-                    occurred_at=occurred_at,
-                    decision=EvolutionDecision.WAIT,
-                    rationale="Candidate requires participant and human review before recognition or adoption.",
-                    evidence_refs=refs,
-                    initiator=PAInitiative.SYSTEM,
-                    trigger="neogenesis_engine_omega3_candidate",
-                    alternatives=("retain_as_candidate", "request_review", "reject_candidate"),
-                )
+                if f"{base_id}-hypothesis" not in existing_event_ids:
+                    self.runtime.hypothesize(
+                        event_id=f"{base_id}-hypothesis",
+                        occurred_at=occurred_at,
+                        content="A new recurring relation pattern may expand CEUNIA's possibility space.",
+                        evidence_refs=refs,
+                    )
+                if f"{base_id}-pa" not in existing_event_ids:
+                    self.runtime.punto_albedrio(
+                        event_id=f"{base_id}-pa",
+                        occurred_at=occurred_at,
+                        decision=EvolutionDecision.WAIT,
+                        rationale="Candidate requires participant and human review before recognition or adoption.",
+                        evidence_refs=refs,
+                        initiator=PAInitiative.SYSTEM,
+                        trigger="neogenesis_engine_omega3_candidate",
+                        alternatives=("retain_as_candidate", "request_review", "reject_candidate"),
+                    )
                 if self.persistence is not None:
-                    candidate = self.persistence.store_candidate(
+                    self.persistence.store_candidate(
                         pattern_key=key,
                         assessment=assessment.to_dict(),
                         base_event_id=base_id,
-                        evidence_refs=refs,
-                    )
-                    link_payload = {
-                        "component": "neogenesis_engine_omega3",
-                        "event": "candidate_persisted",
-                        "pattern_key": key,
-                        "candidate_memory_id": candidate["memory_id"],
-                        "promotion_authorized": False,
-                        "execution_status": "not_executed",
-                    }
-                    self.runtime.observe(
-                        event_id=f"{base_id}-candidate-memory",
-                        occurred_at=occurred_at,
-                        content=json.dumps(link_payload, sort_keys=True, separators=(",", ":"),
-                                           ensure_ascii=False, allow_nan=False),
-                        evidence_level=EvidenceLevel.PROVISIONAL,
                         evidence_refs=refs,
                     )
             self._assessment_ids.add(base_id)
