@@ -65,8 +65,11 @@ class NeogenesisCatalogTests(unittest.TestCase):
         self.assertEqual(self.engine.reference_patterns, frozenset())
 
     def test_approved_candidate_creates_versioned_catalog_and_reloads(self):
-        memory_id, _ = self.candidate_memory_id()
+        memory_id, candidate_content = self.candidate_memory_id()
         self.approve(memory_id)
+        import json
+        candidate_pattern = json.loads(candidate_content)["pattern_key"]
+        self.assertNotIn(candidate_pattern, self.engine.reference_patterns)
         result = self.engine.adopt_candidate(
             memory_id,
             reviewer="reviewer-omega",
