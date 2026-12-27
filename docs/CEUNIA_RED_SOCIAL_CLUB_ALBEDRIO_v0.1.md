@@ -67,7 +67,7 @@ Consent is scoped and revocable. Initial scopes include:
 
 Revoking consent blocks future operations in that scope. It does not silently delete already published content; deletion, export, retention and account closure require a dedicated user-controlled workflow before public launch.
 
-Private spaces are not discoverable to non-members through feeds. Public and members-only visibility are separately checked. This is an MVP access rule, not a substitute for production authorization, authentication or security review.
+Private spaces are not discoverable to non-members through feeds. Public and members-only visibility are separately checked. This is an MVP access rule, not a substitute for production authorization, authentication or security review. Participant IDs and consent calls are caller-supplied in this local prototype; they are not authenticated identity proofs. Use synthetic/local test identities only. Never expose this service to a network or real participants until authentication, server-side authorization, consent verification, moderation, deletion/export, retention, backup, encryption, rate limits and independent security review are implemented.
 
 ## 5. Data model
 
