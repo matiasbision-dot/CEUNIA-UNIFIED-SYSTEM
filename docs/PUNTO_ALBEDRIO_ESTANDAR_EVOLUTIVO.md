@@ -2,7 +2,6 @@
 
 **Versión:** 0.1  
 **Estado:** propuesta de diseño para revisión; no es un estándar adoptado ni una validación experimental.  
-**Rama de trabajo:** `feature/metacode-evolution-nasa-finance`  
 **Propósito:** convertir el Punto Albedrío en un control verificable para el avance de capacidades y responsabilidades de sistemas sociotécnicos CEUNIA.
 
 ## 1. Propósito y alcance
