@@ -53,6 +53,20 @@ class NeogenesisCatalogTests(unittest.TestCase):
             evidence_refs=("review-proof:1",),
         )
 
+    def test_startup_fails_closed_on_corrupt_approved_catalog(self):
+        self.memory.store(
+            content="not-json",
+            memory_type="fact",
+            source="CEUNIA_NEOGENESIS_REFERENCE_CATALOG",
+            confidence=1.0,
+            tags=("neogenesis_omega3", "reference_catalog"),
+            evidence_refs=(),
+            status="approved",
+            context="Corruption injection for fail-closed startup test.",
+        )
+        with self.assertRaisesRegex(RuntimeError, "invalid_neogenesis_reference_catalog_payload"):
+            NeogenesisEngine(memory_engine=self.memory)
+
     def test_candidate_cannot_enter_catalog_before_review(self):
         memory_id, _ = self.candidate_memory_id()
         with self.assertRaisesRegex(ValueError, "candidate_must_be_approved_before_adoption"):
