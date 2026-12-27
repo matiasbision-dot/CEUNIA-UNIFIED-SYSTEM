@@ -21,7 +21,7 @@ La principal brecha no es la ausencia de conceptos: es la falta de evidencia uni
 | Repositorio | Evidencia observada | Estado prudente | Brecha principal |
 |---|---|---|---|
 | [CEUNIA Unified System](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM) | README, módulos `core/`, `ceunia/`, `docs/`, `tests/` y workflows | Núcleo documental y técnico; código y pruebas presentes | Ejecutar CI sobre HEAD exacto y publicar matriz de integración |
-| [Ceunia](https://github.com/matiasbision-dot/Ceunia) | README histórico + implementación corregida `ceunia_369.py` y tests | Experimento sintético; corrección causal integrada en `main` | El bloque histórico del README conserva el defecto; usar el módulo corregido |
+| [Ceunia](https://github.com/matiasbision-dot/Ceunia) | README histórico + implementación corregida `ceunia_369.py` y tests | Experimento sintético; corrección causal integrada en `main` | El README histórico conserva la descripción anterior; la corrección ejecutable está en ceunia_369.py y tiene CI propio exitoso |
 | [Ceunia.-Core](https://github.com/matiasbision-dot/Ceunia.-Core) | README declara MVP modular; raíz con README, directorio `ceunia/` y requirements | MVP declarado; contenido interno requiere revisión de contratos | Pruebas, interfaces y conexión demostrable con el núcleo |
 | [ceunia-riaas](https://github.com/matiasbision-dot/ceunia-riaas) | README describe Risk Intelligence API; raíz observada con README | Línea documental/conceptual | Implementación de API, pruebas y evaluación de drift no acreditadas |
 | [Ceunia_router](https://github.com/matiasbision-dot/Ceunia_router) | `app.py` tiene 1 byte; requirements declara FastAPI, Uvicorn, OpenAI, Anthropic y NumPy | Esqueleto no funcional | Implementar router o mantenerlo explícitamente archivado como placeholder |
@@ -62,29 +62,22 @@ La especificación v1.0 define evaluación multidimensional sin score global y d
 
 La raíz contiene una suite amplia en `tests/` y workflows en `.github/workflows/`, incluidos flujos para memoria, coherencia, contratos de conectores, calidad de integración, Neogénesis y ONECLICK.
 
-**Evidencia CI del commit base `7b91e053`:** se observaron siete check-runs completados con conclusión `success`. Esto acredita esos siete checks concretos, no necesariamente la ejecución completa de todos los workflows ni la operación productiva. En el PR documental #341, seis workflows terminaron correctamente y dos seguían en ejecución al momento de la consulta; el workflow de pruebas core y el de memoria/runtime aún no tenían conclusión. Estado: **checks parciales aprobados; suite global pendiente de cierre**.
+**Evidencia CI del commit base `7b91e053`:** se observaron siete check-runs completados con conclusión `success`. Esto acredita esos siete checks concretos, no necesariamente la ejecución completa de todos los workflows ni la operación productiva. En el HEAD 96fc8a60f27a2e10ebbd765376cebdbd6ec76ca3 del PR #341, los ocho workflows consultados finalizaron con conclusión success (core, memoria/runtime, contratos, calidad, INTER-IA, MCP Omega2, unificación y adaptador PostHog). Esto acredita esos workflows y ese SHA; no demuestra despliegue ni operación productiva.
 
-## 4. Hallazgo crítico: prototipo 3-6-9
+## 4. Hallazgo histórico y corrección: prototipo 3-6-9
 
-En [Ceunia/README.md](https://github.com/matiasbision-dot/Ceunia/blob/main/README.md), `FeatureEngine.compute()` devuelve nueve características:
-1. retorno de un minuto;
-2. retorno de escala;
-3. volatilidad de escala;
-4. volumen medio de escala;
-5. spread;
-6–9. cuatro variables estacionales.
+La inspección inicial del README y del flujo histórico detectó dos defectos: nueve características frente a dimensión ocho y fuga temporal al usar el retorno contemporáneo como objetivo. Esos defectos fueron corregidos posteriormente en el repositorio Ceunia.
 
-Sin embargo, `TradingEngine.__init__()` inicializa `dim = 8`. La multiplicación `x @ self.w` recibe nueve características frente a ocho pesos y falla por incompatibilidad dimensional.
+Evidencia actual:
+- PR [#2](https://github.com/matiasbision-dot/Ceunia/pull/2) fusionado en main.
+- Commit squash: `d9d37d00c0f003fdec51adbab2d9a2d22a4957d5`.
+- Implementación: [ceunia_369.py](https://github.com/matiasbision-dot/Ceunia/blob/main/ceunia_369.py).
+- Pruebas: [tests/test_ceunia_369.py](https://github.com/matiasbision-dot/Ceunia/tree/main/tests).
+- Workflow [CEUNIA 3-6-9 tests](https://github.com/matiasbision-dot/Ceunia/actions/runs/52144785307): `success`.
 
-También existe una fuga temporal: el paso `i` calcula las características con datos hasta el cierre `i`, obtiene el retorno realizado del mismo índice `i` y usa ese retorno como objetivo de actualización. La predicción puede incorporar información del período que intenta predecir. Esto invalida cualquier interpretación de rendimiento predictivo obtenida con ese flujo.
+La implementación fija nueve características, predice el retorno futuro t→t+1 y actualiza el modelo después de observar el resultado. El simulador permanece offline y no envía órdenes a brokers.
 
-**Corrección requerida antes de cualquier benchmark:**
-- definir explícitamente el objetivo como retorno futuro `t+1` o posterior;
-- generar features exclusivamente con información disponible hasta `t`;
-- entrenar/actualizar solo después de observar el objetivo futuro;
-- alinear dimensiones mediante una constante derivada del vector, no un número manual;
-- agregar pruebas de forma, causalidad temporal y ausencia de look-ahead;
-- mantener datos sintéticos y posiciones simuladas; no conectar broker ni fondos.
+**Estado:** defecto histórico corregido y pruebas propias aprobadas. No equivale a rentabilidad predictiva demostrada ni a validación financiera; el experimento sigue aislado y no opera con fondos reales.
 
 ## 5. Arquitectura de integración objetivo
 
@@ -168,10 +161,10 @@ No usar "validado" para un componente que solo tiene README, mocks o pruebas loc
 ## 10. Acciones correctivas iniciadas
 
 - **Auditoría de integración:** PR [#341](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/341), rama `audit/omega-integration-2026-12-27`. Añade este documento al repositorio rector. Se mantiene como draft hasta que terminen los workflows pendientes y haya revisión.
-- **Motor 3-6-9:** PR [#2](https://github.com/matiasbision-dot/Ceunia/pull/2), rama `fix/369-temporal-causality`, fue fusionado mediante squash en `main` con commit `d9d37d00c0f003fdec51adbab2d9a2d22a4957d5`. El workflow propio [CEUNIA 3-6-9 tests](https://github.com/matiasbision-dot/Ceunia/actions/runs/52144785307) terminó `success`. La implementación fija dimensión 9, objetivo causal t→t+1, actualización posterior al resultado y pruebas unitarias.
+- **Motor 3-6-9:** corrección ya fusionada en `main` mediante PR [#2](https://github.com/matiasbision-dot/Ceunia/pull/2), commit `d9d37d00c0f003fdec51adbab2d9a2d22a4957d5`; workflow [CEUNIA 3-6-9 tests](https://github.com/matiasbision-dot/Ceunia/actions/runs/52144785307) en `success`.
 - El README original del experimento se conserva como material histórico. La implementación corregida está disponible en `Ceunia/ceunia_369.py` y sus pruebas en `Ceunia/tests/test_ceunia_369.py`.
 
-Estas acciones son cambios propuestos en ramas independientes. No alteran `main` ni activan integraciones externas.
+La corrección 3-6-9 ya está en `main`. Este PR añade únicamente documentación de auditoría; no activa integraciones externas.
 
 
-**Actualización de validación del PR #341:** sobre el HEAD `fd98665bce8c6f1bcfa40542243288a8e9b54a2a`, cinco workflows completaron correctamente; los workflows de pruebas core y memoria/runtime seguían en ejecución al último sondeo. El PR permanece draft y no se fusiona hasta que los checks pendientes concluyan.
+**Actualización de validación:** sobre el HEAD `96fc8a60f27a2e10ebbd765376cebdbd6ec76ca3`, los ocho workflows consultados completaron correctamente. Este estado corresponde a ese SHA exacto.
