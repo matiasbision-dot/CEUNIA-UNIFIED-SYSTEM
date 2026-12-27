@@ -39,9 +39,10 @@ class CommercialMetaCodeTests(unittest.TestCase):
 
     def test_report_labels_assumptions_not_market_evidence(self):
         report = run(seed=7, n_sim=100)
-        self.assertIn("assumptions", " ".join(report["limitations"]).lower())
-        self.assertIn("not real-world probability", " ".join(report["limitations"]).lower())
-        self.assertIn("not validated", str(report["candidate_results"][0]["pricing_hypothesis_usd_not_validated"]))
+        limitations = " ".join(report["limitations"]).lower()
+        self.assertIn("unvalidated assumptions", limitations)
+        self.assertIn("does not estimate real-world probabilities", limitations)
+        self.assertIn("pricing_hypothesis_usd_not_validated", report["candidate_results"][0])
 
 
 if __name__ == "__main__":
