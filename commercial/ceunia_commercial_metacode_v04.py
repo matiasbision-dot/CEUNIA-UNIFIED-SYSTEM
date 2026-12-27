@@ -45,9 +45,31 @@ def sha(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 def weighted_score(scores, weights=WEIGHTS):
+    if not isinstance(scores, dict) or not isinstance(weights, dict) or not weights:
+        raise ValueError("scores_and_weights_must_be_nonempty_dicts")
+    if set(scores) != set(weights):
+        raise ValueError("score_and_weight_dimensions_must_match")
+    if any(
+        isinstance(value, bool) or not isinstance(value, (int, float))
+        or not 1.0 <= value <= 5.0
+        for value in scores.values()
+    ):
+        raise ValueError("rubric_scores_must_be_between_1_and_5")
+    if any(
+        isinstance(value, bool) or not isinstance(value, (int, float))
+        or value < 0
+        for value in weights.values()
+    ):
+        raise ValueError("weights_must_be_nonnegative_numbers")
+    if not abs(sum(weights.values()) - 1.0) <= 1e-9:
+        raise ValueError("weights_must_sum_to_one")
     return sum(scores[k] * weights[k] for k in weights)
 
 def run(seed=SEED, n_sim=N_SIM):
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        raise ValueError("seed_must_be_integer")
+    if isinstance(n_sim, bool) or not isinstance(n_sim, int) or n_sim < 1:
+        raise ValueError("n_sim_must_be_positive_integer")
     rng = random.Random(seed)
     base = {name: weighted_score(v["scores"]) for name, v in HYPOTHESES.items()}
     wins = {name: 0 for name in HYPOTHESES}
