@@ -1,9 +1,9 @@
 # CEUNIA Metaoptimization Full Integration Ω
 
-**Cut:** 2026-12-20  
-**Base commit:** `b120c85471ef222fc5d4d2bf84639aa0554c593c`  
-**Branch:** `integration/metaoptimization-full-2026-12-20`  
-**Status:** integration test and architecture reconciliation proposed; not yet merged.
+**Original cut:** 2026-12-20 (historical snapshot; retained for provenance)  
+**Reconciliation cut:** 2026-12-21T11:57:00Z / 2026-12-21T08:57:00-03:00 (America/Argentina/Buenos_Aires)  
+**Reconciliation base:** `756fc9875bb8eac8a8aa4e699fb3c94273c784e9`  
+**Status:** this document has been reconciled against current `main`; the historical branch/status below are not current deployment claims.
 
 ## Executive result
 
@@ -51,10 +51,10 @@ The test uses synthetic inputs and a fixed UTC clock. It does not call external 
 | Universal capability routing | Implemented locally; unit-tested in its own suite |
 | Recursive meta-observation | Implemented locally; bounded and hash-verified |
 | MEIC / Punto Albedrío | Implemented locally; existing integration tests |
-| Recursive observation + MEIC + CER composition | Implemented locally; bridge exists; this PR adds an end-to-end regression test |
+| Recursive observation + MEIC + CER composition | Implemented locally; `core/recursive_evolution_bridge.py` and related tests are present on `main`; this does not imply durable storage or external execution |
 | Durable federated memory | Not established by this integration |
 | Living Graph ↔ runtime event adapter | Not established |
-| Idea Engine ↔ Living Graph proposal adapter | Not established |
+| Idea Engine ↔ Living Graph proposal adapter | Implemented locally in `ceunia/integration/idea_engine_graph_adapter.py`; PR #260 merged; deterministic proposal generation and validation, no graph mutation or execution |
 | Live MCP/A2A provider execution | Not established |
 | Subjective machine consciousness or technological singularity | Not claimed or measured |
 
@@ -69,3 +69,16 @@ The test uses synthetic inputs and a fixed UTC clock. It does not call external 
 ## Governance
 
 Recommendations do not authorize execution. Human approval remains mandatory for external, irreversible, financial, publication, access-control or other consequential effects. Negative, unknown and inconclusive evidence remains preserved. Hashes establish content integrity only, not truth, authorship, identity or trusted external time.
+
+
+## Reconciliation addendum (2026-12-21)
+
+Verified current main head at the reconciliation cut: `756fc9875bb8eac8a8aa4e699fb3c94273c784e9`, committed at `2026-12-21T11:55:05Z` (`2026-12-21T08:55:05-03:00` local).
+
+Corrections to the historical matrix:
+- PR #260 established the Idea Engine ↔ Living Graph adapter. Its existence is local and deterministic; it does not mean autonomous graph mutation or task execution.
+- PR #265 consolidated Recursive Living Memory, BioChron and TIFT/MetaTiempo into main. The code is present, but durable federated storage, biometric sensor synchronization, and production deployment remain unestablished.
+- The current recursive observation → MEIC/Punto Albedrío → CER composition is implemented in `core/recursive_evolution_bridge.py`; this remains advisory and uses the in-process memory abstraction.
+- Living Graph remains a local-first static application. No live bridge from its browser state to the Python runtime was verified in this audit.
+
+This addendum supersedes conflicting maturity statements in the historical snapshot above; it does not rewrite the historical cut or claim a production deployment.
