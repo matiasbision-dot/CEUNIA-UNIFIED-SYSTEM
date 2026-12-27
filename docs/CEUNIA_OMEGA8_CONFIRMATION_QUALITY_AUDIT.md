@@ -1,30 +1,18 @@
-# CEUNIA Ω8: Synthetic confirmation-quality audit
+# CEUNIA Ω8 — Auditoría sintética de calidad de confirmación
 
-## Objective
-Measure confirmation quality before tuning Ω7's temporal confirmation rule. This is a deterministic synthetic rehearsal, not real-world validation.
+**Estado:** experimento sintético reproducible; no calibrado con datos reales ni evidencia de operación.
+**Propósito:** comparar tres reglas de confirmación ante escenarios estables, picos aislados, deriva persistente, deriva transitoria y recuperación.
 
-## Frozen design
-- 20 seeds per scenario
-- 60 observations per sequence
-- rolling reference/recent windows: 5 observations each
-- exploratory drift threshold: absolute mean difference >= 0.6
-- policies: two consecutive positives; positives separated by 3 steps; positives separated by 5 steps (non-overlap proxy)
+## Diseño
 
-## Scenario strata
-Stable baseline, one isolated spike, persistent shift, transient shift, and shift followed by recovery.
+- 20 semillas deterministas por escenario.
+- 60 observaciones sintéticas por escenario.
+- Ventanas de referencia y recientes de cinco observaciones.
+- Tres reglas: dos señales consecutivas, separación temporal y ventanas no solapadas.
+- Métricas: tasa de confirmación, falsa confirmación, demora de detección y costo de espera.
 
-## Metrics
-- Confirmation rate
-- False-confirmation rate
-- Detection delay relative to shift start (persistent/recovery scenarios only)
-- Wait cost (steps between first detection and confirmation)
+## Límites metodológicos
 
-## Interpretation guardrails
-- Results describe only this generator and these thresholds.
-- A time gap does not establish statistical independence.
-- Non-overlap is only a proxy for reducing dependence, not proof of independence.
-- Do not optimize one metric in isolation: report false confirmations alongside delay and confirmation rate.
-- No operational actions, model changes, permission changes, or autonomy changes are enabled.
+Las observaciones se generan artificialmente y el umbral es exploratorio. La etiqueta de verdad depende del escenario simulado, no de un diagnóstico externo. Las ventanas móviles solapadas generan dependencia entre señales; la regla de separación temporal no demuestra independencia estadística ni causal. Los resultados no deben trasladarse a sistemas productivos sin calibración, datos apropiados, análisis de sensibilidad y evaluación independiente.
 
-## Next gate
-Before threshold selection, inspect the generated per-scenario results, verify the detector and label logic, then design a blinded synthetic-to-real qualification plan. Real-world data collection requires separate authorization, consent and safeguards.
+El experimento no ejecuta acciones, no actualiza modelos, no cambia permisos ni aumenta autonomía. Sus resultados son una prueba del pipeline analítico, no evidencia de eficacia real.
