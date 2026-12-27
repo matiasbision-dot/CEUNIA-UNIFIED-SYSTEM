@@ -20,7 +20,7 @@ SCHEMA_VERSION = "CEUNIA-CER-EVOLUTION-2.0"
 
 def canonical_json(value: Any) -> str:
     return json.dumps(value, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False, allow_nan=False, default=str)
+                      ensure_ascii=False, allow_nan=False)
 
 
 def sha256_json(value: Any) -> str:
@@ -105,10 +105,14 @@ def evaluate_experiment(report: Mapping[str, Any]) -> EvolutionDecision:
     if not isinstance(report, Mapping):
         raise ValueError("cada experimento debe ser un objeto/diccionario")
 
-    experiment_id = str(report.get("experiment_id", "")).strip()
-    domain = str(report.get("domain", "")).strip().lower()
-    if not experiment_id or not domain:
-        raise ValueError("experiment_id y domain son obligatorios")
+    experiment_id = report.get("experiment_id")
+    domain = report.get("domain")
+    if not isinstance(experiment_id, str) or not experiment_id.strip():
+        raise ValueError("experiment_id debe ser texto no vacío")
+    if not isinstance(domain, str) or not domain.strip():
+        raise ValueError("domain debe ser texto no vacío")
+    experiment_id = experiment_id.strip()
+    domain = domain.strip().lower()
 
     baseline = _number(report.get("baseline_mae"), "baseline_mae", minimum=0, strict=True)
     model = _number(report.get("model_mae"), "model_mae", minimum=0)
@@ -125,6 +129,11 @@ def evaluate_experiment(report: Mapping[str, Any]) -> EvolutionDecision:
 
     passed, total = _validate_configurations(report)
     hashes = _validate_hashes(report.get("source_hashes", []), "source_hashes")
+    if len(hashes) != len(set(hashes)):
+        raise ValueError("source_hashes no debe contener duplicados")
+    notes = report.get("notes", [])
+    if not isinstance(notes, list) or any(not isinstance(note, str) for note in notes):
+        raise ValueError("notes debe ser una lista de textos")
     if report.get("source") is not None and not isinstance(report.get("source"), str):
         raise ValueError("source debe ser texto")
     if report.get("period") is not None and not isinstance(report.get("period"), (str, list, tuple, dict)):
@@ -196,7 +205,7 @@ def evaluate_experiment(report: Mapping[str, Any]) -> EvolutionDecision:
         "source_hashes": hashes,
         "reproduction": report.get("reproduction"),
         "protocol": report.get("protocol"),
-        "notes": report.get("notes", []),
+        "notes": notes,
     }
     return EvolutionDecision(
         experiment_id, domain, status, point, metrics, grade, action,
@@ -210,6 +219,10 @@ def build_cer_bundle(reports: list[Mapping[str, Any]], *,
     """Build a content-addressed CER bundle; timestamp is outside its content hash."""
     if not isinstance(reports, list):
         raise ValueError("reports debe ser una lista")
+    if not isinstance(code_version, str) or not code_version.strip():
+        raise ValueError("code_version debe ser texto no vacío")
+    if not isinstance(environment, str) or not environment.strip():
+        raise ValueError("environment debe ser texto no vacío")
     decisions = [asdict(evaluate_experiment(item)) for item in reports]
     ids = [item["experiment_id"] for item in decisions]
     if len(ids) != len(set(ids)):
