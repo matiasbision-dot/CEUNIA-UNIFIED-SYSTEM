@@ -62,7 +62,7 @@ La especificación v1.0 define evaluación multidimensional sin score global y d
 
 La raíz contiene una suite amplia en `tests/` y workflows en `.github/workflows/`, incluidos flujos para memoria, coherencia, contratos de conectores, calidad de integración, Neogénesis y ONECLICK.
 
-La presencia de archivos de workflow no demuestra que el último HEAD haya pasado CI. En esta auditoría no se obtuvo un resultado de ejecución asociado al commit base. Estado: **CI pendiente de verificación**.
+**Evidencia CI del commit base `7b91e053`:** se observaron siete check-runs completados con conclusión `success`. Esto acredita esos siete checks concretos, no necesariamente la ejecución completa de todos los workflows ni la operación productiva. En el PR documental #341, seis workflows terminaron correctamente y dos seguían en ejecución al momento de la consulta; el workflow de pruebas core y el de memoria/runtime aún no tenían conclusión. Estado: **checks parciales aprobados; suite global pendiente de cierre**.
 
 ## 4. Hallazgo crítico: prototipo 3-6-9
 
@@ -163,3 +163,12 @@ No usar "validado" para un componente que solo tiene README, mocks o pruebas loc
 
 ---
 **Estado del documento:** auditoría estática con hallazgos y criterios de cierre. No sustituye ejecución de CI, pruebas de seguridad, pruebas de integración ni certificación de producción.
+
+
+## 10. Acciones correctivas iniciadas
+
+- **Auditoría de integración:** PR [#341](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/341), rama `audit/omega-integration-2026-12-27`. Añade este documento al repositorio rector. Se mantiene como draft hasta que terminen los workflows pendientes y haya revisión.
+- **Motor 3-6-9:** PR [#2](https://github.com/matiasbision-dot/Ceunia/pull/2), rama `fix/369-temporal-causality`. Añade una implementación de referencia con dimensión explícita de nueve características, predicción causal t→t+1, actualización posterior a observar el objetivo, pruebas unitarias y workflow de CI. Al corte de esta actualización, el workflow propio estaba en cola; no se declara aprobado ni fusionado.
+- El README original del experimento se conserva como material histórico. La implementación corregida se encuentra en `ceunia_369.py` dentro del PR #2.
+
+Estas acciones son cambios propuestos en ramas independientes. No alteran `main` ni activan integraciones externas.
