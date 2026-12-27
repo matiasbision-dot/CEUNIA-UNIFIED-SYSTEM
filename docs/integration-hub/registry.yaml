@@ -1,0 +1,48 @@
+schema_version: "1.0"
+hub: "CEUNIA Integration Hub Ω"
+status: "design-foundation"
+
+# Candidate records are intentionally empty until each source is inspected.
+# Never infer license, maintenance, security, or compatibility from a project name.
+candidates: []
+
+# Controlled values for future records:
+# integration_mode: reference | api_adapter | mcp_adapter | package | selective_port | repository_merge
+# lifecycle: proposed | investigating | approved_for_pilot | piloting | accepted | rejected | deferred | retired
+# pa_outcome: continue | adapt | wait | stop | conserve
+# pa_initiator: human | ai
+#
+# Required candidate fields:
+# - id
+# - name
+# - source_url
+# - source_owner
+# - inspected_ref              # immutable commit, release, or version
+# - inspected_at_utc
+# - license: { identifier, evidence_url, status }
+# - maintenance: { last_activity, release_signal, status }
+# - capability
+# - proposed_ceunia_use
+# - integration_mode
+# - data_flow: { inputs, outputs, personal_or_sensitive_data, permissions }
+# - security: { findings, severity, unresolved_critical }
+# - evaluation:
+#     outcome_value: 0..5
+#     compatibility: 0..5
+#     reliability: 0..5
+#     security_privacy: 0..5
+#     license_provenance: 0..5
+#     reversibility: 0..5
+#     weighted_score: 0..5
+#     unknowns: []
+#     hard_stops: []
+# - test_plan: []
+# - rollback_plan
+# - evidence_urls: []
+# - lifecycle
+# - pa_decision:
+#     outcome
+#     initiator
+#     decided_at_utc
+#     human_approval: pending | approved | rejected | not_required
+# - owner
