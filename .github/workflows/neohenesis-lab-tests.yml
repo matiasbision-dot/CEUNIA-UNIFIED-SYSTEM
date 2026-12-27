@@ -1,0 +1,33 @@
+name: CEUNIA Neohenesis Lab tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "neohenesislab/**"
+      - "examples/neohenesislab_demo.py"
+      - "tests/test_neohenesislab.py"
+      - "NEOHENESIS-LAB.md"
+      - ".github/workflows/neohenesis-lab-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "neohenesislab/**"
+      - "examples/neohenesislab_demo.py"
+      - "tests/test_neohenesislab.py"
+      - ".github/workflows/neohenesis-lab-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  neohenesis-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Run Neohenesis Lab privacy and traceability tests
+        run: python -m unittest tests.test_neohenesislab -v
