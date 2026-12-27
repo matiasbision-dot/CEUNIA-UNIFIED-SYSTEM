@@ -28,6 +28,22 @@ class MetricEvaluatorTests(unittest.TestCase):
         result = evaluate_one(self.row(denominator=-1))
         self.assertEqual(result["status"], "INVALID")
 
+    def test_boolean_numerator_is_invalid(self):
+        result = evaluate_one(self.row(numerator=True))
+        self.assertEqual(result["status"], "INVALID")
+
+    def test_nan_denominator_is_invalid(self):
+        result = evaluate_one(self.row(denominator=float("nan")))
+        self.assertEqual(result["status"], "INVALID")
+
+    def test_non_object_observation_is_invalid(self):
+        result = evaluate_one(["not", "an", "observation"])
+        self.assertEqual(result["status"], "INVALID")
+
+    def test_non_finite_cost_is_invalid(self):
+        result = evaluate_one(self.row(metric_id="MS-COST", value=float("inf")))
+        self.assertEqual(result["status"], "INVALID")
+
     def test_no_composite_score(self):
         report = evaluate([self.row()])
         self.assertIsNone(report["composite_score"])
