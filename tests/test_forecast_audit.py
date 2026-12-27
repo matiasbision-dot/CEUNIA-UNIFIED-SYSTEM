@@ -70,6 +70,13 @@ class ForecastAuditTests(unittest.TestCase):
         self.assertEqual(metrics["n_settled"], 3)
         self.assertEqual(metrics["history_limit"], 3)
 
+    def test_forecast_id_cannot_be_reused_after_bounded_history_eviction(self):
+        for i in range(4):
+            self.issue(f"f{i}", i * 2, 100, 90)
+            self.settle(f"f{i}", i * 2 + 1, 110)
+        with self.assertRaisesRegex(ValueError, "unique"):
+            self.issue("f0", 10, 100, 90)
+
     def test_rejects_invalid_values_and_naive_times(self):
         with self.assertRaises(ValueError):
             self.audit.issue("f1", issued_at=self.start, predicted_value=float("nan"), baseline_predicted_value=0)
