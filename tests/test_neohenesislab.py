@@ -86,10 +86,8 @@ class NeohenesisLabTests(unittest.TestCase):
             record = json.loads(path.read_text(encoding="utf-8"))
             record["decision"]["selected_option"] = "P4"
             path.write_text(json.dumps(record) + "\n", encoding="utf-8")
-            self.assertEqual(
-                NeohenesisLab(path).verify_chain()["reason"],
-                "record_hash_mismatch",
-            )
+            with self.assertRaisesRegex(ValueError, "journal_integrity_error:record_hash_mismatch"):
+                NeohenesisLab(path)
 
     def test_unknown_option_rejected(self):
         with self.assertRaises(ValueError):
