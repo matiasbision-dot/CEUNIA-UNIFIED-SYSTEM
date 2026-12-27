@@ -285,3 +285,28 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [Instrumentación de guardrails CEUNIA Ω3.3](CEUNIA_METAPOTERCIA_OMEGA33_GUARDRAILS.md): medición explícita de costo, riesgo de desempeño e inercia con abstención ante métricas indefinidas.
 - [Gobernanza de evolución metaobservada Ω3.3+](CEUNIA_META_EVOLUTION_GOVERNANCE_OMEGA33.md): metaauditoría, Memoria Viva encadenada, Punto Albedrío consultivo, validación de serendipia e INTER-IA con atribución.
 - [Auditoría contextual Ω3.2 del benchmark sintético Ω40K](CEUNIA_OMEGA32_CONTEXT_AUDIT_40K.md): bootstrap pareado por semillas y abstención explícita por guardrails no medidos.
+
+## Investigación Ω7–Ω11: deriva, evidencia temporal y entorno
+
+- [Ω7 — Confirmación por evidencia temporal](CEUNIA_OMEGA7_CONFIRMACION_EVIDENCIA_TEMPORAL_INDEPENDIENTE.md): señales únicas separadas temporalmente; no demuestra independencia estadística o causal.
+- [Ω8 — Auditoría sintética de calidad de confirmación](CEUNIA_OMEGA8_CONFIRMATION_QUALITY_AUDIT.md): comparación reproducible de políticas en escenarios sintéticos.
+- [Ω11 — Protocolo de piloto humano–IA–entorno](CEUNIA_OMEGA11_PILOTO_HUMANO_IA_ENTORNO.md): preregistro, diseño, rúbrica y controles; no equivale a un piloto realizado.
+- [Ω11 — Integración Monitor→Compuerta](CEUNIA_OMEGA11_META_MAA_OMEGA6_INTEGRACION_MONITOR_COMPUERTA.md): adaptador local de recomendación conservadora.
+
+## MetaCode y registro de experimentos
+
+- [CEUNIA MetaCode Ω2.0](../ceunia/metacode/README.md): registro CER, evaluación estructural y clasificación prudente de evidencia.
+- [Registro Maestro de Experimentos y Evidencia](REGISTRO_MAESTRO_EXPERIMENTOS_EVIDENCIA.md).
+- [Marco de Punto Albedrío y responsabilidad](PUNTO_ALBEDRIO_ESTANDAR_EVOLUTIVO.md): propuesta de marco, no estándar universal adoptado.
+
+## CEUNIA Coherence y priorización comercial
+
+- [Kit comercial de piloto CEUNIA Coherence](CEUNIA_COHERENCE_KIT_COMERCIAL_PILOTO_PAGO_V1.md): alcance, entregables, aceptación, costos y límites.
+- [Mapa exploratorio local de Mar del Plata](CEUNIA_PROSPECCION_LOCAL_MAR_DEL_PLATA_V1.md): hipótesis de organizaciones y alianzas; no clientes confirmados ni mercado objetivo cerrado.
+- [Modelo de priorización comercial v0.4](../commercial/README_CEUNIA_COMMERCIAL_V0.4.md): sensibilidad de una rúbrica de supuestos; no investigación de mercado.
+
+## Herramientas de inventario e integración de repositorios
+
+- [Notebook Colab de inventario y empaquetado](../colab/CEUNIA_Integracion_Total_Colab.ipynb): inventario y hashes de fuentes; no fusiona ni ejecuta los repositorios.
+- [Plan de inventario e integración](../INTEGRATION_PLAN.md): separación de fuentes, límites y pasos para una integración funcional.
+
