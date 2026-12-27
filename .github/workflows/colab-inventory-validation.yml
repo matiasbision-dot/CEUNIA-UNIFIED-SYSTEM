@@ -1,0 +1,34 @@
+name: CEUNIA Colab inventory notebook validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "colab/CEUNIA_Integracion_Total_Colab.ipynb"
+      - "INTEGRATION_PLAN.md"
+      - "tests/test_colab_inventory_notebook.py"
+      - ".github/workflows/colab-inventory-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "colab/CEUNIA_Integracion_Total_Colab.ipynb"
+      - "INTEGRATION_PLAN.md"
+      - "tests/test_colab_inventory_notebook.py"
+      - ".github/workflows/colab-inventory-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  notebook-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Validate notebook JSON
+        run: python -m json.tool colab/CEUNIA_Integracion_Total_Colab.ipynb > /dev/null
+      - name: Test static notebook safety boundaries
+        run: python -m unittest tests.test_colab_inventory_notebook -v
