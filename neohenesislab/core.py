@@ -1,7 +1,7 @@
-"""Núcleo inicial de NEOHÉNESIS LAB Ω.
+"""NEOHÉNESIS LAB Ω: privacy-minimized local co-creation prototype.
 
-La generación de alternativas es heurística y explícita; no implica conciencia,
-aprendizaje autónomo ni validación semántica externa.
+Heuristic representation only. No semantic validation, external model calls,
+authentication, real authorization or external action execution.
 """
 from __future__ import annotations
 
@@ -20,14 +20,17 @@ def utc_now() -> str:
 
 
 def canonical_json(value: Any) -> str:
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return json.dumps(
+        value, ensure_ascii=False, sort_keys=True,
+        separators=(",", ":"), allow_nan=False
+    )
 
 
 @dataclass
 class Cycle:
     cycle_id: str
     created_at: str
-    human_input: str
+    input_sha256: str
     representation: dict
     possibilities: list[dict]
     point_albedrio: dict
@@ -37,7 +40,7 @@ class Cycle:
 
 
 class NeohenesisLab:
-    """Pipeline CAPTURE → REPRESENT → GENERATE → SIMULATE → ALBEDRÍO → TRACE."""
+    """CAPTURE → REPRESENT → GENERATE → SIMULATE → ALBEDRÍO → TRACE."""
 
     def __init__(self, journal_path: str | Path | None = None):
         self.journal_path = Path(journal_path) if journal_path else None
@@ -45,6 +48,8 @@ class NeohenesisLab:
         self._last_hash = "GENESIS"
 
     def represent(self, experience: str) -> dict:
+        if not isinstance(experience, str):
+            raise TypeError("La experiencia debe ser texto.")
         text = experience.strip()
         if not text:
             raise ValueError("La experiencia no puede estar vacía.")
@@ -62,14 +67,14 @@ class NeohenesisLab:
             }],
         }
         return {
-            "original_text": text,
+            "input_sha256": sha256(text.encode("utf-8")).hexdigest(),
+            "character_count": len(text),
             "word_count": len(words),
             "markers": markers,
             "epistemic_status": "representacion_heuristica_no_diagnostica",
         }
 
     def generate(self, representation: dict) -> list[dict]:
-        text = representation["original_text"]
         return [
             {
                 "id": "P1",
@@ -102,12 +107,11 @@ class NeohenesisLab:
         ]
 
     def simulate(self, possibilities: list[dict]) -> list[dict]:
-        # Simulación estructural, no predicción empírica.
         return [
             {
                 **p,
                 "reversibility": "alta" if p["id"] in {"P1", "P2", "P4"} else "media",
-                "external_effect": "ninguno_sin_autorizacion",
+                "external_effect": "ninguno",
                 "evidence_required": "respuesta_humana_o_dato_observable",
             }
             for p in possibilities
@@ -118,7 +122,7 @@ class NeohenesisLab:
             "status": "awaiting_human_choice",
             "options": [p["id"] for p in possibilities],
             "execution_authorized": False,
-            "rule": "La generación y simulación no autorizan acciones.",
+            "rule": "La deliberación no concede permisos ni autoriza acciones.",
         }
 
     def run(self, experience: str, selected_option: str | None = None,
@@ -131,21 +135,29 @@ class NeohenesisLab:
         if selected_option is not None and selected_option not in valid_ids:
             raise ValueError(f"Opción desconocida: {selected_option}")
 
-        authorized = bool(selected_option and human_authorized)
+        caller_asserted_approval = bool(selected_option and human_authorized)
         decision = {
             "selected_option": selected_option,
-            "human_authorized": bool(human_authorized),
-            "status": "authorized_for_next_step" if authorized else "not_authorized",
+            "caller_asserted_approval": caller_asserted_approval,
+            "status": (
+                "choice_recorded_not_authorized"
+                if caller_asserted_approval else "awaiting_human_choice"
+            ),
             "execution_performed": False,
-            "note": "El prototipo no ejecuta acciones externas.",
+            "note": (
+                "human_authorized es un indicador de prueba aportado por el llamador; "
+                "no acredita identidad, consentimiento autenticado ni permiso."
+            ),
         }
-        gate["status"] = "human_authorized" if authorized else "awaiting_human_choice"
-        gate["execution_authorized"] = authorized
+        if selected_option is not None:
+            gate["status"] = "choice_recorded"
+        # This prototype never grants execution authorization.
+        gate["execution_authorized"] = False
 
         payload = {
             "cycle_id": str(uuid.uuid4()),
             "created_at": utc_now(),
-            "human_input": experience.strip(),
+            "input_sha256": representation["input_sha256"],
             "representation": representation,
             "possibilities": possibilities,
             "point_albedrio": gate,
@@ -166,17 +178,33 @@ class NeohenesisLab:
         with self.journal_path.open("a", encoding="utf-8") as stream:
             stream.write(canonical_json(asdict(cycle)) + "\n")
 
-    def verify_chain(self) -> dict:
+    @staticmethod
+    def _verify_records(records: list[dict]) -> dict:
         previous = "GENESIS"
-        verified = True
-        for cycle in self.cycles:
-            data = asdict(cycle)
-            claimed = data.pop("record_hash")
-            if data["previous_hash"] != previous:
-                verified = False
-            actual = sha256(canonical_json(data).encode("utf-8")).hexdigest()
+        for index, data in enumerate(records):
+            if not isinstance(data, dict) or "record_hash" not in data:
+                return {"verified": False, "cycles_checked": index, "reason": "record_malformed"}
+            record = dict(data)
+            claimed = record.pop("record_hash")
+            if record.get("previous_hash") != previous:
+                return {"verified": False, "cycles_checked": index, "reason": "chain_link_mismatch"}
+            try:
+                actual = sha256(canonical_json(record).encode("utf-8")).hexdigest()
+            except (TypeError, ValueError):
+                return {"verified": False, "cycles_checked": index, "reason": "record_not_canonicalizable"}
             if actual != claimed:
-                verified = False
+                return {"verified": False, "cycles_checked": index, "reason": "record_hash_mismatch"}
             previous = claimed
-        return {"verified": verified, "cycles_checked": len(self.cycles),
-                "last_hash": previous}
+        return {"verified": True, "cycles_checked": len(records), "last_hash": previous}
+
+    def verify_chain(self) -> dict:
+        if self.journal_path is not None and self.journal_path.exists():
+            records = []
+            try:
+                for line in self.journal_path.read_text(encoding="utf-8").splitlines():
+                    if line.strip():
+                        records.append(json.loads(line))
+            except (OSError, json.JSONDecodeError):
+                return {"verified": False, "cycles_checked": len(records), "reason": "journal_unreadable"}
+            return self._verify_records(records)
+        return self._verify_records([asdict(cycle) for cycle in self.cycles])
