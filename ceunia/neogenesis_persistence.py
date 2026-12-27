@@ -189,7 +189,7 @@ class NeogenesisLedgerAdapter:
     def list_catalogs(self, *, statuses=("observed", "approved"),
                       limit: int = 1000) -> list[dict]:
         return self.memory_engine.retrieve(
-            CATALOG_SCHEMA,
+            "reference_catalog",
             tags=("neogenesis_omega3", "reference_catalog"),
             memory_types=("fact",),
             statuses=tuple(statuses),
