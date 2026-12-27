@@ -1,0 +1,32 @@
+name: CEUNIA commercial prioritization model tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "commercial/**"
+      - "tests/test_ceunia_commercial_metacode_v04.py"
+      - ".github/workflows/ceunia-commercial-metacode-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "commercial/**"
+      - "tests/test_ceunia_commercial_metacode_v04.py"
+      - ".github/workflows/ceunia-commercial-metacode-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  commercial-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Test assumptions, validation and deterministic report
+        run: python -m unittest tests.test_ceunia_commercial_metacode_v04 -v
+      - name: Run full deterministic sensitivity analysis
+        run: python commercial/ceunia_commercial_metacode_v04.py
