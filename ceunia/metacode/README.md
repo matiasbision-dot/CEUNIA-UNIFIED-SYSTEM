@@ -1,6 +1,6 @@
 # CEUNIA MetaCode Ω 2.0
 
-**Estado:** integración propuesta en rama; pendiente de CI y revisión antes de fusionar.
+**Estado:** evaluador y bundle CER integrados en `main`, con pruebas automatizadas. Valida estructura y consistencia del registro, no la verdad de las fuentes ni la reproducción independiente.
 
 MetaCode convierte informes experimentales en registros CER estructurados y recomendaciones acotadas de Punto Albedrío. Distingue entre resultados reportados, metadatos de reproducción completos y auditoría independiente pendiente.
 
