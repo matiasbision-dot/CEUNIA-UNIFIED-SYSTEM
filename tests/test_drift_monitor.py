@@ -18,6 +18,17 @@ class DriftTests(unittest.TestCase):
         self.assertTrue(result["drift_detected"]); self.assertEqual(result["recommendation"],"PAUSE_AND_REQUEST_HUMAN_REVIEW")
         self.assertEqual(result["execution"],"NOT_EXECUTED"); self.assertFalse(result["model_updated"])
         self.assertEqual(result["permission_change"],"NONE")
+    def test_zero_reference_baseline_holds_instead_of_reporting_no_drift(self):
+        for i in range(3):
+            self.add(i, 0)
+        result = None
+        for i, value in enumerate((20, 20, 20), 3):
+            result = self.add(i, value)
+        self.assertEqual(result["status"], "RELATIVE_CHANGE_UNDEFINED_ZERO_REFERENCE")
+        self.assertIsNone(result["relative_increase"])
+        self.assertFalse(result["drift_detected"])
+        self.assertEqual(result["recommendation"], "HOLD_AND_GATHER_MORE_OBSERVATIONS")
+
     def test_stable_errors_do_not_flag(self):
         for i in range(6): result=self.add(i,10)
         self.assertFalse(result["drift_detected"])
