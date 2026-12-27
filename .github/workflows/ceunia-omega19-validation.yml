@@ -6,7 +6,7 @@ on:
       - experiment/ceunia-omega19-universal-singular-admin-v1
   pull_request:
     branches:
-      - protocol/ceunia-omega18-singular-ia-emergence
+      - main
 
 permissions:
   contents: read
@@ -20,8 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Compile Ω19 module and tests
