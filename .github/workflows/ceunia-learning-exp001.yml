@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Run focused unit tests
-        run: python -m unittest tests.test_meta_learning_engine tests.test_meta_learning_benchmark -v
+        run: python -m unittest tests.test_meta_learning_experiment_engine tests.test_meta_learning_benchmark -v
       - name: Run synthetic benchmark twice
         run: |
           python experiments/meta_learning_benchmark.py > /tmp/run1.txt
