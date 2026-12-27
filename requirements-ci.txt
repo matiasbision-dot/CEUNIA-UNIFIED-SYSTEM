@@ -1,5 +1,8 @@
 # Shared, bounded dependencies for GitHub Actions validation.
 # NumPy is used by META-CODE Omega and its core unit tests.
+# pandas and matplotlib are imported by the Omega33 guardrail benchmark.
 numpy>=1.24,<3
-# JSON Schema Draft 2020-12 validation for CER and metric contracts.
+pandas>=2.0,<4
+matplotlib>=3.7,<4
+cryptography>=42
 jsonschema>=4.20,<5
