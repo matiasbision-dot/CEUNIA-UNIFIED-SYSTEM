@@ -1,0 +1,5 @@
+sku,name,price,currency,stock,active,updated_at
+SKU-A100,Producto demostración A,12500.00,ARS,8,true,2026-12-11T09:00:00+00:00
+SKU-B200,Producto demostración B,8900.00,ARS,0,true,2026-12-11T09:00:00+00:00
+SKU-C300,Producto demostración C,4500.00,ARS,12,false,2026-12-11T09:00:00+00:00
+SKU-D400,Producto demostración D,100.00,ARS,3,true,2026-12-11T09:00:00+00:00
