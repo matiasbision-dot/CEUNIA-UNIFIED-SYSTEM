@@ -28,6 +28,7 @@ class ForecastAudit:
             raise ValueError("history_limit_must_be_positive_integer")
         self.history_limit = history_limit
         self._pending: dict[str, ForecastRecord] = {}
+        self._seen_forecast_ids: set[str] = set()
         self._settled: deque[dict[str, Any]] = deque(maxlen=history_limit)
         self._last_issue: datetime | None = None
         self._last_settlement: datetime | None = None
@@ -52,11 +53,12 @@ class ForecastAudit:
         self._timestamp("issued_at", issued_at)
         predicted = self._number("predicted_value", predicted_value)
         baseline = self._number("baseline_predicted_value", baseline_predicted_value)
-        if forecast_id in self._pending or any(row["forecast_id"] == forecast_id for row in self._settled):
+        if forecast_id in self._seen_forecast_ids:
             raise ValueError("forecast_id_must_be_unique")
         if self._last_issue is not None and issued_at <= self._last_issue:
             raise ValueError("forecast_issue_times_must_be_strictly_chronological")
         self._pending[forecast_id] = ForecastRecord(forecast_id, issued_at, predicted, baseline)
+        self._seen_forecast_ids.add(forecast_id)
         self._last_issue = issued_at
         return {"forecast_id": forecast_id, "status": "ISSUED_PENDING_OUTCOME"}
 
