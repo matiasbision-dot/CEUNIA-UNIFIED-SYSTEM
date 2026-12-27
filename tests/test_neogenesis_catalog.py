@@ -54,15 +54,21 @@ class NeogenesisCatalogTests(unittest.TestCase):
         )
 
     def test_startup_fails_closed_on_corrupt_approved_catalog(self):
-        self.memory.store(
+        corrupted = self.memory.store(
             content="not-json",
             memory_type="fact",
             source="CEUNIA_NEOGENESIS_REFERENCE_CATALOG",
             confidence=1.0,
             tags=("neogenesis_omega3", "reference_catalog"),
             evidence_refs=(),
-            status="approved",
+            status="observed",
             context="Corruption injection for fail-closed startup test.",
+        )
+        self.memory.evaluate(
+            corrupted["memory_id"],
+            reviewer="reviewer-omega",
+            decision="approve",
+            rationale="Approve the deliberately corrupted record to test fail-closed startup.",
         )
         with self.assertRaisesRegex(RuntimeError, "invalid_neogenesis_reference_catalog_payload"):
             NeogenesisEngine(memory_engine=self.memory)
