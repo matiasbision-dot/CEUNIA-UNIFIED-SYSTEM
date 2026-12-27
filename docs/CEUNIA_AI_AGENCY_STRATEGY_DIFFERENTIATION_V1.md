@@ -312,7 +312,7 @@ No iniciar trabajos con datos o sistemas del cliente sin acuerdo escrito, autori
 
 Comenzar validando:
 - consultoras y estudios profesionales;
-- pequeñas y medianas empresas de servicios;
+- organizaciones y equipos con procesos transversales, múltiples sistemas y necesidades de coordinación entre personas y herramientas;
 - organizaciones con documentación administrativa, comercial u operativa;
 - empresas que ya usan herramientas digitales pero tienen procesos fragmentados.
 
