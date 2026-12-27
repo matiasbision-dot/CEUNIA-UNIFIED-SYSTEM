@@ -1,5 +1,6 @@
 const KEY="ceunia.studio.events.v1";
 let storageLoadError=null;
+let storageConflict=false;
 let events=load();
 let appendQueue=Promise.resolve();
 
@@ -24,23 +25,38 @@ async function digest(value){
   const hash=await crypto.subtle.digest("SHA-256",bytes);
   return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("");
 }
+async function appendEventsUnderLock(items){
+  if(storageConflict)throw new Error("An external storage deletion was detected; reload and inspect the device state before writing.");
+  if(storageLoadError)throw new Error("Local records could not be loaded; writes are disabled to protect them.");
+  const raw=localStorage.getItem(KEY);
+  if(raw===null&&events.length>0){
+    storageConflict=true;
+    storageLoadError=new Error("Stored event key disappeared before the storage event was processed.");
+    render();
+    throw new Error("Stored records disappeared; writes are disabled to prevent recreating an incomplete log.");
+  }
+  const latest=raw===null?[]:JSON.parse(raw);
+  if(!Array.isArray(latest))throw new Error("Stored events are not a valid array; writes are disabled.");
+  if(!(await verifyChain(latest)))throw new Error("Stored event chain failed integrity verification; writes are disabled.");
+  const nextEvents=[...latest];
+  for(const item of items){
+    const previousHash=nextEvents.length?nextEvents[nextEvents.length-1].hash:"GENESIS";
+    const record={id:uid(),type:item.type,created_at:new Date().toISOString(),data:item.data,previous_hash:previousHash};
+    record.hash=await digest(JSON.stringify(record));
+    nextEvents.push(record);
+  }
+  localStorage.setItem(KEY,JSON.stringify(nextEvents));
+  events=nextEvents;
+  render();
+  document.querySelector("#appStatus").classList.add("hidden");
+  return nextEvents.slice(-items.length);
+}
 function addEvents(items){
   const operation=appendQueue.then(async()=>{
-    if(storageLoadError)throw new Error("Local records could not be loaded; writes are disabled to protect them.");
-    const nextEvents=[...events];
-    for(const item of items){
-      const previousHash=nextEvents.length?nextEvents[nextEvents.length-1].hash:"GENESIS";
-      const record={id:uid(),type:item.type,created_at:new Date().toISOString(),data:item.data,previous_hash:previousHash};
-      record.hash=await digest(JSON.stringify(record));
-      nextEvents.push(record);
+    if(navigator.locks&&typeof navigator.locks.request==="function"){
+      return navigator.locks.request("ceunia-studio-events-v1",()=>appendEventsUnderLock(items));
     }
-    const serialized=JSON.stringify(nextEvents);
-    localStorage.setItem(KEY,serialized);
-    events=nextEvents;
-    render();
-    const status=document.querySelector("#appStatus");
-    status.classList.add("hidden");
-    return nextEvents.slice(-items.length);
+    return appendEventsUnderLock(items);
   });
   appendQueue=operation.catch(()=>{});
   return operation;
@@ -52,9 +68,9 @@ function esc(value){
 function render(){
   const status=document.querySelector("#appStatus");
   if(storageLoadError){
-    status.textContent="No se pudieron leer los registros locales. No se modificaron; las acciones de escritura y exportación están deshabilitadas para protegerlos.";
+    status.textContent=storageConflict?"Se detectó una eliminación o limpieza externa del almacenamiento local. Esta pestaña entra en modo de protección: no se sobrescriben ni reinician los registros. Exportación y escrituras deshabilitadas hasta revisar el estado.":"No se pudieron leer los registros locales. No se modificaron; las acciones de escritura y exportación están deshabilitadas para protegerlos.";
     status.classList.remove("hidden");
-    document.querySelectorAll("form button[type=submit],#exportBtn,#downloadCer,#verifyBtn,#csvFile,#auditReportBtn").forEach(control=>control.disabled=true);
+    document.querySelectorAll("form button[type=submit],#exportBtn,#downloadCer,#verifyBtn,#csvFile").forEach(control=>control.disabled=true);
     ["#eventCount","#decisionCount","#obsMetric","#paMetric","#evidenceMetric","#lastHash"].forEach(selector=>document.querySelector(selector).textContent="—");
     document.querySelector("#fullHash").textContent="Registros no disponibles";
     document.querySelector("#activity").textContent="No se puede mostrar la actividad local.";
@@ -66,15 +82,7 @@ function render(){
   document.querySelector("#decisionCount").textContent=pa;
   document.querySelector("#obsMetric").textContent=obs;
   document.querySelector("#paMetric").textContent=pa;
-  const auditSummary=window.CEUNIAAudit.summarize(events);
-  document.querySelector("#evidenceMetric").textContent=auditSummary.evidenceComplete;
-  document.querySelector("#auditDistinctSubjects").textContent=auditSummary.uniqueSubjects;
-  document.querySelector("#auditLowConfidence").textContent=auditSummary.lowConfidence;
-  document.querySelector("#auditMissingFields").textContent=auditSummary.missingFields;
-  document.querySelector("#auditDuplicateSubjects").textContent=auditSummary.duplicateSubjects;
-  const renderBreakdown=(selector,items)=>{document.querySelector(selector).innerHTML=items.length?items.map(item=>'<li><span>'+esc(item.label)+'</span><strong>'+item.count+'</strong></li>').join(""):"<li>Sin datos</li>";};
-  renderBreakdown("#auditDomainBreakdown",auditSummary.domainBreakdown);
-  renderBreakdown("#auditEvidenceBreakdown",auditSummary.evidenceBreakdown);
+  document.querySelector("#evidenceMetric").textContent=events.filter(event=>event.data&&(event.data.evidence||event.data.quality)).length;
   const lastHash=events.at(-1)?.hash||"";
   document.querySelector("#lastHash").textContent=lastHash?lastHash.slice(0,12)+"…":"—";
   document.querySelector("#fullHash").textContent=lastHash||"Sin eventos todavía";
@@ -91,35 +99,11 @@ async function submitEvent(form,type){
   try{await addEvent(type,Object.fromEntries(new FormData(form)));form.reset();}
   catch(error){showSaveError(error);}
 }
-function activateTab(button,moveFocus=false){
-  document.querySelectorAll(".tab").forEach(tab=>{
-    const selected=tab===button;
-    tab.classList.toggle("active",selected);
-    tab.setAttribute("aria-selected",String(selected));
-    tab.tabIndex=selected?0:-1;
-  });
-  document.querySelectorAll(".view").forEach(view=>{
-    const selected=view.id==="view-"+button.dataset.view;
-    view.classList.toggle("active",selected);
-    view.hidden=!selected;
-  });
-  if(moveFocus)button.focus();
-}
-document.querySelectorAll(".tab").forEach(button=>{
-  button.addEventListener("click",()=>activateTab(button));
-  button.addEventListener("keydown",event=>{
-    const tabs=[...document.querySelectorAll(".tab")];
-    const index=tabs.indexOf(button);
-    let next=index;
-    if(event.key==="ArrowRight")next=(index+1)%tabs.length;
-    else if(event.key==="ArrowLeft")next=(index-1+tabs.length)%tabs.length;
-    else if(event.key==="Home")next=0;
-    else if(event.key==="End")next=tabs.length-1;
-    else return;
-    event.preventDefault();
-    activateTab(tabs[next],true);
-  });
-});
+document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{
+  document.querySelectorAll(".tab,.view").forEach(element=>element.classList.remove("active"));
+  button.classList.add("active");
+  document.querySelector("#view-"+button.dataset.view).classList.add("active");
+}));
 document.querySelector("#observationForm").addEventListener("submit",event=>{event.preventDefault();submitEvent(event.target,"observation");});
 document.querySelector("#paForm").addEventListener("submit",event=>{event.preventDefault();submitEvent(event.target,"punto_albedrio");});
 document.querySelector("#agentForm").addEventListener("submit",event=>{event.preventDefault();submitEvent(event.target,"agent_trial");});
@@ -143,16 +127,6 @@ function download(name,content,type){
 }
 document.querySelector("#exportBtn").addEventListener("click",()=>{
   download("ceunia-studio-events.json",JSON.stringify({schema:"ceunia.cer.v1",exported_at:new Date().toISOString(),event_count:events.length,events},null,2),"application/json");
-});
-document.querySelector("#auditReportBtn").addEventListener("click",()=>{
-  const summary=window.CEUNIAAudit.summarize(events);
-  download("ceunia-evolution-audit-summary.json",JSON.stringify({
-    schema:summary.schema,
-    generated_at:new Date().toISOString(),
-    scope:summary.scope,
-    summary,
-    source_event_count:events.length
-  },null,2),"application/json");
 });
 document.querySelector("#downloadCer").addEventListener("click",()=>{
   download("ceunia-cer-package.json",JSON.stringify({schema:"ceunia.cer.v1",generated_at:new Date().toISOString(),algorithm:"SHA-256",limitations:"Local hash chain; not a trusted timestamp or proof of authorship.",event_count:events.length,events},null,2),"application/json");
@@ -243,6 +217,32 @@ window.addEventListener("online",()=>{
 window.addEventListener("offline",()=>{
   const status=document.querySelector("#networkStatus");
   if(status)status.textContent="Sin conexión. Podés seguir trabajando con el almacenamiento local de este dispositivo.";
+});
+
+// Keep every open tab in sync with changes made by another same-origin tab.
+window.addEventListener("storage",async event=>{
+  if(event.storageArea!==localStorage||(event.key!==KEY&&event.key!==null))return;
+  // A removed key or localStorage.clear() is not equivalent to a valid empty event log.
+  // Preserve the in-memory view and fail closed instead of silently accepting data loss.
+  if(event.newValue===null){
+    storageConflict=true;
+    storageLoadError=new Error("External deletion or clear detected; manual inspection required.");
+    console.error("External local storage deletion detected; writes are disabled.");
+    render();
+    return;
+  }
+  try{
+    const latest=JSON.parse(event.newValue);
+    if(!Array.isArray(latest)||!(await verifyChain(latest)))throw new Error("Updated local event chain is invalid.");
+    events=latest;
+    storageLoadError=null;
+    storageConflict=false;
+    render();
+  }catch(error){
+    storageLoadError=error;
+    console.error("External local storage update failed integrity checks.",error);
+    render();
+  }
 });
 render();
 const networkStatus=document.querySelector("#networkStatus");
