@@ -21,7 +21,7 @@ La principal brecha no es la ausencia de conceptos: es la falta de evidencia uni
 | Repositorio | Evidencia observada | Estado prudente | Brecha principal |
 |---|---|---|---|
 | [CEUNIA Unified System](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM) | README, módulos `core/`, `ceunia/`, `docs/`, `tests/` y workflows | Núcleo documental y técnico; código y pruebas presentes | Ejecutar CI sobre HEAD exacto y publicar matriz de integración |
-| [Ceunia](https://github.com/matiasbision-dot/Ceunia) | README de motor intradía 3-6-9 con código Python, NumPy y pandas | Experimento con datos sintéticos | Dimensión incorrecta del vector y fuga temporal en el objetivo |
+| [Ceunia](https://github.com/matiasbision-dot/Ceunia) | README histórico + implementación corregida `ceunia_369.py` y tests | Experimento sintético; corrección causal integrada en `main` | El bloque histórico del README conserva el defecto; usar el módulo corregido |
 | [Ceunia.-Core](https://github.com/matiasbision-dot/Ceunia.-Core) | README declara MVP modular; raíz con README, directorio `ceunia/` y requirements | MVP declarado; contenido interno requiere revisión de contratos | Pruebas, interfaces y conexión demostrable con el núcleo |
 | [ceunia-riaas](https://github.com/matiasbision-dot/ceunia-riaas) | README describe Risk Intelligence API; raíz observada con README | Línea documental/conceptual | Implementación de API, pruebas y evaluación de drift no acreditadas |
 | [Ceunia_router](https://github.com/matiasbision-dot/Ceunia_router) | `app.py` tiene 1 byte; requirements declara FastAPI, Uvicorn, OpenAI, Anthropic y NumPy | Esqueleto no funcional | Implementar router o mantenerlo explícitamente archivado como placeholder |
@@ -168,7 +168,10 @@ No usar "validado" para un componente que solo tiene README, mocks o pruebas loc
 ## 10. Acciones correctivas iniciadas
 
 - **Auditoría de integración:** PR [#341](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/341), rama `audit/omega-integration-2026-12-27`. Añade este documento al repositorio rector. Se mantiene como draft hasta que terminen los workflows pendientes y haya revisión.
-- **Motor 3-6-9:** PR [#2](https://github.com/matiasbision-dot/Ceunia/pull/2), rama `fix/369-temporal-causality`. Añade una implementación de referencia con dimensión explícita de nueve características, predicción causal t→t+1, actualización posterior a observar el objetivo, pruebas unitarias y workflow de CI. Al corte de esta actualización, el workflow propio estaba en cola; no se declara aprobado ni fusionado.
-- El README original del experimento se conserva como material histórico. La implementación corregida se encuentra en `ceunia_369.py` dentro del PR #2.
+- **Motor 3-6-9:** PR [#2](https://github.com/matiasbision-dot/Ceunia/pull/2), rama `fix/369-temporal-causality`, fue fusionado mediante squash en `main` con commit `d9d37d00c0f003fdec51adbab2d9a2d22a4957d5`. El workflow propio [CEUNIA 3-6-9 tests](https://github.com/matiasbision-dot/Ceunia/actions/runs/52144785307) terminó `success`. La implementación fija dimensión 9, objetivo causal t→t+1, actualización posterior al resultado y pruebas unitarias.
+- El README original del experimento se conserva como material histórico. La implementación corregida está disponible en `Ceunia/ceunia_369.py` y sus pruebas en `Ceunia/tests/test_ceunia_369.py`.
 
 Estas acciones son cambios propuestos en ramas independientes. No alteran `main` ni activan integraciones externas.
+
+
+**Actualización de validación del PR #341:** sobre el HEAD `fd98665bce8c6f1bcfa40542243288a8e9b54a2a`, cinco workflows completaron correctamente; los workflows de pruebas core y memoria/runtime seguían en ejecución al último sondeo. El PR permanece draft y no se fusiona hasta que los checks pendientes concluyan.
