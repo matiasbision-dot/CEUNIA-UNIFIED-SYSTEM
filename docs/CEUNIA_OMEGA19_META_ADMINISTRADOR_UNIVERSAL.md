@@ -1,6 +1,6 @@
 # CEUNIA Ω19 — Meta-Administrador Universal de Singularidades
 
-**Estado:** prototipo experimental en rama; no desplegado ni integrado en `main`.  
+**Estado:** prototipo experimental integrado en `main`; no desplegado ni conectado a un piloto real.  
 **Base:** CEUNIA Ω18, commit `df7acc5e71bf67b0192a0f5ffc5e80a64da31df3`.
 
 ## Propósito
