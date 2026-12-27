@@ -1,23 +1,31 @@
-# CEUNIA Omega MIP v0.2 — Integration plan
+# CEUNIA repository inventory and integration plan
 
-This branch preserves the existing MVP and historical notebooks unchanged.
+## Purpose
+This Colab notebook is an **inventory and source-packaging utility**, not a functional merge of repositories and not a deployable CEUNIA runtime.
 
 ## Scope
-- Deterministic routing to explicitly registered executors.
-- Structural output validation with stated limitations.
-- Meta-observation of execution metadata.
-- Evolution recommendations without self-modifying policies.
-- SQLite event records linked by SHA-256.
-- Explicit approval gates for tasks marked as requiring authorization.
+- Clone the five named public CEUNIA repositories into an isolated Colab workspace.
+- Inventory files and calculate SHA-256 hashes.
+- Parse Python syntax and notebook JSON without executing imported source or notebooks.
+- Produce a manifest and static-review signals for manual inspection.
+- Package each repository under its own namespace to avoid filename collisions.
 
-## Boundaries
-- No provider is assumed available; register an executor explicitly.
-- Non-empty output does not prove correctness or task success.
-- Hash chaining detects event tampering but does not prove authorship, wall-clock time, or truth.
-- Logs store task/output hashes by default, not raw content.
-- This is not yet an MCP server, continuous learning system, or production security certification.
+## Safety
+- The notebook uses a fixed workspace under `/content/CEUNIA_WORKSPACE`.
+- If a source destination exists but is not a Git repository, the notebook stops instead of deleting it.
+- Git clone has a bounded timeout.
+- It does not load secrets, authenticate to external services, or run repository code.
+- Generated output may be replaced only inside the notebook's own workspace.
 
-## Validation
-Run `python -m unittest discover -s tests -v`.
+## Functional integration is separate
+The historical `ceunia_omega` engine in this PR is intentionally excluded from promotion because it duplicates the more mature current-main runtime, memory, and Punto Albedrío implementations. Do not run two competing orchestration cores.
 
-Next: task-specific evaluators, controlled baselines, schema migration, retention controls, and MCP adapters with explicit tool contracts.
+## Next steps after inventory
+1. Review duplicate paths and source provenance.
+2. Compare implementations and tests before selecting canonical modules.
+3. Integrate through explicit contracts and a single runtime.
+4. Run regression and security tests.
+5. Record each promotion with commit, tests, limitations, and rollback path.
+
+## Evidence limits
+A file inventory, syntax parse, or SHA-256 manifest does not establish code correctness, source authenticity, runtime compatibility, or production readiness.
