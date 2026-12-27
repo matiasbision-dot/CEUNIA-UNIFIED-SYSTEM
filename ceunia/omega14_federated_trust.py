@@ -272,9 +272,10 @@ class FederationTrust:
             self._audit("BUNDLE_REJECTED", str(signer), result)
             return result
         if result["recipient_id"] != self.instance_id:
-            result = {"valid": False, "reason": "recipient_mismatch"}
-            self._audit("BUNDLE_REJECTED", str(result.get("signer_id", "unknown")), result)
-            return result
+            signer_id = result["signer_id"]
+            rejected = {"valid": False, "reason": "recipient_mismatch"}
+            self._audit("BUNDLE_REJECTED", signer_id, rejected)
+            return rejected
         try:
             with self.db:
                 self.db.execute(
