@@ -1,0 +1,37 @@
+name: LIBÉLULA Ω11 Punto Albedrío
+
+on:
+  push:
+    branches:
+      - feature/libelula-omega11-punto-albedrio
+  pull_request:
+    paths:
+      - "experiments/libelula_omega11.py"
+      - "tests/test_libelula_omega11.py"
+      - "docs/LIBELULA-OMEGA11-PUNTO-ALBEDRIO.md"
+      - ".github/workflows/libelula-omega11.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-protocol:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p 'test_libelula_omega11.py' -v
+      - name: Run deterministic benchmark
+        run: python -m experiments.libelula_omega11 > libelula_omega11_report.json
+      - name: Upload synthetic report
+        uses: actions/upload-artifact@v4
+        with:
+          name: libelula-omega11-synthetic-report
+          path: libelula_omega11_report.json
+          if-no-files-found: error
