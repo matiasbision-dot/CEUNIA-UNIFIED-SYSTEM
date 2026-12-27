@@ -1,5 +1,5 @@
-# CEUNIA | Mapa inicial de prospección local
-## Mar del Plata · oportunidades de descubrimiento comercial
+# CEUNIA | Mapa exploratorio de organizaciones y alianzas locales
+## Mar del Plata · hipótesis para entrevistas, no mercado objetivo definido
 
 **Versión:** 1.0 · **Fecha:** 16 de diciembre de 2026  
 **Estado:** lista de investigación; ningún contacto fue realizado y ninguna entidad manifestó interés.
@@ -8,9 +8,9 @@
 
 ## 1. Hipótesis de entrada
 
-Para CEUNIA Coherence, priorizar equipos que gestionan información profesional, documentación, procesos, clientes y decisiones. Para cada conversación, ofrecer un diagnóstico pequeño y pago, no una implementación amplia.
+Este inventario no define el mercado objetivo de CEUNIA ni prioriza PYMES. Reúne organizaciones y posibles aliados para investigación exploratoria. Antes de activar contactos debe definirse el segmento estratégico, validar encaje y aprobar el mensaje. No se presupone interés ni necesidad.
 
-## 2. Prospectos para entrevistas de descubrimiento
+## 2. Organizaciones para explorar, sin calificación comercial
 
 | Prioridad | Organización | Evidencia pública / actividad | Hipótesis a validar | Contacto inicial sugerido |
 |---|---|---|---|---|
@@ -79,9 +79,9 @@ Completar únicamente con información profesional pertinente y obtenida de form
 
 No enviar campañas masivas no solicitadas. Respetar la normativa aplicable, las preferencias de contacto y cualquier pedido de no recibir más comunicaciones. No incorporar datos personales sensibles a este registro.
 
-## 6. Secuencia operativa
+## 6. Secuencia operativa condicionada a definir el segmento
 
-1. Verificar organización, actividad y canal de contacto en su sitio oficial antes de escribir.
+1. Definir primero el segmento y el objetivo de la entrevista; este inventario no autoriza campañas ni contactos automáticos. Verificar organización, actividad y canal oficial antes de cualquier contacto.
 2. Elegir cinco organizaciones del lote A y personalizar el mensaje.
 3. Realizar entrevistas, no demos genéricas: descubrir problema y presupuesto.
 4. Si aparece un problema real, preparar demo con datos sintéticos.
