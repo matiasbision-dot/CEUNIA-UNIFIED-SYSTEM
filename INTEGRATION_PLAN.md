@@ -18,7 +18,7 @@ This Colab notebook is an **inventory and source-packaging utility**, not a func
 - Generated output may be replaced only inside the notebook's own workspace.
 
 ## Functional integration is separate
-The historical `ceunia_omega` engine in this PR is intentionally excluded from promotion because it duplicates the more mature current-main runtime, memory, and Punto Albedrío implementations. Do not run two competing orchestration cores.
+The historical `ceunia_omega` engine is intentionally excluded from this inventory release because it duplicates the more mature canonical runtime, memory, and Punto Albedrío implementations in `main`. Do not run two competing orchestration cores.
 
 ## Next steps after inventory
 1. Review duplicate paths and source provenance.
