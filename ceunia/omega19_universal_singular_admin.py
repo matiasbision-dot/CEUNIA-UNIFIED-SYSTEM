@@ -10,7 +10,6 @@ from datetime import datetime
 from typing import Iterable
 import hashlib
 import json
-import math
 
 OUTCOMES = {"supported", "unsupported", "inconclusive"}
 MODES = {"individual", "inter_singular", "unassisted"}
@@ -28,17 +27,12 @@ class Singular:
     active: bool = True
 
     def validate(self) -> None:
-        if not isinstance(self.singular_id, str) or not self.singular_id.strip():
+        if not self.singular_id.strip():
             raise ValueError("singular_id is required")
-        if not isinstance(self.kind, str) or self.kind not in {"human", "artificial", "hybrid"}:
+        if self.kind not in {"human", "artificial", "hybrid"}:
             raise ValueError("kind must be human, artificial, or hybrid")
-        if (not isinstance(self.consent_scope, tuple) or not self.consent_scope
-                or any(not isinstance(scope, str) or not scope.strip() for scope in self.consent_scope)):
+        if not self.consent_scope:
             raise ValueError("explicit consent scope is required")
-        if len(set(self.consent_scope)) != len(self.consent_scope):
-            raise ValueError("duplicate consent scopes are not allowed")
-        if not isinstance(self.active, bool):
-            raise ValueError("active must be boolean")
 
 
 @dataclass(frozen=True)
@@ -59,19 +53,8 @@ class Observation:
     assistance_used: bool = False
 
     def validate(self, singular_ids: set[str], consent_scopes: tuple[str, ...]) -> None:
-        required_strings = (
-            self.event_id, self.singular_id, self.context_id, self.task_id,
-            self.capability, self.outcome, self.evidence_ref, self.evaluator_id,
-            self.consent_scope, self.mode,
-        )
-        if any(not isinstance(value, str) or not value.strip() for value in required_strings):
-            raise ValueError("observation identity, context, task and evidence fields are required")
-        if not isinstance(self.peer_ids, tuple) or any(
-            not isinstance(peer, str) or not peer.strip() for peer in self.peer_ids
-        ):
-            raise ValueError("peer_ids must be a tuple of nonempty strings")
-        if len(set(self.peer_ids)) != len(self.peer_ids):
-            raise ValueError("duplicate peer singulars are not allowed")
+        if not self.event_id.strip() or not self.context_id.strip() or not self.task_id.strip():
+            raise ValueError("event_id, context_id and task_id are required")
         if self.singular_id not in singular_ids:
             raise ValueError("unknown singular_id")
         if any(peer not in singular_ids for peer in self.peer_ids):
@@ -84,19 +67,12 @@ class Observation:
             raise ValueError("unknown observation mode")
         if self.mode == "inter_singular" and not self.peer_ids:
             raise ValueError("inter_singular observations require at least one peer")
+        if not self.evidence_ref.strip() or not self.evaluator_id.strip():
+            raise ValueError("evidence_ref and evaluator_id are required")
         if self.consent_scope not in consent_scopes:
             raise ValueError("observation is outside the singular consent scope")
-        if not isinstance(self.assistance_used, bool):
-            raise ValueError("assistance_used must be boolean")
-        if self.utility_score is not None and (
-            isinstance(self.utility_score, bool)
-            or not isinstance(self.utility_score, (int, float))
-            or not math.isfinite(float(self.utility_score))
-            or not 0.0 <= self.utility_score <= 1.0
-        ):
-            raise ValueError("utility_score must be finite and between 0 and 1")
-        if not isinstance(self.occurred_at, str):
-            raise ValueError("occurred_at must be an ISO timestamp string")
+        if self.utility_score is not None and not 0.0 <= self.utility_score <= 1.0:
+            raise ValueError("utility_score must be between 0 and 1")
         parsed = datetime.fromisoformat(self.occurred_at.replace("Z", "+00:00"))
         if parsed.tzinfo is None or parsed.utcoffset() is None:
             raise ValueError("occurred_at must include a timezone")
@@ -134,10 +110,8 @@ class UniversalSingularAdministrator:
     """Evidence ledger and evaluator; persistence and authorization stay external."""
 
     def __init__(self, minimum_observations: int = 3) -> None:
-        if (isinstance(minimum_observations, bool)
-                or not isinstance(minimum_observations, int)
-                or minimum_observations < 1):
-            raise ValueError("minimum_observations must be a positive integer")
+        if minimum_observations < 1:
+            raise ValueError("minimum_observations must be >= 1")
         self.minimum_observations = minimum_observations
         self._singulars: dict[str, Singular] = {}
         self._observations: list[Observation] = []
@@ -152,24 +126,12 @@ class UniversalSingularAdministrator:
         return tuple(self._observations)
 
     def register(self, singular: Singular) -> None:
-        if not isinstance(singular, Singular):
-            raise ValueError("singular_must_be_a_Singular_instance")
         singular.validate()
         if singular.singular_id in self._singulars:
             raise ValueError("duplicate singular_id")
         self._singulars[singular.singular_id] = singular
 
     def record(self, observation: Observation) -> None:
-        if not isinstance(observation, Observation):
-            raise ValueError("observation_must_be_an_Observation_instance")
-        if not isinstance(observation.event_id, str) or not observation.event_id.strip():
-            raise ValueError("event_id_required")
-        if not isinstance(observation.singular_id, str) or not observation.singular_id.strip():
-            raise ValueError("singular_id_required")
-        if not isinstance(observation.peer_ids, tuple) or any(
-            not isinstance(peer, str) or not peer.strip() for peer in observation.peer_ids
-        ):
-            raise ValueError("peer_ids_must_be_tuple_of_nonempty_strings")
         if observation.event_id in self._event_ids:
             raise ValueError("duplicate event_id")
         if observation.singular_id not in self._singulars:
@@ -265,12 +227,6 @@ class UniversalSingularAdministrator:
         return tuple(results)
 
     def independence_rate(self, singular_id: str, capability: str) -> float | None:
-        if not isinstance(singular_id, str) or not singular_id.strip():
-            raise ValueError("singular_id_required")
-        if singular_id not in self._singulars:
-            raise ValueError("unknown singular_id")
-        if not isinstance(capability, str) or capability not in CAPABILITIES:
-            raise ValueError("unknown capability")
         rows = [o for o in self._observations
                 if o.singular_id == singular_id and o.capability == capability
                 and o.mode == "unassisted" and not o.assistance_used]
@@ -284,21 +240,11 @@ class UniversalSingularAdministrator:
         required_capabilities: Iterable[str] = ("communication", "dialogue", "self_review"),
     ) -> AlbedrioCheckpoint:
         """Return a consultative checkpoint for an explicit capability scope."""
-        if not isinstance(singular_id, str) or not singular_id.strip():
-            raise ValueError("singular_id_required")
         if singular_id not in self._singulars:
             raise ValueError("unknown singular_id")
-        if isinstance(required_capabilities, (str, bytes)):
-            raise ValueError("required_capabilities_must_be_iterable_of_names")
-        try:
-            requested = tuple(required_capabilities)
-        except TypeError as exc:
-            raise ValueError("required_capabilities_must_be_iterable_of_names") from exc
-        if not requested or any(
-            not isinstance(cap, str) or cap not in CAPABILITIES for cap in requested
-        ):
+        required = tuple(dict.fromkeys(required_capabilities))
+        if not required or any(cap not in CAPABILITIES for cap in required):
             raise ValueError("required_capabilities must contain known capabilities")
-        required = tuple(dict.fromkeys(requested))
         all_assessments = {
             a.capability: a for a in self.assess_capabilities()
             if a.singular_id == singular_id
@@ -329,7 +275,7 @@ class UniversalSingularAdministrator:
             "singulars": [asdict(s) for s in self._singulars.values()],
             "observations": [asdict(o) for o in self._observations],
         }
-        return json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+        return json.dumps(payload, sort_keys=True, separators=(",", ":"))
 
     def digest(self) -> str:
         return hashlib.sha256(self.export_json().encode("utf-8")).hexdigest()

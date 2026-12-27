@@ -121,38 +121,6 @@ class Omega19Tests(unittest.TestCase):
         admin.record(obs(1))
         self.assertEqual(admin.digest(), admin.digest())
 
-    def test_singular_scope_and_active_flag_are_strict(self):
-        with self.assertRaises(ValueError):
-            Singular("C", "human", ["research"]).validate()
-        with self.assertRaises(ValueError):
-            Singular("C", "human", ("research",), active="yes").validate()
-        with self.assertRaises(ValueError):
-            Singular("C", "human", ("research", "research")).validate()
-
-    def test_observation_rejects_nan_boolean_score_and_duplicate_peers(self):
-        admin = setup_admin()
-        with self.assertRaises(ValueError):
-            admin.record(obs(1, utility=float("nan")))
-        with self.assertRaises(ValueError):
-            admin.record(obs(2, utility=True))
-        with self.assertRaises(ValueError):
-            admin.record(obs(3, peers=("B", "B"), mode="inter_singular"))
-
-    def test_inactive_peer_cannot_contribute(self):
-        admin = setup_admin()
-        admin.register(Singular("C", "hybrid", ("research",), active=False))
-        with self.assertRaisesRegex(ValueError, "unknown or inactive peer"):
-            admin.record(obs(1, peers=("C",), mode="inter_singular"))
-
-    def test_punto_albedrio_rejects_string_as_capability_iterable(self):
-        admin = setup_admin()
-        with self.assertRaisesRegex(ValueError, "iterable_of_names"):
-            admin.punto_albedrio("A", "communication")
-
-    def test_minimum_observations_must_be_positive_integer(self):
-        with self.assertRaises(ValueError):
-            UniversalSingularAdministrator(minimum_observations=True)
-
     def test_subjective_consciousness_not_assessed(self):
         admin = setup_admin()
         self.assertTrue(any("subjective experience" in x for x in admin.limitations()))

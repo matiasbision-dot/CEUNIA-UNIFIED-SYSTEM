@@ -1,7 +1,7 @@
 # CEUNIA Ω19 — Meta-Administrador Universal de Singularidades
 
-**Estado:** prototipo experimental local; integración propuesta en PR #233. No desplegado como servicio ni conectado a proveedores.  
-**Procedencia:** desarrollado originalmente en una rama apilada sobre Ω18. La implementación de este archivo es autónoma y no importa ni requiere el módulo Ω18.
+**Estado:** prototipo experimental en rama; no desplegado ni integrado en `main`.  
+**Base:** CEUNIA Ω18, commit `df7acc5e71bf67b0192a0f5ffc5e80a64da31df3`.
 
 ## Propósito
 Administrar evidencia funcional de múltiples singularidades humanas, artificiales e híbridas, preservando identidad individual, consentimiento, trazabilidad y límites de autorización.
