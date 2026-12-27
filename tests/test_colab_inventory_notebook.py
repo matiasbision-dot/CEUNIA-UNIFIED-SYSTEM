@@ -44,7 +44,7 @@ class ColabInventoryNotebookTests(unittest.TestCase):
         source = "\n".join(self.code_cells)
         self.assertIn("Destino existente no reconocido como repositorio Git; no se elimina", source)
         self.assertIn("ROOT = Path('/content/CEUNIA_WORKSPACE')", source)
-        self.assertIn("no ejecuta notebooks", self.notebook["cells"][0]["source"][2].lower())
+        self.assertIn("ni ejecuta notebooks", self.notebook["cells"][0]["source"][2].lower())
 
 
 if __name__ == "__main__":
