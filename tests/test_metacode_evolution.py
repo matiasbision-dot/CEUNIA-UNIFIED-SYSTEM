@@ -69,6 +69,25 @@ class MetaCodeEvolutionTests(unittest.TestCase):
                 "baseline_mae": None, "model_mae": None,
             })
 
+    def test_missing_or_non_text_identity_rejected(self):
+        for field, value in (("experiment_id", None), ("domain", None), ("experiment_id", 42)):
+            report = self.base_report(**{field: value})
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                evaluate_experiment(report)
+
+    def test_duplicate_source_hashes_rejected(self):
+        with self.assertRaisesRegex(ValueError, "duplicados"):
+            evaluate_experiment(self.base_report(source_hashes=["a" * 64, "a" * 64]))
+
+    def test_notes_must_be_text_list(self):
+        with self.assertRaisesRegex(ValueError, "notes"):
+            evaluate_experiment(self.base_report(notes="not a list"))
+
+    def test_bundle_rejects_non_json_metadata(self):
+        report = self.base_report(period={"start": object()})
+        with self.assertRaises(TypeError):
+            build_cer_bundle([report])
+
     def test_invalid_hash_rejected(self):
         with self.assertRaises(ValueError):
             evaluate_experiment(self.base_report(source_hashes=["not-a-hash"]))
