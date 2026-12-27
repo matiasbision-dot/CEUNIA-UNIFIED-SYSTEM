@@ -1,6 +1,6 @@
 # CEUNIA MetaCode Ω 2.0
 
-**Estado:** módulo en rama de propuesta; no fusionado en `main`.
+**Estado:** módulo de registro y evaluación estructural integrado en `main`; no valida la verdad de las fuentes ni certifica resultados.
 
 MetaCode convierte informes experimentales en registros CER estructurados y recomendaciones acotadas de Punto Albedrío. Distingue explícitamente entre resultados reportados, metadatos de reproducción completos y auditoría independiente pendiente.
 
@@ -60,4 +60,4 @@ Un hash verifica integridad respecto del contenido hasheado, no su verdad. Un re
 
 Punto Albedrío puede recomendar continuar, mantener, reducir o detener. No concede autonomía por sí mismo. Los avances de nivel requieren evidencia pertinente, pruebas de interrupción/reversión y aprobación humana explícita.
 
-Ver también: [Punto Albedrío, marco evolutivo](../../blob/feature/metacode-evolution-nasa-finance/docs/PUNTO_ALBEDRIO_ESTANDAR_EVOLUTIVO.md).
+Ver también: [Punto Albedrío, marco evolutivo](../../docs/PUNTO_ALBEDRIO_ESTANDAR_EVOLUTIVO.md).
