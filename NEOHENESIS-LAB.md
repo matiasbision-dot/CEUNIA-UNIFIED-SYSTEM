@@ -10,7 +10,7 @@ Primer prototipo local de convergencia humano-IA dentro de CEUNIA Ω.
 - Generación de cuatro tipos de posibilidades.
 - Simulación estructural de reversibilidad y evidencia requerida.
 - Puerta Punto Albedrío con autorización humana explícita.
-- Registro JSONL opcional con cadena SHA-256 verificable.
+- Registro JSONL opcional con cadena SHA-256 verificable; no persiste el texto original, solo hash y metadatos heurísticos.
 - Pruebas unitarias.
 
 **Todavía no implementado**
@@ -38,11 +38,11 @@ No requiere paquetes de terceros.
 
 CAPTURE → REPRESENT → GENERATE → SIMULATE → PUNTO ALBEDRÍO → TRACE.
 
-Una opción seleccionada no produce ejecución externa. La autorización humana solo habilita el siguiente paso de diseño; cualquier integración futura deberá implementar permisos y confirmaciones específicos.
+Una opción seleccionada no produce ejecución externa. El parámetro human_authorized es una afirmación del llamador para pruebas, no identidad autenticada, consentimiento verificable ni permiso. Punto Albedrío nunca marca execution_authorized=true en este prototipo.
 
 ## Trazabilidad
 
-Cada ciclo puede guardarse en JSONL. El hash SHA-256 encadena cada registro con el anterior. Esto permite detectar modificaciones en la secuencia registrada; no constituye por sí solo una firma digital, sello de tiempo externo ni prueba legal de autoría.
+Cada ciclo puede guardarse en JSONL. El texto original no se persiste: se conserva SHA-256, cantidad de caracteres/palabras y marcadores heurísticos. La cadena puede verificarse desde una instancia nueva después de reiniciar. SHA-256 permite detectar modificaciones en la secuencia registrada; no constituye por sí solo una firma digital, sello de tiempo externo, backup seguro ni prueba legal de autoría.
 
 ## Próximas validaciones
 
