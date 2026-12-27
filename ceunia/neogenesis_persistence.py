@@ -201,17 +201,47 @@ class NeogenesisLedgerAdapter:
         for record in self.list_catalogs(statuses=("approved",), limit=10000):
             try:
                 payload = json.loads(record["content"])
-            except (TypeError, json.JSONDecodeError):
-                continue
-            if payload.get("schema") == CATALOG_SCHEMA and isinstance(payload.get("version"), int):
-                catalogs.append((payload["version"], payload))
+            except (TypeError, json.JSONDecodeError) as exc:
+                raise RuntimeError("invalid_neogenesis_reference_catalog_payload") from exc
+            if not isinstance(payload, dict) or payload.get("schema") != CATALOG_SCHEMA:
+                raise RuntimeError("invalid_neogenesis_reference_catalog_schema")
+            version = payload.get("version")
+            previous = payload.get("previous_version")
+            patterns = payload.get("pattern_keys")
+            adopted = payload.get("adopted_pattern_key")
+            if (isinstance(version, bool) or not isinstance(version, int) or version < 1
+                    or isinstance(previous, bool) or not isinstance(previous, int)
+                    or previous != version - 1):
+                raise RuntimeError("invalid_neogenesis_reference_catalog_version_chain")
+            if (not isinstance(patterns, list) or not patterns
+                    or any(not isinstance(item, str) or not item.strip() for item in patterns)
+                    or len(set(patterns)) != len(patterns)
+                    or patterns != sorted(patterns)
+                    or adopted not in patterns):
+                raise RuntimeError("invalid_neogenesis_reference_catalog_patterns")
+            if (not isinstance(payload.get("candidate_memory_id"), str)
+                    or not payload["candidate_memory_id"].strip()
+                    or not isinstance(payload.get("rationale"), str)
+                    or not payload["rationale"].strip()
+                    or payload.get("promotion_authorized") is not True
+                    or payload.get("execution_status") != "not_executed"):
+                raise RuntimeError("invalid_neogenesis_reference_catalog_governance")
+            try:
+                occurred_at = datetime.fromisoformat(
+                    payload["occurred_at"].replace("Z", "+00:00")
+                )
+            except (KeyError, AttributeError, TypeError, ValueError) as exc:
+                raise RuntimeError("invalid_neogenesis_reference_catalog_timestamp") from exc
+            if occurred_at.tzinfo is None or occurred_at.utcoffset() is None:
+                raise RuntimeError("invalid_neogenesis_reference_catalog_timestamp")
+            catalogs.append((version, payload))
         if not catalogs:
             return frozenset()
-        _, latest = max(catalogs, key=lambda item: item[0])
-        patterns = latest.get("pattern_keys", ())
-        if not isinstance(patterns, list) or any(not isinstance(x, str) or not x for x in patterns):
-            raise RuntimeError("invalid_neogenesis_reference_catalog")
-        return frozenset(patterns)
+        catalogs.sort(key=lambda item: item[0])
+        versions = [version for version, _ in catalogs]
+        if versions != list(range(1, len(versions) + 1)):
+            raise RuntimeError("neogenesis_reference_catalog_version_gap_or_duplicate")
+        return frozenset(catalogs[-1][1]["pattern_keys"])
 
     def adopt_candidate(
         self,
