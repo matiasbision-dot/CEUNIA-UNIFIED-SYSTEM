@@ -71,6 +71,7 @@ CEUNIA regula la relación bidireccional entre intención y atención: la intenc
 
 - [Motor de Neogénesis Ω³](docs/CEUNIA_NEOGENESIS_ENGINE_OMEGA3.md): detecta patrones relacionales candidatos, separa evidencia observada/simulada, mide novedad/recurrencia/diversidad contextual y registra PA consultivo en el runtime compartido.
 - [Persistencia Neogénesis Ω³](docs/CEUNIA_NEOGENESIS_PERSISTENCE_OMEGA3.md): continuidad sobre el ledger Ω12 y Memoria Viva, recuperación verificable y revisión de candidatos.
+- [Catálogo Neogénesis Ω³](docs/CEUNIA_NEOGENESIS_CATALOG_OMEGA3.md): adopción explícita y versionada de patrones aprobados.
 
 ## Runtime gobernado, memoria y aprendizaje
 
