@@ -1,0 +1,37 @@
+name: CEUNIA Social prototype tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "core/social.py"
+      - "tests/test_social.py"
+      - "docs/CEUNIA_RED_SOCIAL_CLUB_ALBEDRIO_v0.1.md"
+      - ".github/workflows/ceunia-social-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "core/social.py"
+      - "tests/test_social.py"
+      - "docs/CEUNIA_RED_SOCIAL_CLUB_ALBEDRIO_v0.1.md"
+      - ".github/workflows/ceunia-social-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  social-domain-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install CI dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-ci.txt
+          python -m pip check
+      - name: Test local social domain and consent boundaries
+        run: python -m unittest tests.test_social -v
