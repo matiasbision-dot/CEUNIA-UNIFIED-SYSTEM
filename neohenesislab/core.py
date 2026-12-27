@@ -46,6 +46,11 @@ class NeohenesisLab:
         self.journal_path = Path(journal_path) if journal_path else None
         self.cycles: list[Cycle] = []
         self._last_hash = "GENESIS"
+        if self.journal_path is not None and self.journal_path.exists():
+            verification = self.verify_chain()
+            if not verification["verified"]:
+                raise ValueError(f"journal_integrity_error:{verification['reason']}")
+            self._last_hash = verification["last_hash"]
 
     def represent(self, experience: str) -> dict:
         if not isinstance(experience, str):
