@@ -10,9 +10,9 @@
 
 ## 1. Cliente inicial y problema
 
-**Segmento de entrada:** PYMES y equipos profesionales que toman decisiones usando múltiples documentos, planillas, correos, procedimientos y reportes.
+**Segmento de entrada:** equipos y organizaciones profesionales con procesos intensivos en información, documentación y coordinación de decisiones. La selección del sector y tamaño del cliente queda abierta hasta completar entrevistas de descubrimiento; este kit no fija a las PYMES como mercado objetivo.
 
-**Comprador probable:** dueño/a, gerente general, responsable de operaciones, administración, calidad o consultoría.
+**Interlocutor probable:** responsable de operaciones, calidad, transformación, tecnología o dirección, según el proceso que se quiera revisar.
 
 **Señales de necesidad:**
 - La misma información aparece distinta en distintos documentos.
