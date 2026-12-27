@@ -41,7 +41,7 @@ class CommercialMetaCodeTests(unittest.TestCase):
         report = run(seed=7, n_sim=100)
         limitations = " ".join(report["limitations"]).lower()
         self.assertIn("unvalidated assumptions", limitations)
-        self.assertIn("does not estimate real-world probabilities", limitations)
+        self.assertIn("it does not estimate real market probabilities", limitations)
         self.assertIn("pricing_hypothesis_usd_not_validated", report["candidate_results"][0])
 
 
