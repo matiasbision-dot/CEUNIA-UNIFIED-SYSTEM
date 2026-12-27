@@ -42,6 +42,8 @@ jobs:
         run: python -m compileall -q core ceunia examples experiments mvp tests
       - name: Run platform core tests
         run: python -m unittest discover -s tests -v
+      - name: Run integrated CEUNIA runtime smoke test
+        run: python -m examples.ceunia_runtime
       - name: Run GUARDIÁN Ω provenance and concurrent-ledger tests
         run: python -m unittest discover -s tests -p 'test_guardian_omega.py' -v
       - name: Run GUARDIÁN Ω sensitive-access gate tests
