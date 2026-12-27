@@ -60,8 +60,21 @@ class ForecastDriftMonitor:
         reference, recent = rows[-2*n:-n], rows[-n:]
         ref = sum(x["absolute_error"] for x in reference)/n
         cur = sum(x["absolute_error"] for x in recent)/n
-        delta = cur-ref; relative = None if ref == 0 else delta/ref
-        detected = delta >= self.policy.min_absolute_increase and relative is not None and relative >= self.policy.min_relative_increase
+        delta = cur-ref
+        if ref == 0:
+            return {
+                "status": "RELATIVE_CHANGE_UNDEFINED_ZERO_REFERENCE",
+                "n_reference": n, "n_recent": n,
+                "reference_mae": ref, "recent_mae": cur,
+                "absolute_increase": delta, "relative_increase": None,
+                "drift_detected": False,
+                "recommendation": "HOLD_AND_GATHER_MORE_OBSERVATIONS",
+                "execution": "NOT_EXECUTED", "model_updated": False,
+                "permission_change": "NONE", "autonomy_change": "NONE",
+                "evidence_status": "DESCRIPTIVE_LOCAL_ERROR_MONITORING_ONLY",
+            }
+        relative = delta/ref
+        detected = delta >= self.policy.min_absolute_increase and relative >= self.policy.min_relative_increase
         baseline = sum(x["baseline_absolute_error"] for x in recent)/n
         return {"status":"POTENTIAL_DRIFT_REQUIRES_HUMAN_REVIEW" if detected else "NO_DRIFT_THRESHOLD_CROSSED",
             "n_reference":n,"n_recent":n,"reference_mae":ref,"recent_mae":cur,"absolute_increase":delta,
