@@ -60,6 +60,24 @@ class NeohenesisLabTests(unittest.TestCase):
             self.assertTrue(verified["verified"])
             self.assertEqual(verified["cycles_checked"], 2)
 
+    def test_append_after_restart_preserves_existing_chain(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "cycles.jsonl"
+            first = NeohenesisLab(path)
+            first.run("Primera experiencia.")
+            restarted = NeohenesisLab(path)
+            restarted.run("Segunda experiencia después del reinicio.")
+            verified = NeohenesisLab(path).verify_chain()
+            self.assertTrue(verified["verified"])
+            self.assertEqual(verified["cycles_checked"], 2)
+
+    def test_corrupt_journal_blocks_new_writes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "cycles.jsonl"
+            path.write_text('{"broken": true}\\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "journal_integrity_error"):
+                NeohenesisLab(path)
+
     def test_tampered_journal_is_detected(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "cycles.jsonl"
