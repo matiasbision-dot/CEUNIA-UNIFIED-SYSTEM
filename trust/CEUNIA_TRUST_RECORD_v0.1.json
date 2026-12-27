@@ -19,7 +19,17 @@
     "default_branch": "main",
     "visibility": "public"
   },
-  "verification": "verified",
+  "verification": {
+    "state": "partial",
+    "method": "Historical connector response metadata was observed. The record hash was not independently recomputed and the repository metadata is not a current-state attestation.",
+    "checked_at": "2026-12-27",
+    "limitations": [
+      "No independent hash recomputation",
+      "No trusted timestamp",
+      "No cryptographic actor identity",
+      "Historical snapshot only"
+    ]
+  },
   "next_state": "external_tool_write_on_dedicated_branch",
-  "note": "This record demonstrates traceability of an external tool operation. It is not a claim that GitHub is itself an MCP server."
+  "note": "Historical traceability sample only. It does not demonstrate an operational MCP server, current repository state, or independently verified truth."
 }
