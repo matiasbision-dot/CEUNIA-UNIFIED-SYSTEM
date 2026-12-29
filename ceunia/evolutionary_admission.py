@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+import math
 from typing import Iterable
 
 
@@ -62,8 +63,13 @@ def assess_improvement(proposal: ImprovementProposal) -> AdmissionAssessment:
     for name in ("proposal_id", "description", "intended_benefit", "baseline_ref",
                  "success_metric", "cost_estimate", "risk_review_ref", "scope"):
         value = getattr(proposal, name)
-        if not isinstance(value, str) or not value.strip():
+        if not isinstance(value, str):
+            raise ValueError(f"{name}_must_be_string")
+    for name in ("proposal_id", "description", "intended_benefit", "scope"):
+        if not getattr(proposal, name).strip():
             raise ValueError(f"{name}_required")
+    if not isinstance(proposal.reproducible, bool):
+        raise ValueError("reproducible_must_be_bool")
     if not isinstance(proposal.evidence_kind, EvidenceKind):
         raise ValueError("evidence_kind_must_be_enum")
     if not isinstance(proposal.evidence_refs, tuple) or any(
@@ -79,6 +85,8 @@ def assess_improvement(proposal: ImprovementProposal) -> AdmissionAssessment:
         or not isinstance(proposal.measured_delta, (int, float))
     ):
         raise ValueError("measured_delta_must_be_numeric_or_none")
+    if proposal.measured_delta is not None and not math.isfinite(proposal.measured_delta):
+        raise ValueError("measured_delta_must_be_finite")
 
     reasons: list[str] = []
     if proposal.evidence_kind is EvidenceKind.ASSERTION:
