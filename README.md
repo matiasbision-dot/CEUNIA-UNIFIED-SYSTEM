@@ -89,7 +89,7 @@ El catálogo v1.1.0 refleja esta reutilización y mantiene explícitas las brech
 
 ## Interoperabilidad y catálogo universal Ω
 
-- [Catálogo Universal de Capacidades, Lenguajes y Protocolos Ω v1.0](docs/CEUNIA_UNIVERSAL_CAPABILITY_CATALOG_OMEGA_V1.md): inventario versionado de estándares externos, correspondencias CEUNIA, brechas y criterios de admisión. El registro JSON está en `catalogs/ceunia_capability_registry_v1.json`. Especificación documental; no implica conectores externos desplegados.
+- [Catálogo Universal de Capacidades, Lenguajes y Protocolos Ω v1.1](docs/CEUNIA_UNIVERSAL_CAPABILITY_CATALOG_OMEGA_V1.md): inventario versionado de estándares externos, correspondencias CEUNIA, brechas y criterios de admisión. El registro JSON está en `catalogs/ceunia_capability_registry_v1.json`. Catálogo reconciliado con componentes locales existentes; las conexiones externas siguen sin acreditarse.
 
 ## Neogénesis Ω³
 
