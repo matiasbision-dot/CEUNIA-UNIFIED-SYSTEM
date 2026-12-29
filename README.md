@@ -67,6 +67,11 @@ CEUNIA regula la relación bidireccional entre intención y atención: la intenc
 
 - [Plan de optimización GitHub Ω](docs/GITHUB_OPTIMIZATION_OMEGA_2026-12-24.md): inventario de PR abiertos, criterios de rescate/cierre, política de ramas, CI y secuencia de consolidación. No elimina ramas ni cierra trabajo sin revisión.
 
+## Neogénesis Evolutiva — marco teórico
+
+- [White Paper de Neogénesis Evolutiva v0.1.0](docs/CEUNIA_WHITEPAPER_NEOGENESIS_EVOLUTIVA_V0_1.md): teoría amplia en desarrollo, diferenciada de sus implementaciones técnicas.
+- [Registro de procedencia y evolución](docs/NEOGENESIS_PROVENANCE_AND_VERSION_LOG.md): historial de versiones, estados de evidencia y trazabilidad de autoría.
+
 ## Neogénesis Ω³
 
 - [Motor de Neogénesis Ω³](docs/CEUNIA_NEOGENESIS_ENGINE_OMEGA3.md): detecta patrones relacionales candidatos, separa evidencia observada/simulada, mide novedad/recurrencia/diversidad contextual y registra PA consultivo en el runtime compartido.
