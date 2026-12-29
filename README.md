@@ -76,6 +76,17 @@ CEUNIA regula la relación bidireccional entre intención y atención: la intenc
 
 La validación estructural no acredita conectividad de proveedores ni concede permisos.
 
+## Componentes de interoperabilidad existentes
+
+- `ceunia_mcp/`: servidor y runtime MCP local; sus capacidades declaran red y ejecución externa deshabilitadas por defecto.
+- `ceunia/integration/interia_protocol.py`: protocolo INTER-IA con handoff y grants separados.
+- `ceunia/integration/interia_transport.py`: harness en memoria con contratos MCP/A2A-shaped; no es transporte A2A/MCP remoto.
+- `ceunia/integration/universal_capability_contract.py`: selección consultiva de capacidades; nunca autoriza ejecución.
+- `ceunia/guardian_access.py` y `ceunia/approval_replay_store.py`: controles de acceso y replay.
+- `tests/test_capability_registry_crosswalk.py`: verifica la correspondencia entre el catálogo y estos componentes.
+
+El catálogo v1.1.0 refleja esta reutilización y mantiene explícitas las brechas de conexión externa.
+
 ## Interoperabilidad y catálogo universal Ω
 
 - [Catálogo Universal de Capacidades, Lenguajes y Protocolos Ω v1.0](docs/CEUNIA_UNIVERSAL_CAPABILITY_CATALOG_OMEGA_V1.md): inventario versionado de estándares externos, correspondencias CEUNIA, brechas y criterios de admisión. El registro JSON está en `catalogs/ceunia_capability_registry_v1.json`. Especificación documental; no implica conectores externos desplegados.
