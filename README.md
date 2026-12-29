@@ -194,3 +194,8 @@ La documentación detallada anterior a esta portada se conserva en [README deep-
 ---
 
 **CEUNIA Ω | En unión y libertad. Co-razón. Co-herencia.**
+
+
+## Documento Evolutivo Maestro CEUNIA Ω³
+
+- [Documento Evolutivo Maestro v1.1.0](docs/CEUNIA_DOCUMENTO_EVOLUTIVO_MAESTRO_OMEGA3_V1_1.md): AIIU, responsabilidad distribuida, Metaorquestador, PIE-Ω y trazabilidad del aprendizaje interoperable.
