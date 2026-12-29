@@ -1,0 +1,104 @@
+{
+  "catalog_id": "CEUNIA-UNIVERSAL-CAPABILITY-CATALOG",
+  "version": "1.0.0",
+  "created_at": "2026-12-29",
+  "owner": "CEUNIA",
+  "conceptual_author": "Néstor Matías de la Peña",
+  "technical_assistance": "AI-assisted",
+  "status": "specified_not_deployed",
+  "epistemic_states": [
+    "DISCOVERED",
+    "DOCUMENTED",
+    "SPECIFIED",
+    "IMPLEMENTED_LOCAL",
+    "TESTED_LOCAL",
+    "CONNECTED_STAGING",
+    "VERIFIED_STAGING",
+    "DEPLOYED_PRODUCTION",
+    "OPERATIONAL",
+    "DEPRECATED"
+  ],
+  "admission_policy": {
+    "discovery_grants_permission": false,
+    "planning_executes": false,
+    "human_approval_for_external_side_effects": true,
+    "unknown_evidence_promoted_automatically": false,
+    "secrets_in_repository": false,
+    "main_mutation_without_review": false
+  },
+  "capabilities": [
+    {
+      "id": "mcp",
+      "name": "Model Context Protocol",
+      "origin": "external_standard",
+      "version_reference": "2026-07-28 documentation",
+      "status_in_ceunia": "DOCUMENTED",
+      "priority": "P0",
+      "provides": ["tool_discovery", "tool_invocation", "resource_read", "prompt_discovery"],
+      "ceunia_mapping": ["INTER-IA", "Command Center", "Capability Registry", "CER"],
+      "missing": ["real_client_server_transport", "schema_validation", "allowlist", "staging_evidence"],
+      "side_effect_policy": "read_only_first"
+    },
+    {
+      "id": "a2a",
+      "name": "Agent2Agent Protocol",
+      "origin": "external_standard",
+      "version_reference": "0.3.0 specification",
+      "status_in_ceunia": "DISCOVERED",
+      "priority": "P1",
+      "provides": ["agent_cards", "task_lifecycle", "messages", "artifacts", "delegation"],
+      "ceunia_mapping": ["PIE-Omega", "INTER-IA", "Meta-Orchestrator"],
+      "missing": ["agent_card", "task_adapter", "identity_binding", "cancellation_tests"]
+    },
+    {
+      "id": "function_calling_json_schema",
+      "name": "Function Calling and JSON Schema",
+      "origin": "external_ecosystem_pattern",
+      "status_in_ceunia": "SPECIFIED",
+      "priority": "P0",
+      "provides": ["typed_tool_contracts", "structured_arguments", "schema_validation"],
+      "ceunia_mapping": ["Semantic-Operational Transparency", "Command Conformance", "Evolution Runtime"],
+      "missing": ["canonical_versioned_capability_schema", "conformance_test_suite"]
+    },
+    {
+      "id": "openapi_webhooks",
+      "name": "OpenAPI and Webhooks",
+      "origin": "external_standards",
+      "status_in_ceunia": "DOCUMENTED",
+      "priority": "P1",
+      "provides": ["http_api_description", "typed_operations", "event_callbacks"],
+      "ceunia_mapping": ["API Gateway", "Provider Adapters", "CER"],
+      "missing": ["published_openapi_contract", "signed_webhook_verification", "anti_replay_tests"]
+    },
+    {
+      "id": "agents_sdk",
+      "name": "OpenAI Agents SDK",
+      "origin": "external_framework",
+      "status_in_ceunia": "DISCOVERED",
+      "priority": "P2",
+      "provides": ["agent_runtime", "handoffs", "sessions", "guardrails", "tracing"],
+      "ceunia_mapping": ["Meta-Orchestrator", "Specialists", "Human Approval"],
+      "missing": ["provider_adapter", "comparative_benchmark", "staging_validation"]
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "origin": "external_framework",
+      "status_in_ceunia": "DISCOVERED",
+      "priority": "P2",
+      "provides": ["stateful_workflows", "checkpointing", "interrupts", "resume", "replay"],
+      "ceunia_mapping": ["Evolution Runtime", "Memoria Viva", "Punto Albedrio"],
+      "missing": ["state_mapping", "recovery_benchmark", "adapter_tests"]
+    },
+    {
+      "id": "guardrails_tracing_evaluation",
+      "name": "Guardrails, Human Approval, Tracing and Evaluation",
+      "origin": "external_patterns",
+      "status_in_ceunia": "DOCUMENTED",
+      "priority": "P0",
+      "provides": ["input_output_validation", "approval_gates", "correlated_traces", "evaluations"],
+      "ceunia_mapping": ["GUARDIAN-Omega", "Punto Albedrio", "CER", "Meta-observation"],
+      "missing": ["unified_policy_contract", "provider_trace_ingestion", "bypass_and_revocation_tests"]
+    }
+  ]
+}
