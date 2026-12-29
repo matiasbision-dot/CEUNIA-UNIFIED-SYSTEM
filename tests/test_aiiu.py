@@ -112,6 +112,49 @@ class AIIUContractTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(len(runtime.events), 1)
 
+    def test_metacode_cer_bundle_is_content_addressed_and_non_authorizing(self):
+        registry = AIIURegistry()
+        registry.register(contribution('l-1', 'model-a'))
+        registry.register(contribution('l-2', 'model-b'))
+        registry.integrate(('l-1', 'l-2'), occurred_at='2026-12-29T10:01:00Z')
+        bundle = registry.build_cer_bundle(code_version='test', environment='unittest')
+        content = {key: value for key, value in bundle.items() if key != 'bundle_sha256'}
+        self.assertEqual(bundle['bundle_sha256'], sha256_json(content))
+        self.assertFalse(bundle['governance']['source_truth_independently_validated'])
+        self.assertFalse(bundle['governance']['interoperability_grants_authority'])
+        self.assertEqual(len(bundle['contributions']), 2)
+
+    def test_living_memory_persistence_restores_contributions_and_integrations(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, 'aiiu.sqlite3')
+            ledger = VerifiableMemory(path)
+            registry = AIIURegistry(memory_engine=LivingMemoryEngine(ledger))
+            registry.register(contribution('l-1', 'model-a'))
+            registry.register(contribution('l-2', 'model-b'))
+            first = registry.integrate(('l-1', 'l-2'), occurred_at='2026-12-29T10:01:00Z')
+            self.assertTrue(ledger.verify()['valid'])
+            head = registry.runtime.head_hash
+            ledger.close()
+            ledger2 = VerifiableMemory(path)
+            restored = AIIURegistry(memory_engine=LivingMemoryEngine(ledger2))
+            self.assertEqual(len(restored.contributions), 2)
+            self.assertEqual(len(restored.integrations), 1)
+            self.assertEqual(restored.runtime.head_hash, head)
+            self.assertTrue(restored.verify())
+            self.assertEqual(restored.integrations[0].integration_id, first.integration_id)
+            bundle = restored.build_cer_bundle(code_version='restart', environment='unittest')
+            self.assertEqual(len(bundle['contributions']), 2)
+            ledger2.close()
+
+    def test_runtime_sink_failure_blocks_contribution_registration(self):
+        def fail_sink(event, sequence):
+            raise OSError('ledger unavailable')
+        runtime = NeogenesisRuntime(event_sink=fail_sink)
+        registry = AIIURegistry(runtime)
+        with self.assertRaisesRegex(OSError, 'ledger unavailable'):
+            registry.register(contribution('l-1', 'model-a'))
+        self.assertEqual(registry.contributions, ())
+        self.assertEqual(runtime.events, ())
     def test_invalid_learning_id_collection_is_rejected(self):
         registry = AIIURegistry()
         with self.assertRaisesRegex(ValueError, "nonempty_strings"):
