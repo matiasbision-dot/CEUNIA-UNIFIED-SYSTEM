@@ -311,6 +311,19 @@ class AIIURegistry:
                    for key, value in self._contributions.items()):
             return False
         events = {event.event_id: event for event in self.runtime.events}
+        for learning_id, record in self._contributions.items():
+            digest = self._digests[learning_id]
+            event = events.get(f"aiiu-contribution-{digest[:24]}")
+            if event is None or event.kind != "observation":
+                return False
+            try:
+                envelope = json.loads(event.content)
+            except (TypeError, ValueError):
+                return False
+            if (envelope.get("event_type") != "AIIU_CONTRIBUTION"
+                    or envelope.get("contribution") != record
+                    or envelope.get("contribution_sha256") != digest):
+                return False
         for integration_id, result in self._integrations.items():
             event = events.get(integration_id)
             if event is None or event.kind != "evaluation":
