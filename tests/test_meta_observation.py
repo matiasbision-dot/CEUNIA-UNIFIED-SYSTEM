@@ -63,6 +63,19 @@ class MetaObservationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "order_must_be_1_2_or_3"):
             build_meta_observation(self.items, order=4)
 
+
+    def test_scalar_inventory_rejected(self):
+        with self.assertRaisesRegex(ValueError, "known_singularity_ids_must_be_iterable_of_strings"):
+            build_meta_observation(self.items, known_singularity_ids="singular-a")
+
+    def test_malformed_inventory_rejected_before_sorting(self):
+        with self.assertRaisesRegex(ValueError, "known_singularity_ids_must_be_nonempty_trimmed_strings"):
+            build_meta_observation(self.items, known_singularity_ids=("singular-a", 7))
+
+    def test_duplicate_inventory_rejected(self):
+        with self.assertRaisesRegex(ValueError, "known_singularity_ids_must_be_unique"):
+            build_meta_observation(self.items, known_singularity_ids=("singular-a", "singular-a"))
+
     def test_invalid_evidence_enum_rejected(self):
         bad = SingularObservation("x", "a", "a", ObservationScope.SINGULAR, "x", "verified", occurred_at="2026-12-29T12:00:00Z")
         with self.assertRaisesRegex(ValueError, "evidence_status_must_be_EvidenceStatus"):
