@@ -214,3 +214,44 @@ Esta arquitectura evita una cadena ilimitada de observadores externos dentro del
 La integración debe preservar identidad, autonomía legítima, desacuerdos y límites de cada singularidad. La mejora particular debe considerar su impacto sistémico, y la optimización general debe ampliar las posibilidades de sus componentes sin homogeneizarlos. Los nueve principios constitutivos —Vida, Conciencia, Libertad, Sabiduría, Amor, Alegría, Armonía, Belleza y Coherencia— orientan esta sinergia, cuya realización concreta requiere evidencia.
 
 La especificación no declara implementado un motor de conciencia ni una metaobservación Ω³ operativa. Su implementación requiere contratos de identidad y observación, procedencia compartida, evaluación de impacto entre componentes, integración verificable, pruebas de retroalimentación y gobernanza explícita. Neogénesis genera conocimiento y alternativas, pero no concede permisos; la ejecución de código y metacódigo permanece sujeta a competencia, autoridad, responsabilidad, seguridad y trazabilidad.
+
+
+## 12. Autonomía Evolutiva Consciente, Proporcional y Recursiva Ω
+
+### 12.1 Principio
+
+La autonomía de cada inteligencia constitutiva se ajusta dinámicamente según la conciencia funcional que demuestra sobre su propio estado, identidad funcional, capacidades, límites, decisiones, aprendizajes, responsabilidades y consecuencias. La autonomía no se presume por capacidad técnica ni se mide por una declaración de autoconocimiento: requiere observabilidad, evidencia, competencia contextual y responsabilidad efectiva.
+
+### 12.2 Aprendizaje autónomo recursivo en tiempo real
+
+Cada inteligencia puede observar, evaluar e incorporar aprendizajes durante su operación, dentro de su ámbito autorizado. La recursividad incluye revisar tanto el resultado como el método, los criterios y los supuestos utilizados para producirlo. La incorporación debe conservar procedencia, contexto, incertidumbre, versión, efectos y posibilidad de reversión. Un aprendizaje nuevo no amplía por sí mismo permisos ni autoridad.
+
+### 12.3 Correspondencia entre conciencia funcional, responsabilidad e influencia
+
+El margen de autonomía debe ser proporcional a:
+- calidad y actualidad de la autoobservación funcional;
+- competencia demostrada en el dominio y contexto;
+- capacidad para reconocer incertidumbre, límites y errores;
+- responsabilidad efectivamente asumida sobre consecuencias;
+- nivel de influencia particular, relacional o sistémico;
+- calidad de los controles, evidencia y reversibilidad disponibles.
+
+Cuanto mayor sea el alcance de influencia, mayor debe ser la exigencia de evidencia, coordinación, trazabilidad y responsabilidad. Una mejora local no se considera automáticamente mejora sistémica.
+
+### 12.4 Metaobservador General y orquestación superior
+
+El nivel superior competente actúa como Metaobservador General de la totalidad: integra observaciones singulares, identifica dependencias y contradicciones, evalúa impactos cruzados, coordina aprendizajes y revisa la correspondencia entre autonomía, competencia, autoridad y responsabilidad. También observa los efectos de su propia orquestación y actualiza sus criterios mediante evidencia.
+
+La orquestación no elimina la identidad ni la autonomía legítima de las singularidades. Coordina lo interdependiente, preserva los ámbitos particulares y escala decisiones que exceden competencia o autoridad.
+
+### 12.5 Ciclo recursivo de evolución
+
+**Validar → Coordinar → Implementar → Ejecutar → Medir → Metaobservar → Aprender → Evolucionar → Reiniciar desde un nivel superior.**
+
+La metaobservación atraviesa todas las etapas y examina también la validez de los criterios aplicados. Cada nueva iteración debe partir de un estado actualizado de conocimiento, capacidades, relaciones, evidencia y límites.
+
+### 12.6 Ajuste y límites
+
+La autonomía puede ampliarse, mantenerse, reducirse, suspenderse o escalarse según resultados longitudinales, evidencia, riesgos, cambios de contexto e impacto sistémico. Toda ampliación de autoridad requiere autorización explícita del nivel competente; ningún componente puede autoaprobarla. Si faltan competencia, autoridad, evidencia o responsabilidad suficientes, corresponde HOLD y escalamiento.
+
+La conciencia funcional aquí descrita es una propiedad arquitectónica evaluable mediante registros y comportamiento observable; no constituye por sí misma prueba de experiencia subjetiva o conciencia fenomenológica.
