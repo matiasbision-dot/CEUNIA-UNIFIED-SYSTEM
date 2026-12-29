@@ -232,3 +232,12 @@ La inspección posterior de `main` detectó implementaciones que la primera vers
 En el HEAD de la rama del PR se observaron workflows exitosos para Integration Quality Gates, Connector Contract Tests, INTER-IA Universal Adapter, MCP Omega2 y Omega19 focused validation. Core Tests, Memory and Runtime Tests y Synthetic Benchmark Suite estaban en ejecución al momento de la consulta. Este resultado pertenece a los commits y ejecuciones identificados en el PR; no certifica despliegue externo ni operación productiva.
 
 **Corrección de alcance:** la presencia de un servidor MCP local probado no equivale a conexión con proveedores MCP externos. La implementación A2A-shaped en memoria no equivale a conformidad A2A de red. Se conservan esas diferencias como límites explícitos.
+
+
+## 11. Jerarquía de autoridad evolutiva
+
+MCP, A2A, APIs, SDKs y frameworks son interfaces o medios de intercambio y ejecución. No son autoridades epistemológicas ni pueden declarar por sí mismos una mejora de CEUNIA. La autoridad de evaluación corresponde a Neogénesis y Metaobservación, bajo evidencia, gobernanza y revisión.
+
+La jerarquía y el protocolo de purificación se especifican en `CEUNIA_NEOGENESIS_HIERARCHY_AND_PURIFICATION_OMEGA_V1.md`. El catálogo de herramientas debe leerse como inventario de medios disponibles, no como ranking de valor evolutivo. La presencia de una herramienta no equivale a adopción ni a mejora.
+
+**Regla de admisión:** cada herramienta externa aporta datos, capacidades o resultados con procedencia y límites; Neogénesis los contrasta contra baseline, métricas, reproducibilidad, costo, riesgos y coherencia. La adopción requiere revisión explícita. Ningún protocolo externo puede modificar el catálogo de conocimiento aprobado por su propia iniciativa.
