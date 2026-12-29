@@ -218,3 +218,9 @@ La documentación detallada anterior a esta portada se conserva en [README deep-
 ---
 
 **CEUNIA Ω | En unión y libertad. Co-razón. Co-herencia.**
+
+## ONECLICK semantic primitives
+
+- `ceunia/intent_semantics.py`: MISI-Ω intent contract, IES-Ω interaction-level measures, and CSE-Ω non-destructive reformulation proposal.
+- `tests/test_intent_semantics.py`: safeguards for explicit permissions, success criteria, accessibility context, score validation, and preservation of original intent.
+- Local implementation only; no external execution or provider connectivity is implied.
