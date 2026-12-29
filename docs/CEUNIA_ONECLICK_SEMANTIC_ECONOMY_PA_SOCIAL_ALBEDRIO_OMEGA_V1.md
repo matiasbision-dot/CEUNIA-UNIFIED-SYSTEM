@@ -147,6 +147,18 @@ La atribución técnica no equivale automáticamente a autoría jurídica ni tit
 - La medición incluye satisfacción, costo total y posibles disparidades.
 - La genealogía de conceptos y contribuciones puede reconstruirse.
 
-## 11. Estado y límites
+## 12. Primera implementación local — MISI-Ω / IES-Ω / CSE-Ω
+
+Se incorporó el módulo `ceunia/intent_semantics.py` con alcance deliberadamente acotado:
+
+- `IntentContract` / `build_intent_contract`: conserva la expresión original, objetivo, resultado esperado, restricciones, contexto mínimo, incertidumbres, permisos declarados y criterios de éxito. Sin permisos explícitos o criterios de éxito, el contrato no queda listo para planificación.
+- `SemanticEfficiency` / `evaluate_interaction`: expone cinco dimensiones separadas para una interacción, registra complejidad contextual y ajuste de accesibilidad; no produce ranking de personas ni una puntuación social agregada.
+- `ReformulationProposal` / `propose_reformulation`: conserva literalmente la expresión original y crea una sugerencia no aceptada por defecto.
+
+Pruebas añadidas en `tests/test_intent_semantics.py` para permisos ausentes, criterios de éxito, métricas fuera de rango, booleanos como puntuaciones, complejidad/accesibilidad y preservación del original.
+
+**Estado exacto:** implementación local versionada y pruebas automatizadas definidas. No se afirma todavía ejecución local de esta nueva prueba, resultado CI del nuevo HEAD, persistencia en Memoria Viva, integración con el runtime, selección ONECLICK, aprendizaje ASEM ni conexión externa. La preparación del contrato no autoriza planificación externa ni ejecución.
+
+## 13. Estado y límites
 
 Este documento especifica una arquitectura y criterios de aceptación. No afirma que MISI-Ω, IES-Ω, CSE-Ω, ASEM-Ω, Club Social Albedrío ni ONECLICK universal estén completamente implementados, conectados a proveedores o desplegados. La implementación debe reutilizar Neogénesis Runtime, Memoria Viva/CER, AIIU, INTER-IA, GUARDIÁN Ω y los contratos existentes, evitando motores paralelos. Cada integración requiere pruebas específicas y evidencia del commit correspondiente.
