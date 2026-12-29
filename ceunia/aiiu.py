@@ -10,7 +10,6 @@ from datetime import datetime
 from enum import Enum
 import hashlib
 import json
-import math
 from typing import Iterable
 
 from .neogenesis_runtime import EvidenceLevel, NeogenesisRuntime
@@ -160,10 +159,13 @@ class AIIURegistry:
     def integrate(self, learning_ids: Iterable[str], *, occurred_at: str) -> IntegrationResult:
         if isinstance(learning_ids, (str, bytes)) or not isinstance(learning_ids, Iterable):
             raise ValueError("learning_ids_must_be_iterable")
-        ids = tuple(sorted(set(learning_ids)))
+        raw_ids = tuple(learning_ids)
+        if any(not isinstance(item, str) or not item.strip() for item in raw_ids):
+            raise ValueError("learning_ids_must_contain_nonempty_strings")
+        ids = tuple(sorted(set(raw_ids)))
         if len(ids) < 2:
             raise ValueError("integration_requires_at_least_two_contributions")
-        if any(not isinstance(item, str) or item not in self._contributions for item in ids):
+        if any(item not in self._contributions for item in ids):
             raise ValueError("unknown_learning_id")
         timestamp = _timestamp(occurred_at)
         records = [self._contributions[item] for item in ids]
@@ -206,7 +208,11 @@ class AIIURegistry:
             "execution": "not_executed",
             "occurred_at": timestamp,
         }
-        digest = _sha256(payload)
+        # Identity is content-addressed to selected contributions and declared
+        # relationships, not replay time. Replays remain idempotent.
+        identity_payload = {key: value for key, value in payload.items()
+                            if key != "occurred_at"}
+        digest = _sha256(identity_payload)
         integration_id = f"aiiu-{digest[:24]}"
         result = IntegrationResult(
             integration_id=integration_id,
