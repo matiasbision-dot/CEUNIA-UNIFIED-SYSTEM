@@ -3,7 +3,7 @@
 **Autoría conceptual:** Néstor Matías de la Peña  
 **Elaboración técnica:** asistencia de IA  
 **Fecha:** 2026-12-29  
-**Estado:** especificación y registro inicial; no equivale a conectores externos desplegados.  
+**Estado:** catálogo v1.1.0 reconciliado con componentes locales existentes; no equivale a conectores externos desplegados.  
 **Rama:** `integration/universal-capability-catalog-omega-v1`
 
 ## 1. Propósito
@@ -206,3 +206,29 @@ Se crea la primera estructura documental del catálogo y el mapa de brechas sobr
 La siguiente etapa de ingeniería es convertir el contrato de capacidad en schema ejecutable, enlazarlo al registro de readiness existente y añadir pruebas de conformidad. La promoción debe ocurrir mediante revisión del PR y CI sobre el commit exacto.
 
 **Principio de cierre:** CEUNIA no incorpora comandos por moda ni por nombre. Incorpora capacidades cuyo significado, procedencia, efectos, permisos, costos, límites y resultados puede observar, comprender, gobernar y verificar.
+
+## 11. Reconciliación con implementaciones existentes en CEUNIA
+
+La inspección posterior de `main` detectó implementaciones que la primera versión del inventario no había relacionado. Se corrige la clasificación: no se debe crear una segunda capa para capacidades que ya existen.
+
+| Capacidad | Implementación reutilizada | Evidencia de pruebas | Estado honesto |
+|---|---|---|---|
+| MCP local | `ceunia_mcp/server.py`, `ceunia_mcp/runtime.py` | `tests/test_ceunia_mcp_protocol.py`, `tests/test_ceunia_mcp_runtime.py`; workflow MCP Omega2 exitoso en la ejecución consultada | Servidor local y runtime con pruebas; proveedores externos deshabilitados |
+| INTER-IA / A2A-shaped | `ceunia/integration/interia_protocol.py`, `ceunia/integration/interia_transport.py` | `tests/test_interia_protocol.py`, `tests/test_interia_transport_omega2.py`; workflow INTER-IA Universal Adapter exitoso | Adaptador en memoria con contratos y grants; no es endpoint A2A de red |
+| Enrutamiento de capacidades | `ceunia/integration/universal_capability_contract.py` | `tests/test_universal_capability_contract.py` | Selección consultiva por capacidades, alcance, calidad, fiabilidad, costo y latencia; no autoriza ejecución |
+| Gobernanza de acceso | `ceunia/guardian_access.py`, `ceunia/approval_replay_store.py` | `tests/test_guardian_access.py`, `tests/test_approval_replay_store.py` | Controles locales y pruebas; no prueba autenticación productiva de proveedores |
+| Memoria verificable | `ceunia/omega12_verifiable_memory.py`, `ceunia/omega13_federated_memory.py` | `tests/test_omega12_verifiable_memory.py`, `tests/test_omega13_federated_memory.py` | Persistencia/paquetes locales según sus contratos; no implica federación de red autenticada |
+
+### Selección de arquitectura
+
+- **Reutilizar** el servidor/runtime MCP y el contrato INTER-IA existentes.
+- **No clonar** otro router general: ampliar el contrato universal existente cuando aparezca una necesidad demostrada.
+- **Mantener** el nuevo JSON Schema como contrato de catálogo y el validador como control de estructura/gobernanza; no sustituye el runtime de selección.
+- **Implementar después** un adaptador MCP externo y un puente A2A de red, ambos detrás de interfaces y pruebas de conformidad.
+- **No incorporar LangGraph ni Agents SDK al núcleo** hasta demostrar una ventaja comparativa medible sobre Evolution Runtime e INTER-IA. Mantenerlos como adaptadores opcionales.
+
+### CI observado en la revisión
+
+En el HEAD de la rama del PR se observaron workflows exitosos para Integration Quality Gates, Connector Contract Tests, INTER-IA Universal Adapter, MCP Omega2 y Omega19 focused validation. Core Tests, Memory and Runtime Tests y Synthetic Benchmark Suite estaban en ejecución al momento de la consulta. Este resultado pertenece a los commits y ejecuciones identificados en el PR; no certifica despliegue externo ni operación productiva.
+
+**Corrección de alcance:** la presencia de un servidor MCP local probado no equivale a conexión con proveedores MCP externos. La implementación A2A-shaped en memoria no equivale a conformidad A2A de red. Se conservan esas diferencias como límites explícitos.
