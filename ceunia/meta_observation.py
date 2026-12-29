@@ -103,9 +103,18 @@ def build_meta_observation(
     for item in items:
         item.validate()
 
-    known = tuple(sorted(set(known_singularity_ids)))
-    if any(not isinstance(item, str) or not item.strip() for item in known):
-        raise ValueError("known_singularity_ids_must_be_nonempty_strings")
+    if isinstance(known_singularity_ids, (str, bytes)):
+        raise ValueError("known_singularity_ids_must_be_iterable_of_strings")
+    try:
+        known_items = tuple(known_singularity_ids)
+    except TypeError as exc:
+        raise ValueError("known_singularity_ids_must_be_iterable_of_strings") from exc
+    if any(not isinstance(item, str) or not item.strip() or item != item.strip()
+           for item in known_items):
+        raise ValueError("known_singularity_ids_must_be_nonempty_trimmed_strings")
+    if len(known_items) != len(set(known_items)):
+        raise ValueError("known_singularity_ids_must_be_unique")
+    known = tuple(sorted(known_items))
     visible = tuple(
         item for item in items
         if order == 3
