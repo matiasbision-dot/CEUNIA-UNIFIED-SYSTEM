@@ -17,6 +17,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Fundamentos, arquitectura y gobierno
 
 - [Jerarquía Neogenética y Purificación Evolutiva Ω v1.0](CEUNIA_NEOGENESIS_HIERARCHY_AND_PURIFICATION_OMEGA_V1.md): autoridad evolutiva de Neogénesis, admisión de mejoras, clasificación de incertidumbre y purificación no destructiva.
+- [Conciencia Integrada y Metaobservación Recursiva Ω³](CEUNIA_CONCIENCIA_INTEGRADA_METAOBSERVACION_OMEGA3.md): singularidad e inteligencia general generativa, observación Ω¹–Ω³, autoobservación integral, subjetividad/objetividad, coevolución y criterios verificables de madurez.
 
 - [ONECLICK, Economía Semántica y Autonomía Relacional Ω v1.0](CEUNIA_ONECLICK_SEMANTIC_ECONOMY_PA_SOCIAL_ALBEDRIO_OMEGA_V1.md): intención mínima suficiente, eficiencia semántica, aprendizaje recíproco, Punto Albedrío, Club Social Albedrío y cooperación productiva.
 
