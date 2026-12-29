@@ -91,6 +91,11 @@ El catálogo v1.1.0 refleja esta reutilización y mantiene explícitas las brech
 
 - [Catálogo Universal de Capacidades, Lenguajes y Protocolos Ω v1.1](docs/CEUNIA_UNIVERSAL_CAPABILITY_CATALOG_OMEGA_V1.md): inventario versionado de estándares externos, correspondencias CEUNIA, brechas y criterios de admisión. El registro JSON está en `catalogs/ceunia_capability_registry_v1.json`. Catálogo reconciliado con componentes locales existentes; las conexiones externas siguen sin acreditarse.
 
+## Jerarquía Neogenética y Purificación Evolutiva Ω
+
+- [Jerarquía Neogenética y Purificación Evolutiva Ω v1.0](docs/CEUNIA_NEOGENESIS_HIERARCHY_AND_PURIFICATION_OMEGA_V1.md): sitúa Neogénesis por encima de protocolos y herramientas, separa madurez técnica de admisibilidad evolutiva y define un gate reproducible de mejora.
+- Filtro local: `ceunia/evolutionary_admission.py`; pruebas: `tests/test_evolutionary_admission.py`. No adopta ni ejecuta propuestas automáticamente.
+
 ## Neogénesis Ω³
 
 - [Motor de Neogénesis Ω³](docs/CEUNIA_NEOGENESIS_ENGINE_OMEGA3.md): detecta patrones relacionales candidatos, separa evidencia observada/simulada, mide novedad/recurrencia/diversidad contextual y registra PA consultivo en el runtime compartido.
