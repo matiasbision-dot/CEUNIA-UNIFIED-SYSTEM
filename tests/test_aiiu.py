@@ -1,0 +1,113 @@
+import unittest
+
+from ceunia.aiiu import AIIURegistry, LearningContribution
+from ceunia.neogenesis_runtime import EvidenceLevel, NeogenesisRuntime
+
+
+def contribution(learning_id, producer, *, scope="local", related=(),
+                 evidence=EvidenceLevel.VERIFIED):
+    return LearningContribution(
+        learning_id=learning_id,
+        producer_id=producer,
+        producer_scope=f"specialty:{producer}",
+        influence_scope=scope,
+        claim=f"Finding from {producer}",
+        status="candidate",
+        evidence_level=evidence,
+        occurred_at="2026-12-29T10:00:00Z",
+        evidence_refs=(f"artifact:{learning_id}",),
+        related_learning_ids=tuple(related),
+        limitations=("requires independent review",),
+    )
+
+
+class AIIUContractTests(unittest.TestCase):
+    def test_register_is_idempotent_for_identical_content(self):
+        registry = AIIURegistry()
+        item = contribution("l-1", "model-a")
+        first = registry.register(item)
+        self.assertEqual(first, registry.register(item))
+        self.assertEqual(len(registry.contributions), 1)
+
+    def test_duplicate_id_with_different_content_is_rejected(self):
+        registry = AIIURegistry()
+        registry.register(contribution("l-1", "model-a"))
+        with self.assertRaisesRegex(ValueError, "collision"):
+            registry.register(contribution("l-1", "model-b"))
+
+    def test_unknown_relationship_is_rejected(self):
+        registry = AIIURegistry()
+        with self.assertRaisesRegex(ValueError, "not_registered"):
+            registry.register(contribution("l-1", "model-a", related=("missing",)))
+
+    def test_integration_requires_distinct_producers(self):
+        registry = AIIURegistry()
+        registry.register(contribution("l-1", "model-a"))
+        registry.register(contribution("l-2", "model-a"))
+        with self.assertRaisesRegex(ValueError, "distinct_producers"):
+            registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:01:00Z")
+
+    def test_cross_scope_requires_human_review_and_never_grants_authority(self):
+        registry = AIIURegistry()
+        registry.register(contribution("l-1", "model-a", scope="local"))
+        registry.register(contribution("l-2", "model-b", scope="system"))
+        result = registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:01:00Z")
+        self.assertTrue(result.requires_human_review)
+        self.assertEqual(result.authorization, "not_granted")
+        self.assertEqual(result.execution, "not_executed")
+
+    def test_related_learning_edges_are_preserved(self):
+        registry = AIIURegistry()
+        registry.register(contribution("l-1", "model-a"))
+        registry.register(contribution("l-2", "model-b", related=("l-1",)))
+        result = registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:01:00Z")
+        self.assertEqual(result.relationship_count, 1)
+
+    def test_provisional_input_cannot_be_upgraded_by_integration(self):
+        registry = AIIURegistry()
+        registry.register(contribution("l-1", "model-a", evidence=EvidenceLevel.PROVISIONAL))
+        registry.register(contribution("l-2", "model-b", evidence=EvidenceLevel.VERIFIED))
+        result = registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:01:00Z")
+        self.assertEqual(result.evidence_level, EvidenceLevel.PROVISIONAL.value)
+
+    def test_negative_evidence_is_preserved(self):
+        registry = AIIURegistry()
+        registry.register(contribution("l-1", "model-a", evidence=EvidenceLevel.NEGATIVE))
+        registry.register(contribution("l-2", "model-b"))
+        result = registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:01:00Z")
+        self.assertEqual(result.evidence_level, EvidenceLevel.NEGATIVE.value)
+
+    def test_runtime_event_is_append_only_and_chain_verified(self):
+        runtime = NeogenesisRuntime()
+        registry = AIIURegistry(runtime)
+        registry.register(contribution("l-1", "model-a"))
+        registry.register(contribution("l-2", "model-b"))
+        result = registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:01:00Z")
+        self.assertEqual(runtime.events[0].event_id, result.integration_id)
+        self.assertTrue(registry.verify())
+        self.assertEqual(runtime.events[0].kind, "evaluation")
+
+    def test_integration_is_idempotent(self):
+        runtime = NeogenesisRuntime()
+        registry = AIIURegistry(runtime)
+        registry.register(contribution("l-1", "model-a"))
+        registry.register(contribution("l-2", "model-b"))
+        first = registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:01:00Z")
+        second = registry.integrate(("l-2", "l-1"), occurred_at="2026-12-29T10:01:00Z")
+        self.assertEqual(first, second)
+        self.assertEqual(len(runtime.events), 1)
+
+    def test_string_collection_and_invalid_timestamp_are_rejected(self):
+        registry = AIIURegistry()
+        with self.assertRaisesRegex(ValueError, "iterable"):
+            registry.integrate("l-1", occurred_at="2026-12-29T10:01:00Z")
+        with self.assertRaisesRegex(ValueError, "timezone"):
+            registry.register(LearningContribution(
+                learning_id="x", producer_id="a", producer_scope="a",
+                influence_scope="local", claim="claim", status="candidate",
+                evidence_level="unknown", occurred_at="2026-12-29T10:00:00",
+            ))
+
+
+if __name__ == "__main__":
+    unittest.main()
