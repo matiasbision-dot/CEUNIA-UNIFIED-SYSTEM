@@ -209,6 +209,6 @@ La documentación detallada anterior a esta portada se conserva en [README deep-
 - Seguridad de autoridad: la interoperabilidad no concede permisos ni ejecuta acciones. Las integraciones entre ámbitos de influencia diferentes quedan marcadas para revisión humana.
 - Evidencia: la integración no eleva evidencia provisional o negativa a verificada.
 - Idempotencia: el identificador de integración deriva del contenido y de las relaciones, no de la hora de replay.
-- Pruebas: `python -m unittest tests.test_aiiu -v`.
+- Pruebas: `python -m unittest discover -s tests -p 'test_aiiu.py' -v`.
 
 Este módulo es un registro local de referencia; no conecta por sí mismo proveedores externos, no reentrena modelos y no implementa todavía un Metaorquestador distribuido de producción.
