@@ -199,3 +199,16 @@ La documentación detallada anterior a esta portada se conserva en [README deep-
 ## Documento Evolutivo Maestro CEUNIA Ω³
 
 - [Documento Evolutivo Maestro v1.1.0](docs/CEUNIA_DOCUMENTO_EVOLUTIVO_MAESTRO_OMEGA3_V1_1.md): AIIU, responsabilidad distribuida, Metaorquestador, PIE-Ω y trazabilidad del aprendizaje interoperable.
+
+
+### AIIU: Aprendizaje Interoperable de Incidencia Universal
+
+- Implementación de referencia: `ceunia/aiiu.py`.
+- Contrato de contribución: identidad del productor, ámbito especializado, alcance de influencia, afirmación, estado epistemológico, evidencia, relaciones y limitaciones.
+- Integración: requiere al menos dos productores distintos; conserva las relaciones declaradas y registra el snapshot en `NeogenesisRuntime`.
+- Seguridad de autoridad: la interoperabilidad no concede permisos ni ejecuta acciones. Las integraciones entre ámbitos de influencia diferentes quedan marcadas para revisión humana.
+- Evidencia: la integración no eleva evidencia provisional o negativa a verificada.
+- Idempotencia: el identificador de integración deriva del contenido y de las relaciones, no de la hora de replay.
+- Pruebas: `python -m unittest tests.test_aiiu -v`.
+
+Este módulo es un registro local de referencia; no conecta por sí mismo proveedores externos, no reentrena modelos y no implementa todavía un Metaorquestador distribuido de producción.
