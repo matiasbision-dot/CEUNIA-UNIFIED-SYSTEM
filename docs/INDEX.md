@@ -16,6 +16,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Fundamentos, arquitectura y gobierno
 
+- [Jerarquía Neogenética y Purificación Evolutiva Ω v1.0](CEUNIA_NEOGENESIS_HIERARCHY_AND_PURIFICATION_OMEGA_V1.md): autoridad evolutiva de Neogénesis, admisión de mejoras, clasificación de incertidumbre y purificación no destructiva.
+
 - [White Paper de Evolución Integral y cierre de Etapa 1 (26-12-2026)](CEUNIA_WHITEPAPER_EVOLUCION_INTEGRAL_CIERRE_ETAPA1_2026-12-26.md): síntesis de la jornada, arquitectura, manifiesto, auditoría y puertas de aceptación.
 
 - [Executive Brief CEUNIA Ω∞ × ONECLICK (25-12-2026)](CEUNIA_OMEGA_ONECLICK_EXECUTIVE_BRIEF_V1_1_2026-12-25.md): síntesis ejecutiva, estado verificable, decisiones y hoja de ruta.
