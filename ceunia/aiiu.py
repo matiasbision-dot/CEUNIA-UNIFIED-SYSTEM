@@ -177,7 +177,9 @@ class AIIURegistry:
 
     @property
     def contributions(self) -> tuple[dict, ...]:
-        return tuple(self._contributions[key].copy() for key in sorted(self._contributions))
+        # Deep copies prevent callers mutating nested provenance lists in-place.
+        return tuple(json.loads(_canonical(self._contributions[key]))
+                     for key in sorted(self._contributions))
 
     @property
     def integrations(self) -> tuple[IntegrationResult, ...]:
@@ -325,6 +327,11 @@ class AIIURegistry:
                     or envelope.get("contribution_sha256") != digest):
                 return False
         for integration_id, result in self._integrations.items():
+            if (not set(result.learning_ids).issubset(self._contributions)
+                    or len(result.producer_ids) < 2
+                    or any(self._contributions[item]["producer_id"] not in result.producer_ids
+                           for item in result.learning_ids)):
+                return False
             event = events.get(integration_id)
             if event is None or event.kind != "evaluation":
                 return False
