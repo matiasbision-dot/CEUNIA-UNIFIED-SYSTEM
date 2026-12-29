@@ -130,9 +130,11 @@ def build_meta_observation(
     referenced = {related for item in visible for related in item.related_ids}
     present = set(singularities) | {item.subject_id for item in visible}
     unresolved = tuple(sorted(referenced - present))
-    denominator = len(known) or len(singularities)
-    coverage = (len(set(singularities) & set(known)) / denominator) if denominator else (
-        1.0 if not visible else 0.0
+    observed_singularities = {item.observer_id for item in visible}
+    coverage = (
+        len(observed_singularities & set(known)) / len(known)
+        if known
+        else (1.0 if not visible else 0.0)
     )
     evidence_count = observed + tested
     evidence_ratio = evidence_count / len(visible) if visible else 0.0
