@@ -67,6 +67,10 @@ CEUNIA regula la relación bidireccional entre intención y atención: la intenc
 
 - [Plan de optimización GitHub Ω](docs/GITHUB_OPTIMIZATION_OMEGA_2026-12-24.md): inventario de PR abiertos, criterios de rescate/cierre, política de ramas, CI y secuencia de consolidación. No elimina ramas ni cierra trabajo sin revisión.
 
+## Interoperabilidad y catálogo universal Ω
+
+- [Catálogo Universal de Capacidades, Lenguajes y Protocolos Ω v1.0](docs/CEUNIA_UNIVERSAL_CAPABILITY_CATALOG_OMEGA_V1.md): inventario versionado de estándares externos, correspondencias CEUNIA, brechas y criterios de admisión. El registro JSON está en `catalogs/ceunia_capability_registry_v1.json`. Especificación documental; no implica conectores externos desplegados.
+
 ## Neogénesis Ω³
 
 - [Motor de Neogénesis Ω³](docs/CEUNIA_NEOGENESIS_ENGINE_OMEGA3.md): detecta patrones relacionales candidatos, separa evidencia observada/simulada, mide novedad/recurrencia/diversidad contextual y registra PA consultivo en el runtime compartido.
