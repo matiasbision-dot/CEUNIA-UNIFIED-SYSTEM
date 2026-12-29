@@ -110,3 +110,87 @@ El motor es un filtro determinista inicial. No rastrea automáticamente todo el 
 ## 9. Criterio de éxito
 
 CEUNIA mejora cuando una modificación produce una ventaja concreta, reproducible y neta frente a una línea base, sin degradar seguridad, privacidad, autonomía, coherencia o costo total. Más código, más conectores, más agentes y más conceptos no son mejoras por sí mismos.
+
+## 10. Principio de Autonomía Proporcional y Correspondencia Decisional Ω
+
+### 10.1 Definición constitutiva
+
+La autonomía de cada inteligencia, componente o nivel de CEUNIA es una facultad dinámica y delimitada para observar, deliberar, decidir y actuar dentro de su competencia demostrada, autoridad otorgada, responsabilidad asignada y condiciones efectivas de funcionamiento. Cada decisión debe adoptarse en el nivel de actuación funcionalmente óptimo según su naturaleza, alcance, consecuencias e impacto.
+
+La autonomía no es un permiso general indiferenciado, no equivale a capacidad técnica y no habilita a un nivel a ampliar unilateralmente su propia autoridad. La autoridad tampoco se presume por jerarquía, rendimiento aislado o disponibilidad de una herramienta.
+
+### 10.2 Variables que deben mantenerse diferenciadas
+
+- **Capacidad:** operaciones que el componente puede técnicamente realizar.
+- **Competencia:** capacidad demostrada con evidencia suficiente en un dominio y contexto determinados.
+- **Autoridad:** conjunto explícito de decisiones y acciones permitidas.
+- **Responsabilidad:** obligación de justificar, registrar, medir y responder por las consecuencias dentro del ámbito asignado.
+- **Autonomía:** margen de decisión y actuación sin intervención previa de otro nivel, dentro de los límites anteriores.
+
+Una capacidad técnica no concede autoridad. Una autorización no demuestra competencia. La responsabilidad debe corresponder al alcance real de influencia y no puede transferirse silenciosamente.
+
+### 10.3 Correspondencia del nivel decisional
+
+La decisión se asigna al nivel más próximo que reúna simultáneamente:
+1. competencia demostrada para el problema y contexto;
+2. autoridad explícita para el tipo de decisión y sus efectos;
+3. responsabilidad suficiente para abarcar las consecuencias previsibles;
+4. información y observabilidad adecuadas;
+5. controles proporcionales al riesgo y posibilidad de reversión cuando corresponda.
+
+No se elige automáticamente el nivel más bajo ni el más alto. Se elige el nivel funcionalmente óptimo que puede asumir la decisión completa. Si ninguno reúne estas condiciones, la decisión se mantiene en HOLD y se escala.
+
+### 10.4 Matriz de decisión y escalamiento
+
+| Clase de decisión | Nivel de actuación | Condición |
+|---|---|---|
+| Operación rutinaria, local y reversible | Componente competente | Autoridad y límites predefinidos |
+| Coordinación entre capacidades | Orquestación del dominio | Contratos compatibles y responsabilidad de resultado definida |
+| Conflicto entre dominios o efectos sistémicos | Metaorquestación | Evaluación conjunta de impacto y autoridad sistémica |
+| Cambio de principios, permisos, gobernanza o límites constitutivos | Autoridad constitutiva competente | Revisión y autorización explícitas |
+| Acción externa relevante, irreversible, financiera o sobre datos sensibles | Nivel autorizado para ese efecto | Consentimiento, permiso específico y controles aplicables |
+| Incertidumbre material sobre competencia, autoridad o consecuencias | Escalamiento / HOLD | No inferir permiso ni improvisar autoridad |
+
+Esta matriz es un marco de asignación, no una afirmación de que todos esos niveles estén implementados técnicamente.
+
+### 10.5 Reglas de escalamiento
+
+Escalar cuando:
+- la decisión excede el ámbito o autoridad asignados;
+- afecta a más de un dominio sin responsable de resultado definido;
+- introduce consecuencias relevantes, irreversibles o difícilmente recuperables;
+- compromete privacidad, seguridad, derechos, recursos económicos o terceros;
+- existe conflicto de autoridad, evidencia contradictoria o incertidumbre material;
+- la competencia necesaria no está demostrada;
+- la acción cambia políticas, permisos, principios o límites del propio sistema.
+
+El escalamiento debe incluir contexto mínimo pertinente, decisión solicitada, alternativas, evidencia, incertidumbres, impacto, reversibilidad, costos y motivo por el que el nivel actual no puede resolverla.
+
+### 10.6 Revisión dinámica de autonomía
+
+La autonomía puede ampliarse, reducirse, suspenderse o condicionarse cuando cambien:
+- competencia demostrada y desempeño longitudinal;
+- calidad, suficiencia y actualidad de la evidencia;
+- contexto operativo y distribución de riesgos;
+- autoridad delegada y responsabilidades;
+- resultados de auditorías, incidentes, errores o apelaciones.
+
+La ampliación exige revisión autorizada y registro versionado. La pérdida de evidencia, degradación de desempeño, cambio de contexto o incidente puede activar reducción temporal, HOLD o cuarentena. El sistema puede recomendar cambios, pero no autoaprobar su propia ampliación de autoridad.
+
+### 10.7 Relación con Punto Albedrío y Neogénesis
+
+Neogénesis genera conocimiento, capacidades y alternativas; no concede permisos por sí misma. Punto Albedrío permite deliberar entre continuar, transformar, esperar, detener, explorar, solicitar intervención, delegar o revertir. La autoridad y los permisos constituyen una compuerta independiente para la ejecución.
+
+La metaobservación evalúa no solo la calidad de cada decisión, sino también si el nivel decisor fue el correcto, si la responsabilidad estuvo bien asignada y si el escalamiento fue oportuno. Los resultados retroalimentan la distribución futura de competencias, sin convertir el rendimiento pasado en autorización automática.
+
+### 10.8 Registro mínimo de cada decisión relevante
+
+Cada evento debe registrar: identificador; actor y nivel; contexto y propósito; capacidad y competencia invocadas; autoridad aplicable y su versión; responsabilidad asumida; alternativas consideradas; evidencia y procedencia; incertidumbre; decisión y fundamento; alcance y efectos previstos; permisos y consentimientos; escalamiento o aprobaciones; resultado medido; incidentes; reversión y aprendizaje.
+
+Los datos personales y contextuales deben minimizarse. La trazabilidad no justifica recopilar información innecesaria.
+
+### 10.9 Principio rector
+
+**Cada nivel decide lo que le corresponde, con la autonomía que su competencia, autoridad y responsabilidad justifican; coordina lo que comparte; escala lo que excede su ámbito; y nunca confunde poder hacer con estar autorizado para hacer.**
+
+La optimización del sistema se mide por la calidad de las decisiones, la oportunidad de su asignación, la reducción de escalamiento innecesario, la detección de escalamiento omitido, los resultados netos, los costos, la reversibilidad y la coherencia global. No por la cantidad de decisiones delegadas ni por la máxima autonomía nominal.
