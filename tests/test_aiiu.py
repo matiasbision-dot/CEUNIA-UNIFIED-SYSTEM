@@ -1,7 +1,12 @@
+import os
+import tempfile
 import unittest
 
 from ceunia.aiiu import AIIURegistry, LearningContribution
 from ceunia.neogenesis_runtime import EvidenceLevel, NeogenesisRuntime
+from ceunia.living_memory_engine import LivingMemoryEngine
+from ceunia.omega12_verifiable_memory import VerifiableMemory
+from ceunia.metacode.evolution import sha256_json
 
 
 def contribution(learning_id, producer, *, scope="local", related=(),
