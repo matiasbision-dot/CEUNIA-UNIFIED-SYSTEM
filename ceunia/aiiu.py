@@ -12,6 +12,8 @@ import hashlib
 import json
 from typing import Iterable
 
+from .metacode.evolution import canonical_json, sha256_json
+from .neogenesis_persistence import NeogenesisLedgerAdapter
 from .neogenesis_runtime import EvidenceLevel, NeogenesisRuntime
 
 
@@ -123,11 +125,55 @@ class IntegrationResult:
 class AIIURegistry:
     """In-memory AIIU registry with optional append-only runtime recording."""
 
-    def __init__(self, runtime: NeogenesisRuntime | None = None) -> None:
+    def __init__(self, runtime: NeogenesisRuntime | None = None, *,
+                 memory_engine=None) -> None:
         self.runtime = runtime if runtime is not None else NeogenesisRuntime()
+        self.persistence = None
+        if memory_engine is not None:
+            self.persistence = NeogenesisLedgerAdapter(memory_engine)
+            self.persistence.restore_runtime(self.runtime)
         self._contributions: dict[str, dict] = {}
         self._digests: dict[str, str] = {}
         self._integrations: dict[str, IntegrationResult] = {}
+        self._restore_registry_from_runtime()
+
+    def _restore_registry_from_runtime(self) -> None:
+        for event in self.runtime.events:
+            try:
+                payload = json.loads(event.content)
+            except (TypeError, ValueError):
+                continue
+            if event.kind == "observation" and payload.get("event_type") == "AIIU_CONTRIBUTION":
+                record = payload.get("contribution")
+                if not isinstance(record, dict):
+                    raise RuntimeError("invalid_persisted_aiiu_contribution")
+                learning_id = record.get("learning_id")
+                if not isinstance(learning_id, str) or learning_id in self._contributions:
+                    raise RuntimeError("duplicate_or_invalid_persisted_aiiu_learning_id")
+                digest = _sha256(record)
+                if digest != payload.get("contribution_sha256"):
+                    raise RuntimeError("persisted_aiiu_contribution_digest_mismatch")
+                self._contributions[learning_id] = record
+                self._digests[learning_id] = digest
+            elif event.kind == "evaluation" and payload.get("event_type") == "AIIU_INTEGRATION":
+                identity = payload.get("identity_payload")
+                if not isinstance(identity, dict):
+                    raise RuntimeError("invalid_persisted_aiiu_integration")
+                digest = _sha256(identity)
+                integration_id = f"aiiu-{digest[:24]}"
+                ids = tuple(identity.get("learning_ids", ()))
+                producers = tuple(identity.get("producer_ids", ()))
+                self._integrations[integration_id] = IntegrationResult(
+                    integration_id=integration_id,
+                    learning_ids=ids,
+                    producer_ids=producers,
+                    relationship_count=len(identity.get("relationship_edges", ())),
+                    evidence_level=identity.get("aggregate_evidence_level", "unknown"),
+                    requires_human_review=bool(identity.get("requires_human_review")),
+                    authorization=identity.get("authorization", "not_granted"),
+                    execution=identity.get("execution", "not_executed"),
+                    digest=digest,
+                )
 
     @property
     def contributions(self) -> tuple[dict, ...]:
@@ -152,6 +198,18 @@ class AIIURegistry:
                    if item not in self._contributions]
         if missing:
             raise ValueError("related_learning_ids_not_registered")
+        event_id = f"aiiu-contribution-{digest[:24]}"
+        self.runtime.observe(
+            event_id=event_id,
+            occurred_at=record["occurred_at"],
+            content=_canonical({
+                "event_type": "AIIU_CONTRIBUTION",
+                "contribution": record,
+                "contribution_sha256": digest,
+            }),
+            evidence_level=record["evidence_level"],
+            evidence_refs=tuple(record["evidence_refs"]),
+        )
         self._contributions[learning_id] = record
         self._digests[learning_id] = digest
         return digest
@@ -193,6 +251,7 @@ class AIIURegistry:
         )
         payload = {
             "schema": SCHEMA_VERSION,
+            "event_type": "AIIU_INTEGRATION",
             "learning_ids": list(ids),
             "producer_ids": list(producers),
             "contribution_digests": {item: self._digests[item] for item in ids},
@@ -232,7 +291,11 @@ class AIIURegistry:
         self.runtime.evaluate(
             event_id=integration_id,
             occurred_at=timestamp,
-            content=_canonical(payload),
+            content=_canonical({
+                "event_type": "AIIU_INTEGRATION",
+                "identity_payload": identity_payload,
+                "integration_payload": payload,
+            }),
             evidence_level=aggregate_evidence,
             evidence_refs=tuple(
                 ref for record in records for ref in record["evidence_refs"]
@@ -253,13 +316,58 @@ class AIIURegistry:
             if event is None or event.kind != "evaluation":
                 return False
             try:
-                payload = json.loads(event.content)
+                envelope = json.loads(event.content)
             except (TypeError, ValueError):
                 return False
-            identity_payload = {key: value for key, value in payload.items()
-                                if key != "occurred_at"}
-            if (_sha256(identity_payload) != result.digest
+            if envelope.get("event_type") != "AIIU_INTEGRATION":
+                return False
+            identity_payload = envelope.get("identity_payload")
+            payload = envelope.get("integration_payload")
+            if (not isinstance(identity_payload, dict) or not isinstance(payload, dict)
+                    or _sha256(identity_payload) != result.digest
                     or payload.get("authorization") != "not_granted"
                     or payload.get("execution") != "not_executed"):
                 return False
         return True
+
+    def build_cer_bundle(self, *, code_version: str, environment: str) -> dict:
+        """Build a MetaCode-compatible, content-addressed AIIU evidence bundle."""
+        if not isinstance(code_version, str) or not code_version.strip():
+            raise ValueError("code_version_required")
+        if not isinstance(environment, str) or not environment.strip():
+            raise ValueError("environment_required")
+        if not self.verify():
+            raise RuntimeError("aiiu_registry_integrity_verification_failed")
+        content = {
+            "schema": "CEUNIA-CER-AIIU-1.0",
+            "code_version": code_version,
+            "environment": environment,
+            "contributions": [
+                {"record": self._contributions[key], "sha256": self._digests[key]}
+                for key in sorted(self._contributions)
+            ],
+            "integrations": [
+                {
+                    "integration_id": item.integration_id,
+                    "learning_ids": list(item.learning_ids),
+                    "producer_ids": list(item.producer_ids),
+                    "relationship_count": item.relationship_count,
+                    "evidence_level": item.evidence_level,
+                    "requires_human_review": item.requires_human_review,
+                    "authorization": item.authorization,
+                    "execution": item.execution,
+                    "digest": item.digest,
+                }
+                for item in self.integrations
+            ],
+            "runtime_head_sha256": self.runtime.head_hash,
+            "governance": {
+                "source_truth_independently_validated": False,
+                "interoperability_grants_authority": False,
+                "actions_executed": False,
+            },
+        }
+        return {
+            **content,
+            "bundle_sha256": sha256_json(content),
+        }
