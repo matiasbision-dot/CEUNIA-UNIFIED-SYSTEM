@@ -55,3 +55,16 @@ Las fechas de primera formulación de cada concepto deben quedar como **pendient
 4. Construir una matriz concepto ↔ fuente primaria ↔ primera fecha verificable ↔ documento actual ↔ implementación.
 5. Registrar las correcciones y contradicciones sin sobrescribir versiones previas.
 6. Considerar un depósito de publicación versionado y persistente (por ejemplo, DOI) después de revisión del texto y decisión expresa sobre licencia.
+
+## Registro Git de la primera incorporación
+
+- Repositorio: `https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM`
+- Rama: `docs/neogenesis-whitepaper-evolution-v0-1`
+- Pull request: [#342 — Neogénesis Evolutiva: white paper v0.1 y trazabilidad de autoría](https://github.com/matiasbision-dot/CEUNIA-UNIFIED-SYSTEM/pull/342) (Draft; no fusionado al corte).
+- Commit de creación del white paper: `75795548fecc9bda824e9f8234d40cf3593af657`.
+- Blob SHA del white paper: `dd2370baf3d85ab14baecf4f7b9548d47195b7df`.
+- Commit de creación del registro de procedencia: `a95e70fe979df8f024e93ba4da1f4c68620b7aa9`.
+- Blob SHA del registro de procedencia: `04611f011b1bf9bd4299d438bca0fb6c118f6dad`.
+- HEAD de la rama al abrir el PR: `44cd0f134eb66ad3121fbd5b62f8c760ed66d8c8`.
+- Los commits de actualización del índice y README forman parte de la misma rama y del mismo PR.
+- CI: en la consulta inicial al HEAD del PR no se devolvieron workflow runs; no declarar checks aprobados hasta comprobarlos en GitHub Actions.
