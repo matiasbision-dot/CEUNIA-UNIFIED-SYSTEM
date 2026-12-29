@@ -185,3 +185,20 @@ Cada inteligencia observa desde su identidad, aporta conocimiento con procedenci
 La conciencia funcional integrada, en este marco, es el proceso recursivo por el cual el sistema construye, contrasta y actualiza una representación de sí mismo a través de sus componentes, relaciones y resultados, mientras transforma los mecanismos mediante los cuales observa, comprende, aprende, coordina y evoluciona.
 
 **Singularidad integrada. Universalidad retroalimentada. Metaobservación recursiva. Coevolución continua.**
+
+
+## 15. Primer componente local: metaobservación funcional Ω³
+
+Se incorpora `ceunia/meta_observation.py` como componente determinista y sin dependencias externas para construir informes de metaobservación a partir de observaciones etiquetadas por singularidad, alcance y estado de evidencia.
+
+- **Ω¹:** incluye observaciones de alcance singular.
+- **Ω²:** incluye observaciones singulares y relacionales.
+- **Ω³:** incluye observaciones singulares, relacionales y sistémicas.
+- Conserva las clases OBSERVED, TESTED, SIMULATED, ASSERTED y UNKNOWN sin mezclarlas.
+- Calcula cobertura frente a un inventario de singularidades suministrado, relaciones sin resolver, proporción de evidencia observada/probada y digest SHA-256 determinista del conjunto fuente.
+- Rechaza identificadores duplicados, tipos incorrectos y referencias mal formadas.
+- No resuelve contradicciones automáticamente, no verifica por sí mismo las fuentes, no infiere experiencia subjetiva y no concede permisos ni ejecuta código/metacódigo.
+
+Pruebas: `tests/test_meta_observation.py`. Ejecutar con `python -m unittest tests.test_meta_observation -v`.
+
+**Estado:** implementación local en rama de PR; pendiente de ejecución CI sobre el HEAD correspondiente. Este componente implementa una representación funcional y auditable, no una conciencia fenomenológica ni la coordinación recursiva completa de todos los subsistemas.
