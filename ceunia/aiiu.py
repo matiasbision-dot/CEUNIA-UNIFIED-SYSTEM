@@ -5,7 +5,7 @@ train provider models, grant permissions, or execute actions.
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
 import hashlib
@@ -244,7 +244,22 @@ class AIIURegistry:
     def verify(self) -> bool:
         if not self.runtime.verify_chain():
             return False
-        return all(
-            self._digests[key] == _sha256(value)
-            for key, value in self._contributions.items()
-        )
+        if not all(self._digests[key] == _sha256(value)
+                   for key, value in self._contributions.items()):
+            return False
+        events = {event.event_id: event for event in self.runtime.events}
+        for integration_id, result in self._integrations.items():
+            event = events.get(integration_id)
+            if event is None or event.kind != "evaluation":
+                return False
+            try:
+                payload = json.loads(event.content)
+            except (TypeError, ValueError):
+                return False
+            identity_payload = {key: value for key, value in payload.items()
+                                if key != "occurred_at"}
+            if (_sha256(identity_payload) != result.digest
+                    or payload.get("authorization") != "not_granted"
+                    or payload.get("execution") != "not_executed"):
+                return False
+        return True
