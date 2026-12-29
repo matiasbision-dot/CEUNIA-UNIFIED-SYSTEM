@@ -211,4 +211,6 @@ La documentación detallada anterior a esta portada se conserva en [README deep-
 - Idempotencia: el identificador de integración deriva del contenido y de las relaciones, no de la hora de replay.
 - Pruebas: `python -m unittest discover -s tests -p 'test_aiiu.py' -v`.
 
-Este módulo es un registro local de referencia; no conecta por sí mismo proveedores externos, no reentrena modelos y no implementa todavía un Metaorquestador distribuido de producción.
+El registro puede persistir eventos en el ledger Ω12 mediante NeogenesisLedgerAdapter y reconstruir contribuciones/integraciones al reiniciar. build_cer_bundle reutiliza canonical_json/sha256_json de MetaCode para producir un bundle AIIU direccionado por contenido. La persistencia y el bundle no convierten resultados en verdad validada.
+
+Este módulo sigue siendo una integración local de referencia: no conecta por sí mismo proveedores externos, no reentrena modelos y no implementa todavía un Metaorquestador distribuido de producción.
