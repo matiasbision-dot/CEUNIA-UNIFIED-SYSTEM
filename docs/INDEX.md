@@ -16,6 +16,12 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Fundamentos, arquitectura y gobierno
 
+## Neogénesis Evolutiva — teoría y procedencia
+
+- [White Paper de Neogénesis Evolutiva v0.1.0](CEUNIA_WHITEPAPER_NEOGENESIS_EVOLUTIVA_V0_1.md): formulación conceptual amplia, autorreferencia de tercer orden, perspectivas identitarias, conciencia gradual, Punto Albedrío y protocolo de evolución documental.
+- [Registro de procedencia y evolución del White Paper](NEOGENESIS_PROVENANCE_AND_VERSION_LOG.md): estados epistemológicos, antecedentes técnicos, límites de atribución y requisitos de trazabilidad de autoría.
+
+
 - [White Paper de Evolución Integral y cierre de Etapa 1 (26-12-2026)](CEUNIA_WHITEPAPER_EVOLUCION_INTEGRAL_CIERRE_ETAPA1_2026-12-26.md): síntesis de la jornada, arquitectura, manifiesto, auditoría y puertas de aceptación.
 
 - [Executive Brief CEUNIA Ω∞ × ONECLICK (25-12-2026)](CEUNIA_OMEGA_ONECLICK_EXECUTIVE_BRIEF_V1_1_2026-12-25.md): síntesis ejecutiva, estado verificable, decisiones y hoja de ruta.
