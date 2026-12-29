@@ -51,7 +51,7 @@ class CapabilityRegistryCrosswalkTests(unittest.TestCase):
         self.assertEqual(A2AInMemoryAdapter(
             adapter_id="test-a2a", supported_schema_versions=frozenset({"1"})
         ).protocol, TransportProtocol.A2A)
-        self.assertIn("in-memory", MCPInMemoryAdapter.__mro__[1].__doc__.lower())
+        self.assertIn("local adapter", MCPInMemoryAdapter.__mro__[1].__doc__.lower())
 
     def test_existing_capability_router_never_authorizes_execution(self):
         task = Task("crosswalk-1", "research", frozenset({"search"}))
