@@ -67,6 +67,15 @@ CEUNIA regula la relación bidireccional entre intención y atención: la intenc
 
 - [Plan de optimización GitHub Ω](docs/GITHUB_OPTIMIZATION_OMEGA_2026-12-24.md): inventario de PR abiertos, criterios de rescate/cierre, política de ramas, CI y secuencia de consolidación. No elimina ramas ni cierra trabajo sin revisión.
 
+## Contrato ejecutable de capacidades Ω
+
+- Schema JSON: `schemas/ceunia_capability_registry_v1.schema.json`.
+- Validador fail-closed sin dependencias externas: `ceunia/capability_contract.py`.
+- Pruebas de invariantes de gobernanza: `tests/test_capability_contract.py`.
+- Ejecutar: `python -m unittest tests.test_capability_contract -v`.
+
+La validación estructural no acredita conectividad de proveedores ni concede permisos.
+
 ## Interoperabilidad y catálogo universal Ω
 
 - [Catálogo Universal de Capacidades, Lenguajes y Protocolos Ω v1.0](docs/CEUNIA_UNIVERSAL_CAPABILITY_CATALOG_OMEGA_V1.md): inventario versionado de estándares externos, correspondencias CEUNIA, brechas y criterios de admisión. El registro JSON está en `catalogs/ceunia_capability_registry_v1.json`. Especificación documental; no implica conectores externos desplegados.
