@@ -15,6 +15,10 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - **Validación externa / producción:** requiere evidencia independiente y específica; no se infiere de un merge ni de CI verde.
 
 ## Fundamentos, arquitectura y gobierno
+## Documento Evolutivo Maestro CEUNIA Ω³
+
+- [Documento Evolutivo Maestro v1.1.0](CEUNIA_DOCUMENTO_EVOLUTIVO_MAESTRO_OMEGA3_V1_1.md): integra Neogénesis Evolutiva, Aprendizaje Interoperable de Incidencia Universal (AIIU), responsabilidad distribuida, Metaorquestador General, PIE-Ω, trazabilidad y gobernanza.
+
 
 ## Neogénesis Evolutiva — teoría y procedencia
 
