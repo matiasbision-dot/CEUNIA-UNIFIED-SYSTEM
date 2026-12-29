@@ -97,8 +97,20 @@ class AIIUContractTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(len(runtime.events), 1)
 
-    def test_string_collection_and_invalid_timestamp_are_rejected(self):
+    def test_replay_with_new_timestamp_does_not_duplicate_integration(self):
+        runtime = NeogenesisRuntime()
+        registry = AIIURegistry(runtime)
+        registry.register(contribution("l-1", "model-a"))
+        registry.register(contribution("l-2", "model-b"))
+        first = registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:01:00Z")
+        second = registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:02:00Z")
+        self.assertEqual(first, second)
+        self.assertEqual(len(runtime.events), 1)
+
+    def test_invalid_learning_id_collection_is_rejected(self):
         registry = AIIURegistry()
+        with self.assertRaisesRegex(ValueError, "nonempty_strings"):
+            registry.integrate(("l-1", {}), occurred_at="2026-12-29T10:01:00Z")
         with self.assertRaisesRegex(ValueError, "iterable"):
             registry.integrate("l-1", occurred_at="2026-12-29T10:01:00Z")
         with self.assertRaisesRegex(ValueError, "timezone"):
