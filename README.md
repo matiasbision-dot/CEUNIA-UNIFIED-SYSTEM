@@ -224,3 +224,10 @@ La documentación detallada anterior a esta portada se conserva en [README deep-
 - `ceunia/intent_semantics.py`: MISI-Ω intent contract, IES-Ω interaction-level measures, and CSE-Ω non-destructive reformulation proposal.
 - `tests/test_intent_semantics.py`: safeguards for explicit permissions, success criteria, accessibility context, score validation, and preservation of original intent.
 - Local implementation only; no external execution or provider connectivity is implied.
+
+## Metaobservación funcional Ω³
+
+- `ceunia/meta_observation.py`: informes deterministas de observación singular, relacional y sistémica con clases de evidencia separadas, cobertura, relaciones no resueltas y digest de fuentes.
+- `tests/test_meta_observation.py`: pruebas de órdenes Ω¹–Ω³, cobertura, determinismo y validación fail-closed.
+- Ejecutar: `python -m unittest tests.test_meta_observation -v`.
+- Implementación local; no infiere conciencia fenomenológica, no verifica automáticamente fuentes y no autoriza ejecución.
