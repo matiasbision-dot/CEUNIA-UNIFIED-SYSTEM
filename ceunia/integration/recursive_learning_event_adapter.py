@@ -150,8 +150,11 @@ class RecursiveLearningEventAdapter:
         ))
         event_identity = "|".join((envelope.provider.value, envelope.tenant_id,
                                    envelope.product_id, envelope.event_id))
-        source_event_digest = hashlib.sha256(event_identity.encode("utf-8")).hexdigest()
-        deterministic_event_id = "recursive-meta-ingest:" + source_event_digest
+        event_identity_digest = hashlib.sha256(event_identity.encode("utf-8")).hexdigest()
+        source_event_digest = hashlib.sha256(
+            "|".join((event_identity, digest, occurred_at)).encode("utf-8")
+        ).hexdigest()
+        deterministic_event_id = "recursive-meta-ingest:" + event_identity_digest
         result = self.learner.observe(
             stream_id, numeric_value, timestamp=occurred_at,
             event_id=deterministic_event_id,
