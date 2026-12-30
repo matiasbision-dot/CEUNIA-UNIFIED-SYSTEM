@@ -351,38 +351,81 @@ class AIIURegistry:
             payload = envelope.get("integration_payload")
             if not isinstance(identity_payload, dict) or not isinstance(payload, dict):
                 return False
-            if _sha256(identity_payload) != result.digest:
+
+            # Recompute the expected integration from registered source records.
+            # A matching digest beside a divergent payload is not sufficient.
+            expected_identity = {
+                key: value for key, value in payload.items()
+                if key != "occurred_at"
+            }
+            expected_digests = {
+                item: self._digests[item] for item in result.learning_ids
+                if item in self._digests
+            }
+            if len(expected_digests) != len(result.learning_ids):
                 return False
-            # The persisted envelope must agree with the content-addressed
-            # identity, not merely carry a matching digest beside a divergent
-            # or tampered integration payload.
+            expected_producers = tuple(sorted({
+                self._contributions[item]["producer_id"]
+                for item in result.learning_ids
+            }))
+            expected_edges = set()
+            selected = set(result.learning_ids)
+            for item in result.learning_ids:
+                for related in self._contributions[item]["related_learning_ids"]:
+                    if related in selected:
+                        expected_edges.add(tuple(sorted((item, related))))
+            scopes = {
+                self._contributions[item]["influence_scope"]
+                for item in result.learning_ids
+            }
+            evidence_levels = {
+                self._contributions[item]["evidence_level"]
+                for item in result.learning_ids
+            }
+            expected_evidence = (
+                EvidenceLevel.VERIFIED.value
+                if evidence_levels == {EvidenceLevel.VERIFIED.value}
+                else EvidenceLevel.NEGATIVE.value
+                if EvidenceLevel.NEGATIVE.value in evidence_levels
+                else EvidenceLevel.PROVISIONAL.value
+                if EvidenceLevel.PROVISIONAL.value in evidence_levels
+                else EvidenceLevel.UNKNOWN.value
+            )
             identity_fields = (
                 "schema", "event_type", "learning_ids", "producer_ids",
                 "contribution_digests", "relationship_edges", "influence_scopes",
                 "cross_scope", "requires_human_review", "aggregate_evidence_level",
                 "metaorchestrator_learning", "authorization", "execution",
             )
-            if {key: payload.get(key) for key in identity_fields} != identity_payload:
-                return False
-            if (payload.get("authorization") != "not_granted"
-                    or payload.get("execution") != "not_executed"):
+            if (
+                identity_payload != expected_identity
+                or _sha256(identity_payload) != result.digest
+                or integration_id != f"aiiu-{result.digest[:24]}"
+                or {key: payload.get(key) for key in identity_fields} != identity_payload
+                or tuple(payload.get("learning_ids", ())) != result.learning_ids
+                or tuple(payload.get("producer_ids", ())) != expected_producers
+                or result.producer_ids != expected_producers
+                or payload.get("contribution_digests") != expected_digests
+                or {tuple(edge) for edge in payload.get("relationship_edges", ())} != expected_edges
+                or result.relationship_count != len(expected_edges)
+                or payload.get("influence_scopes") != sorted(scopes)
+                or payload.get("cross_scope") != (len(scopes) > 1)
+                or payload.get("requires_human_review") != (len(scopes) > 1)
+                or result.requires_human_review != (len(scopes) > 1)
+                or payload.get("aggregate_evidence_level") != expected_evidence
+                or result.evidence_level != expected_evidence
+                or result.authorization != "not_granted"
+                or result.execution != "not_executed"
+                or payload.get("authorization") != "not_granted"
+                or payload.get("execution") != "not_executed"
+                or event.evidence_level != expected_evidence
+            ):
                 return False
             try:
-                _timestamp(payload.get("occurred_at"))
+                occurred_at = _timestamp(payload.get("occurred_at"))
             except (TypeError, ValueError):
                 return False
-            expected_digests = {
-                learning_id: self._digests[learning_id]
-                for learning_id in result.learning_ids
-                if learning_id in self._digests
-            }
-            if (len(expected_digests) != len(result.learning_ids)
-                    or payload.get("contribution_digests") != expected_digests
-                    or tuple(payload.get("learning_ids", ())) != result.learning_ids
-                    or tuple(payload.get("producer_ids", ())) != result.producer_ids
-                    or len(payload.get("relationship_edges", ())) != result.relationship_count
-                    or payload.get("aggregate_evidence_level") != result.evidence_level
-                    or bool(payload.get("requires_human_review")) != result.requires_human_review):
+            if occurred_at != event.occurred_at:
                 return False
         return True
 
