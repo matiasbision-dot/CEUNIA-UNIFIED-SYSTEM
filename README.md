@@ -33,6 +33,10 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 | ONECLICK | Explora flujos de intención, propuesta y confirmación | Las demos sandbox no son transacciones reales |
 | Evolution Runtime Ω | Planifica tareas con memoria, recomendación PA, aprobación explícita y ejecución gobernada | No autoriza por sí mismo; el despacho seguro requiere firma, anti-replay, presupuesto y controles del proveedor |
 
+## Música de Tercer Orden Ω
+
+`ceunia/music_third_order.py` define scores multimodales con canales de sonido, ritmo, matemática, luz y tiempo; correspondencias explícitas; y requisitos de metaobservación para Ω³. Los scores pueden registrarse como hipótesis en el runtime Neogenético compartido. El prototipo no procesa audio, no controla luces y no demuestra universalidad. Especificación: [Música de Tercer Orden Ω](docs/CEUNIA_MUSIC_THIRD_ORDER_OMEGA_V1.md). Prueba: `python -m unittest discover -s tests -p 'test_music_third_order.py' -v`.
+
 ## Sistema de Metainteligencia y META-COHERENCIA Ω
 
 CEUNIA regula la relación bidireccional entre intención y atención: la intención orienta qué observar y la evidencia puede confirmar o reformular la intención. META-COHERENCIA Ω evalúa por separado la correspondencia atención–intención, intención–acción, acción–resultado y trayectoria, sin score global ni inferencia de éxito o conciencia subjetiva. La especificación y el kernel inicial están en [META-COHERENCIA Ω v1.0](docs/CEUNIA_META_COHERENCE_OMEGA_V1.md) y `core/meta_coherence.py`.
