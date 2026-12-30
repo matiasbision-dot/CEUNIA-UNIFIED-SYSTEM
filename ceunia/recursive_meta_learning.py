@@ -118,11 +118,30 @@ class RecursivePredictiveMetaLearner:
             raise ValueError("snapshot_observations_invalid")
         _timestamp(snapshot.get("last_timestamp"))
 
-    def observe(self, stream_id: str, value: float, *, timestamp: str | None = None) -> dict:
+    def observe(self, stream_id: str, value: float, *, timestamp: str | None = None,
+                event_id: str | None = None, source_event_digest: str | None = None) -> dict:
         if not isinstance(stream_id, str) or not stream_id.strip() or stream_id != stream_id.strip():
             raise ValueError("stream_id_required_and_trimmed")
         observed = _finite_number(value, "value")
         at = _timestamp(timestamp)
+        if (event_id is None) != (source_event_digest is None):
+            raise ValueError("event_id_and_source_event_digest_must_be_provided_together")
+        if event_id is not None:
+            if not isinstance(event_id, str) or not event_id.strip() or event_id != event_id.strip():
+                raise ValueError("event_id_required_and_trimmed")
+            if not isinstance(source_event_digest, str) or len(source_event_digest) != 64:
+                raise ValueError("source_event_digest_must_be_sha256")
+            if self.ledger is None:
+                raise ValueError("durable_event_idempotency_requires_ledger")
+            try:
+                existing = self.ledger.read(event_id)
+            except KeyError:
+                existing = None
+            if existing is not None:
+                prior = existing.get("payload")
+                if not isinstance(prior, dict) or prior.get("source_event_digest") != source_event_digest:
+                    raise ValueError("event_id_reused_with_different_source")
+                return {**prior, "ledger_event_id": event_id, "duplicate": True}
         key = self._stream_ref(stream_id)
         old_state = self._streams.get(key)
         state = ({
@@ -179,11 +198,14 @@ class RecursivePredictiveMetaLearner:
             "evaluation_status": "WARMUP" if error is None else "SCORED",
             "scope": "ONLINE_SCALAR_FORECAST_NOT_CAUSAL",
             "state_snapshot": snapshot,
+            "duplicate": False,
         }
+        if source_event_digest is not None:
+            result["source_event_digest"] = source_event_digest
         if self.ledger is not None:
-            event_id = f"recursive-meta-learning:{uuid.uuid4()}"
-            self.ledger.append(event_id, DEFAULT_EVENT_TYPE, result)
-            result["ledger_event_id"] = event_id
+            persisted_event_id = event_id or f"recursive-meta-learning:{uuid.uuid4()}"
+            self.ledger.append(persisted_event_id, DEFAULT_EVENT_TYPE, result)
+            result["ledger_event_id"] = persisted_event_id
         self._streams[key] = state
         return result
 
