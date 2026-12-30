@@ -48,7 +48,8 @@ class NeogenesisMetaObserverTests(unittest.TestCase):
     def test_order_one_excludes_hypotheses_evaluations_and_pa(self):
         report = observe_neogenesis_runtime(self.runtime(), order=1)
         self.assertEqual(report.observation_count, 1)
-        self.assertEqual(report.observed_count, 1)
+        self.assertEqual(report.observed_count, 0)
+        self.assertEqual(report.provisional_count, 1)
         self.assertEqual(report.negative_count, 0)
 
     def test_meta_observation_is_read_only_and_deterministic(self):
