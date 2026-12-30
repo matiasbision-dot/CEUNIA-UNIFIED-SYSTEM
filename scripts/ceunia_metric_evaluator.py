@@ -64,6 +64,17 @@ def evaluate_one(row: object) -> dict:
     if d < 0:
         return {"observation_id": observation_id, "metric_id": mid,
                 "status": "INVALID", "reason": "negative_denominator"}
+    if n < 0:
+        return {"observation_id": observation_id, "metric_id": mid,
+                "status": "INVALID", "reason": "negative_numerator"}
+    if n > d:
+        return {"observation_id": observation_id, "metric_id": mid,
+                "status": "INVALID", "reason": "ratio_numerator_exceeds_denominator"}
+    required_context = ("family", "unit", "window", "task_id", "baseline_id", "method_version", "timestamp", "evidence_refs")
+    missing_context = [key for key in required_context if row.get(key) in (None, "", [])]
+    if missing_context:
+        return {"observation_id": observation_id, "metric_id": mid,
+                "status": "INVALID", "reason": "missing_comparability_context", "fields": missing_context}
 
     value = n / d
     if not math.isfinite(value):
@@ -71,7 +82,8 @@ def evaluate_one(row: object) -> dict:
                 "status": "INVALID", "reason": "computed_value_not_finite"}
     return {"observation_id": observation_id, "metric_id": mid,
             "status": "MEASURED", "value": value, "unit": row.get("unit"),
-            "numerator": n, "denominator": d}
+            "numerator": n, "denominator": d,
+            "comparability_key": "|".join(str(row[k]) for k in ("family", "unit", "window", "task_id", "baseline_id", "method_version"))}
 
 
 def evaluate(rows: list) -> dict:
@@ -81,14 +93,18 @@ def evaluate(rows: list) -> dict:
         grouped[result["metric_id"]].append(result)
     summary = {}
     for metric_id, items in grouped.items():
+        strata = defaultdict(list)
+        for item in items:
+            strata[item.get("comparability_key", "unstratified")].append(item)
         measured = [x["value"] for x in items if x["status"] == "MEASURED"]
         summary[metric_id] = {
             "observations": len(items),
             "measured": len(measured),
             "unknown": sum(x["status"] == "UNKNOWN" for x in items),
             "invalid": sum(x["status"] == "INVALID" for x in items),
-            "mean": sum(measured) / len(measured) if measured else None,
-            "aggregation_note": "descriptive_mean_only; compare only matched task, window, unit, method and baseline"
+            "mean": None,
+            "aggregation_note": "cross-observation mean suppressed; aggregate only within identical task, window, unit, method, baseline and family",
+            "comparable_groups": len(strata)
         }
     return {
         "schema_version": "ceunia-metric-report-v1",
