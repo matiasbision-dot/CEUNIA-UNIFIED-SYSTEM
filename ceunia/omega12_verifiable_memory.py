@@ -81,10 +81,12 @@ class VerifiableMemory:
             )
             self.db.commit()
         except sqlite3.IntegrityError as exc:
-            self.db.rollback()
+            if self.db.in_transaction:
+                self.db.rollback()
             raise ValueError("event_id_must_be_unique_or_chain_invalid") from exc
         except Exception:
-            self.db.rollback()
+            if self.db.in_transaction:
+                self.db.rollback()
             raise
         return {
             "event_id": event_id,
