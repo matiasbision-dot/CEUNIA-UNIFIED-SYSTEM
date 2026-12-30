@@ -56,6 +56,40 @@ class SensoryMetaObserverTests(unittest.TestCase):
         self.assertEqual(result.meta_report.unknown_count, 1)
         self.assertEqual(result.meta_report.observed_count, 0)
 
+    def test_invalid_sensor_field_types_fail_with_clear_errors(self):
+        for overrides, message in (
+            ({"sensor_id": None}, "sensor_id"),
+            ({"unit": 7}, "unit"),
+            ({"observed_at": None}, "observed_at"),
+            ({"value": True}, "value"),
+        ):
+            with self.subTest(overrides=overrides):
+                with self.assertRaisesRegex(ValueError, message):
+                    self.observation(**overrides).validate()
+
+    def test_cer_hash_is_deterministic_when_timestamp_is_supplied(self):
+        from ceunia_integrations.sensorial import evaluate_observation, make_cer_event
+        observation = self.observation()
+        assessment = evaluate_observation(
+            observation, baseline_mean=10.0, baseline_std=1.0
+        )
+        kwargs = dict(
+            event_id="EV-DETERMINISTIC",
+            created_at_utc="2026-12-30T12:00:00Z",
+        )
+        first = make_cer_event(observation, assessment, **kwargs)
+        second = make_cer_event(observation, assessment, **kwargs)
+        self.assertEqual(first["event_hash"], second["event_hash"])
+
+    def test_invalid_previous_hash_is_rejected(self):
+        from ceunia_integrations.sensorial import evaluate_observation, make_cer_event
+        observation = self.observation()
+        assessment = evaluate_observation(
+            observation, baseline_mean=10.0, baseline_std=1.0
+        )
+        with self.assertRaisesRegex(ValueError, "previous_hash"):
+            make_cer_event(observation, assessment, previous_hash="not-a-digest")
+
     def test_event_id_is_required_for_traceability(self):
         with self.assertRaisesRegex(ValueError, "event_id_required"):
             observe_sensor_observation(
