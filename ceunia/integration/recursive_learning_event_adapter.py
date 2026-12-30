@@ -17,8 +17,26 @@ from ceunia_integrations.contracts import (
     EventEnvelope, IntegrationDomain, Provider,
 )
 from ceunia.recursive_meta_learning import RecursivePredictiveMetaLearner
+from ceunia.neogenesis_consent import ConsentRegistry
 
 INGEST_SCOPE_PREFIX = "recursive_meta_learning"
+
+
+class ConsentRegistryAuthorizer:
+    """Bind ingestion authorization to the same Ω12 ledger as the learner."""
+
+    def __init__(self, registry: ConsentRegistry, *, subject_ref_resolver: Callable[[EventEnvelope], str]):
+        if not isinstance(registry, ConsentRegistry):
+            raise TypeError("neogenesis_consent_registry_required")
+        if not callable(subject_ref_resolver):
+            raise ValueError("subject_ref_resolver_required")
+        self.registry = registry
+        self.ledger = registry.ledger
+        self.subject_ref_resolver = subject_ref_resolver
+
+    def __call__(self, envelope: EventEnvelope, scope: str, at: str) -> dict:
+        subject_ref = self.subject_ref_resolver(envelope)
+        return self.registry.authorize(subject_ref, scope, at=at)
 
 
 def _canonical(value: Mapping[str, Any]) -> str:
@@ -55,6 +73,8 @@ class RecursiveLearningEventAdapter:
             raise ValueError("durable_omega12_ledger_required")
         if not callable(authorize):
             raise ValueError("trusted_authorization_callback_required")
+        if getattr(authorize, "ledger", learner.ledger) is not learner.ledger:
+            raise ValueError("consent_registry_must_share_learner_omega12_ledger")
         if not isinstance(metric_fields, Mapping) or not metric_fields:
             raise ValueError("explicit_event_metric_field_allowlist_required")
         normalized = {}
