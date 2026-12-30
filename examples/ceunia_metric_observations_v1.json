@@ -1,0 +1,33 @@
+[
+  {
+    "observation_id": "example-s-val-001",
+    "metric_id": "S-VAL",
+    "family": "serendipia",
+    "numerator": 8,
+    "denominator": 10,
+    "unit": "ratio",
+    "window": "illustrative-only",
+    "task_id": "example-task",
+    "baseline_id": "example-baseline",
+    "method_version": "1.0-draft",
+    "timestamp": "2026-12-20T12:00:00Z",
+    "evidence_refs": ["example:NOT_REAL_EVIDENCE"],
+    "notes": "Illustrative fixture only. Not an observed CEUNIA result."
+  },
+  {
+    "observation_id": "example-ms-cost-001",
+    "metric_id": "MS-COST",
+    "family": "meta-serendipia",
+    "numerator": null,
+    "denominator": null,
+    "value": 3.5,
+    "unit": "resource-hours",
+    "window": "illustrative-only",
+    "task_id": "example-task",
+    "baseline_id": "example-baseline",
+    "method_version": "1.0-draft",
+    "timestamp": "2026-12-20T12:00:00Z",
+    "evidence_refs": ["example:NOT_REAL_EVIDENCE"],
+    "notes": "Illustrative fixture only. Not an observed CEUNIA result."
+  }
+]
