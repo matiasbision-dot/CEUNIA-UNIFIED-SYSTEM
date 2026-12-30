@@ -20,6 +20,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [Conciencia Integrada y Metaobservación Recursiva Ω³](CEUNIA_CONCIENCIA_INTEGRADA_METAOBSERVACION_OMEGA3.md): singularidad e inteligencia general generativa, observación Ω¹–Ω³, autoobservación integral, subjetividad/objetividad, coevolución y criterios verificables de madurez.
 
 - [ONECLICK, Economía Semántica y Autonomía Relacional Ω v1.0](CEUNIA_ONECLICK_SEMANTIC_ECONOMY_PA_SOCIAL_ALBEDRIO_OMEGA_V1.md): intención mínima suficiente, eficiencia semántica, aprendizaje recíproco, Punto Albedrío, Club Social Albedrío y cooperación productiva.
+- [Puente MISI-Ω → ONECLICK Ω1](CEUNIA_ONECLICK_MISI_BRIDGE_OMEGA1.md): primer adaptador ejecutable hacia la preparación local de cotizaciones, permisos mínimos, límites de ejecución y pruebas reproducibles.
 
 - [White Paper de Evolución Integral y cierre de Etapa 1 (26-12-2026)](CEUNIA_WHITEPAPER_EVOLUCION_INTEGRAL_CIERRE_ETAPA1_2026-12-26.md): síntesis de la jornada, arquitectura, manifiesto, auditoría y puertas de aceptación.
 
