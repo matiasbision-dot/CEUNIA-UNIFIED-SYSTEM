@@ -36,6 +36,25 @@ class RecursiveMetaLearningTests(unittest.TestCase):
             self.assertTrue(ledger.verify()["valid"])
             ledger.close()
 
+    def test_restart_restores_verified_state_and_continues_learning(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "memory.sqlite3")
+            ledger = VerifiableMemory(path)
+            first = RecursivePredictiveMetaLearner(ledger=ledger, meta_depth=3)
+            first.observe("sensor", 2.0, timestamp="2026-12-30T10:00:00Z")
+            first.observe("sensor", 4.0, timestamp="2026-12-30T10:00:01Z")
+            expected = first.predict("sensor")["prediction"]
+            ledger.close()
+
+            reopened = VerifiableMemory(path)
+            restored = RecursivePredictiveMetaLearner(ledger=reopened, meta_depth=3)
+            self.assertEqual(restored.predict("sensor")["prediction"], expected)
+            self.assertEqual(restored.predict("sensor")["restored_events"], 2)
+            continued = restored.observe("sensor", 5.0, timestamp="2026-12-30T10:00:02Z")
+            self.assertEqual(continued["observations"], 3)
+            self.assertTrue(reopened.verify()["valid"])
+            reopened.close()
+
     def test_rejects_nonfinite_values_and_naive_timestamps(self):
         learner = RecursivePredictiveMetaLearner()
         with self.assertRaisesRegex(ValueError, "finite"):
