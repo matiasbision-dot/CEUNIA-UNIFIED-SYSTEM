@@ -259,3 +259,6 @@ La documentación detallada anterior a esta portada se conserva en [README deep-
 
 
 - [Sesión de lenguaje vivo con Memoria Viva compartida](docs/CEUNIA_LIVE_LANGUAGE_SHARED_MEMORY_OMEGA1.md)
+
+
+- [Neogénesis Ω³: consentimiento verificable](docs/CEUNIA_NEOGENESIS_VERIFIED_CONSENT_OMEGA1.md)
