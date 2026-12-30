@@ -41,6 +41,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Conocimiento, grafos y descubrimiento
 
+- [Música de Tercer Orden Ω](CEUNIA_MUSIC_THIRD_ORDER_OMEGA_V1.md): lenguaje multimodal temporal, correspondencias tipadas y metaobservación de los criterios de traducción.
+
 - [CEUNIA Living Graph Ω — Arquitectura y MVP v1.0](CEUNIA_LIVING_GRAPH_OMEGA_V1.md)
 - [Prototipo interactivo CEUNIA Living Graph Ω](../apps/ceunia-living-graph/index.html)
 
