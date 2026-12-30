@@ -123,7 +123,13 @@ class RecursiveLearningEventAdapter:
         if metric_field not in payload:
             raise ValueError("allowlisted_metric_missing")
         value = payload[metric_field]
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError("allowlisted_metric_must_be_finite_number")
+        try:
+            numeric_value = float(value)
+        except (OverflowError, ValueError) as exc:
+            raise ValueError("allowlisted_metric_must_be_finite_number") from exc
+        if not math.isfinite(numeric_value):
             raise ValueError("allowlisted_metric_must_be_finite_number")
 
         occurred_at = _utc(envelope.occurred_at)
@@ -142,10 +148,12 @@ class RecursiveLearningEventAdapter:
             envelope.provider.value, envelope.tenant_id, envelope.product_id,
             envelope.resource_type, envelope.event_type, metric_field,
         ))
-        source_event_digest = hashlib.sha256(envelope.event_id.encode("utf-8")).hexdigest()
+        event_identity = "|".join((envelope.provider.value, envelope.tenant_id,
+                                   envelope.product_id, envelope.event_id))
+        source_event_digest = hashlib.sha256(event_identity.encode("utf-8")).hexdigest()
         deterministic_event_id = "recursive-meta-ingest:" + source_event_digest
         result = self.learner.observe(
-            stream_id, float(value), timestamp=occurred_at,
+            stream_id, numeric_value, timestamp=occurred_at,
             event_id=deterministic_event_id,
             source_event_digest=source_event_digest,
         )
