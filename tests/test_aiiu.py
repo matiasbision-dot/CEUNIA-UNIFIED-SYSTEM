@@ -40,6 +40,25 @@ class AIIUContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "collision"):
             registry.register(contribution("l-1", "model-b"))
 
+    def test_generator_provenance_fields_are_materialized_once(self):
+        item = LearningContribution(
+            learning_id="generator-1",
+            producer_id="model-a",
+            producer_scope="specialty:model-a",
+            influence_scope="local",
+            claim="Generator-backed provenance",
+            status="candidate",
+            evidence_level=EvidenceLevel.VERIFIED,
+            occurred_at="2026-12-29T10:00:00Z",
+            evidence_refs=(value for value in ("artifact:a", "artifact:b")),
+            related_learning_ids=(value for value in ()),
+            limitations=(value for value in ("review required",)),
+        )
+        normalized = item.normalized()
+        self.assertEqual(normalized["evidence_refs"], ["artifact:a", "artifact:b"])
+        self.assertEqual(normalized["related_learning_ids"], [])
+        self.assertEqual(normalized["limitations"], ["review required"])
+
     def test_unknown_relationship_is_rejected(self):
         registry = AIIURegistry()
         with self.assertRaisesRegex(ValueError, "not_registered"):
