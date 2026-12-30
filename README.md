@@ -37,6 +37,10 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 
 El adaptador local `ceunia/oneclick_gateway.py` traduce un contrato MISI-Ω válido al flujo existente de preparación de cotizaciones `core.oneclick_flow.prepare_order`. Exige permisos locales explícitos, conserva la expresión original y devuelve una propuesta revisable. No consulta proveedores, no persiste ni despacha pedidos y no autoriza pagos. La integración y sus límites están documentados en [CEUNIA ONECLICK MISI-Ω Bridge](docs/CEUNIA_ONECLICK_MISI_BRIDGE_OMEGA1.md). La prueba específica se ejecuta con `python -m unittest discover -s tests -p 'test_oneclick_misi_bridge.py' -v`.
 
+## METALEXICON Ω · NEOLEX y Neogénesis
+
+El motor `ceunia/neolex.py` detecta huecos léxicos contra un vocabulario local y crea candidatos trazables. El puente `ceunia/neolex_neogenesis.py` registra cada candidato como hipótesis en el runtime Neogenético compartido, conservando el registro completo, su SHA-256 y las referencias declaradas. No adopta vocablos automáticamente ni demuestra novedad histórica. Contrato y límites: [Puente NEOLEX Ω ↔ Neogénesis Ω³](docs/CEUNIA_NEOLEX_NEOGENESIS_BRIDGE_OMEGA1.md). Prueba: `python -m unittest discover -s tests -p 'test_neolex_neogenesis_bridge.py' -v`.
+
 ## Sistema de Metainteligencia y META-COHERENCIA Ω
 
 CEUNIA regula la relación bidireccional entre intención y atención: la intención orienta qué observar y la evidencia puede confirmar o reformular la intención. META-COHERENCIA Ω evalúa por separado la correspondencia atención–intención, intención–acción, acción–resultado y trayectoria, sin score global ni inferencia de éxito o conciencia subjetiva. La especificación y el kernel inicial están en [META-COHERENCIA Ω v1.0](docs/CEUNIA_META_COHERENCE_OMEGA_V1.md) y `core/meta_coherence.py`.
