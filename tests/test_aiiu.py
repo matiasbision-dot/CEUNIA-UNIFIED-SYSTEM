@@ -1,6 +1,7 @@
 import os
 import tempfile
 import unittest
+from dataclasses import replace
 
 from ceunia.aiiu import AIIURegistry, LearningContribution
 from ceunia.neogenesis_runtime import EvidenceLevel, NeogenesisRuntime
@@ -156,6 +157,31 @@ class AIIUContractTests(unittest.TestCase):
             bundle = restored.build_cer_bundle(code_version='restart', environment='unittest')
             self.assertEqual(len(bundle['contributions']), 2)
             ledger2.close()
+
+    def test_generator_provenance_fields_are_materialized_once(self):
+        item = LearningContribution(
+            learning_id="generator-1", producer_id="model-a",
+            producer_scope="specialty:a", influence_scope="local",
+            claim="generator-backed contribution", status="candidate",
+            evidence_level=EvidenceLevel.PROVISIONAL,
+            occurred_at="2026-12-29T10:00:00Z",
+            evidence_refs=(value for value in ("artifact:1", "artifact:2")),
+            related_learning_ids=iter(()),
+            limitations=(value for value in ("independent review",)),
+        )
+        record = item.normalized()
+        self.assertEqual(record["evidence_refs"], ["artifact:1", "artifact:2"])
+        self.assertEqual(record["limitations"], ["independent review"])
+
+    def test_registry_verification_detects_inconsistent_integration_summary(self):
+        registry = AIIURegistry()
+        registry.register(contribution("l-1", "model-a"))
+        registry.register(contribution("l-2", "model-b", related=("l-1",)))
+        result = registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:01:00Z")
+        registry._integrations[result.integration_id] = replace(
+            result, relationship_count=result.relationship_count + 1
+        )
+        self.assertFalse(registry.verify())
 
     def test_runtime_sink_failure_blocks_contribution_registration(self):
         def fail_sink(event, sequence):

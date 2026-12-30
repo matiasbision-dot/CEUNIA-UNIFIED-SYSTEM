@@ -12,7 +12,7 @@ import hashlib
 import json
 from typing import Iterable
 
-from .metacode.evolution import canonical_json, sha256_json
+from .metacode.evolution import sha256_json
 from .neogenesis_persistence import NeogenesisLedgerAdapter
 from .neogenesis_runtime import EvidenceLevel, NeogenesisRuntime
 
@@ -80,14 +80,20 @@ class LearningContribution:
             raise ValueError("unsupported_learning_status")
         if evidence not in {item.value for item in EvidenceLevel}:
             raise ValueError("unsupported_evidence_level")
+        normalized_sequences = {}
         for field in ("evidence_refs", "related_learning_ids", "limitations"):
             value = getattr(self, field)
             if isinstance(value, (str, bytes)) or not isinstance(value, Iterable):
                 raise ValueError(f"{field}_must_be_iterable_of_strings")
-            if any(not isinstance(item, str) or not item.strip() for item in value):
+            try:
+                items = tuple(value)
+            except TypeError as exc:
+                raise ValueError(f"{field}_must_be_iterable_of_strings") from exc
+            if any(not isinstance(item, str) or not item.strip() for item in items):
                 raise ValueError(f"{field}_must_contain_nonempty_strings")
-        refs = tuple(dict.fromkeys(self.evidence_refs))
-        related = tuple(dict.fromkeys(self.related_learning_ids))
+            normalized_sequences[field] = tuple(dict.fromkeys(item.strip() for item in items))
+        refs = normalized_sequences["evidence_refs"]
+        related = normalized_sequences["related_learning_ids"]
         if self.learning_id in related:
             raise ValueError("learning_cannot_reference_itself")
         return {
@@ -102,7 +108,7 @@ class LearningContribution:
             "occurred_at": _timestamp(self.occurred_at),
             "evidence_refs": list(refs),
             "related_learning_ids": list(related),
-            "limitations": list(dict.fromkeys(self.limitations)),
+            "limitations": list(normalized_sequences["limitations"]),
             # Interoperability never inherits or expands execution authority.
             "authorization": "not_granted",
             "execution": "not_executed",
@@ -343,10 +349,46 @@ class AIIURegistry:
                 return False
             identity_payload = envelope.get("identity_payload")
             payload = envelope.get("integration_payload")
-            if (not isinstance(identity_payload, dict) or not isinstance(payload, dict)
-                    or _sha256(identity_payload) != result.digest
-                    or payload.get("authorization") != "not_granted"
-                    or payload.get("execution") != "not_executed"):
+            if not isinstance(identity_payload, dict) or not isinstance(payload, dict):
+                return False
+            expected_identity = {key: value for key, value in payload.items()
+                                 if key != "occurred_at"}
+            expected_digests = {
+                item: self._digests[item] for item in result.learning_ids
+                if item in self._digests
+            }
+            expected_producers = tuple(sorted({
+                self._contributions[item]["producer_id"]
+                for item in result.learning_ids if item in self._contributions
+            }))
+            expected_edges = set()
+            selected = set(result.learning_ids)
+            for item in result.learning_ids:
+                for related in self._contributions[item]["related_learning_ids"]:
+                    if related in selected:
+                        expected_edges.add(tuple(sorted((item, related))))
+            scopes = {self._contributions[item]["influence_scope"]
+                      for item in result.learning_ids}
+            if (
+                identity_payload != expected_identity
+                or _sha256(identity_payload) != result.digest
+                or integration_id != f"aiiu-{result.digest[:24]}"
+                or tuple(payload.get("learning_ids", ())) != result.learning_ids
+                or tuple(payload.get("producer_ids", ())) != expected_producers
+                or result.producer_ids != expected_producers
+                or payload.get("contribution_digests") != expected_digests
+                or {tuple(edge) for edge in payload.get("relationship_edges", ())} != expected_edges
+                or result.relationship_count != len(expected_edges)
+                or payload.get("requires_human_review") != (len(scopes) > 1)
+                or result.requires_human_review != (len(scopes) > 1)
+                or result.evidence_level != payload.get("aggregate_evidence_level")
+                or result.authorization != "not_granted"
+                or result.execution != "not_executed"
+                or payload.get("authorization") != "not_granted"
+                or payload.get("execution") != "not_executed"
+                or payload.get("occurred_at") != event.occurred_at
+                or event.evidence_level != payload.get("aggregate_evidence_level")
+            ):
                 return False
         return True
 
