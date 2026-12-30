@@ -1,6 +1,6 @@
 # CEUNIA Ω · Conector de eventos al metaaprendizaje recursivo
 
-**Estado:** adaptador local implementado; validación CI y conexión a un proveedor real pendientes.
+**Estado:** adaptador integrado en `main` mediante PR #357. CI del HEAD exacto aprobado: 9 pruebas específicas, 1.515 pruebas generales (2 omitidas) y 17 workflows asociados exitosos. La conexión a un proveedor real y el despliegue del receptor siguen pendientes.
 
 ## Flujo implementado
 
