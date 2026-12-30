@@ -57,7 +57,25 @@ Se exploró como hipótesis un modelo de monetización por uso y/o acuerdos con 
 
 - [Plan de optimización multi categoría v1.0](OPTIMIZATION_MULTI_CATEGORY_V1.md): arquitectura común, contratos de solicitud/oferta, categorías, flujo de usuario, economía de datos, ranking, controles y hoja de ruta.
 
-### 7. Estado y próximos hitos
+### 7. Puente técnico MISI-Ω → ONECLICK
+
+El adaptador `ceunia/oneclick_gateway.py` conecta un contrato de intención MISI-Ω validado con el flujo de preparación de cotizaciones ya existente en `core/oneclick_flow.py`. No crea un segundo motor de pedidos.
+
+- Requiere los permisos locales explícitos `read_catalog_snapshot` y `prepare_local_quote`.
+- Reutiliza el catálogo con fuente, moneda, disponibilidad y vigencia verificables.
+- Conserva la expresión original, objetivo e resultado esperado del contrato.
+- Produce una propuesta local revisable; no envía pedidos, no reserva, no cobra ni invoca proveedores.
+- Las pruebas específicas cubren preparación, permisos ausentes, contrato incompleto, conflicto entre intención y modalidad y límites de ejecución.
+
+Comando reproducible:
+
+```bash
+python -m unittest discover -s tests -p 'test_oneclick_misi_bridge.py' -v
+```
+
+**Madurez:** integración local implementada en rama de propuesta; CI debe verificarse para el HEAD más reciente. No equivale a integración comercial ni operación productiva.
+
+### 8. Estado y próximos hitos
 
 Este archivo documenta el concepto y el alcance propuesto. El prototipo de interfaz permite abrir un pedido, escribirlo o dictarlo cuando el navegador admite reconocimiento de voz, y mostrar una respuesta demostrativa local. **No consulta proveedores, no confirma disponibilidad y no realiza compras ni reservas.**
 

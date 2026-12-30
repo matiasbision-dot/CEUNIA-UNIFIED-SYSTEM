@@ -1,0 +1,51 @@
+name: CEUNIA Neogenesis Omega3 tests
+
+on:
+  push:
+    branches:
+      - integration/neogenesis-metaobserver-evidence-v1
+      - integration/neogenesis-unified-aiiu-omega3-v1
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ceunia-neogenesis-omega3-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  neogenesis-omega3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile changed modules
+        run: python -m compileall -q ceunia
+      - name: Test meta-observation Ω3
+        run: python -m unittest discover -s tests -p 'test_meta_observation.py' -v
+      - name: Test Neogenesis runtime adapter
+        run: python -m unittest discover -s tests -p 'test_neogenesis_meta_observer.py' -v
+
+      - name: Test CEUNIA self-observation PCIAE
+        run: python -m unittest discover -s tests -p 'test_self_observation.py' -v
+
+      - name: Test CEUNIA recursive self-observation and coevolution memory
+        run: python -m unittest discover -s tests -p 'test_self_meta_observation.py' -v
+
+      - name: Test AIIU interoperable learning and durable replay
+        run: python -m unittest discover -s tests -p 'test_aiiu.py' -v
+      - name: Test universal capability contracts
+        run: python -m unittest discover -s tests -p 'test_capability_contract.py' -v
+      - name: Test capability registry crosswalk
+        run: python -m unittest discover -s tests -p 'test_capability_registry_crosswalk.py' -v
+      - name: Test evolutionary admission
+        run: python -m unittest discover -s tests -p 'test_evolutionary_admission.py' -v
+      - name: Test intent semantics
+        run: python -m unittest discover -s tests -p 'test_intent_semantics.py' -v

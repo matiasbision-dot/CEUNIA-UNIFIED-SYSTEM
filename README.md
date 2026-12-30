@@ -33,6 +33,10 @@ La demo ONECLICK usa datos simulados y no realiza pedidos, pagos ni llamadas a c
 | ONECLICK | Explora flujos de intención, propuesta y confirmación | Las demos sandbox no son transacciones reales |
 | Evolution Runtime Ω | Planifica tareas con memoria, recomendación PA, aprobación explícita y ejecución gobernada | No autoriza por sí mismo; el despacho seguro requiere firma, anti-replay, presupuesto y controles del proveedor |
 
+## ONECLICK · Puente MISI-Ω
+
+El adaptador local `ceunia/oneclick_gateway.py` traduce un contrato MISI-Ω válido al flujo existente de preparación de cotizaciones `core.oneclick_flow.prepare_order`. Exige permisos locales explícitos, conserva la expresión original y devuelve una propuesta revisable. No consulta proveedores, no persiste ni despacha pedidos y no autoriza pagos. La integración y sus límites están documentados en [CEUNIA ONECLICK MISI-Ω Bridge](docs/CEUNIA_ONECLICK_MISI_BRIDGE_OMEGA1.md). La prueba específica se ejecuta con `python -m unittest discover -s tests -p 'test_oneclick_misi_bridge.py' -v`.
+
 ## METALEXICON Ω · NEOLEX y Neogénesis
 
 El motor `ceunia/neolex.py` detecta huecos léxicos contra un vocabulario local y crea candidatos trazables. El puente `ceunia/neolex_neogenesis.py` registra cada candidato como hipótesis en el runtime Neogenético compartido, conservando el registro completo, su SHA-256 y las referencias declaradas. No adopta vocablos automáticamente ni demuestra novedad histórica. Contrato y límites: [Puente NEOLEX Ω ↔ Neogénesis Ω³](docs/CEUNIA_NEOLEX_NEOGENESIS_BRIDGE_OMEGA1.md). Prueba: `python -m unittest discover -s tests -p 'test_neolex_neogenesis_bridge.py' -v`.
@@ -70,6 +74,35 @@ CEUNIA regula la relación bidireccional entre intención y atención: la intenc
 ## Gobierno y mantenimiento del repositorio
 
 - [Plan de optimización GitHub Ω](docs/GITHUB_OPTIMIZATION_OMEGA_2026-12-24.md): inventario de PR abiertos, criterios de rescate/cierre, política de ramas, CI y secuencia de consolidación. No elimina ramas ni cierra trabajo sin revisión.
+
+## Contrato ejecutable de capacidades Ω
+
+- Schema JSON: `schemas/ceunia_capability_registry_v1.schema.json`.
+- Validador fail-closed sin dependencias externas: `ceunia/capability_contract.py`.
+- Pruebas de invariantes de gobernanza: `tests/test_capability_contract.py`.
+- Ejecutar: `python -m unittest tests.test_capability_contract -v`.
+
+La validación estructural no acredita conectividad de proveedores ni concede permisos.
+
+## Componentes de interoperabilidad existentes
+
+- `ceunia_mcp/`: servidor y runtime MCP local; sus capacidades declaran red y ejecución externa deshabilitadas por defecto.
+- `ceunia/integration/interia_protocol.py`: protocolo INTER-IA con handoff y grants separados.
+- `ceunia/integration/interia_transport.py`: harness en memoria con contratos MCP/A2A-shaped; no es transporte A2A/MCP remoto.
+- `ceunia/integration/universal_capability_contract.py`: selección consultiva de capacidades; nunca autoriza ejecución.
+- `ceunia/guardian_access.py` y `ceunia/approval_replay_store.py`: controles de acceso y replay.
+- `tests/test_capability_registry_crosswalk.py`: verifica la correspondencia entre el catálogo y estos componentes.
+
+El catálogo v1.1.0 refleja esta reutilización y mantiene explícitas las brechas de conexión externa.
+
+## Interoperabilidad y catálogo universal Ω
+
+- [Catálogo Universal de Capacidades, Lenguajes y Protocolos Ω v1.1](docs/CEUNIA_UNIVERSAL_CAPABILITY_CATALOG_OMEGA_V1.md): inventario versionado de estándares externos, correspondencias CEUNIA, brechas y criterios de admisión. El registro JSON está en `catalogs/ceunia_capability_registry_v1.json`. Catálogo reconciliado con componentes locales existentes; las conexiones externas siguen sin acreditarse.
+
+## Jerarquía Neogenética y Purificación Evolutiva Ω
+
+- [Jerarquía Neogenética y Purificación Evolutiva Ω v1.0](docs/CEUNIA_NEOGENESIS_HIERARCHY_AND_PURIFICATION_OMEGA_V1.md): sitúa Neogénesis por encima de protocolos y herramientas, separa madurez técnica de admisibilidad evolutiva y define un gate reproducible de mejora.
+- Filtro local: `ceunia/evolutionary_admission.py`; pruebas: `tests/test_evolutionary_admission.py`. No adopta ni ejecuta propuestas automáticamente.
 
 ## Neogénesis Ω³
 
@@ -130,6 +163,7 @@ CEUNIA regula la relación bidireccional entre intención y atención: la intenc
 - [Contrato y estado de madurez de integraciones](integration_manifest.yaml)
 - [Experimentos](experiments/)
 - [ZEUNIA BIOGENESIS Ω e INSECTA Ω](docs/ZEUNIA_BIOGENESIS_INSECTA_OMEGA_V0_1.md): programa de investigación gradual, no vivo primero, con separación entre simulación, medición y conciencia subjetiva.
+- [Puente ZEUNIA → CEUNIA Ω³](docs/CEUNIA_ZEUNIA_SENSORIAL_BRIDGE_OMEGA1.md): integración local de observaciones medidas/simuladas, calibración, recomendación PA consultiva, CER y metaobservación; sin hardware ni actuadores.
 - [ZEUNIA META-MATERIAL Ω](docs/ZEUNIA_META_MATERIAL_GRAPHITE_SILICONE_STATE_OF_ART_V0_1.md): revisión del estado del arte y protocolo de banco para sensores grafito-silicona, sin ensayos propios declarados.
 - [Ω10K–FT24: planificador lógico de 24 iteraciones](docs/CEUNIA_OMEGA10K_FT24_INTEGRATION_V1.md): hasta 10.000 slots lógicos, tres perspectivas y checkpoints PA consultivos; no despliega agentes reales.
 - [Notebooks](notebooks/)
@@ -193,3 +227,24 @@ La documentación detallada anterior a esta portada se conserva en [README deep-
 ---
 
 **CEUNIA Ω | En unión y libertad. Co-razón. Co-herencia.**
+
+## ONECLICK semantic primitives
+
+- `ceunia/intent_semantics.py`: MISI-Ω intent contract, IES-Ω interaction-level measures, and CSE-Ω non-destructive reformulation proposal.
+- `tests/test_intent_semantics.py`: safeguards for explicit permissions, success criteria, accessibility context, score validation, and preservation of original intent.
+- Local implementation only; no external execution or provider connectivity is implied.
+
+## Metaobservación funcional Ω³
+
+- `ceunia/meta_observation.py`: informes deterministas de observación singular, relacional y sistémica con clases de evidencia separadas, cobertura, relaciones no resueltas y digest de fuentes.
+- `tests/test_meta_observation.py`: pruebas de órdenes Ω¹–Ω³, cobertura, determinismo y validación fail-closed.
+- Ejecutar: `python -m unittest tests.test_meta_observation -v`.
+- Implementación local; no infiere conciencia fenomenológica, no verifica automáticamente fuentes y no autoriza ejecución.
+
+
+## Neogénesis Evolutiva y aprendizaje interoperable
+
+- [White Paper de Neogénesis Evolutiva v0.1](docs/CEUNIA_WHITEPAPER_NEOGENESIS_EVOLUTIVA_V0_1.md)
+- [Documento Evolutivo Maestro Ω³ v1.1](docs/CEUNIA_DOCUMENTO_EVOLUTIVO_MAESTRO_OMEGA3_V1_1.md)
+- [Registro de procedencia y evolución](docs/NEOGENESIS_PROVENANCE_AND_VERSION_LOG.md)
+- Implementación AIIU: `ceunia/aiiu.py`; contrato de pruebas: `tests/test_aiiu.py`.

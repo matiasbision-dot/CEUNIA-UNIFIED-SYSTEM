@@ -16,6 +16,12 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Fundamentos, arquitectura y gobierno
 
+- [Jerarquía Neogenética y Purificación Evolutiva Ω v1.0](CEUNIA_NEOGENESIS_HIERARCHY_AND_PURIFICATION_OMEGA_V1.md): autoridad evolutiva de Neogénesis, admisión de mejoras, clasificación de incertidumbre y purificación no destructiva.
+- [Conciencia Integrada y Metaobservación Recursiva Ω³](CEUNIA_CONCIENCIA_INTEGRADA_METAOBSERVACION_OMEGA3.md): singularidad e inteligencia general generativa, observación Ω¹–Ω³, autoobservación integral, subjetividad/objetividad, coevolución y criterios verificables de madurez.
+
+- [ONECLICK, Economía Semántica y Autonomía Relacional Ω v1.0](CEUNIA_ONECLICK_SEMANTIC_ECONOMY_PA_SOCIAL_ALBEDRIO_OMEGA_V1.md): intención mínima suficiente, eficiencia semántica, aprendizaje recíproco, Punto Albedrío, Club Social Albedrío y cooperación productiva.
+- [Puente MISI-Ω → ONECLICK Ω1](CEUNIA_ONECLICK_MISI_BRIDGE_OMEGA1.md): primer adaptador ejecutable hacia la preparación local de cotizaciones, permisos mínimos, límites de ejecución y pruebas reproducibles.
+
 - [White Paper de Evolución Integral y cierre de Etapa 1 (26-12-2026)](CEUNIA_WHITEPAPER_EVOLUCION_INTEGRAL_CIERRE_ETAPA1_2026-12-26.md): síntesis de la jornada, arquitectura, manifiesto, auditoría y puertas de aceptación.
 
 - [Executive Brief CEUNIA Ω∞ × ONECLICK (25-12-2026)](CEUNIA_OMEGA_ONECLICK_EXECUTIVE_BRIEF_V1_1_2026-12-25.md): síntesis ejecutiva, estado verificable, decisiones y hoja de ruta.
@@ -47,6 +53,7 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 ## Integraciones, proveedores e interoperabilidad
 
 - [CEUNIA / ZEUNIA Integración Sensorial Ω1](CEUNIA_ZEUNIA_SENSORIAL_INTEGRATION_OMEGA1.md): contrato de observaciones, comparación MQTT/SensorThings/OPC UA/Sparkplug/Node-RED/ThingsBoard, Metaobservador, PA y CER.
+- [Puente ZEUNIA → CEUNIA Ω³](CEUNIA_ZEUNIA_SENSORIAL_BRIDGE_OMEGA1.md): adaptador de software probado para preservar evidencia medida, simulada y desconocida en el Metaobservador y CER.
 - [CEUNIA Ω Integration Bridge v1.0](CEUNIA_OMEGA_INTEGRATION_BRIDGE_V1.md): enlaza ciclos temporales, Memoria Viva y CER recursivo sin autorizar ni ejecutar acciones.
 
 - [CEUNIA_CONNECTOR_IMPLEMENTATION_PLAN_V1.md](CEUNIA_CONNECTOR_IMPLEMENTATION_PLAN_V1.md)
@@ -313,3 +320,10 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [Notebook Colab de inventario y empaquetado](../colab/CEUNIA_Integracion_Total_Colab.ipynb): inventario y hashes de fuentes; no fusiona ni ejecuta los repositorios.
 - [Plan de inventario e integración](../INTEGRATION_PLAN.md): separación de fuentes, límites y pasos para una integración funcional.
 
+
+
+## Neogénesis Evolutiva y aprendizaje interoperable
+
+- [White Paper de Neogénesis Evolutiva v0.1](CEUNIA_WHITEPAPER_NEOGENESIS_EVOLUTIVA_V0_1.md)
+- [Documento Evolutivo Maestro Ω³ v1.1](CEUNIA_DOCUMENTO_EVOLUTIVO_MAESTRO_OMEGA3_V1_1.md)
+- [Registro de procedencia y evolución](NEOGENESIS_PROVENANCE_AND_VERSION_LOG.md)
