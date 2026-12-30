@@ -167,7 +167,7 @@ class ConsentRegistry:
             (GRANT_EVENT, REVOKE_EVENT),
         ).fetchall()
         grants = {}
-        revoked = set()
+        revoked_at = {}
         for event_id, event_type in rows:
             payload = self.ledger.read(event_id).get("payload")
             if not isinstance(payload, Mapping) or payload.get("schema") != SCHEMA:
@@ -175,10 +175,15 @@ class ConsentRegistry:
             if event_type == GRANT_EVENT:
                 grants[payload["grant_id"]] = payload
             else:
-                revoked.add(payload["grant_id"])
+                revoked_at[payload["grant_id"]] = _instant(
+                    payload["revoked_at"], "revoked_at"
+                )
         active = []
         for grant_id, grant in grants.items():
-            if grant_id in revoked or grant.get("subject_ref") != subject_ref:
+            # A withdrawal is prospective: it blocks authorization at and
+            # after revoked_at, but does not rewrite historical authorization.
+            if (grant.get("subject_ref") != subject_ref
+                    or (grant_id in revoked_at and instant >= revoked_at[grant_id])):
                 continue
             if grant.get("scope") != scope:
                 continue
@@ -218,6 +223,18 @@ class ConsentRegistry:
                 if grant_id in revoked:
                     return {**base, "valid": False, "consent_valid": False,
                             "reason": "duplicate_revocation"}
+                try:
+                    revoked_at = _instant(payload.get("revoked_at"), "revoked_at")
+                    grant_record = self.ledger.read(
+                        f"neogenesis-consent-grant:{grant_id}"
+                    ).get("payload", {})
+                    granted_at = _instant(grant_record.get("valid_from"), "valid_from")
+                except (TypeError, ValueError, KeyError):
+                    return {**base, "valid": False, "consent_valid": False,
+                            "reason": "invalid_revocation_timestamp"}
+                if revoked_at < granted_at:
+                    return {**base, "valid": False, "consent_valid": False,
+                            "reason": "revocation_precedes_grant"}
                 revoked.add(grant_id)
         return {**base, "valid": base.get("valid") is True,
                 "consent_valid": True, "grants": len(grants),
