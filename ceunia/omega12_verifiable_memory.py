@@ -36,8 +36,9 @@ def _sha(text):
 class VerifiableMemory:
     def __init__(self, path="ceunia_memory.sqlite3"):
         self.path=path
-        self.db=sqlite3.connect(path)
+        self.db=sqlite3.connect(path, timeout=30)
         self.db.execute("PRAGMA foreign_keys=ON")
+        self.db.execute("PRAGMA busy_timeout=30000")
         self.db.executescript(SCHEMA)
         self.db.commit()
 
@@ -45,23 +46,52 @@ class VerifiableMemory:
         self.db.close()
 
     def append(self, event_id, event_type, payload):
-        if not isinstance(event_id,str) or not event_id.strip(): raise ValueError("event_id_required")
-        if not isinstance(event_type,str) or not event_type.strip(): raise ValueError("event_type_required")
-        if not isinstance(payload,dict): raise ValueError("payload_must_be_object")
-        body=_canonical(payload); payload_hash=_sha(body)
-        previous=self.db.execute("SELECT event_hash FROM events ORDER BY seq DESC LIMIT 1").fetchone()
-        previous_hash=previous[0] if previous else "GENESIS"
-        created=datetime.now(timezone.utc).isoformat()
-        event_hash=_sha(_canonical({"event_id":event_id,"event_type":event_type,
-            "created_at":created,"payload_hash":payload_hash,"previous_hash":previous_hash}))
+        if not isinstance(event_id, str) or not event_id.strip():
+            raise ValueError("event_id_required")
+        if not isinstance(event_type, str) or not event_type.strip():
+            raise ValueError("event_type_required")
+        if not isinstance(payload, dict):
+            raise ValueError("payload_must_be_object")
+        body = _canonical(payload)
+        payload_hash = _sha(body)
+        created = datetime.now(timezone.utc).isoformat()
         try:
-            with self.db:
-                self.db.execute("INSERT INTO events(event_id,event_type,created_at,payload_hash,previous_hash,event_hash) VALUES(?,?,?,?,?,?)",
-                    (event_id,event_type,created,payload_hash,previous_hash,event_hash))
-                self.db.execute("INSERT INTO payloads(event_id,payload_json) VALUES(?,?)",(event_id,body))
+            # Acquire the SQLite write reservation before reading the chain tip.
+            # This serializes appenders across connections and processes.
+            self.db.execute("BEGIN IMMEDIATE")
+            previous = self.db.execute(
+                "SELECT event_hash FROM events ORDER BY seq DESC LIMIT 1"
+            ).fetchone()
+            previous_hash = previous[0] if previous else "GENESIS"
+            event_hash = _sha(_canonical({
+                "event_id": event_id,
+                "event_type": event_type,
+                "created_at": created,
+                "payload_hash": payload_hash,
+                "previous_hash": previous_hash,
+            }))
+            self.db.execute(
+                "INSERT INTO events(event_id,event_type,created_at,payload_hash,previous_hash,event_hash) "
+                "VALUES(?,?,?,?,?,?)",
+                (event_id, event_type, created, payload_hash, previous_hash, event_hash),
+            )
+            self.db.execute(
+                "INSERT INTO payloads(event_id,payload_json) VALUES(?,?)",
+                (event_id, body),
+            )
+            self.db.commit()
         except sqlite3.IntegrityError as exc:
+            self.db.rollback()
             raise ValueError("event_id_must_be_unique_or_chain_invalid") from exc
-        return {"event_id":event_id,"payload_hash":payload_hash,"event_hash":event_hash,"created_at":created}
+        except Exception:
+            self.db.rollback()
+            raise
+        return {
+            "event_id": event_id,
+            "payload_hash": payload_hash,
+            "event_hash": event_hash,
+            "created_at": created,
+        }
 
     def read(self, event_id):
         if not isinstance(event_id, str) or not event_id.strip():
@@ -79,16 +109,32 @@ class VerifiableMemory:
     def redact(self, event_id, reason):
         if not isinstance(event_id, str) or not event_id.strip():
             raise ValueError("event_id_required")
-        if not isinstance(reason,str) or not reason.strip(): raise ValueError("redaction_reason_required")
-        if self.db.execute("SELECT 1 FROM events WHERE event_id=?",(event_id,)).fetchone() is None:
-            raise KeyError(event_id)
-        if self.db.execute("SELECT 1 FROM redactions WHERE event_id=?",(event_id,)).fetchone():
-            raise ValueError("already_redacted")
-        with self.db:
-            self.db.execute("DELETE FROM payloads WHERE event_id=?",(event_id,))
-            self.db.execute("INSERT INTO redactions(event_id,redacted_at,reason) VALUES(?,?,?)",
-                (event_id,datetime.now(timezone.utc).isoformat(),reason))
-        return {"event_id":event_id,"payload_removed":True,"hash_metadata_retained":True}
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError("redaction_reason_required")
+        try:
+            self.db.execute("BEGIN IMMEDIATE")
+            if self.db.execute(
+                "SELECT 1 FROM events WHERE event_id=?", (event_id,)
+            ).fetchone() is None:
+                raise KeyError(event_id)
+            if self.db.execute(
+                "SELECT 1 FROM redactions WHERE event_id=?", (event_id,)
+            ).fetchone():
+                raise ValueError("already_redacted")
+            self.db.execute("DELETE FROM payloads WHERE event_id=?", (event_id,))
+            self.db.execute(
+                "INSERT INTO redactions(event_id,redacted_at,reason) VALUES(?,?,?)",
+                (event_id, datetime.now(timezone.utc).isoformat(), reason),
+            )
+            self.db.commit()
+        except Exception:
+            self.db.rollback()
+            raise
+        return {
+            "event_id": event_id,
+            "payload_removed": True,
+            "hash_metadata_retained": True,
+        }
 
     def verify(self):
         rows=self.db.execute("SELECT seq,event_id,event_type,created_at,payload_hash,previous_hash,event_hash FROM events ORDER BY seq").fetchall()
