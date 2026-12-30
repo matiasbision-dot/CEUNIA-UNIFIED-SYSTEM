@@ -1,9 +1,8 @@
 """CEUNIA Ω: bounded online recursive predictive meta-learning.
 
-This is an event-driven scalar forecasting primitive, not a general intelligence
-or autonomous production service. Each observation scores the previous forecast,
-updates an exponentially weighted predictor, and recursively adjusts its
-adaptation controls. Optional Ω12 persistence records a pseudonymous stream key.
+Event-driven scalar forecasting with scored one-step predictions, bounded
+recursive meta-adaptation, and deterministic state recovery from Ω12 snapshots.
+The host application remains responsible for event ingestion and scheduling.
 """
 from __future__ import annotations
 from datetime import datetime, timezone
@@ -36,15 +35,10 @@ def _finite_number(value: Any, field: str) -> float:
     return result
 
 class RecursivePredictiveMetaLearner:
-    """Online EWMA forecaster with bounded recursive meta-adaptation.
-
-    Calls to observe are the real-time integration point; scheduling and
-    ingestion are responsibilities of the host application.
-    """
     def __init__(self, ledger=None, *, initial_alpha: float = 0.35,
                  meta_depth: int = 3, adaptation_rate: float = 0.08,
                  min_alpha: float = 0.02, max_alpha: float = 0.98,
-                 history_window: int = 20):
+                 history_window: int = 20, restore: bool = True):
         self.initial_alpha = _finite_number(initial_alpha, "initial_alpha")
         self.adaptation_rate = _finite_number(adaptation_rate, "adaptation_rate")
         self.min_alpha = _finite_number(min_alpha, "min_alpha")
@@ -61,14 +55,68 @@ class RecursivePredictiveMetaLearner:
             raise ValueError("adaptation_rate_must_be_in_(0,0.5]")
         if ledger is not None and not callable(getattr(ledger, "append", None)):
             raise ValueError("ledger_must_support_append")
+        if restore and ledger is not None and not callable(getattr(ledger, "read_events", None)):
+            raise ValueError("restore_requires_ledger_read_events")
         self.ledger = ledger
         self.meta_depth = meta_depth
         self.history_window = history_window
         self._streams: dict[str, dict] = {}
+        self._restored_events = 0
+        if restore and ledger is not None:
+            self._restore()
 
     @staticmethod
     def _stream_ref(stream_id: str) -> str:
         return hashlib.sha256(stream_id.encode("utf-8")).hexdigest()
+
+    def _restore(self):
+        verification = self.ledger.verify() if callable(getattr(self.ledger, "verify", None)) else {"valid": False}
+        if not verification.get("valid"):
+            raise ValueError("ledger_integrity_verification_failed")
+        for event in self.ledger.read_events(DEFAULT_EVENT_TYPE):
+            payload = event.get("payload")
+            if event.get("redacted") or not isinstance(payload, dict):
+                continue
+            snapshot = payload.get("state_snapshot")
+            if not isinstance(snapshot, dict):
+                continue
+            key = snapshot.get("stream_ref")
+            if not isinstance(key, str) or len(key) != 64:
+                raise ValueError("invalid_stream_snapshot")
+            self._validate_snapshot(snapshot)
+            self._streams[key] = {
+                "estimate": snapshot["estimate"], "alpha": snapshot["alpha"],
+                "meta_rates": list(snapshot["meta_rates"]),
+                "previous_error": snapshot["previous_error"],
+                "errors": list(snapshot["errors"]),
+                "observations": snapshot["observations"],
+                "last_timestamp": snapshot["last_timestamp"],
+            }
+            self._restored_events += 1
+
+    def _validate_snapshot(self, snapshot):
+        for name in ("estimate", "alpha"):
+            _finite_number(snapshot.get(name), name)
+        if not self.min_alpha <= snapshot["alpha"] <= self.max_alpha:
+            raise ValueError("snapshot_alpha_outside_bounds")
+        rates = snapshot.get("meta_rates")
+        if not isinstance(rates, list) or len(rates) != self.meta_depth:
+            raise ValueError("snapshot_meta_depth_mismatch")
+        for rate in rates:
+            if not 0 < _finite_number(rate, "meta_rate") <= 0.5:
+                raise ValueError("snapshot_meta_rate_outside_bounds")
+        errors = snapshot.get("errors")
+        if not isinstance(errors, list) or len(errors) > self.history_window:
+            raise ValueError("snapshot_error_window_invalid")
+        for error in errors:
+            if _finite_number(error, "error") < 0:
+                raise ValueError("snapshot_error_must_be_nonnegative")
+        previous_error = snapshot.get("previous_error")
+        if previous_error is not None and _finite_number(previous_error, "previous_error") < 0:
+            raise ValueError("snapshot_previous_error_must_be_nonnegative")
+        if isinstance(snapshot.get("observations"), bool) or not isinstance(snapshot.get("observations"), int) or snapshot["observations"] < 1:
+            raise ValueError("snapshot_observations_invalid")
+        _timestamp(snapshot.get("last_timestamp"))
 
     def observe(self, stream_id: str, value: float, *, timestamp: str | None = None) -> dict:
         if not isinstance(stream_id, str) or not stream_id.strip() or stream_id != stream_id.strip():
@@ -76,18 +124,25 @@ class RecursivePredictiveMetaLearner:
         observed = _finite_number(value, "value")
         at = _timestamp(timestamp)
         key = self._stream_ref(stream_id)
-        state = self._streams.get(key)
-        if state is None:
-            state = {
-                "estimate": observed, "alpha": self.initial_alpha,
-                "meta_rates": [self.adaptation_rate / (i + 1) for i in range(self.meta_depth)],
-                "previous_error": None, "errors": [], "observations": 0,
-                "last_timestamp": None,
-            }
+        old_state = self._streams.get(key)
+        state = ({
+            "estimate": old_state["estimate"], "alpha": old_state["alpha"],
+            "meta_rates": list(old_state["meta_rates"]),
+            "previous_error": old_state["previous_error"],
+            "errors": list(old_state["errors"]),
+            "observations": old_state["observations"],
+            "last_timestamp": old_state["last_timestamp"],
+        } if old_state else {
+            "estimate": observed, "alpha": self.initial_alpha,
+            "meta_rates": [self.adaptation_rate / (i + 1) for i in range(self.meta_depth)],
+            "previous_error": None, "errors": [], "observations": 0,
+            "last_timestamp": None,
+        })
+        if state["last_timestamp"] and at <= state["last_timestamp"]:
+            raise ValueError("observations_must_be_strictly_chronological_per_stream")
+        if old_state is None:
             prediction, error, improved = None, None, None
         else:
-            if state["last_timestamp"] and at < state["last_timestamp"]:
-                raise ValueError("observations_must_be_chronological_per_stream")
             prediction = state["estimate"]
             error = abs(observed - prediction)
             previous_error = state["previous_error"]
@@ -107,8 +162,13 @@ class RecursivePredictiveMetaLearner:
             state["estimate"] = state["alpha"] * observed + (1.0 - state["alpha"]) * state["estimate"]
         state["observations"] += 1
         state["last_timestamp"] = at
-        self._streams[key] = state
         mae = sum(state["errors"]) / len(state["errors"]) if state["errors"] else None
+        snapshot = {
+            "stream_ref": key, "estimate": state["estimate"], "alpha": state["alpha"],
+            "meta_rates": list(state["meta_rates"]), "previous_error": state["previous_error"],
+            "errors": list(state["errors"]), "observations": state["observations"],
+            "last_timestamp": at,
+        }
         result = {
             "stream_ref": key, "timestamp": at, "observation": observed,
             "prediction": prediction, "absolute_error": error,
@@ -118,11 +178,13 @@ class RecursivePredictiveMetaLearner:
             "observations": state["observations"], "rolling_mae": mae,
             "evaluation_status": "WARMUP" if error is None else "SCORED",
             "scope": "ONLINE_SCALAR_FORECAST_NOT_CAUSAL",
+            "state_snapshot": snapshot,
         }
         if self.ledger is not None:
             event_id = f"recursive-meta-learning:{uuid.uuid4()}"
             self.ledger.append(event_id, DEFAULT_EVENT_TYPE, result)
             result["ledger_event_id"] = event_id
+        self._streams[key] = state
         return result
 
     def predict(self, stream_id: str) -> dict:
@@ -131,13 +193,11 @@ class RecursivePredictiveMetaLearner:
         state = self._streams.get(self._stream_ref(stream_id))
         if state is None:
             return {"available": False, "reason": "stream_not_observed"}
-        return {
-            "available": True, "stream_ref": self._stream_ref(stream_id),
+        return {"available": True, "stream_ref": self._stream_ref(stream_id),
             "prediction": state["estimate"], "alpha": state["alpha"],
             "meta_depth": self.meta_depth, "observations": state["observations"],
             "rolling_mae": sum(state["errors"]) / len(state["errors"]) if state["errors"] else None,
-            "scope": "ONE_STEP_AHEAD_SCALAR_FORECAST",
-        }
+            "restored_events": self._restored_events, "scope": "ONE_STEP_AHEAD_SCALAR_FORECAST"}
 
     def reset(self, stream_id: str) -> bool:
         if not isinstance(stream_id, str) or not stream_id.strip() or stream_id != stream_id.strip():
