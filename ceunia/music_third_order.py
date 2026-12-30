@@ -163,7 +163,9 @@ def record_music_score_hypothesis(
     if not isinstance(score, MusicThirdOrderScore):
         raise ValueError("score_must_be_MusicThirdOrderScore")
     score.validate()
-    timestamp = _utc(occurred_at_utc or datetime.now(timezone.utc).isoformat())
+    timestamp_value = (datetime.now(timezone.utc).isoformat()
+                       if occurred_at_utc is None else occurred_at_utc)
+    timestamp = _utc(timestamp_value)
     digest = score.sha256()
     event_id = f"music-third-order:{score.score_id}:{digest}"
     payload = {
