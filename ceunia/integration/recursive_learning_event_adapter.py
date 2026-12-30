@@ -11,6 +11,7 @@ from datetime import timezone
 import hashlib
 import json
 import math
+from threading import RLock
 from typing import Any, Callable, Mapping
 
 from ceunia_integrations.contracts import (
@@ -95,8 +96,15 @@ class RecursiveLearningEventAdapter:
         self.allowed_providers = frozenset(allowed_providers)
         self.allowed_domains = frozenset(allowed_domains)
         self.max_payload_bytes = max_payload_bytes
+        self._ingest_lock = RLock()
 
     def ingest(self, envelope: EventEnvelope, payload: Mapping[str, Any]) -> dict:
+        # Serialize updates within this adapter instance. Deploy one active
+        # writer per learner/ledger until cross-process stream locking exists.
+        with self._ingest_lock:
+            return self._ingest_locked(envelope, payload)
+
+    def _ingest_locked(self, envelope: EventEnvelope, payload: Mapping[str, Any]) -> dict:
         if not isinstance(envelope, EventEnvelope):
             raise ValueError("normalized_event_envelope_required")
         if not isinstance(payload, Mapping):
