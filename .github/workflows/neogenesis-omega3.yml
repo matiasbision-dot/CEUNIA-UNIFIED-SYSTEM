@@ -34,3 +34,6 @@ jobs:
 
       - name: Test CEUNIA self-observation PCIAE
         run: python -m unittest discover -s tests -p 'test_self_observation.py' -v
+
+      - name: Test CEUNIA recursive self-observation and coevolution memory
+        run: python -m unittest discover -s tests -p 'test_self_meta_observation.py' -v
