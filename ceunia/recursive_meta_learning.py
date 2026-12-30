@@ -129,7 +129,8 @@ class RecursivePredictiveMetaLearner:
         if event_id is not None:
             if not isinstance(event_id, str) or not event_id.strip() or event_id != event_id.strip():
                 raise ValueError("event_id_required_and_trimmed")
-            if not isinstance(source_event_digest, str) or len(source_event_digest) != 64:
+            if (not isinstance(source_event_digest, str) or len(source_event_digest) != 64
+                    or any(char not in "0123456789abcdef" for char in source_event_digest)):
                 raise ValueError("source_event_digest_must_be_sha256")
             if self.ledger is None:
                 raise ValueError("durable_event_idempotency_requires_ledger")
