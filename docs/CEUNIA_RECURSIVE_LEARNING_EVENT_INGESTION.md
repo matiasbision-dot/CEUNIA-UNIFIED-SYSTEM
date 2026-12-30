@@ -59,6 +59,7 @@ Este componente cierra el seam interno de ingestión. No instala ni configura un
 
 - SHA-256 de identificadores es seudonimización, no anonimización garantizada.
 - El callback de autorización es un límite de confianza: debe fallar cerrado y validar consentimiento vigente, identidad, scope y revocación.
+- El adaptador serializa las llamadas dentro de una instancia; desplegar un único escritor activo por learner/ledger. No hay bloqueo distribuido entre procesos o hosts.
 - Ω12 sigue siendo SQLite local con cadena hash; requiere configuración operativa de backups, cifrado, ACL, retención y recuperación.
 - El motor aprende predicción escalar, no causalidad ni decisiones autónomas de alto impacto.
 - No se ejecutan acciones externas ni se modifica el estado del proveedor.
