@@ -1,0 +1,33 @@
+name: CEUNIA Neogenesis Omega3 tests
+
+on:
+  push:
+    branches:
+      - integration/neogenesis-metaobserver-evidence-v1
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ceunia-neogenesis-omega3-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  neogenesis-omega3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile changed modules
+        run: python -m compileall -q ceunia
+      - name: Test meta-observation Ω3
+        run: python -m unittest discover -s tests -p 'test_meta_observation.py' -v
+      - name: Test Neogenesis runtime adapter
+        run: python -m unittest discover -s tests -p 'test_neogenesis_meta_observer.py' -v
