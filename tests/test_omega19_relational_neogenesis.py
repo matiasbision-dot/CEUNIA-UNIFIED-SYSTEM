@@ -1,6 +1,7 @@
 import unittest
 from ceunia.omega19_relational_neogenesis import (
-    RelationalEvent, RelationalNeogenesisLedger
+    RelationalEvent, RelationalNeogenesisLedger,
+    detect_partial_overlap_candidates
 )
 
 def event(i, context, outcome="shared_artifact", participants=("p1", "p2"),
@@ -66,6 +67,51 @@ class Omega19Tests(unittest.TestCase):
             event(3, "ctx", participants=("p1", "p2"), consented=("p1", "p1")).validate()
         with self.assertRaises(ValueError):
             RelationalNeogenesisLedger().detect_candidates(minimum_events=True)
+
+
+    def test_partial_overlap_preserves_distinct_participant_sets(self):
+        first = event(
+            "left", "context-a", participants=("opaque-a", "opaque-b"),
+            time="2026-12-01T10:00:00Z"
+        )
+        second = event(
+            "right", "context-b", participants=("opaque-b", "opaque-c"),
+            time="2026-12-02T10:00:00+00:00"
+        )
+        signals = detect_partial_overlap_candidates((first, second))
+        self.assertEqual(len(signals), 1)
+        signal = signals[0]
+        self.assertEqual(signal.shared_participant_count, 1)
+        self.assertEqual(signal.left_participant_count, 2)
+        self.assertEqual(signal.right_participant_count, 2)
+        self.assertEqual(signal.jaccard_overlap, 1 / 3)
+        self.assertEqual(signal.context_count, 2)
+        self.assertNotIn("opaque-a", repr(signal))
+        self.assertNotIn("opaque-b", repr(signal))
+        self.assertNotIn("opaque-c", repr(signal))
+
+    def test_partial_overlap_excludes_identical_and_disjoint_sets(self):
+        events = (
+            event("a", "ctx-a", participants=("p1", "p2")),
+            event("b", "ctx-b", participants=("p1", "p2")),
+            event("c", "ctx-c", participants=("p3", "p4")),
+        )
+        self.assertEqual(detect_partial_overlap_candidates(events), ())
+
+    def test_partial_overlap_respects_time_window(self):
+        events = (
+            event("a", "ctx-a", participants=("p1", "p2"),
+                  time="2026-12-01T10:00:00Z"),
+            event("b", "ctx-b", participants=("p2", "p3"),
+                  time="2027-01-15T10:00:00Z"),
+        )
+        self.assertEqual(detect_partial_overlap_candidates(events), ())
+
+    def test_partial_overlap_validates_thresholds(self):
+        with self.assertRaises(ValueError):
+            detect_partial_overlap_candidates((), minimum_shared_participants=True)
+        with self.assertRaises(ValueError):
+            detect_partial_overlap_candidates((), maximum_elapsed_seconds=0)
 
     def test_append_rejects_wrong_event_type(self):
         with self.assertRaisesRegex(ValueError, "RelationalEvent"):

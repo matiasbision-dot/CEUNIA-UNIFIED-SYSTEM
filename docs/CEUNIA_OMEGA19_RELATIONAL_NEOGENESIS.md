@@ -39,3 +39,19 @@ Test privacy and consent withdrawal; evaluate partial-overlap group detection; u
 
 ## Estado y límites
 Prototipo local de ledger relacional. Los identificadores de participantes deben ser opacos y seudónimos; no usar nombres, correos ni datos personales. El evento exportado conserva esos identificadores, por lo que la carpeta y el hash de grupo no proporcionan anonimización ni control de acceso. Cada participante debe consentir explícitamente. Los candidatos requieren recurrencia en contextos distintos y quedan sujetos a revisión humana. No infiere amistad, afecto, identidad, valor social ni experiencia subjetiva; no ejecuta acciones y no dispone de revocación de consentimiento ni almacenamiento cifrado.
+
+
+## Partial overlap and temporal correspondence (Ω19.1)
+
+`detect_partial_overlap_candidates(events)` emits pairwise exploratory signals when two observed events:
+- share at least one participant but do not have identical participant sets;
+- fall within the configured maximum elapsed-time window (default: 30 days);
+- retain explicit event-level consent and observed provenance validation.
+
+The signal exposes opaque event references, participant counts, shared-count, Jaccard overlap, context count, and elapsed seconds. It never emits participant identifiers. It does not cluster events transitively, merge participant sets, resolve identities, infer causality, or declare a collective capability. The existing exact-set detector remains unchanged.
+
+Time comparisons normalize timezone-aware timestamps to UTC. The time window is an engineering parameter, not a scientifically calibrated threshold. Consent is validated as recorded on each event; this prototype does not yet re-check a live consent registry at query time or apply a retention/deletion policy to derived signals.
+
+## Ω19.1 maturity
+
+Implemented in code and covered by automated tests in the PR. It remains an in-memory exploratory detector. Production use still requires durable storage, concurrency control, access control, encryption, consent-registry integration, retention rules, and independent security review.
