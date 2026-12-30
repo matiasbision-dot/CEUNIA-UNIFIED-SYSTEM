@@ -58,8 +58,9 @@ class SelfMetaObservationTests(unittest.TestCase):
         )
         self.assertIsNotNone(result["candidate"])
         self.assertEqual(result["candidate"]["status"], "candidate")
-        self.assertFalse(result["candidate"]["promotion_authorized"])
-        self.assertEqual(result["candidate"]["execution_status"], "not_executed")
+        candidate_payload = json.loads(result["candidate"]["content"])
+        self.assertFalse(candidate_payload["promotion_authorized"])
+        self.assertEqual(candidate_payload["execution_status"], "not_executed")
 
     def test_observations_survive_ledger_restart(self):
         result = run_self_observation_cycle(
