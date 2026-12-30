@@ -86,6 +86,14 @@ class RecursiveLearningEventAdapterTests(unittest.TestCase):
                          first["observation"]["next_prediction"])
         self.assertEqual(len(self.ledger.read_events("RECURSIVE_META_LEARNING_STEP")), 1)
 
+    def test_rejects_event_id_reuse_with_changed_payload(self):
+        first_payload = {"duration_ms": 25}
+        self.adapter.ingest(make_event(first_payload), first_payload)
+        changed_payload = {"duration_ms": 250}
+        with self.assertRaisesRegex(ValueError, "event_id_reused_with_different_source"):
+            self.adapter.ingest(make_event(changed_payload), changed_payload)
+        self.assertEqual(len(self.ledger.read_events("RECURSIVE_META_LEARNING_STEP")), 1)
+
     def test_denies_without_verified_authorization(self):
         self.adapter.authorize = lambda *_: {"authorized": False}
         payload = {"duration_ms": 1}
