@@ -15,6 +15,7 @@ import json
 from typing import Iterable
 
 from .neogenesis_persistence import NeogenesisLedgerAdapter
+from .neogenesis_consent import ConsentRegistry
 from .neogenesis_runtime import (
     EvidenceLevel, EvolutionDecision, NeogenesisRuntime, PAInitiative,
 )
@@ -39,6 +40,7 @@ class NeogenesisObservation:
     evidence_ref: str
     consented_entity_ids: tuple[str, ...]
     provenance: str = "observed"
+    consent_subject_refs: tuple[str, ...] = ()
 
     def validate(self) -> None:
         for name in ("event_id", "occurred_at", "relation_type", "context_id",
@@ -68,6 +70,15 @@ class NeogenesisObservation:
             raise ValueError("duplicate_consent_records")
         if set(self.entity_ids) != set(self.consented_entity_ids):
             raise ValueError("every_entity_must_explicitly_consent")
+        if not isinstance(self.consent_subject_refs, tuple):
+            raise ValueError("consent_subject_refs_must_be_tuple")
+        if any(not isinstance(item, str) or not item.strip() or item != item.strip()
+               for item in self.consent_subject_refs):
+            raise ValueError("consent_subject_refs_must_be_nonempty_trimmed_strings")
+        if len(set(self.consent_subject_refs)) != len(self.consent_subject_refs):
+            raise ValueError("duplicate_consent_subject_refs")
+        if self.consent_subject_refs and len(self.consent_subject_refs) != len(self.entity_ids):
+            raise ValueError("one_consent_subject_ref_required_per_entity")
         if self.relation_type not in RELATION_TYPES:
             raise ValueError("unsupported_relation_type")
         if self.outcome not in OUTCOMES:
@@ -87,6 +98,7 @@ class StoredObservation:
     evidence_ref: str
     provenance: str
     entity_count: int
+    consent_grant_ids: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -121,6 +133,8 @@ class NeogenesisEngine:
         minimum_events: int = 3,
         minimum_contexts: int = 2,
         memory_engine=None,
+        consent_registry: ConsentRegistry | None = None,
+        require_verified_consent: bool = False,
     ) -> None:
         for name, value in (("minimum_events", minimum_events),
                             ("minimum_contexts", minimum_contexts)):
@@ -129,6 +143,16 @@ class NeogenesisEngine:
         refs = tuple(reference_patterns)
         if any(not isinstance(ref, str) or not ref.strip() for ref in refs):
             raise ValueError("reference_patterns_must_be_nonempty_strings")
+        if not isinstance(require_verified_consent, bool):
+            raise ValueError("require_verified_consent_must_be_boolean")
+        if consent_registry is not None and not isinstance(consent_registry, ConsentRegistry):
+            raise ValueError("consent_registry_must_be_ConsentRegistry")
+        if require_verified_consent and consent_registry is None:
+            raise ValueError("verified_consent_registry_required")
+        if memory_engine is not None and consent_registry is not None and consent_registry.ledger is not memory_engine.ledger:
+            raise ValueError("consent_registry_must_share_living_memory_ledger")
+        self.consent_registry = consent_registry
+        self.require_verified_consent = require_verified_consent
         self.runtime = runtime or NeogenesisRuntime()
         self.persistence = NeogenesisLedgerAdapter(memory_engine) if memory_engine is not None else None
         if self.persistence is not None:
@@ -184,6 +208,7 @@ class NeogenesisEngine:
                     evidence_ref=evidence_ref,
                     provenance=payload["provenance"],
                     entity_count=payload["entity_count"],
+                    consent_grant_ids=tuple(payload.get("consent_grant_ids", ())),
                 ))
                 self._ids.add(source_event_id)
             if event.kind == "evaluation" and event.event_id.endswith("-evaluation"):
@@ -245,7 +270,22 @@ class NeogenesisEngine:
         if observation.event_id in self._ids:
             raise ValueError("duplicate_event_id")
         key = self.pattern_key(observation.entity_ids, observation.relation_type)
-        # Entity identifiers never enter the shared CER payload.
+        consent_grant_ids: tuple[str, ...] = ()
+        if self.require_verified_consent:
+            if self.consent_registry is None:
+                raise PermissionError("verified_consent_registry_required")
+            if len(observation.consent_subject_refs) != len(observation.entity_ids):
+                raise PermissionError("verified_consent_subject_refs_required_for_every_entity")
+            grant_ids = []
+            for subject_ref in observation.consent_subject_refs:
+                decision = self.consent_registry.authorize(
+                    subject_ref, "neogenesis:observation", at=observation.occurred_at,
+                )
+                if decision.get("authorized") is not True:
+                    raise PermissionError("neogenesis_observation_consent_missing_or_revoked")
+                grant_ids.extend(decision.get("active_grant_ids", ()))
+            consent_grant_ids = tuple(sorted(set(grant_ids)))
+        # Entity identifiers and pseudonymous subject references never enter the runtime payload.
         payload = {
             "component": "neogenesis_engine_omega3",
             "source_event_id": observation.event_id,
@@ -256,6 +296,8 @@ class NeogenesisEngine:
             "provenance": observation.provenance,
             "entity_count": len(observation.entity_ids),
             "entity_ids_stored": False,
+            "consent_mode": "verified" if self.require_verified_consent else "declared_only",
+            "consent_grant_ids": consent_grant_ids,
         }
         level = (EvidenceLevel.PROVISIONAL if observation.provenance == "observed"
                  else EvidenceLevel.UNKNOWN)
@@ -277,6 +319,7 @@ class NeogenesisEngine:
             evidence_ref=observation.evidence_ref,
             provenance=observation.provenance,
             entity_count=len(observation.entity_ids),
+            consent_grant_ids=consent_grant_ids,
         ))
         self._ids.add(observation.event_id)
 
