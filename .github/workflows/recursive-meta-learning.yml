@@ -1,0 +1,32 @@
+name: Recursive Meta-Learning Tests
+
+on:
+  pull_request:
+    paths:
+      - "ceunia/recursive_meta_learning.py"
+      - "ceunia/omega12_verifiable_memory.py"
+      - "tests/test_recursive_meta_learning.py"
+      - ".github/workflows/recursive-meta-learning.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ceunia/recursive_meta_learning.py"
+      - "ceunia/omega12_verifiable_memory.py"
+      - "tests/test_recursive_meta_learning.py"
+      - ".github/workflows/recursive-meta-learning.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  recursive-meta-learning:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run recursive meta-learning tests
+        run: python -m unittest discover -s tests -p "test_recursive_meta_learning.py" -v
+      - name: Run complete test suite
+        run: python -m unittest discover -s tests -v
