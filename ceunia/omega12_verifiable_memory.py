@@ -56,18 +56,14 @@ class VerifiableMemory:
         payload_hash = _sha(body)
         created = datetime.now(timezone.utc).isoformat()
         try:
-            # Acquire the SQLite write reservation before reading the chain tip.
-            # This serializes appenders across connections and processes.
             self.db.execute("BEGIN IMMEDIATE")
             previous = self.db.execute(
                 "SELECT event_hash FROM events ORDER BY seq DESC LIMIT 1"
             ).fetchone()
             previous_hash = previous[0] if previous else "GENESIS"
             event_hash = _sha(_canonical({
-                "event_id": event_id,
-                "event_type": event_type,
-                "created_at": created,
-                "payload_hash": payload_hash,
+                "event_id": event_id, "event_type": event_type,
+                "created_at": created, "payload_hash": payload_hash,
                 "previous_hash": previous_hash,
             }))
             self.db.execute(
@@ -88,12 +84,8 @@ class VerifiableMemory:
             if self.db.in_transaction:
                 self.db.rollback()
             raise
-        return {
-            "event_id": event_id,
-            "payload_hash": payload_hash,
-            "event_hash": event_hash,
-            "created_at": created,
-        }
+        return {"event_id": event_id, "payload_hash": payload_hash,
+                "event_hash": event_hash, "created_at": created}
 
     def read(self, event_id):
         if not isinstance(event_id, str) or not event_id.strip():
@@ -108,6 +100,25 @@ class VerifiableMemory:
             "payload":json.loads(row[6]) if row[6] is not None else None,
             "redacted":row[7] is not None}
 
+    def read_events(self, event_type=None):
+        """Read non-redacted payload events in append order for deterministic replay."""
+        if event_type is not None and (not isinstance(event_type, str) or not event_type.strip()):
+            raise ValueError("event_type_must_be_nonempty")
+        query = """SELECT e.event_id,e.event_type,e.created_at,e.payload_hash,
+            e.previous_hash,e.event_hash,p.payload_json,r.redacted_at
+            FROM events e LEFT JOIN payloads p USING(event_id)
+            LEFT JOIN redactions r USING(event_id)"""
+        args = ()
+        if event_type is not None:
+            query += " WHERE e.event_type=?"
+            args = (event_type,)
+        query += " ORDER BY e.seq"
+        rows = self.db.execute(query, args).fetchall()
+        return [{"event_id":r[0],"event_type":r[1],"created_at":r[2],
+            "payload_hash":r[3],"previous_hash":r[4],"event_hash":r[5],
+            "payload":json.loads(r[6]) if r[6] is not None else None,
+            "redacted":r[7] is not None} for r in rows]
+
     def redact(self, event_id, reason):
         if not isinstance(event_id, str) or not event_id.strip():
             raise ValueError("event_id_required")
@@ -115,28 +126,19 @@ class VerifiableMemory:
             raise ValueError("redaction_reason_required")
         try:
             self.db.execute("BEGIN IMMEDIATE")
-            if self.db.execute(
-                "SELECT 1 FROM events WHERE event_id=?", (event_id,)
-            ).fetchone() is None:
+            if self.db.execute("SELECT 1 FROM events WHERE event_id=?", (event_id,)).fetchone() is None:
                 raise KeyError(event_id)
-            if self.db.execute(
-                "SELECT 1 FROM redactions WHERE event_id=?", (event_id,)
-            ).fetchone():
+            if self.db.execute("SELECT 1 FROM redactions WHERE event_id=?", (event_id,)).fetchone():
                 raise ValueError("already_redacted")
             self.db.execute("DELETE FROM payloads WHERE event_id=?", (event_id,))
-            self.db.execute(
-                "INSERT INTO redactions(event_id,redacted_at,reason) VALUES(?,?,?)",
-                (event_id, datetime.now(timezone.utc).isoformat(), reason),
-            )
+            self.db.execute("INSERT INTO redactions(event_id,redacted_at,reason) VALUES(?,?,?)",
+                (event_id, datetime.now(timezone.utc).isoformat(), reason))
             self.db.commit()
         except Exception:
-            self.db.rollback()
+            if self.db.in_transaction:
+                self.db.rollback()
             raise
-        return {
-            "event_id": event_id,
-            "payload_removed": True,
-            "hash_metadata_retained": True,
-        }
+        return {"event_id": event_id, "payload_removed": True, "hash_metadata_retained": True}
 
     def verify(self):
         rows=self.db.execute("SELECT seq,event_id,event_type,created_at,payload_hash,previous_hash,event_hash FROM events ORDER BY seq").fetchall()
