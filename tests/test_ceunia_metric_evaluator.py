@@ -44,10 +44,26 @@ class MetricEvaluatorTests(unittest.TestCase):
         result = evaluate_one(self.row(metric_id="MS-COST", value=float("inf")))
         self.assertEqual(result["status"], "INVALID")
 
+    def test_ratio_above_one_is_invalid(self):
+        result = evaluate_one(self.row(numerator=11, denominator=10))
+        self.assertEqual(result["status"], "INVALID")
+        self.assertEqual(result["reason"], "ratio_numerator_exceeds_denominator")
+
+    def test_negative_numerator_is_invalid(self):
+        result = evaluate_one(self.row(numerator=-1))
+        self.assertEqual(result["status"], "INVALID")
+        self.assertEqual(result["reason"], "negative_numerator")
+
+    def test_missing_comparability_context_is_invalid(self):
+        result = evaluate_one(self.row(task_id=""))
+        self.assertEqual(result["status"], "INVALID")
+        self.assertEqual(result["reason"], "missing_comparability_context")
+
     def test_no_composite_score(self):
         report = evaluate([self.row()])
         self.assertIsNone(report["composite_score"])
         self.assertEqual(report["summary"]["S-VAL"]["measured"], 1)
+        self.assertIsNone(report["summary"]["S-VAL"]["mean"])
 
     def test_cost_requires_explicit_value(self):
         result = evaluate_one(self.row(metric_id="MS-COST", value=None))
