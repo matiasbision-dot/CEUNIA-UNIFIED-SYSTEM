@@ -44,6 +44,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_aiiu.py' -v
       - name: Run ONECLICK MISI-Ω bridge tests
         run: python -m unittest discover -s tests -p 'test_oneclick_misi_bridge.py' -v
+      - name: Run ZEUNIA sensor to CEUNIA meta-observer tests
+        run: python -m unittest discover -s tests -p 'test_sensory_meta_observer.py' -v
       - name: Run platform core tests
         run: python -m unittest discover -s tests -v
       - name: Run integrated CEUNIA runtime smoke test
