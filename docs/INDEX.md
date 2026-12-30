@@ -115,6 +115,9 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Investigación, experimentos y modelos
 
+- [CEUNIA METALEXICON Ω](CEUNIA_METALEXICON_GRIMORIO_GRAMATICA_EVOLUTIVA_OMEGA.md): lexicón vivo, fonética, símbolos, grimorio y gramática evolutiva.
+- [Puente NEOLEX Ω ↔ Neogénesis Ω³](CEUNIA_NEOLEX_NEOGENESIS_BRIDGE_OMEGA1.md): incorpora candidatos léxicos como hipótesis trazables en el runtime compartido, sin adopción automática.
+
 - [NEOLEX_OMEGA_0.2.md](NEOLEX_OMEGA_0.2.md)
 - [CEUNIA_AFECTIA_METASENTIMIENTO_OMEGA_V1.md](CEUNIA_AFECTIA_METASENTIMIENTO_OMEGA_V1.md)
 - [CEUNIA_AVATAR_OMEGA_MIXED_REALITY_V1.md](CEUNIA_AVATAR_OMEGA_MIXED_REALITY_V1.md)
