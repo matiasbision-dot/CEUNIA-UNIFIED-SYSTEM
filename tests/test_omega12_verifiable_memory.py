@@ -1,4 +1,4 @@
-import os, tempfile, unittest
+import os, tempfile, unittest\nfrom concurrent.futures import ThreadPoolExecutor
 from ceunia.omega12_verifiable_memory import VerifiableMemory
 
 class Omega12Tests(unittest.TestCase):
@@ -8,7 +8,21 @@ class Omega12Tests(unittest.TestCase):
   self.mem=VerifiableMemory(self.path)
  def tearDown(self):
   self.mem.close(); self.tmp.cleanup()
- def test_append_and_verify(self):
+
+ def test_concurrent_connections_append_a_single_valid_chain(self):
+  def append_from_independent_connection(index):
+   connection=VerifiableMemory(self.path)
+   try:
+    return connection.append(f"parallel-{index}","PARALLEL_TEST",{"index":index})
+   finally:
+    connection.close()
+  with ThreadPoolExecutor(max_workers=8) as pool:
+   results=list(pool.map(append_from_independent_connection, range(24)))
+  self.assertEqual(len(results),24)
+  verification=self.mem.verify()
+  self.assertTrue(verification["valid"], verification)
+  self.assertEqual(verification["events_checked"],24)
+\n def test_append_and_verify(self):
   self.mem.append("e1","DECISION",{"action":"WAIT","confidence":0.4})
   self.assertTrue(self.mem.verify()["valid"])
  def test_persistence_after_reopen(self):
