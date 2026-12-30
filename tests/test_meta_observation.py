@@ -49,6 +49,12 @@ class MetaObservationTests(unittest.TestCase):
         report = build_meta_observation(self.items, order=3, known_singularity_ids=("singular-a", "singular-b", "system", "offline"))
         self.assertEqual(report.coverage_ratio, 0.75)
 
+    def test_empty_observation_set_has_zero_coverage(self):
+        report = build_meta_observation(())
+        self.assertEqual(report.observation_count, 0)
+        self.assertEqual(report.coverage_ratio, 0.0)
+        self.assertEqual(report.evidence_ratio, 0.0)
+
     def test_digest_is_deterministic(self):
         self.assertEqual(
             build_meta_observation(self.items).source_digest,

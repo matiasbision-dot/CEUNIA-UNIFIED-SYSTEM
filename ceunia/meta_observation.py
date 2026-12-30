@@ -21,6 +21,7 @@ class ObservationScope(str, Enum):
 
 class EvidenceStatus(str, Enum):
     OBSERVED = "observed"
+    PROVISIONAL = "provisional"
     TESTED = "tested"
     SIMULATED = "simulated"
     NEGATIVE = "negative"
@@ -67,6 +68,7 @@ class MetaObservationReport:
     observation_count: int
     singularities: tuple[str, ...]
     observed_count: int
+    provisional_count: int
     tested_count: int
     simulated_count: int
     negative_count: int
@@ -125,6 +127,7 @@ def build_meta_observation(
     )
     singularities = tuple(sorted({item.observer_id for item in visible} | set(known)))
     observed = sum(item.evidence_status is EvidenceStatus.OBSERVED for item in visible)
+    provisional = sum(item.evidence_status is EvidenceStatus.PROVISIONAL for item in visible)
     tested = sum(item.evidence_status is EvidenceStatus.TESTED for item in visible)
     simulated = sum(item.evidence_status is EvidenceStatus.SIMULATED for item in visible)
     negative = sum(item.evidence_status is EvidenceStatus.NEGATIVE for item in visible)
@@ -137,7 +140,7 @@ def build_meta_observation(
     coverage = (
         len(observed_singularities & set(known)) / len(known)
         if known
-        else (1.0 if not visible else 0.0)
+        else 0.0
     )
     evidence_count = observed + tested + negative
     evidence_ratio = evidence_count / len(visible) if visible else 0.0
@@ -155,6 +158,7 @@ def build_meta_observation(
         observation_count=len(visible),
         singularities=singularities,
         observed_count=observed,
+        provisional_count=provisional,
         tested_count=tested,
         simulated_count=simulated,
         negative_count=negative,

@@ -26,7 +26,7 @@ _SCOPE_BY_KIND = {
 }
 
 _EVIDENCE_MAP = {
-    EvidenceLevel.PROVISIONAL.value: EvidenceStatus.OBSERVED,
+    EvidenceLevel.PROVISIONAL.value: EvidenceStatus.PROVISIONAL,
     EvidenceLevel.VERIFIED.value: EvidenceStatus.TESTED,
     EvidenceLevel.NEGATIVE.value: EvidenceStatus.NEGATIVE,
     EvidenceLevel.UNKNOWN.value: EvidenceStatus.UNKNOWN,

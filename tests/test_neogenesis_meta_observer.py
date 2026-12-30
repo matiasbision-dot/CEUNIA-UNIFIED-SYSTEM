@@ -38,11 +38,12 @@ class NeogenesisMetaObserverTests(unittest.TestCase):
     def test_runtime_events_are_classified_without_losing_negative_evidence(self):
         report = observe_neogenesis_runtime(self.runtime())
         self.assertEqual(report.observation_count, 5)
-        self.assertEqual(report.observed_count, 1)
+        self.assertEqual(report.observed_count, 0)
+        self.assertEqual(report.provisional_count, 1)
         self.assertEqual(report.tested_count, 1)
         self.assertEqual(report.negative_count, 1)
         self.assertEqual(report.unknown_count, 2)
-        self.assertEqual(report.evidence_ratio, 0.6)
+        self.assertEqual(report.evidence_ratio, 0.4)
 
     def test_order_one_excludes_hypotheses_evaluations_and_pa(self):
         report = observe_neogenesis_runtime(self.runtime(), order=1)
