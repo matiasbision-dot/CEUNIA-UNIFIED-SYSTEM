@@ -19,7 +19,7 @@ El adaptador:
 
 ## Uso
 
-El host debe construir un `EventEnvelope` desde un adaptador de proveedor ya autenticado y pasar el payload recibido. La autorización debe consultar una fuente de consentimiento/autorización verificable, por ejemplo un `ConsentRegistry` con verificador de attestations real y confiable. No se debe usar un callback que simplemente devuelva `True` fuera de pruebas.
+El host debe construir un `EventEnvelope` desde un adaptador de proveedor ya autenticado y pasar el payload recibido. La clase `ConsentRegistryAuthorizer` conecta el adaptador con `ConsentRegistry` y exige que ambos compartan el mismo ledger Ω12. El registro debe haberse construido con un verificador de attestations real y confiable. No se debe usar un callback que simplemente devuelva `True` fuera de pruebas.
 
 La autorización se consulta con:
 - sujeto/contexto: el sobre normalizado recibido por el host;
@@ -30,7 +30,9 @@ La autorización se consulta con:
 
 ```python
 from ceunia.recursive_meta_learning import RecursivePredictiveMetaLearner
-from ceunia.integration.recursive_learning_event_adapter import RecursiveLearningEventAdapter
+from ceunia.integration.recursive_learning_event_adapter import (
+    ConsentRegistryAuthorizer, RecursiveLearningEventAdapter,
+)
 from ceunia.omega12_verifiable_memory import VerifiableMemory
 from ceunia_integrations.contracts import Provider, IntegrationDomain
 
@@ -39,7 +41,9 @@ learner = RecursivePredictiveMetaLearner(ledger=ledger)
 
 adapter = RecursiveLearningEventAdapter(
     learner=learner,
-    authorize=trusted_authorization_callback,
+    authorize=ConsentRegistryAuthorizer(
+        consent_registry, subject_ref_resolver=lambda event: event.tenant_id
+    ),
     metric_fields={"metric.observed": "duration_ms"},
     allowed_providers={Provider.GITHUB},
     allowed_domains={IntegrationDomain.CEUNIA_PLATFORM},
