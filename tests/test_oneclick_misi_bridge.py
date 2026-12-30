@@ -89,6 +89,21 @@ class OneClickMisiBridgeTests(unittest.TestCase):
         self.assertEqual(result.intake.status, "NEEDS_CLARIFICATION")
         self.assertEqual(result.intake.reason, "fulfillment_conflicts_with_user_intent")
 
+    def test_external_permissions_do_not_activate_external_execution(self):
+        contract = self.contract(permissions=(
+            "read_catalog_snapshot",
+            "prepare_local_quote",
+            "submit_order",
+            "charge_payment",
+        ))
+        result = self.prepare(contract=contract)
+        self.assertEqual(result.intake.status, "READY_FOR_REVIEW")
+        self.assertFalse(result.external_execution_authorized)
+        self.assertEqual(result.execution_status, "NOT_EXECUTED")
+        self.assertFalse(result.intake.prepared_order.draft.confirmed)
+        self.assertFalse(result.intake.proposal.submitted)
+        self.assertFalse(result.intake.proposal.paid)
+
     def test_bridge_never_authorizes_external_execution(self):
         result = self.prepare()
         self.assertFalse(result.external_execution_authorized)
