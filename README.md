@@ -256,3 +256,6 @@ La documentación detallada anterior a esta portada se conserva en [README deep-
 - [Documento Evolutivo Maestro Ω³ v1.1](docs/CEUNIA_DOCUMENTO_EVOLUTIVO_MAESTRO_OMEGA3_V1_1.md)
 - [Registro de procedencia y evolución](docs/NEOGENESIS_PROVENANCE_AND_VERSION_LOG.md)
 - Implementación AIIU: `ceunia/aiiu.py`; contrato de pruebas: `tests/test_aiiu.py`.
+
+
+- [Sesión de lenguaje vivo con Memoria Viva compartida](docs/CEUNIA_LIVE_LANGUAGE_SHARED_MEMORY_OMEGA1.md)

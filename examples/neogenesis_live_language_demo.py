@@ -1,7 +1,9 @@
 """End-to-end local demo: NEOLEX + Music Third Order -> Neogenesis -> Ω³ observer.
 
-This example uses a fresh in-memory runtime. It does not claim durable storage,
-audio decoding, device control, universal comprehension, or automatic adoption.
+This example uses an in-memory runtime by default. When the caller supplies an
+existing LivingMemoryEngine, it attaches to that shared ledger and supports replay.
+It does not create a second database or claim audio decoding, device control,
+universal comprehension, or automatic adoption.
 """
 from __future__ import annotations
 
@@ -13,12 +15,22 @@ from ceunia.music_third_order import (
     record_music_score_hypothesis,
 )
 from ceunia.neogenesis_runtime import NeogenesisRuntime
+from ceunia.neogenesis_persistence import NeogenesisLedgerAdapter
 from ceunia.neolex import propose_candidate
 from ceunia.neolex_neogenesis import record_lexical_candidate
 
 
-def run_demo() -> dict:
+def run_demo(memory_engine=None) -> dict:
+    """Run in memory by default, or attach the existing shared Living Memory ledger.
+
+    The caller owns the ledger lifecycle, consent policy, access controls and backup.
+    No second database is created by this demo.
+    """
     runtime = NeogenesisRuntime()
+    persistence = None
+    if memory_engine is not None:
+        persistence = NeogenesisLedgerAdapter(memory_engine)
+        persistence.restore_runtime(runtime)
 
     lexical_candidate = propose_candidate(
         term="Neoglosia",
@@ -95,7 +107,8 @@ def run_demo() -> dict:
 
     report = observe_neogenesis_runtime(runtime, order=3)
     return {
-        "runtime_mode": "volatile_demo_only",
+        "runtime_mode": "shared_living_memory_ledger" if persistence is not None else "volatile_demo_only",
+        "persistence_verification": persistence.verify() if persistence is not None else None,
         "event_count": len(runtime.events),
         "events": [
             {
