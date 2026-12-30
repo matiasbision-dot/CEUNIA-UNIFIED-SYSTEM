@@ -24,7 +24,7 @@ def _timestamp(value: str | None) -> str:
         raise ValueError("timestamp_must_be_timezone_aware_iso8601") from exc
     if parsed.tzinfo is None or parsed.utcoffset() is None:
         raise ValueError("timestamp_must_be_timezone_aware_iso8601")
-    return parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+    return parsed.astimezone(timezone.utc).isoformat(timespec="microseconds").replace("+00:00", "Z")
 
 def _finite_number(value: Any, field: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
