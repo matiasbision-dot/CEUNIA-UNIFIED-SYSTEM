@@ -5,7 +5,11 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 
-from ceunia.integration.recursive_learning_event_adapter import RecursiveLearningEventAdapter
+from ceunia.integration.recursive_learning_event_adapter import (
+    ConsentRegistryAuthorizer, RecursiveLearningEventAdapter,
+)
+from ceunia.living_memory_engine import LivingMemoryEngine
+from ceunia.neogenesis_consent import ConsentRegistry
 from ceunia.omega12_verifiable_memory import VerifiableMemory
 from ceunia.recursive_meta_learning import RecursivePredictiveMetaLearner
 from ceunia_integrations.contracts import EventEnvelope, IntegrationDomain, Provider
@@ -105,6 +109,46 @@ class RecursiveLearningEventAdapterTests(unittest.TestCase):
             self.adapter.ingest(make_event(payload, sensitivity="restricted"), payload)
         with self.assertRaisesRegex(PermissionError, "event_type"):
             self.adapter.ingest(make_event(payload, event_type="free.text"), payload)
+
+    def test_uses_shared_neogenesis_consent_registry_and_honors_revocation(self):
+        engine = LivingMemoryEngine(self.ledger)
+        registry = ConsentRegistry(
+            engine,
+            attestation_verifier=lambda action, payload, proof: proof == "verified-test-proof",
+            verifier_id="unit-test-verifier",
+        )
+        scope = "recursive_meta_learning:github:ceunia-core:metric.observed"
+        registry.grant(
+            subject_ref="tenant-test", scope=scope,
+            valid_from="2026-12-30T09:00:00Z",
+            valid_until="2026-12-30T12:00:00Z",
+            principal_ref="test-principal", evidence_ref="test-consent-evidence",
+            attestation_proof="verified-test-proof", grant_id="test-grant",
+        )
+        authorizer = ConsentRegistryAuthorizer(
+            registry, subject_ref_resolver=lambda envelope: envelope.tenant_id
+        )
+        adapter = RecursiveLearningEventAdapter(
+            learner=self.learner, authorize=authorizer,
+            metric_fields={"metric.observed": "duration_ms"},
+            allowed_providers={Provider.GITHUB},
+            allowed_domains={IntegrationDomain.CEUNIA_PLATFORM},
+        )
+        payload = {"duration_ms": 7}
+        self.assertEqual(adapter.ingest(make_event(payload), payload)["status"], "ingested")
+        registry.revoke(
+            "test-grant", revoked_at="2026-12-30T10:30:00Z",
+            revoker_ref="test-principal", reason_code="withdrawn",
+            evidence_ref="test-revocation-evidence",
+            attestation_proof="verified-test-proof",
+        )
+        later = make_event(
+            {"duration_ms": 8}, event_id="provider-event-2",
+            occurred_at="2026-12-30T10:40:00Z",
+        )
+        with self.assertRaisesRegex(PermissionError, "denied"):
+            adapter.ingest(later, {"duration_ms": 8})
+        self.assertTrue(registry.verify()["consent_valid"])
 
     def test_rejects_provider_and_domain_outside_allowlists(self):
         payload = {"duration_ms": 2}
