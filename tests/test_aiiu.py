@@ -88,9 +88,14 @@ class AIIUContractTests(unittest.TestCase):
         registry.register(contribution("l-1", "model-a"))
         registry.register(contribution("l-2", "model-b"))
         result = registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:01:00Z")
-        self.assertEqual(runtime.events[0].event_id, result.integration_id)
+        self.assertEqual(len(runtime.events), 3)
+        self.assertEqual(
+            [event.kind for event in runtime.events],
+            ["observation", "observation", "evaluation"],
+        )
+        self.assertEqual(runtime.events[2].event_id, result.integration_id)
         self.assertTrue(registry.verify())
-        self.assertEqual(runtime.events[0].kind, "evaluation")
+        self.assertEqual(runtime.events[2].kind, "evaluation")
 
     def test_integration_is_idempotent(self):
         runtime = NeogenesisRuntime()
@@ -100,7 +105,10 @@ class AIIUContractTests(unittest.TestCase):
         first = registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:01:00Z")
         second = registry.integrate(("l-2", "l-1"), occurred_at="2026-12-29T10:01:00Z")
         self.assertEqual(first, second)
-        self.assertEqual(len(runtime.events), 1)
+        self.assertEqual(len(runtime.events), 3)
+        self.assertEqual(
+            sum(event.kind == "evaluation" for event in runtime.events), 1
+        )
 
     def test_replay_with_new_timestamp_does_not_duplicate_integration(self):
         runtime = NeogenesisRuntime()
@@ -110,7 +118,10 @@ class AIIUContractTests(unittest.TestCase):
         first = registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:01:00Z")
         second = registry.integrate(("l-1", "l-2"), occurred_at="2026-12-29T10:02:00Z")
         self.assertEqual(first, second)
-        self.assertEqual(len(runtime.events), 1)
+        self.assertEqual(len(runtime.events), 3)
+        self.assertEqual(
+            sum(event.kind == "evaluation" for event in runtime.events), 1
+        )
 
     def test_metacode_cer_bundle_is_content_addressed_and_non_authorizing(self):
         registry = AIIURegistry()
