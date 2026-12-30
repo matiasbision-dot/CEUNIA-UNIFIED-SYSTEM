@@ -2,7 +2,7 @@ name: CEUNIA core tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, integration/neogenesis-unified-aiiu-omega3-v1]
   pull_request:
     branches: [main]
   workflow_dispatch:

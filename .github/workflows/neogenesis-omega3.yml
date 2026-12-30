@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - integration/neogenesis-metaobserver-evidence-v1
+      - integration/neogenesis-unified-aiiu-omega3-v1
   pull_request:
     branches:
       - main
