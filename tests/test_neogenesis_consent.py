@@ -58,6 +58,14 @@ class NeogenesisConsentRegistryTests(unittest.TestCase):
             attestation_proof="test-proof:revoke:grant-1",
         )
         self.assertFalse(result["already_recorded"])
+        # Historical observations before withdrawal remain authorized;
+        # the withdrawal blocks authorization at and after its timestamp.
+        self.assertTrue(self.registry.authorize(
+            "subject-hash-1", "neogenesis:observation",
+            at="2026-12-30T12:00:00Z")["authorized"])
+        self.assertFalse(self.registry.authorize(
+            "subject-hash-1", "neogenesis:observation",
+            at="2026-12-31T00:00:00Z")["authorized"])
         self.assertFalse(self.registry.authorize(
             "subject-hash-1", "neogenesis:observation",
             at="2027-01-01T00:00:00Z")["authorized"])
