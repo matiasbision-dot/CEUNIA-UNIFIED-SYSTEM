@@ -65,14 +65,15 @@
       "type": [
         "number",
         "null"
-      ]
+      ],
+      "minimum": 0
     },
     "denominator": {
       "type": [
         "number",
         "null"
       ],
-      "minimum": 0
+      "exclusiveMinimum": 0
     },
     "value": {
       "type": [
