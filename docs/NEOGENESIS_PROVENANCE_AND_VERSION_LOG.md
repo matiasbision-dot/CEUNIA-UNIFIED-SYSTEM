@@ -27,7 +27,9 @@ Corte de inspección y actualización: 2026-12-30. Repositorio consultado: `mati
 |---|---|---|
 | PR #335 | Merged a main, 2026-12-26 | Primera capa del motor relacional Ω³; 9/9 workflows reportados en el HEAD exacto. |
 | PR #339 | Merged a main, 2026-12-26 | Persistencia/replay sobre ledger Ω12; la fusión está registrada directamente en GitHub. Los resultados de CI deben asociarse al HEAD exacto consultado. |
-| PR #336 | Merged a main, 2026-12-27 | Protocolos LIBÉLULA Ω11/Ω12 y Punto Albedrío en alcance de investigación; no equivale a autorización de ejecución. |\n| PR #50 | Merged a main, 2026-12-27 | Experimento de Neogénesis continua con Punto Albedrío; conservar su alcance experimental. |\n| PR #340 | Referencia pendiente de reconfirmación | No utilizar como hito de integración hasta verificar metadatos, diff y commit de fusión. |
+| PR #336 | Merged a main, 2026-12-27 | Protocolos LIBÉLULA Ω11/Ω12 y Punto Albedrío en alcance de investigación; no equivale a autorización de ejecución. |
+| PR #50 | Merged a main, 2026-12-27 | Experimento de Neogénesis continua con Punto Albedrío; conservar su alcance experimental. |
+| PR #340 | Referencia pendiente de reconfirmación | No utilizar como hito de integración hasta verificar metadatos, diff y commit de fusión. |
 | Issue #337 | Abierto al último registro consultado | Conserva alcance P0 restante: consentimiento verificable/revocación, solapamiento parcial, puentes tipados, concurrencia, seguridad y pruebas adicionales. |
 | `ceunia/neogenesis_runtime.py` | Código localizado en main | Runtime experimental append-only con cadena hash y checkpoints PA; revisar código y tests del commit para el estado exacto. |
 | `ceunia/neogenesis_engine.py` | Código localizado en main | Motor de candidatos relacionales; no representa por sí solo toda la teoría. |
@@ -35,15 +37,26 @@ Corte de inspección y actualización: 2026-12-30. Repositorio consultado: `mati
 
 Los detalles anteriores se deben reconfirmar contra el commit exacto antes de usarlos en una presentación externa. Los estados técnicos no acreditan por sí mismos eficacia real, conciencia subjetiva ni validación científica.
 
-## Consolidación integradora Ω³ — corte 2026-12-30\n\n| Propuesta | Estado observado | Alcance |\n|---|---|---|\n| PR #342 | Draft abierto | White Paper, Documento Maestro y AIIU; contenido incorporado en la propuesta integradora #346. |\n| PR #343 | Draft abierto | Catálogo universal, contratos de capacidades, admisión evolutiva y semántica de intención; contenido incorporado en #346. |\n| PR #345 | Draft abierto | Adaptador Neogénesis → Metaobservación y autoobservación recursiva; contenido incorporado en #346. |\n| PR #346 | Draft abierto contra main | Consolidación de los tres alcances anteriores en 30 archivos. HEAD auditado `658b5677b30e0eaf3afd4530a73fc4b05d69ddff`; 16/16 workflow runs completados con éxito en ese SHA. No fusionado ni desplegado. |\n\nLa integración #346 supera los checks automatizados consultados, pero todavía requiere revisión funcional del diff, coherencia de procedencia, revisión de seguridad y decisión de fusión. Los checks no acreditan conexiones externas de proveedores ni operación productiva. La rama `main` se mantuvo en `640a5f5451d1ff10d6bc6139b7fe9f8f07dbdf8e` durante esta auditoría.\n\n
+## Consolidación integradora Ω³ — corte 2026-12-30
+
+| Propuesta | Estado observado | Alcance |
+|---|---|---|
+| PR #342 | Draft abierto | White Paper, Documento Maestro y AIIU; contenido incorporado en la propuesta integradora #346. |
+| PR #343 | Draft abierto | Catálogo universal, contratos de capacidades, admisión evolutiva y semántica de intención; contenido incorporado en #346. |
+| PR #345 | Draft abierto | Adaptador Neogénesis → Metaobservación y autoobservación recursiva; contenido incorporado en #346. |
+| PR #346 | Draft abierto contra main | Consolidación de los tres alcances anteriores en 30 archivos. HEAD auditado `658b5677b30e0eaf3afd4530a73fc4b05d69ddff`; 16/16 workflow runs completados con éxito en ese SHA. No fusionado ni desplegado. |
+
+La integración #346 supera los checks automatizados consultados, pero todavía requiere revisión funcional del diff, coherencia de procedencia, revisión de seguridad y decisión de fusión. Los checks no acreditan conexiones externas de proveedores ni operación productiva. La rama `main` se mantuvo en `640a5f5451d1ff10d6bc6139b7fe9f8f07dbdf8e` durante esta auditoría.
+
+
 
 ## Estado de la propuesta integradora #347 — corte 2026-12-30
 
 - PR #347 integra el catálogo, Neogénesis, Metaobservación Ω³, AIIU, MISI-Ω/ONECLICK y ZEUNIA sensorial en una propuesta única contra `main`.
-- HEAD auditado: `687daaa1c92cbd3667dfff8b107af674b79a1d20`.
+- HEAD auditado antes de reforzar la verificación AIIU: `687daaa1c92cbd3667dfff8b107af674b79a1d20`.
 - Base `main`: `640a5f5451d1ff10d6bc6139b7fe9f8f07dbdf8e`.
-- CI del HEAD exacto: 19 workflows completados exitosamente; 21 check-runs exitosos y un check de despliegue omitido. No se desplegó.
-- La revisión de AIIU identificó que la rama integradora debía incorporar también la verificación reforzada de procedencia y relaciones del commit `025e36a0ea03475a4d56c3962cd5821e249d91cb` de #346. Esa mejora se trasladó a #347 y requiere nueva ejecución de CI antes de declarar validado el nuevo HEAD.
+- CI del HEAD anterior: 19 workflows completados exitosamente; 21 check-runs exitosos y un check de despliegue omitido. No se desplegó. La verificación AIIU reforzada se incorporó después y requiere CI propio.
+- La revisión de AIIU identificó que la rama integradora debía incorporar también la verificación reforzada de procedencia y relaciones del commit `025e36a0ea03475a4d56c3962cd5821e249d91cb` de #346. Esa mejora se trasladó a #347 en el commit `8a135789e42246d1ba524169be0063aa9dd3fe3d`; el CI de ese HEAD debe completarse antes de declarar validada la revisión.
 - La propuesta continúa sin fusionar. La validación automatizada no equivale a revisión humana, validación externa, operación física ni despliegue productivo.
 
 ## Genealogía conceptual
