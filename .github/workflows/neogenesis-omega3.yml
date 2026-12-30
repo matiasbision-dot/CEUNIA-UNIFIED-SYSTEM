@@ -38,3 +38,14 @@ jobs:
 
       - name: Test CEUNIA recursive self-observation and coevolution memory
         run: python -m unittest discover -s tests -p 'test_self_meta_observation.py' -v
+
+      - name: Test AIIU interoperable learning and durable replay
+        run: python -m unittest discover -s tests -p 'test_aiiu.py' -v
+      - name: Test universal capability contracts
+        run: python -m unittest discover -s tests -p 'test_capability_contract.py' -v
+      - name: Test capability registry crosswalk
+        run: python -m unittest discover -s tests -p 'test_capability_registry_crosswalk.py' -v
+      - name: Test evolutionary admission
+        run: python -m unittest discover -s tests -p 'test_evolutionary_admission.py' -v
+      - name: Test intent semantics
+        run: python -m unittest discover -s tests -p 'test_intent_semantics.py' -v
