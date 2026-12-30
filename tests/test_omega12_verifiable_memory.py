@@ -1,4 +1,5 @@
-import os, tempfile, unittest\nfrom concurrent.futures import ThreadPoolExecutor
+import os, tempfile, unittest
+from concurrent.futures import ThreadPoolExecutor
 from ceunia.omega12_verifiable_memory import VerifiableMemory
 
 class Omega12Tests(unittest.TestCase):
@@ -22,7 +23,8 @@ class Omega12Tests(unittest.TestCase):
   verification=self.mem.verify()
   self.assertTrue(verification["valid"], verification)
   self.assertEqual(verification["events_checked"],24)
-\n def test_append_and_verify(self):
+
+ def test_append_and_verify(self):
   self.mem.append("e1","DECISION",{"action":"WAIT","confidence":0.4})
   self.assertTrue(self.mem.verify()["valid"])
  def test_persistence_after_reopen(self):
