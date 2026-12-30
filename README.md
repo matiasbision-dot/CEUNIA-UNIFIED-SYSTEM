@@ -231,3 +231,11 @@ La documentación detallada anterior a esta portada se conserva en [README deep-
 - `tests/test_meta_observation.py`: pruebas de órdenes Ω¹–Ω³, cobertura, determinismo y validación fail-closed.
 - Ejecutar: `python -m unittest tests.test_meta_observation -v`.
 - Implementación local; no infiere conciencia fenomenológica, no verifica automáticamente fuentes y no autoriza ejecución.
+
+
+## Neogénesis Evolutiva y aprendizaje interoperable
+
+- [White Paper de Neogénesis Evolutiva v0.1](docs/CEUNIA_WHITEPAPER_NEOGENESIS_EVOLUTIVA_V0_1.md)
+- [Documento Evolutivo Maestro Ω³ v1.1](docs/CEUNIA_DOCUMENTO_EVOLUTIVO_MAESTRO_OMEGA3_V1_1.md)
+- [Registro de procedencia y evolución](docs/NEOGENESIS_PROVENANCE_AND_VERSION_LOG.md)
+- Implementación AIIU: `ceunia/aiiu.py`; contrato de pruebas: `tests/test_aiiu.py`.

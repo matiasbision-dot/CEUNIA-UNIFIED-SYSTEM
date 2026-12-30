@@ -315,3 +315,10 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [Notebook Colab de inventario y empaquetado](../colab/CEUNIA_Integracion_Total_Colab.ipynb): inventario y hashes de fuentes; no fusiona ni ejecuta los repositorios.
 - [Plan de inventario e integración](../INTEGRATION_PLAN.md): separación de fuentes, límites y pasos para una integración funcional.
 
+
+
+## Neogénesis Evolutiva y aprendizaje interoperable
+
+- [White Paper de Neogénesis Evolutiva v0.1](CEUNIA_WHITEPAPER_NEOGENESIS_EVOLUTIVA_V0_1.md)
+- [Documento Evolutivo Maestro Ω³ v1.1](CEUNIA_DOCUMENTO_EVOLUTIVO_MAESTRO_OMEGA3_V1_1.md)
+- [Registro de procedencia y evolución](NEOGENESIS_PROVENANCE_AND_VERSION_LOG.md)
