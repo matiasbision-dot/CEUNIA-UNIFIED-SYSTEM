@@ -331,3 +331,6 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 - [White Paper de Neogénesis Evolutiva v0.1](CEUNIA_WHITEPAPER_NEOGENESIS_EVOLUTIVA_V0_1.md)
 - [Documento Evolutivo Maestro Ω³ v1.1](CEUNIA_DOCUMENTO_EVOLUTIVO_MAESTRO_OMEGA3_V1_1.md)
 - [Registro de procedencia y evolución](NEOGENESIS_PROVENANCE_AND_VERSION_LOG.md)
+
+
+- [Sesión de lenguaje vivo con Memoria Viva compartida](docs/CEUNIA_LIVE_LANGUAGE_SHARED_MEMORY_OMEGA1.md)
