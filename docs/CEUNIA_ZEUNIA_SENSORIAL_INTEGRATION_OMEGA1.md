@@ -2,7 +2,7 @@
 
 **Dominio:** CEUNIA_PLATFORM  
 **Módulos relacionados:** ZEUNIA META-MATERIAL Ω, CEUNIA INTER-IA, Metaobservador, Punto Albedrío, CER y Memoria Verificable.  
-**Estado:** contrato de software inicial y prototipo local de evaluación de observaciones. No implica hardware conectado ni ensayo físico.
+**Estado:** contrato de software y evaluación local existentes; en la rama de integración se incorpora además un adaptador probado hacia el Metaobservador Ω³ y CER. No implica hardware conectado ni ensayo físico.
 
 ## 1. Decisión de arquitectura
 
