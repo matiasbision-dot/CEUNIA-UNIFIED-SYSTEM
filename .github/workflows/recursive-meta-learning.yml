@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "ceunia/recursive_meta_learning.py"
+      - "ceunia/integration/recursive_learning_event_adapter.py"
+      - "tests/test_recursive_learning_event_adapter.py"
       - "ceunia/omega12_verifiable_memory.py"
       - "tests/test_recursive_meta_learning.py"
       - ".github/workflows/recursive-meta-learning.yml"
