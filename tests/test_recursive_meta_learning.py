@@ -62,6 +62,13 @@ class RecursiveMetaLearningTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "timezone"):
             learner.observe("s", 1, timestamp="2026-12-30T10:00:00")
 
+    def test_accepts_subsecond_observations_in_chronological_order(self):
+        learner = RecursivePredictiveMetaLearner()
+        first = learner.observe("s", 1, timestamp="2026-12-30T10:00:00Z")
+        second = learner.observe("s", 2, timestamp="2026-12-30T10:00:00.100Z")
+        self.assertLess(first["timestamp"], second["timestamp"])
+        self.assertEqual(second["absolute_error"], 1.0)
+
     def test_rejects_out_of_order_observations(self):
         learner = RecursivePredictiveMetaLearner()
         learner.observe("s", 1, timestamp="2026-12-30T10:00:02Z")
