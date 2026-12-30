@@ -47,6 +47,8 @@ Este índice agrupa los documentos y registros versionados bajo `docs/`. Los nom
 
 ## Conocimiento, grafos y descubrimiento
 
+- [Integración viva de lenguaje y Neogénesis Ω³](CEUNIA_LIVE_LANGUAGE_NEOGENESIS_OMEGA1.md): demo de extremo a extremo que registra NEOLEX y Música de Tercer Orden en un runtime compartido y los examina con Metaobservación Ω³.
+
 - [Música de Tercer Orden Ω](CEUNIA_MUSIC_THIRD_ORDER_OMEGA_V1.md): lenguaje multimodal temporal, correspondencias tipadas y metaobservación de los criterios de traducción.
 
 - [CEUNIA Living Graph Ω — Arquitectura y MVP v1.0](CEUNIA_LIVING_GRAPH_OMEGA_V1.md)
