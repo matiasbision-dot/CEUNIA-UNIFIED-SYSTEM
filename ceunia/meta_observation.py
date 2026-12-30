@@ -2,7 +2,7 @@
 
 This module builds an auditable functional representation of observations. It
 does not claim or infer phenomenal consciousness, grant authority, or execute
-code/metacode. Inputs are caller-supplied and remain provenance-labelled.
+code/metacode.
 """
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ class EvidenceStatus(str, Enum):
     OBSERVED = "observed"
     TESTED = "tested"
     SIMULATED = "simulated"
+    NEGATIVE = "negative"
     ASSERTED = "asserted"
     UNKNOWN = "unknown"
 
@@ -68,6 +69,7 @@ class MetaObservationReport:
     observed_count: int
     tested_count: int
     simulated_count: int
+    negative_count: int
     asserted_count: int
     unknown_count: int
     unresolved_relations: tuple[str, ...]
@@ -125,6 +127,7 @@ def build_meta_observation(
     observed = sum(item.evidence_status is EvidenceStatus.OBSERVED for item in visible)
     tested = sum(item.evidence_status is EvidenceStatus.TESTED for item in visible)
     simulated = sum(item.evidence_status is EvidenceStatus.SIMULATED for item in visible)
+    negative = sum(item.evidence_status is EvidenceStatus.NEGATIVE for item in visible)
     asserted = sum(item.evidence_status is EvidenceStatus.ASSERTED for item in visible)
     unknown = sum(item.evidence_status is EvidenceStatus.UNKNOWN for item in visible)
     referenced = {related for item in visible for related in item.related_ids}
@@ -136,7 +139,7 @@ def build_meta_observation(
         if known
         else (1.0 if not visible else 0.0)
     )
-    evidence_count = observed + tested
+    evidence_count = observed + tested + negative
     evidence_ratio = evidence_count / len(visible) if visible else 0.0
     source = [asdict(item) for item in visible]
     canonical = json.dumps(source, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
@@ -154,6 +157,7 @@ def build_meta_observation(
         observed_count=observed,
         tested_count=tested,
         simulated_count=simulated,
+        negative_count=negative,
         asserted_count=asserted,
         unknown_count=unknown,
         unresolved_relations=unresolved,
