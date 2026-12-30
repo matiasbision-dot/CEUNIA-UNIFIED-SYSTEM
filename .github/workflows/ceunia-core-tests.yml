@@ -2,7 +2,7 @@ name: CEUNIA core tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, integration/neogenesis-unified-aiiu-omega3-v1]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -40,6 +40,12 @@ jobs:
           python -m pip check
       - name: Compile Python sources
         run: python -m compileall -q core ceunia examples experiments mvp tests
+      - name: Run AIIU interoperable learning contract tests
+        run: python -m unittest discover -s tests -p 'test_aiiu.py' -v
+      - name: Run ONECLICK MISI-Ω bridge tests
+        run: python -m unittest discover -s tests -p 'test_oneclick_misi_bridge.py' -v
+      - name: Run ZEUNIA sensor to CEUNIA meta-observer tests
+        run: python -m unittest discover -s tests -p 'test_sensory_meta_observer.py' -v
       - name: Run platform core tests
         run: python -m unittest discover -s tests -v
       - name: Run integrated CEUNIA runtime smoke test

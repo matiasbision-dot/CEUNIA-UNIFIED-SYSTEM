@@ -31,19 +31,29 @@ class SensorObservation:
     reference_value: float | None = None
 
     def validate(self) -> None:
-        if not self.sensor_id.strip():
-            raise ValueError("sensor_id is required")
-        if not self.unit.strip():
-            raise ValueError("unit is required")
+        for name in ("sensor_id", "unit", "observed_at"):
+            item = getattr(self, name)
+            if not isinstance(item, str) or not item.strip():
+                raise ValueError(f"{name} must be a nonempty string")
         if self.source_kind not in ("measured", "simulated"):
             raise ValueError("source_kind must be measured or simulated")
-        parsed = datetime.fromisoformat(self.observed_at.replace("Z", "+00:00"))
+        if self.calibration_id is not None and (
+            not isinstance(self.calibration_id, str) or not self.calibration_id.strip()
+        ):
+            raise ValueError("calibration_id must be null or a nonempty string")
+        try:
+            parsed = datetime.fromisoformat(self.observed_at.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise ValueError("observed_at must be a valid ISO-8601 timestamp") from exc
         if parsed.tzinfo is None:
             raise ValueError("observed_at must include a timezone")
         for name in ("value", "temperature_c", "reference_value"):
             item = getattr(self, name)
-            if item is not None and not math.isfinite(item):
-                raise ValueError(f"{name} must be finite")
+            if item is not None and (
+                isinstance(item, bool) or not isinstance(item, (int, float))
+                or not math.isfinite(item)
+            ):
+                raise ValueError(f"{name} must be a finite number")
 
 
 @dataclass(frozen=True)
@@ -90,6 +100,7 @@ def make_cer_event(
     *,
     previous_hash: str | None = None,
     event_id: str | None = None,
+    created_at_utc: str | None = None,
 ) -> dict:
     """Create a deterministic, hash-linked event envelope.
 
@@ -97,10 +108,24 @@ def make_cer_event(
     instrument calibration, or the truth of the underlying measurement.
     """
     observation.validate()
+    if event_id is not None and (not isinstance(event_id, str) or not event_id.strip()):
+        raise ValueError("event_id must be null or a nonempty string")
+    if previous_hash is not None and (
+        not isinstance(previous_hash, str) or len(previous_hash) != 64
+        or any(char not in "0123456789abcdef" for char in previous_hash.lower())
+    ):
+        raise ValueError("previous_hash must be a 64-character hexadecimal digest")
+    timestamp = created_at_utc or datetime.now(timezone.utc).isoformat()
+    try:
+        parsed_created_at = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    except (AttributeError, ValueError) as exc:
+        raise ValueError("created_at_utc must be a valid ISO-8601 timestamp") from exc
+    if parsed_created_at.tzinfo is None:
+        raise ValueError("created_at_utc must include a timezone")
     payload = {
         "schema_version": "ceunia.sensor-observation.v1",
         "event_id": event_id or "unspecified",
-        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "created_at_utc": parsed_created_at.isoformat(),
         "observation": asdict(observation),
         "assessment": asdict(assessment),
         "previous_hash": previous_hash,
