@@ -80,14 +80,20 @@ class LearningContribution:
             raise ValueError("unsupported_learning_status")
         if evidence not in {item.value for item in EvidenceLevel}:
             raise ValueError("unsupported_evidence_level")
+        normalized_iterables = {}
         for field in ("evidence_refs", "related_learning_ids", "limitations"):
             value = getattr(self, field)
             if isinstance(value, (str, bytes)) or not isinstance(value, Iterable):
                 raise ValueError(f"{field}_must_be_iterable_of_strings")
-            if any(not isinstance(item, str) or not item.strip() for item in value):
+            # Materialize once: generators must not be consumed by validation
+            # before they are normalized into the persisted provenance record.
+            items = tuple(value)
+            if any(not isinstance(item, str) or not item.strip() for item in items):
                 raise ValueError(f"{field}_must_contain_nonempty_strings")
-        refs = tuple(dict.fromkeys(self.evidence_refs))
-        related = tuple(dict.fromkeys(self.related_learning_ids))
+            normalized_iterables[field] = tuple(dict.fromkeys(item.strip() for item in items))
+        refs = normalized_iterables["evidence_refs"]
+        related = normalized_iterables["related_learning_ids"]
+        limitations = normalized_iterables["limitations"]
         if self.learning_id in related:
             raise ValueError("learning_cannot_reference_itself")
         return {
@@ -102,7 +108,7 @@ class LearningContribution:
             "occurred_at": _timestamp(self.occurred_at),
             "evidence_refs": list(refs),
             "related_learning_ids": list(related),
-            "limitations": list(dict.fromkeys(self.limitations)),
+            "limitations": list(limitations),
             # Interoperability never inherits or expands execution authority.
             "authorization": "not_granted",
             "execution": "not_executed",
@@ -343,10 +349,40 @@ class AIIURegistry:
                 return False
             identity_payload = envelope.get("identity_payload")
             payload = envelope.get("integration_payload")
-            if (not isinstance(identity_payload, dict) or not isinstance(payload, dict)
-                    or _sha256(identity_payload) != result.digest
-                    or payload.get("authorization") != "not_granted"
+            if not isinstance(identity_payload, dict) or not isinstance(payload, dict):
+                return False
+            if _sha256(identity_payload) != result.digest:
+                return False
+            # The persisted envelope must agree with the content-addressed
+            # identity, not merely carry a matching digest beside a divergent
+            # or tampered integration payload.
+            identity_fields = (
+                "schema", "event_type", "learning_ids", "producer_ids",
+                "contribution_digests", "relationship_edges", "influence_scopes",
+                "cross_scope", "requires_human_review", "aggregate_evidence_level",
+                "metaorchestrator_learning", "authorization", "execution",
+            )
+            if {key: payload.get(key) for key in identity_fields} != identity_payload:
+                return False
+            if (payload.get("authorization") != "not_granted"
                     or payload.get("execution") != "not_executed"):
+                return False
+            try:
+                _timestamp(payload.get("occurred_at"))
+            except (TypeError, ValueError):
+                return False
+            expected_digests = {
+                learning_id: self._digests[learning_id]
+                for learning_id in result.learning_ids
+                if learning_id in self._digests
+            }
+            if (len(expected_digests) != len(result.learning_ids)
+                    or payload.get("contribution_digests") != expected_digests
+                    or tuple(payload.get("learning_ids", ())) != result.learning_ids
+                    or tuple(payload.get("producer_ids", ())) != result.producer_ids
+                    or len(payload.get("relationship_edges", ())) != result.relationship_count
+                    or payload.get("aggregate_evidence_level") != result.evidence_level
+                    or bool(payload.get("requires_human_review")) != result.requires_human_review):
                 return False
         return True
 
