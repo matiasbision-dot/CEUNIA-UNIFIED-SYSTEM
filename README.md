@@ -159,6 +159,7 @@ El catálogo v1.1.0 refleja esta reutilización y mantiene explícitas las brech
 - [Contrato y estado de madurez de integraciones](integration_manifest.yaml)
 - [Experimentos](experiments/)
 - [ZEUNIA BIOGENESIS Ω e INSECTA Ω](docs/ZEUNIA_BIOGENESIS_INSECTA_OMEGA_V0_1.md): programa de investigación gradual, no vivo primero, con separación entre simulación, medición y conciencia subjetiva.
+- [Puente ZEUNIA → CEUNIA Ω³](docs/CEUNIA_ZEUNIA_SENSORIAL_BRIDGE_OMEGA1.md): integración local de observaciones medidas/simuladas, calibración, recomendación PA consultiva, CER y metaobservación; sin hardware ni actuadores.
 - [ZEUNIA META-MATERIAL Ω](docs/ZEUNIA_META_MATERIAL_GRAPHITE_SILICONE_STATE_OF_ART_V0_1.md): revisión del estado del arte y protocolo de banco para sensores grafito-silicona, sin ensayos propios declarados.
 - [Ω10K–FT24: planificador lógico de 24 iteraciones](docs/CEUNIA_OMEGA10K_FT24_INTEGRATION_V1.md): hasta 10.000 slots lógicos, tres perspectivas y checkpoints PA consultivos; no despliega agentes reales.
 - [Notebooks](notebooks/)
