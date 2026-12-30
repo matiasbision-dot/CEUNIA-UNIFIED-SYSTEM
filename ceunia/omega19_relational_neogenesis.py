@@ -197,7 +197,7 @@ def detect_partial_overlap_candidates(
         event.validate()
 
     signals = []
-    ordered = sorted(items, key=lambda e: (e.occurred_at, e.event_id))
+    ordered = sorted(items, key=lambda e: (_event_instant(e.occurred_at), e.event_id))
     for index, left in enumerate(ordered):
         left_set = set(left.participant_ids)
         left_time = _event_instant(left.occurred_at)
